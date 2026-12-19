@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NCE 练习器" />
-  <title>NCE 新概念移动端练习器 v4</title>
+  <title>NCE 新概念移动端练习器 v4.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,7 +115,7 @@
   <!-- Top Sticky Header -->
   <header class="top-header sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-3 pb-2.5 shadow-sm">
     <div class="max-w-xl mx-auto flex flex-col gap-2">
-      <!-- Row 1: Course Switcher & Action Buttons -->
+      <!-- Row 1: Course Switcher & Clean Action Buttons -->
       <div class="flex items-center gap-1.5">
         <div class="relative flex-1 min-w-0">
           <select id="courseSelect" aria-label="选择课程"
@@ -124,20 +124,16 @@
           <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">▾</span>
         </div>
 
-        <button id="btnTtsSettings" title="语音设置 (Edge-TTS)"
-          class="shrink-0 bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-xs font-semibold px-2.5 py-2 rounded-xl transition">
-          语音设置
-        </button>
         <button id="btnImportCourse" title="导入新课 JSON"
-          class="shrink-0 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-semibold px-2.5 py-2 rounded-xl shadow-sm transition">
+          class="shrink-0 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition">
           + 导入
         </button>
         <button id="btnBackupModal" title="备份与恢复"
-          class="shrink-0 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-medium px-2 py-2 rounded-xl transition">
+          class="shrink-0 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-medium px-2.5 py-2 rounded-xl transition">
           备份
         </button>
         <button id="btnSfxToggle" title="提示音开关"
-          class="shrink-0 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-sm px-2 py-1.5 rounded-xl transition"
+          class="shrink-0 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-sm px-2.5 py-1.5 rounded-xl transition"
           aria-label="切换提示音">
           🔊
         </button>
@@ -210,61 +206,6 @@
   <!-- Toast Container -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 max-w-[90vw]">
     <div id="toastInner" class="bg-slate-900/90 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg backdrop-blur-md text-center"></div>
-  </div>
-
-  <!-- Modal: TTS Settings (Tier 1 -> Tier 2 -> Tier 3) -->
-  <div id="ttsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
-    <div class="bg-white w-full max-w-lg rounded-3xl p-4 sm:p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-base font-bold text-slate-800">🎙️ 三级语音引擎设置 (v4)</h2>
-        <button id="closeTtsModal" class="text-slate-400 hover:text-slate-700 text-lg px-2 py-1">✕</button>
-      </div>
-      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 mb-3 text-[11px] text-slate-600 leading-relaxed">
-        <strong>自动降级链路：</strong><br/>
-        <span class="text-emerald-700 font-semibold">① Edge-TTS 后端</span>（填入下方地址优先使用） →
-        <span class="text-sky-700 font-semibold">② 在线词典美音/英音</span>（未填或超时 4 秒自动接管） →
-        <span class="text-slate-700 font-semibold">③ 纯净离线人声</span>（断网兜底，已屏蔽所有阴间音色）。
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">自建 Edge-TTS 接口地址 (选填)</label>
-          <input id="ttsBackendUrl" type="url" placeholder="https://your-domain.com/tts"
-            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">API Key / Token (选填)</label>
-          <input id="ttsApiKey" type="password" placeholder="如后端未设鉴权可留空"
-            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Edge-TTS 神经网络音色</label>
-          <select id="ttsEdgeVoice" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="en-US-AndrewNeural">en-US-AndrewNeural (美音男声·推荐)</option>
-            <option value="en-US-AriaNeural">en-US-AriaNeural (美音女声·自然)</option>
-            <option value="en-US-JennyNeural">en-US-JennyNeural (美音女声·清晰)</option>
-            <option value="en-US-GuyNeural">en-US-GuyNeural (美音男声·沉稳)</option>
-            <option value="en-GB-SoniaNeural">en-GB-SoniaNeural (英音女声)</option>
-            <option value="en-GB-RyanNeural">en-GB-RyanNeural (英音男声)</option>
-          </select>
-        </div>
-
-        <!-- Test Result Area -->
-        <div id="ttsTestStatus" class="hidden text-xs p-2.5 rounded-xl border"></div>
-
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button id="btnTestTtsBackend" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold px-4 py-2.5 rounded-xl active:scale-95 transition">
-            ⚡ 测试接口
-          </button>
-          <div class="flex gap-2">
-            <button id="cancelTtsModal" class="bg-slate-100 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl">取消</button>
-            <button id="saveTtsSettings" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-sm active:scale-95 transition">保存设置</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Modal: Import Course JSON -->
@@ -391,7 +332,6 @@
     const KEY_COURSES = "nce_shell_courses_v1";
     const KEY_PROGRESS_PREFIX = "nce_shell_progress_";
     const KEY_META = "nce_shell_meta_v3";
-    const KEY_TTS = "nce_shell_tts_v4";
 
     let courses = [];
     let currentCourseId = "";
@@ -412,12 +352,6 @@
       reciteMode: "auto"
     };
 
-    let ttsConfig = {
-      backendUrl: "",
-      apiKey: "",
-      edgeVoice: "en-US-AndrewNeural"
-    };
-
     const uiState = {
       learnHideZh: false,
       learnHideEn: false,
@@ -434,7 +368,7 @@
       reciteTimer: null,
       reciteResult: null,
       errorScope: "current",
-      // Live audio source tier indicator: "edge" | "online" | "local" | ""
+      // Live audio source tier indicator: "online" | "local" | ""
       lastAudioTier: "",
       // Audio / Recording runtime
       isLooping: false,
@@ -471,11 +405,6 @@
         if (rawMeta) meta = Object.assign(meta, JSON.parse(rawMeta));
       } catch (e) {}
 
-      try {
-        const rawTts = localStorage.getItem(KEY_TTS);
-        if (rawTts) ttsConfig = Object.assign(ttsConfig, JSON.parse(rawTts));
-      } catch (e) {}
-
       currentCourseId = meta.lastCourseId && courses.some(c => c.id === meta.lastCourseId)
         ? meta.lastCourseId
         : courses[0].id;
@@ -489,10 +418,6 @@
     function saveMeta() {
       meta.lastCourseId = currentCourseId;
       try { localStorage.setItem(KEY_META, JSON.stringify(meta)); } catch (e) {}
-    }
-
-    function saveTtsConfig() {
-      try { localStorage.setItem(KEY_TTS, JSON.stringify(ttsConfig)); } catch (e) {}
     }
 
     function getProgress(courseId) {
@@ -617,20 +542,18 @@
     }
 
     /*************************************************************************
-     * 4. 3-TIER RESILIENT TTS ENGINE (Plan C -> Plan B -> Plan A)
+     * 4. CLEAN 2-TIER RESILIENT AUDIO ENGINE (Online Youdao -> Clean Local)
      *************************************************************************/
     const sharedAudio = new Audio();
     sharedAudio.preload = "auto";
     let audioUnlocked = false;
     let activeSpeakToken = 0;
-    const blobCache = new Map(); // cacheKey -> objectURL
 
     // Unlock shared <audio> on first user tap for iOS Safari auto-loop reliability
     function unlockSharedAudio() {
       if (audioUnlocked) return;
       audioUnlocked = true;
       try {
-        // Silent minimal WAV data URI
         sharedAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
         sharedAudio.volume = 0.01;
         sharedAudio.play().then(() => {
@@ -644,12 +567,16 @@
     window.addEventListener("touchstart", unlockSharedAudio, { once: true, passive: true });
     window.addEventListener("click", unlockSharedAudio, { once: true, passive: true });
 
-    // Clean Whitelist & Novelty Blocklist for Tier 3 Local TTS
-    const LOCAL_WHITELIST = ["samantha", "daniel", "karen", "moira", "tessa", "alex", "google us english", "microsoft"];
+    // Strict Whitelist & Novelty Blocklist for Tier 2 Offline Fallback
+    const LOCAL_WHITELIST = [
+      "samantha", "daniel", "karen", "moira", "tessa", "aaron", "nicky", "alex",
+      "google us english", "microsoft david", "microsoft zira"
+    ];
     const LOCAL_BLOCKLIST = [
-      "albert", "zarvox", "bubbles", "whisper", "bad news", "cellos", "trinoids",
-      "eddy", "flo", "grandma", "grandpa", "reed", "rocko", "sandy", "shelley",
-      "bells", "boing", "good news", "jester", "organ", "superstar", "wobble"
+      "albert", "bad news", "bahh", "bells", "boing", "bubbles", "cellos",
+      "deranged", "good news", "hysterical", "organ", "superstar", "trinoids",
+      "whisper", "wobble", "zarvox", "eddy", "flo", "grandma", "grandpa",
+      "reed", "rocko", "sandy", "shelley", "jester"
     ];
     let cleanLocalVoices = [];
 
@@ -673,11 +600,8 @@
       uiState.lastAudioTier = tier;
       const pill = document.getElementById("audioTierPill");
       if (!pill) return;
-      if (tier === "edge") {
-        pill.textContent = "● Edge-TTS";
-        pill.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
-      } else if (tier === "online") {
-        pill.textContent = "● 在线美音";
+      if (tier === "online") {
+        pill.textContent = meta.accent === "en-GB" ? "● 在线英音" : "● 在线美音";
         pill.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700";
       } else if (tier === "local") {
         pill.textContent = "● 本地离线";
@@ -695,16 +619,21 @@
         sharedAudio.currentTime = 0;
         sharedAudio.onended = null;
         sharedAudio.onerror = null;
+        sharedAudio.onplaying = null;
       } catch (e) {}
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     }
 
-    function playAudioElementUrl(url, rate, token) {
+    // Tier 1: Online Youdao US/UK Audio with 4-second load timeout
+    function tryTier1OnlineDict(text, rate, token) {
       return new Promise((resolve, reject) => {
         if (token !== activeSpeakToken) { resolve(); return; }
         setAudioSession("playback");
+        const type = meta.accent === "en-GB" ? 1 : 2;
+        const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${type}`;
+
         sharedAudio.pause();
         sharedAudio.src = url;
         sharedAudio.playbackRate = rate;
@@ -712,13 +641,23 @@
         sharedAudio.webkitPreservesPitch = true;
 
         let settled = false;
+        let loadTimer = setTimeout(() => {
+          finishErr(new Error("Online audio timeout"));
+        }, 4000);
+
         const cleanup = () => {
+          clearTimeout(loadTimer);
           sharedAudio.onended = null;
           sharedAudio.onerror = null;
+          sharedAudio.onplaying = null;
         };
         const finishOk = () => { if (!settled) { settled = true; cleanup(); resolve(); } };
         const finishErr = (err) => { if (!settled) { settled = true; cleanup(); reject(err); } };
 
+        sharedAudio.onplaying = () => {
+          clearTimeout(loadTimer);
+          updateAudioTierPill("online");
+        };
         sharedAudio.onended = finishOk;
         sharedAudio.onerror = () => finishErr(new Error("Audio playback error"));
 
@@ -729,56 +668,8 @@
       });
     }
 
-    // Tier 1: Custom Edge-TTS Backend (with 4000ms timeout & Blob Cache)
-    async function tryTier1EdgeTts(text, rate, token) {
-      const baseUrl = (ttsConfig.backendUrl || "").trim();
-      if (!baseUrl) throw new Error("No backend URL");
-
-      const voice = ttsConfig.edgeVoice || "en-US-AndrewNeural";
-      const cacheKey = `${baseUrl}|${voice}|${text}`;
-      let objUrl = blobCache.get(cacheKey);
-
-      if (!objUrl) {
-        const sep = baseUrl.includes("?") ? "&" : "?";
-        const tokenParam = ttsConfig.apiKey ? `&token=${encodeURIComponent(ttsConfig.apiKey.trim())}` : "";
-        const reqUrl = `${baseUrl}${sep}text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voice)}${tokenParam}`;
-
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4000);
-        try {
-          const headers = {};
-          if (ttsConfig.apiKey && ttsConfig.apiKey.trim()) {
-            headers["x-api-key"] = ttsConfig.apiKey.trim();
-          }
-          const resp = await fetch(reqUrl, { signal: controller.signal, headers });
-          clearTimeout(timer);
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          const blob = await resp.blob();
-          if (!blob || blob.size < 100) throw new Error("Empty audio blob");
-          objUrl = URL.createObjectURL(blob);
-          blobCache.set(cacheKey, objUrl);
-        } catch (err) {
-          clearTimeout(timer);
-          throw err;
-        }
-      }
-
-      if (token !== activeSpeakToken) return;
-      updateAudioTierPill("edge");
-      await playAudioElementUrl(objUrl, rate, token);
-    }
-
-    // Tier 2: Online Youdao Dictionary Audio Fallback
-    async function tryTier2OnlineDict(text, rate, token) {
-      const type = meta.accent === "en-GB" ? 1 : 2;
-      const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${type}`;
-      if (token !== activeSpeakToken) return;
-      updateAudioTierPill("online");
-      await playAudioElementUrl(url, rate, token);
-    }
-
-    // Tier 3: Clean Whitelisted Local TTS Fallback
-    function tryTier3LocalTts(text, rate, token) {
+    // Tier 2: Clean Whitelisted Local TTS Fallback
+    function tryTier2LocalTts(text, rate, token) {
       return new Promise((resolve) => {
         if (token !== activeSpeakToken || !("speechSynthesis" in window)) { resolve(); return; }
         updateAudioTierPill("local");
@@ -807,10 +698,10 @@
       const token = activeSpeakToken;
       const rate = customRate !== null ? customRate : meta.speed;
 
-      // Tier 1: Edge-TTS
-      if ((ttsConfig.backendUrl || "").trim()) {
+      // Tier 1: Online Youdao US/UK
+      if (navigator.onLine !== false) {
         try {
-          await tryTier1EdgeTts(text, rate, token);
+          await tryTier1OnlineDict(text, rate, token);
           return;
         } catch (e) {
           if (token !== activeSpeakToken) return;
@@ -818,19 +709,8 @@
         }
       }
 
-      // Tier 2: Online Dictionary
-      if (navigator.onLine !== false) {
-        try {
-          await tryTier2OnlineDict(text, rate, token);
-          return;
-        } catch (e) {
-          if (token !== activeSpeakToken) return;
-          // Silent fallback to Tier 3
-        }
-      }
-
-      // Tier 3: Clean Local TTS
-      await tryTier3LocalTts(text, rate, token);
+      // Tier 2: Clean Offline Local TTS
+      await tryTier2LocalTts(text, rate, token);
     }
 
     /*************************************************************************
@@ -1105,7 +985,7 @@
         const latestProg = getProgress(course.id);
         const nav = findNextIndex(sentences, uiState.shadowIdx, 1, latestProg);
         if (nav.allMastered) { showToast("本组已全部掌握 🎉"); break; }
-        if (nav.skippedNums.length > 0) showToast(`已自动跳过已掌握的第 ${nav.skippedNums.join("、")} 句`);
+        if (nav.skippedNums.length > 0) showToast(`已跳过已掌握句 #${nav.skippedNums.join("、#")}`);
         uiState.shadowIdx = nav.idx;
       }
 
@@ -1825,7 +1705,7 @@
         const prog = getProgress(course.id);
         const curIdx = tabKey === "shadow" ? uiState.shadowIdx : tabKey === "dict" ? uiState.dictIdx : uiState.reciteIdx;
         const nav = findNextIndex(sentences, curIdx, dir, prog);
-        if (nav.skippedNums.length > 0) showToast(`已自动跳过已掌握的第 ${nav.skippedNums.join("、")} 句`);
+        if (nav.skippedNums.length > 0) showToast(`已跳过已掌握句 #${nav.skippedNums.join("、#")}`);
         if (tabKey === "shadow") uiState.shadowIdx = nav.idx;
         else if (tabKey === "dict") { uiState.dictIdx = nav.idx; uiState.dictFeedback = null; }
         else { uiState.reciteIdx = nav.idx; uiState.reciteResult = null; }
@@ -1961,7 +1841,7 @@
     }
 
     /*************************************************************************
-     * 11. MODALS, TTS TESTER, BACKUP/RESTORE & GLOBAL EVENTS
+     * 11. MODALS, BACKUP/RESTORE & GLOBAL EVENTS
      *************************************************************************/
     let toastTimer = null;
     function showToast(msg, isError = false) {
@@ -1997,7 +1877,7 @@
     function buildFullBackupJson() {
       const progressMap = {};
       courses.forEach(c => { progressMap[c.id] = getProgress(c.id); });
-      return JSON.stringify({ backupVersion: 4, exportedAt: Date.now(), courses, progressMap, meta, ttsConfig });
+      return JSON.stringify({ backupVersion: 4, exportedAt: Date.now(), courses, progressMap, meta });
     }
 
     function bindGlobalEvents() {
@@ -2016,71 +1896,6 @@
         meta.sfxEnabled = !meta.sfxEnabled; saveMeta(); updateHeaderStats();
         if (meta.sfxEnabled) playSuccessSfx();
         showToast(meta.sfxEnabled ? "提示音已开启 🔊" : "提示音已静音 🔇");
-      });
-
-      // TTS Settings Modal
-      const ttsModal = document.getElementById("ttsModal");
-      const ttsStatusEl = document.getElementById("ttsTestStatus");
-      document.getElementById("btnTtsSettings").addEventListener("click", () => {
-        document.getElementById("ttsBackendUrl").value = ttsConfig.backendUrl || "";
-        document.getElementById("ttsApiKey").value = ttsConfig.apiKey || "";
-        document.getElementById("ttsEdgeVoice").value = ttsConfig.edgeVoice || "en-US-AndrewNeural";
-        ttsStatusEl.classList.add("hidden");
-        ttsModal.classList.remove("hidden");
-      });
-      const closeTts = () => ttsModal.classList.add("hidden");
-      document.getElementById("closeTtsModal").addEventListener("click", closeTts);
-      document.getElementById("cancelTtsModal").addEventListener("click", closeTts);
-
-      document.getElementById("saveTtsSettings").addEventListener("click", () => {
-        ttsConfig.backendUrl = document.getElementById("ttsBackendUrl").value.trim();
-        ttsConfig.apiKey = document.getElementById("ttsApiKey").value.trim();
-        ttsConfig.edgeVoice = document.getElementById("ttsEdgeVoice").value;
-        saveTtsConfig();
-        closeTts();
-        playSuccessSfx();
-        showToast(ttsConfig.backendUrl ? "已保存 Edge-TTS 配置 ✅" : "已保存（当前使用在线美音/英音）");
-      });
-
-      document.getElementById("btnTestTtsBackend").addEventListener("click", async () => {
-        const url = document.getElementById("ttsBackendUrl").value.trim();
-        const key = document.getElementById("ttsApiKey").value.trim();
-        const voice = document.getElementById("ttsEdgeVoice").value;
-        ttsStatusEl.classList.remove("hidden");
-
-        if (!url) {
-          ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-sky-50 border-sky-200 text-sky-800";
-          ttsStatusEl.textContent = "未填写后端地址，将自动使用 Tier 2 在线词典语音播放测试...";
-          await speakText("Welcome to New Concept English.");
-          return;
-        }
-
-        ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-slate-50 border-slate-200 text-slate-600";
-        ttsStatusEl.textContent = "正在连接 Edge-TTS 接口并测速...";
-        const t0 = performance.now();
-        const sep = url.includes("?") ? "&" : "?";
-        const reqUrl = `${url}${sep}text=${encodeURIComponent("Hello, Edge TTS is ready.")}&voice=${encodeURIComponent(voice)}${key ? "&token=" + encodeURIComponent(key) : ""}`;
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4000);
-        try {
-          const headers = key ? { "x-api-key": key } : {};
-          const resp = await fetch(reqUrl, { signal: controller.signal, headers });
-          clearTimeout(timer);
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          const blob = await resp.blob();
-          const ms = Math.round(performance.now() - t0);
-          const objUrl = URL.createObjectURL(blob);
-          ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 font-medium";
-          ttsStatusEl.textContent = `✅ 连接成功！耗时 ${ms} ms（正在试播...）`;
-          playSuccessSfx();
-          await playAudioElementUrl(objUrl, 1.0, activeSpeakToken);
-          URL.revokeObjectURL(objUrl);
-        } catch (err) {
-          clearTimeout(timer);
-          playErrorSfx();
-          ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-800";
-          ttsStatusEl.textContent = `❌ 接口不可用或超时（${err.name === "AbortError" ? "超过 4 秒" : err.message}），日常练习将自动无缝回退至在线美音。`;
-        }
       });
 
       // Import Modal
@@ -2144,7 +1959,6 @@
           courses = data.courses; saveCourses();
           if (data.progressMap) Object.entries(data.progressMap).forEach(([cid, p]) => saveProgress(cid, p));
           if (data.meta) { meta = Object.assign(meta, data.meta); saveMeta(); }
-          if (data.ttsConfig) { ttsConfig = Object.assign(ttsConfig, data.ttsConfig); saveTtsConfig(); }
           currentCourseId = courses[0].id; currentGroup = "ALL";
           populateCourseDropdown(); updateHeaderStats(); backupModal.classList.add("hidden");
           playSuccessSfx(); showToast(`恢复成功！共恢复 ${courses.length} 组课程`); renderActiveTab();
