@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NCE 练习器" />
-  <title>NCE 新概念移动端练习器 v3.1</title>
+  <title>NCE 新概念移动端练习器 v4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,11 +29,10 @@
       overscroll-behavior-y: none;
       -webkit-font-smoothing: antialiased;
     }
-    /* Hide scrollbar for horizontal pill lists */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Prosody styling for marked sentences */
+    /* Prosody styling */
     .prosody-text strong, .prosody-text b {
       color: #0369a1;
       font-weight: 700;
@@ -63,7 +62,7 @@
       color: #0284c7;
     }
 
-    /* Micro-animations for Success & Error */
+    /* Micro-animations */
     @keyframes successPulse {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
       45% { transform: scale(1.018); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
@@ -87,18 +86,10 @@
       background-color: #fef2f2 !important;
     }
 
-    /* Bottom nav safe area */
-    .bottom-nav {
-      padding-bottom: calc(6px + var(--safe-bottom));
-    }
-    .main-content {
-      padding-bottom: calc(88px + var(--safe-bottom));
-    }
-    .top-header {
-      padding-top: calc(8px + var(--safe-top));
-    }
+    .bottom-nav { padding-bottom: calc(6px + var(--safe-bottom)); }
+    .main-content { padding-bottom: calc(88px + var(--safe-bottom)); }
+    .top-header { padding-top: calc(8px + var(--safe-top)); }
 
-    /* Range slider iOS style */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -133,12 +124,16 @@
           <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">▾</span>
         </div>
 
+        <button id="btnTtsSettings" title="语音设置 (Edge-TTS)"
+          class="shrink-0 bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-xs font-semibold px-2.5 py-2 rounded-xl transition">
+          语音设置
+        </button>
         <button id="btnImportCourse" title="导入新课 JSON"
           class="shrink-0 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-semibold px-2.5 py-2 rounded-xl shadow-sm transition">
           + 导入
         </button>
         <button id="btnBackupModal" title="备份与恢复"
-          class="shrink-0 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-medium px-2.5 py-2 rounded-xl transition">
+          class="shrink-0 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-medium px-2 py-2 rounded-xl transition">
           备份
         </button>
         <button id="btnSfxToggle" title="提示音开关"
@@ -169,7 +164,7 @@
     </div>
   </header>
 
-  <!-- 7-Day Backup Reminder Banner (Dismissible) -->
+  <!-- 7-Day Backup Reminder Banner -->
   <div id="backupBanner" class="hidden bg-amber-50 border-b border-amber-200 px-3 py-2">
     <div class="max-w-xl mx-auto flex items-center justify-between gap-2 text-xs text-amber-800">
       <span id="backupBannerText" class="leading-snug">提示：已超过 7 天未备份学习进度，建议一键复制存档。</span>
@@ -182,7 +177,7 @@
 
   <!-- Main Workspace -->
   <main id="appMain" class="main-content flex-1 w-full max-w-xl mx-auto px-3 pt-3">
-    <!-- Dynamic Tab Content Rendered Here -->
+    <!-- Dynamic Tab Content -->
   </main>
 
   <!-- Bottom 5-Tab Navigation -->
@@ -215,6 +210,61 @@
   <!-- Toast Container -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 max-w-[90vw]">
     <div id="toastInner" class="bg-slate-900/90 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg backdrop-blur-md text-center"></div>
+  </div>
+
+  <!-- Modal: TTS Settings (Tier 1 -> Tier 2 -> Tier 3) -->
+  <div id="ttsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-4 sm:p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-base font-bold text-slate-800">🎙️ 三级语音引擎设置 (v4)</h2>
+        <button id="closeTtsModal" class="text-slate-400 hover:text-slate-700 text-lg px-2 py-1">✕</button>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 mb-3 text-[11px] text-slate-600 leading-relaxed">
+        <strong>自动降级链路：</strong><br/>
+        <span class="text-emerald-700 font-semibold">① Edge-TTS 后端</span>（填入下方地址优先使用） →
+        <span class="text-sky-700 font-semibold">② 在线词典美音/英音</span>（未填或超时 4 秒自动接管） →
+        <span class="text-slate-700 font-semibold">③ 纯净离线人声</span>（断网兜底，已屏蔽所有阴间音色）。
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">自建 Edge-TTS 接口地址 (选填)</label>
+          <input id="ttsBackendUrl" type="url" placeholder="https://your-domain.com/tts"
+            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">API Key / Token (选填)</label>
+          <input id="ttsApiKey" type="password" placeholder="如后端未设鉴权可留空"
+            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Edge-TTS 神经网络音色</label>
+          <select id="ttsEdgeVoice" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="en-US-AndrewNeural">en-US-AndrewNeural (美音男声·推荐)</option>
+            <option value="en-US-AriaNeural">en-US-AriaNeural (美音女声·自然)</option>
+            <option value="en-US-JennyNeural">en-US-JennyNeural (美音女声·清晰)</option>
+            <option value="en-US-GuyNeural">en-US-GuyNeural (美音男声·沉稳)</option>
+            <option value="en-GB-SoniaNeural">en-GB-SoniaNeural (英音女声)</option>
+            <option value="en-GB-RyanNeural">en-GB-RyanNeural (英音男声)</option>
+          </select>
+        </div>
+
+        <!-- Test Result Area -->
+        <div id="ttsTestStatus" class="hidden text-xs p-2.5 rounded-xl border"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="btnTestTtsBackend" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold px-4 py-2.5 rounded-xl active:scale-95 transition">
+            ⚡ 测试接口
+          </button>
+          <div class="flex gap-2">
+            <button id="cancelTtsModal" class="bg-slate-100 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl">取消</button>
+            <button id="saveTtsSettings" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-sm active:scale-95 transition">保存设置</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Modal: Import Course JSON -->
@@ -255,7 +305,7 @@
     </div>
   </div>
 
-  <!-- Custom Confirm Modal (No native confirm/alert) -->
+  <!-- Custom Confirm Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl">
       <h3 id="confirmTitle" class="text-base font-bold text-slate-800 mb-2">确认操作</h3>
@@ -269,7 +319,7 @@
 
   <script>
     /*************************************************************************
-     * 1. DEFAULT BUILT-IN SAMPLE COURSE (schemaVersion: 1, L29 & L30)
+     * 1. BUILT-IN SAMPLE PAIRED LESSON (schemaVersion: 1, L29 & L30)
      *************************************************************************/
     const DEFAULT_COURSE = {
       schemaVersion: 1,
@@ -313,192 +363,68 @@
         }
       ],
       sentences: [
-        {
-          id: "s1",
-          group: "L29 课文原句",
-          en: "Come in, Amy.",
-          zh: "进来，艾米。",
-          marked: "<strong>Come</strong> <span class='link-mark'>‿</span>in, <span class='pause-mark'>/</span> <strong>A</strong>my.",
-          chunks: ["Come in,", "Amy."],
-          distractors: ["Go out,", "please."]
-        },
-        {
-          id: "s2",
-          group: "L29 课文原句",
-          en: "Shut the door, please.",
-          zh: "请把门关上。",
-          marked: "<strong>Shut</strong> the <strong>door</strong>, <span class='pause-mark'>/</span> please.",
-          chunks: ["Shut", "the door,", "please."],
-          distractors: ["Open", "window,"]
-        },
-        {
-          id: "s3",
-          group: "L29 课文原句",
-          en: "This bedroom's very untidy.",
-          zh: "这间卧室太不整洁了。",
-          marked: "This <strong>bed</strong>room's <span class='pause-mark'>/</span> <strong>ve</strong>ry un<strong>ti</strong>dy.",
-          chunks: ["This bedroom's", "very", "untidy."],
-          distractors: ["clean.", "kitchen's"]
-        },
-        {
-          id: "s4",
-          group: "L29 课文原句",
-          en: "What must I do, Mrs. Jones?",
-          zh: "我应该做些什么呢，琼斯夫人？",
-          marked: "<strong>What</strong> must <span class='link-mark'>‿</span>I <strong>do</strong>, <span class='pause-mark'>/</span> Mrs. <strong>Jones</strong>?",
-          chunks: ["What", "must I do,", "Mrs. Jones?"],
-          distractors: ["can I", "Mr. Jones?"]
-        },
-        {
-          id: "s5",
-          group: "L29 课文原句",
-          en: "Open the window and air the room.",
-          zh: "打开窗户，给房间通通风。",
-          marked: "<strong>O</strong>pen the <strong>win</strong>dow <span class='pause-mark'>/</span> and <strong>air</strong> the <strong>room</strong>.",
-          chunks: ["Open", "the window", "and air", "the room."],
-          distractors: ["Shut", "clean"]
-        },
-        {
-          id: "s6",
-          group: "L29 课文原句",
-          en: "Then put these clothes in the wardrobe.",
-          zh: "然后把这些衣服放进衣橱里。",
-          marked: "Then <strong>put</strong> these <strong>clothes</strong> <span class='pause-mark'>/</span> in the <strong>war</strong>drobe.",
-          chunks: ["Then put", "these clothes", "in the", "wardrobe."],
-          distractors: ["on the", "table."]
-        },
-        {
-          id: "s7",
-          group: "L29 课文原句",
-          en: "Then make the bed.",
-          zh: "再把床整理一下。",
-          marked: "Then <strong>make</strong> the <strong>bed</strong>.",
-          chunks: ["Then", "make", "the bed."],
-          distractors: ["do", "floor."]
-        },
-        {
-          id: "s8",
-          group: "L29 课文原句",
-          en: "Dust the dressing table.",
-          zh: "掸掉梳妆台上的灰尘。",
-          marked: "<strong>Dust</strong> the <strong>dres</strong>sing <strong>ta</strong>ble.",
-          chunks: ["Dust", "the dressing", "table."],
-          distractors: ["Sweep", "chair."]
-        },
-        {
-          id: "s9",
-          group: "L29 课文原句",
-          en: "Then sweep the floor.",
-          zh: "然后扫扫地。",
-          marked: "Then <strong>sweep</strong> the <strong>floor</strong>.",
-          chunks: ["Then", "sweep", "the floor."],
-          distractors: ["dust", "door."]
-        },
-        {
-          id: "s10",
-          group: "L30 句型操练",
-          en: "Empty the basket, please.",
-          zh: "请把篮子倒空。",
-          marked: "<strong>Emp</strong>ty the <strong>bas</strong>ket, <span class='pause-mark'>/</span> please.",
-          chunks: ["Empty", "the basket,", "please."],
-          distractors: ["Fill", "bottle,"]
-        },
-        {
-          id: "s11",
-          group: "L30 句型操练",
-          en: "Put on your coat.",
-          zh: "穿上你的外套。",
-          marked: "<strong>Put</strong> <span class='link-mark'>‿</span>on your <strong>coat</strong>.",
-          chunks: ["Put on", "your", "coat."],
-          distractors: ["Take off", "shoes."]
-        },
-        {
-          id: "s12",
-          group: "L30 句型操练",
-          en: "Take off your shoes.",
-          zh: "脱掉你的鞋子。",
-          marked: "<strong>Take</strong> <span class='link-mark'>‿</span>off your <strong>shoes</strong>.",
-          chunks: ["Take off", "your", "shoes."],
-          distractors: ["Put on", "hat."]
-        },
-        {
-          id: "s13",
-          group: "L30 句型操练",
-          en: "Turn on the tap.",
-          zh: "打开水龙头。",
-          marked: "<strong>Turn</strong> <span class='link-mark'>‿</span>on the <strong>tap</strong>.",
-          chunks: ["Turn on", "the", "tap."],
-          distractors: ["Turn off", "light."]
-        },
-        {
-          id: "s14",
-          group: "L30 句型操练",
-          en: "Turn off the television.",
-          zh: "关掉电视机。",
-          marked: "<strong>Turn</strong> <span class='link-mark'>‿</span>off the <strong>te</strong>levision.",
-          chunks: ["Turn off", "the", "television."],
-          distractors: ["Turn on", "stereo."]
-        }
+        { id: "s1", group: "L29 课文原句", en: "Come in, Amy.", zh: "进来，艾米。", marked: "<strong>Come</strong> <span class='link-mark'>‿</span>in, <span class='pause-mark'>/</span> <strong>A</strong>my.", chunks: ["Come in,", "Amy."], distractors: ["Go out,", "please."] },
+        { id: "s2", group: "L29 课文原句", en: "Shut the door, please.", zh: "请把门关上。", marked: "<strong>Shut</strong> the <strong>door</strong>, <span class='pause-mark'>/</span> please.", chunks: ["Shut", "the door,", "please."], distractors: ["Open", "window,"] },
+        { id: "s3", group: "L29 课文原句", en: "This bedroom's very untidy.", zh: "这间卧室太不整洁了。", marked: "This <strong>bed</strong>room's <span class='pause-mark'>/</span> <strong>ve</strong>ry un<strong>ti</strong>dy.", chunks: ["This bedroom's", "very", "untidy."], distractors: ["clean.", "kitchen's"] },
+        { id: "s4", group: "L29 课文原句", en: "What must I do, Mrs. Jones?", zh: "我应该做些什么呢，琼斯夫人？", marked: "<strong>What</strong> must <span class='link-mark'>‿</span>I <strong>do</strong>, <span class='pause-mark'>/</span> Mrs. <strong>Jones</strong>?", chunks: ["What", "must I do,", "Mrs. Jones?"], distractors: ["can I", "Mr. Jones?"] },
+        { id: "s5", group: "L29 课文原句", en: "Open the window and air the room.", zh: "打开窗户，给房间通通风。", marked: "<strong>O</strong>pen the <strong>win</strong>dow <span class='pause-mark'>/</span> and <strong>air</strong> the <strong>room</strong>.", chunks: ["Open", "the window", "and air", "the room."], distractors: ["Shut", "clean"] },
+        { id: "s6", group: "L29 课文原句", en: "Then put these clothes in the wardrobe.", zh: "然后把这些衣服放进衣橱里。", marked: "Then <strong>put</strong> these <strong>clothes</strong> <span class='pause-mark'>/</span> in the <strong>war</strong>drobe.", chunks: ["Then put", "these clothes", "in the", "wardrobe."], distractors: ["on the", "table."] },
+        { id: "s7", group: "L29 课文原句", en: "Then make the bed.", zh: "再把床整理一下。", marked: "Then <strong>make</strong> the <strong>bed</strong>.", chunks: ["Then", "make", "the bed."], distractors: ["do", "floor."] },
+        { id: "s8", group: "L29 课文原句", en: "Dust the dressing table.", zh: "掸掉梳妆台上的灰尘。", marked: "<strong>Dust</strong> the <strong>dres</strong>sing <strong>ta</strong>ble.", chunks: ["Dust", "the dressing", "table."], distractors: ["Sweep", "chair."] },
+        { id: "s9", group: "L29 课文原句", en: "Then sweep the floor.", zh: "然后扫扫地。", marked: "Then <strong>sweep</strong> the <strong>floor</strong>.", chunks: ["Then", "sweep", "the floor."], distractors: ["dust", "door."] },
+        { id: "s10", group: "L30 句型操练", en: "Empty the basket, please.", zh: "请把篮子倒空。", marked: "<strong>Emp</strong>ty the <strong>bas</strong>ket, <span class='pause-mark'>/</span> please.", chunks: ["Empty", "the basket,", "please."], distractors: ["Fill", "bottle,"] },
+        { id: "s11", group: "L30 句型操练", en: "Put on your coat.", zh: "穿上你的外套。", marked: "<strong>Put</strong> <span class='link-mark'>‿</span>on your <strong>coat</strong>.", chunks: ["Put on", "your", "coat."], distractors: ["Take off", "shoes."] },
+        { id: "s12", group: "L30 句型操练", en: "Take off your shoes.", zh: "脱掉你的鞋子。", marked: "<strong>Take</strong> <span class='link-mark'>‿</span>off your <strong>shoes</strong>.", chunks: ["Take off", "your", "shoes."], distractors: ["Put on", "hat."] },
+        { id: "s13", group: "L30 句型操练", en: "Turn on the tap.", zh: "打开水龙头。", marked: "<strong>Turn</strong> <span class='link-mark'>‿</span>on the <strong>tap</strong>.", chunks: ["Turn on", "the", "tap."], distractors: ["Turn off", "light."] },
+        { id: "s14", group: "L30 句型操练", en: "Turn off the television.", zh: "关掉电视机。", marked: "<strong>Turn</strong> <span class='link-mark'>‿</span>off the <strong>te</strong>levision.", chunks: ["Turn off", "the", "television."], distractors: ["Turn on", "stereo."] }
       ],
       quiz: [
-        {
-          q: "“给房间通通风”在课文中的地道表达是？",
-          options: ["wind the room", "air the room", "clean the air", "open the air"],
-          answer: 1,
-          explain: "air 在这里作动词，意为“使……通风”。"
-        },
-        {
-          q: "“把床整理一下”应该用哪个动词？",
-          options: ["do the bed", "clean the bed", "make the bed", "put the bed"],
-          answer: 2,
-          explain: "固定搭配：make the bed（整理床铺）。"
-        },
-        {
-          q: "下列哪一句的语法完全正确？",
-          options: ["What must I to do?", "What I must do?", "What must I do?", "What must I doing?"],
-          answer: 2,
-          explain: "情态动词 must 提问时提前到主语前，后面接动词原形 do。"
-        }
+        { q: "“给房间通通风”在课文中的地道表达是？", options: ["wind the room", "air the room", "clean the air", "open the air"], answer: 1, explain: "air 在这里作动词，意为“使……通风”。" },
+        { q: "“把床整理一下”应该用哪个动词？", options: ["do the bed", "clean the bed", "make the bed", "put the bed"], answer: 2, explain: "固定搭配：make the bed（整理床铺）。" },
+        { q: "下列哪一句的语法完全正确？", options: ["What must I to do?", "What I must do?", "What must I do?", "What must I doing?"], answer: 2, explain: "情态动词 must 提问时提前到主语前，后面接动词原形 do。" }
       ]
     };
 
     /*************************************************************************
-     * 2. STORAGE KEYS & STATE MANAGEMENT (100% Backward Compatible)
+     * 2. STORAGE KEYS & STATE (100% Backward Compatible)
      *************************************************************************/
     const KEY_COURSES = "nce_shell_courses_v1";
     const KEY_PROGRESS_PREFIX = "nce_shell_progress_";
     const KEY_META = "nce_shell_meta_v3";
+    const KEY_TTS = "nce_shell_tts_v4";
 
     let courses = [];
     let currentCourseId = "";
     let currentTab = "learn";
-    let currentGroup = "ALL"; // "ALL" or specific group string
+    let currentGroup = "ALL";
 
-    // Global metadata persisted in localStorage
     let meta = {
       sfxEnabled: true,
       skipMastered: true,
       accent: "en-US",
       speed: 1.0,
-      voiceURI: "",
       pauseSec: 4.0,
       autoPause: false,
       showProsody: true,
-      voiceTipDismissed: false,
       lastBackupAt: 0,
       backupBannerDismissedAt: 0,
-      reciteDisplayMode: "zh", // bilingual | zh | en | hidden | initials
-      reciteMode: "auto"       // auto (SpeechRecognition) | record (MediaRecorder)
+      reciteDisplayMode: "zh",
+      reciteMode: "auto"
     };
 
-    // Runtime UI state (per session)
+    let ttsConfig = {
+      backendUrl: "",
+      apiKey: "",
+      edgeVoice: "en-US-AndrewNeural"
+    };
+
     const uiState = {
       learnHideZh: false,
       learnHideEn: false,
       quizAnswers: {},
       shadowIdx: 0,
       dictIdx: 0,
-      dictMode: "chunk", // chunk | typing | self
+      dictMode: "chunk",
       dictSelectedChunks: [],
       dictPoolChunks: [],
       dictTyped: "",
@@ -507,8 +433,10 @@
       reciteCountdown: 0,
       reciteTimer: null,
       reciteResult: null,
-      errorScope: "current", // current | global
-      // Audio / Recording state
+      errorScope: "current",
+      // Live audio source tier indicator: "edge" | "online" | "local" | ""
+      lastAudioTier: "",
+      // Audio / Recording runtime
       isLooping: false,
       loopAbort: false,
       wakeLock: null,
@@ -529,9 +457,7 @@
         const rawCourses = localStorage.getItem(KEY_COURSES);
         if (rawCourses) {
           const parsed = JSON.parse(rawCourses);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            courses = parsed;
-          }
+          if (Array.isArray(parsed) && parsed.length > 0) courses = parsed;
         }
       } catch (e) { console.error("Load courses failed", e); }
 
@@ -542,10 +468,13 @@
 
       try {
         const rawMeta = localStorage.getItem(KEY_META);
-        if (rawMeta) {
-          meta = Object.assign(meta, JSON.parse(rawMeta));
-        }
-      } catch (e) { console.error("Load meta failed", e); }
+        if (rawMeta) meta = Object.assign(meta, JSON.parse(rawMeta));
+      } catch (e) {}
+
+      try {
+        const rawTts = localStorage.getItem(KEY_TTS);
+        if (rawTts) ttsConfig = Object.assign(ttsConfig, JSON.parse(rawTts));
+      } catch (e) {}
 
       currentCourseId = meta.lastCourseId && courses.some(c => c.id === meta.lastCourseId)
         ? meta.lastCourseId
@@ -553,18 +482,17 @@
     }
 
     function saveCourses() {
-      try {
-        localStorage.setItem(KEY_COURSES, JSON.stringify(courses));
-      } catch (e) {
-        showToast("存储空间不足，无法保存课程", true);
-      }
+      try { localStorage.setItem(KEY_COURSES, JSON.stringify(courses)); }
+      catch (e) { showToast("存储空间不足，无法保存课程", true); }
     }
 
     function saveMeta() {
       meta.lastCourseId = currentCourseId;
-      try {
-        localStorage.setItem(KEY_META, JSON.stringify(meta));
-      } catch (e) { console.error("Save meta failed", e); }
+      try { localStorage.setItem(KEY_META, JSON.stringify(meta)); } catch (e) {}
+    }
+
+    function saveTtsConfig() {
+      try { localStorage.setItem(KEY_TTS, JSON.stringify(ttsConfig)); } catch (e) {}
     }
 
     function getProgress(courseId) {
@@ -578,15 +506,11 @@
           recited: p.recited || {},
           errors: p.errors || {}
         };
-      } catch (e) {
-        return fallback;
-      }
+      } catch (e) { return fallback; }
     }
 
     function saveProgress(courseId, progress) {
-      try {
-        localStorage.setItem(KEY_PROGRESS_PREFIX + courseId, JSON.stringify(progress));
-      } catch (e) { console.error("Save progress failed", e); }
+      try { localStorage.setItem(KEY_PROGRESS_PREFIX + courseId, JSON.stringify(progress)); } catch (e) {}
     }
 
     function getActiveCourse() {
@@ -595,9 +519,7 @@
 
     function getCourseGroups(course) {
       const set = new Set();
-      (course.sentences || []).forEach(s => {
-        if (s.group && s.group.trim()) set.add(s.group.trim());
-      });
+      (course.sentences || []).forEach(s => { if (s.group && s.group.trim()) set.add(s.group.trim()); });
       return Array.from(set);
     }
 
@@ -609,18 +531,15 @@
     }
 
     /*************************************************************************
-     * 3. WEB AUDIO API MICRO-SFX & ANIMATION ENGINE
+     * 3. WEB AUDIO API MICRO-SFX & ANIMATIONS
      *************************************************************************/
     let sfxCtx = null;
-
     function getSfxContext() {
       if (!sfxCtx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) sfxCtx = new AudioCtx();
       }
-      if (sfxCtx && sfxCtx.state === "suspended") {
-        sfxCtx.resume().catch(() => {});
-      }
+      if (sfxCtx && sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {});
       return sfxCtx;
     }
 
@@ -630,25 +549,20 @@
         const ctx = getSfxContext();
         if (!ctx) return;
         const now = ctx.currentTime;
-
-        // Soft ascending two-tone chime: C5 (523.25Hz) -> E5 (659.25Hz)
-        const freqs = [523.25, 659.25];
-        freqs.forEach((freq, i) => {
+        [523.25, 659.25].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now + i * 0.085);
-
           gain.gain.setValueAtTime(0.001, now + i * 0.085);
           gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.085 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.14);
-
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + i * 0.085);
           osc.stop(now + i * 0.085 + 0.15);
         });
-      } catch (e) { /* silent fallback */ }
+      } catch (e) {}
     }
 
     function playErrorSfx() {
@@ -657,25 +571,20 @@
         const ctx = getSfxContext();
         if (!ctx) return;
         const now = ctx.currentTime;
-
-        // Soft muted low double-tap: 220Hz -> 175Hz
-        const freqs = [220, 175];
-        freqs.forEach((freq, i) => {
+        [220, 175].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "triangle";
           osc.frequency.setValueAtTime(freq, now + i * 0.075);
-
           gain.gain.setValueAtTime(0.001, now + i * 0.075);
           gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.075 + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.09);
-
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + i * 0.075);
           osc.stop(now + i * 0.075 + 0.1);
         });
-      } catch (e) { /* silent fallback */ }
+      } catch (e) {}
     }
 
     function playBeepSfx() {
@@ -702,184 +611,267 @@
       if (!el) return;
       const cls = type === "success" ? "anim-success" : "anim-error";
       el.classList.remove("anim-success", "anim-error");
-      void el.offsetWidth; // force reflow
+      void el.offsetWidth;
       el.classList.add(cls);
       setTimeout(() => el.classList.remove(cls), 500);
     }
 
     /*************************************************************************
-     * 4. SMART iOS TTS VOICE ENGINE + MANUAL VOICE SELECTOR
+     * 4. 3-TIER RESILIENT TTS ENGINE (Plan C -> Plan B -> Plan A)
      *************************************************************************/
-    let availableEnVoices = [];
+    const sharedAudio = new Audio();
+    sharedAudio.preload = "auto";
+    let audioUnlocked = false;
+    let activeSpeakToken = 0;
+    const blobCache = new Map(); // cacheKey -> objectURL
 
-    function loadVoices() {
+    // Unlock shared <audio> on first user tap for iOS Safari auto-loop reliability
+    function unlockSharedAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        // Silent minimal WAV data URI
+        sharedAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        sharedAudio.volume = 0.01;
+        sharedAudio.play().then(() => {
+          sharedAudio.pause();
+          sharedAudio.volume = 1.0;
+        }).catch(() => {
+          sharedAudio.volume = 1.0;
+        });
+      } catch (e) {}
+    }
+    window.addEventListener("touchstart", unlockSharedAudio, { once: true, passive: true });
+    window.addEventListener("click", unlockSharedAudio, { once: true, passive: true });
+
+    // Clean Whitelist & Novelty Blocklist for Tier 3 Local TTS
+    const LOCAL_WHITELIST = ["samantha", "daniel", "karen", "moira", "tessa", "alex", "google us english", "microsoft"];
+    const LOCAL_BLOCKLIST = [
+      "albert", "zarvox", "bubbles", "whisper", "bad news", "cellos", "trinoids",
+      "eddy", "flo", "grandma", "grandpa", "reed", "rocko", "sandy", "shelley",
+      "bells", "boing", "good news", "jester", "organ", "superstar", "wobble"
+    ];
+    let cleanLocalVoices = [];
+
+    function loadCleanLocalVoices() {
       if (!("speechSynthesis" in window)) return;
       const all = window.speechSynthesis.getVoices() || [];
-      const enList = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
-
-      // Sort: Premium/Enhanced first, then preferred US/UK names, then alphabetical
-      const scoreVoice = (v) => {
-        let score = 0;
-        const name = (v.name || "").toLowerCase();
-        const lang = (v.lang || "").toLowerCase();
-        if (lang.includes(meta.accent.toLowerCase())) score += 50;
-        if (name.includes("premium")) score += 40;
-        if (name.includes("enhanced")) score += 35;
-        if (name.includes("ava")) score += 25;
-        if (name.includes("zoe")) score += 24;
-        if (name.includes("samantha")) score += 20;
-        if (name.includes("alex") || name.includes("daniel") || name.includes("serena")) score += 18;
-        if (v.localService) score += 5;
-        return score;
-      };
-
-      enList.sort((a, b) => scoreVoice(b) - scoreVoice(a));
-      availableEnVoices = enList;
-
-      // Auto-select best voice if none chosen or saved voice no longer exists
-      if (availableEnVoices.length > 0) {
-        const savedExists = meta.voiceURI && availableEnVoices.some(v => v.voiceURI === meta.voiceURI);
-        if (!savedExists) {
-          const targetLang = meta.accent.toLowerCase();
-          const best = availableEnVoices.find(v => v.lang.toLowerCase().startsWith(targetLang)) || availableEnVoices[0];
-          meta.voiceURI = best.voiceURI;
-          saveMeta();
-        }
-      }
-
-      // Refresh voice dropdown if currently rendered
-      const sel = document.getElementById("voiceSelect");
-      if (sel) populateVoiceSelect(sel);
+      cleanLocalVoices = all.filter(v => {
+        if (!v.lang || !v.lang.toLowerCase().startsWith("en")) return false;
+        const n = (v.name || "").toLowerCase();
+        if (LOCAL_BLOCKLIST.some(b => n.includes(b))) return false;
+        return LOCAL_WHITELIST.some(w => n.includes(w));
+      });
     }
-
-    function populateVoiceSelect(selectEl) {
-      if (!selectEl) return;
-      if (availableEnVoices.length === 0) {
-        selectEl.innerHTML = `<option value="">系统默认英文</option>`;
-        return;
-      }
-      selectEl.innerHTML = availableEnVoices.map(v => {
-        const isHigh = /premium|enhanced/i.test(v.name);
-        const tag = isHigh ? "★ " : "";
-        const selected = v.voiceURI === meta.voiceURI ? "selected" : "";
-        return `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${tag}${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
-      }).join("");
-    }
-
     if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-      // iOS Safari sometimes populates voices slightly after load
-      setTimeout(loadVoices, 400);
-      setTimeout(loadVoices, 1200);
+      loadCleanLocalVoices();
+      window.speechSynthesis.onvoiceschanged = loadCleanLocalVoices;
+      setTimeout(loadCleanLocalVoices, 500);
+    }
+
+    function updateAudioTierPill(tier) {
+      uiState.lastAudioTier = tier;
+      const pill = document.getElementById("audioTierPill");
+      if (!pill) return;
+      if (tier === "edge") {
+        pill.textContent = "● Edge-TTS";
+        pill.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+      } else if (tier === "online") {
+        pill.textContent = "● 在线美音";
+        pill.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700";
+      } else if (tier === "local") {
+        pill.textContent = "● 本地离线";
+        pill.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600";
+      } else {
+        pill.textContent = "● 音频就绪";
+        pill.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500";
+      }
     }
 
     function stopSpeaking() {
+      activeSpeakToken++;
+      try {
+        sharedAudio.pause();
+        sharedAudio.currentTime = 0;
+        sharedAudio.onended = null;
+        sharedAudio.onerror = null;
+      } catch (e) {}
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     }
 
-    function speakText(text, customRate = null) {
-      return new Promise((resolve) => {
-        if (!("speechSynthesis" in window) || !text) {
-          resolve();
-          return;
+    function playAudioElementUrl(url, rate, token) {
+      return new Promise((resolve, reject) => {
+        if (token !== activeSpeakToken) { resolve(); return; }
+        setAudioSession("playback");
+        sharedAudio.pause();
+        sharedAudio.src = url;
+        sharedAudio.playbackRate = rate;
+        sharedAudio.preservesPitch = true;
+        sharedAudio.webkitPreservesPitch = true;
+
+        let settled = false;
+        const cleanup = () => {
+          sharedAudio.onended = null;
+          sharedAudio.onerror = null;
+        };
+        const finishOk = () => { if (!settled) { settled = true; cleanup(); resolve(); } };
+        const finishErr = (err) => { if (!settled) { settled = true; cleanup(); reject(err); } };
+
+        sharedAudio.onended = finishOk;
+        sharedAudio.onerror = () => finishErr(new Error("Audio playback error"));
+
+        const playPromise = sharedAudio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(finishErr);
         }
+      });
+    }
+
+    // Tier 1: Custom Edge-TTS Backend (with 4000ms timeout & Blob Cache)
+    async function tryTier1EdgeTts(text, rate, token) {
+      const baseUrl = (ttsConfig.backendUrl || "").trim();
+      if (!baseUrl) throw new Error("No backend URL");
+
+      const voice = ttsConfig.edgeVoice || "en-US-AndrewNeural";
+      const cacheKey = `${baseUrl}|${voice}|${text}`;
+      let objUrl = blobCache.get(cacheKey);
+
+      if (!objUrl) {
+        const sep = baseUrl.includes("?") ? "&" : "?";
+        const tokenParam = ttsConfig.apiKey ? `&token=${encodeURIComponent(ttsConfig.apiKey.trim())}` : "";
+        const reqUrl = `${baseUrl}${sep}text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voice)}${tokenParam}`;
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        try {
+          const headers = {};
+          if (ttsConfig.apiKey && ttsConfig.apiKey.trim()) {
+            headers["x-api-key"] = ttsConfig.apiKey.trim();
+          }
+          const resp = await fetch(reqUrl, { signal: controller.signal, headers });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const blob = await resp.blob();
+          if (!blob || blob.size < 100) throw new Error("Empty audio blob");
+          objUrl = URL.createObjectURL(blob);
+          blobCache.set(cacheKey, objUrl);
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      if (token !== activeSpeakToken) return;
+      updateAudioTierPill("edge");
+      await playAudioElementUrl(objUrl, rate, token);
+    }
+
+    // Tier 2: Online Youdao Dictionary Audio Fallback
+    async function tryTier2OnlineDict(text, rate, token) {
+      const type = meta.accent === "en-GB" ? 1 : 2;
+      const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${type}`;
+      if (token !== activeSpeakToken) return;
+      updateAudioTierPill("online");
+      await playAudioElementUrl(url, rate, token);
+    }
+
+    // Tier 3: Clean Whitelisted Local TTS Fallback
+    function tryTier3LocalTts(text, rate, token) {
+      return new Promise((resolve) => {
+        if (token !== activeSpeakToken || !("speechSynthesis" in window)) { resolve(); return; }
+        updateAudioTierPill("local");
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = meta.accent;
-        utter.rate = customRate !== null ? customRate : meta.speed;
+        utter.rate = rate;
 
-        if (availableEnVoices.length === 0) loadVoices();
-        const chosen = availableEnVoices.find(v => v.voiceURI === meta.voiceURI)
-          || availableEnVoices.find(v => v.lang.toLowerCase().startsWith(meta.accent.toLowerCase()))
-          || availableEnVoices[0];
+        if (cleanLocalVoices.length === 0) loadCleanLocalVoices();
+        const targetLang = meta.accent.toLowerCase();
+        const chosen = cleanLocalVoices.find(v => v.lang.toLowerCase().startsWith(targetLang)) || cleanLocalVoices[0];
         if (chosen) utter.voice = chosen;
 
         let settled = false;
-        const done = () => {
-          if (!settled) {
-            settled = true;
-            resolve();
-          }
-        };
+        const done = () => { if (!settled) { settled = true; resolve(); } };
         utter.onend = done;
         utter.onerror = done;
-
-        // Safety timeout in case iOS Safari drops onend
-        const estMs = Math.max(2200, (text.length * 110) / utter.rate + 2000);
-        setTimeout(done, estMs);
-
+        setTimeout(done, Math.max(2200, (text.length * 110) / rate + 2000));
         window.speechSynthesis.speak(utter);
       });
+    }
+
+    async function speakText(text, customRate = null) {
+      if (!text) return;
+      stopSpeaking();
+      const token = activeSpeakToken;
+      const rate = customRate !== null ? customRate : meta.speed;
+
+      // Tier 1: Edge-TTS
+      if ((ttsConfig.backendUrl || "").trim()) {
+        try {
+          await tryTier1EdgeTts(text, rate, token);
+          return;
+        } catch (e) {
+          if (token !== activeSpeakToken) return;
+          // Silent fallback to Tier 2
+        }
+      }
+
+      // Tier 2: Online Dictionary
+      if (navigator.onLine !== false) {
+        try {
+          await tryTier2OnlineDict(text, rate, token);
+          return;
+        } catch (e) {
+          if (token !== activeSpeakToken) return;
+          // Silent fallback to Tier 3
+        }
+      }
+
+      // Tier 3: Clean Local TTS
+      await tryTier3LocalTts(text, rate, token);
     }
 
     /*************************************************************************
      * 5. STRICT iOS SAFARI AUDIO / RECORDING / SPEECH RECOGNITION
      *************************************************************************/
     function setAudioSession(type) {
-      try {
-        if (navigator.audioSession) {
-          navigator.audioSession.type = type;
-        }
-      } catch (e) {}
+      try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {}
     }
 
     function getSupportedAudioMime() {
       if (typeof MediaRecorder === "undefined") return "";
-      const candidates = [
-        "audio/mp4",
-        "audio/mp4;codecs=mp4a.40.2",
-        "audio/webm;codecs=opus",
-        "audio/webm"
-      ];
+      const candidates = ["audio/mp4", "audio/mp4;codecs=mp4a.40.2", "audio/webm;codecs=opus", "audio/webm"];
       for (const mime of candidates) {
-        try {
-          if (MediaRecorder.isTypeSupported(mime)) return mime;
-        } catch (e) {}
+        try { if (MediaRecorder.isTypeSupported(mime)) return mime; } catch (e) {}
       }
       return "";
     }
 
     function stopAllAudioCapture() {
-      // Stop recognition if active
       if (uiState.recognition) {
         try { uiState.recognition.abort(); } catch (e) {}
         uiState.recognition = null;
       }
       uiState.isRecognizing = false;
 
-      // Stop MediaRecorder if active
       if (uiState.mediaRecorder && uiState.mediaRecorder.state !== "inactive") {
         try { uiState.mediaRecorder.stop(); } catch (e) {}
       }
       uiState.isRecording = false;
 
-      // Stop all media tracks immediately
       if (uiState.mediaStream) {
         uiState.mediaStream.getTracks().forEach(t => t.stop());
         uiState.mediaStream = null;
       }
-
-      // Close meter AudioContext
-      if (uiState.meterRaf) {
-        cancelAnimationFrame(uiState.meterRaf);
-        uiState.meterRaf = null;
-      }
-      if (uiState.meterAudioCtx) {
-        uiState.meterAudioCtx.close().catch(() => {});
-        uiState.meterAudioCtx = null;
-      }
-
+      if (uiState.meterRaf) { cancelAnimationFrame(uiState.meterRaf); uiState.meterRaf = null; }
+      if (uiState.meterAudioCtx) { uiState.meterAudioCtx.close().catch(() => {}); uiState.meterAudioCtx = null; }
       setAudioSession("playback");
     }
 
     async function startRecording(contextKey, meterBarId, onComplete) {
-      if (uiState.isRecording || uiState.isRecognizing) {
-        stopAllAudioCapture();
-        return;
-      }
+      if (uiState.isRecording || uiState.isRecognizing) { stopAllAudioCapture(); return; }
       stopLoop();
       stopSpeaking();
 
@@ -896,12 +888,10 @@
         uiState.recordedContextKey = contextKey;
 
         const mime = getSupportedAudioMime();
-        const options = mime ? { mimeType: mime } : undefined;
-        const recorder = new MediaRecorder(stream, options);
+        const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
         uiState.mediaRecorder = recorder;
         uiState.isRecording = true;
 
-        // Live volume meter via AudioContext
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           const actx = new AudioCtx();
@@ -911,14 +901,12 @@
           analyser.fftSize = 256;
           src.connect(analyser);
           const dataArr = new Uint8Array(analyser.frequencyBinCount);
-
           const drawMeter = () => {
             if (!uiState.isRecording) return;
             analyser.getByteFrequencyData(dataArr);
             let sum = 0;
             for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
-            const avg = sum / dataArr.length;
-            const pct = Math.min(100, Math.round((avg / 90) * 100));
+            const pct = Math.min(100, Math.round(((sum / dataArr.length) / 90) * 100));
             const bar = document.getElementById(meterBarId);
             if (bar) bar.style.width = pct + "%";
             uiState.meterRaf = requestAnimationFrame(drawMeter);
@@ -926,24 +914,14 @@
           drawMeter();
         } catch (e) {}
 
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) uiState.recordChunks.push(e.data);
-        };
-
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) uiState.recordChunks.push(e.data); };
         recorder.onstop = () => {
           const blob = new Blob(uiState.recordChunks, { type: mime || "audio/mp4" });
           if (uiState.recordedUrl) URL.revokeObjectURL(uiState.recordedUrl);
           uiState.recordedUrl = URL.createObjectURL(blob);
-
-          if (uiState.mediaStream) {
-            uiState.mediaStream.getTracks().forEach(t => t.stop());
-            uiState.mediaStream = null;
-          }
+          if (uiState.mediaStream) { uiState.mediaStream.getTracks().forEach(t => t.stop()); uiState.mediaStream = null; }
           if (uiState.meterRaf) cancelAnimationFrame(uiState.meterRaf);
-          if (uiState.meterAudioCtx) {
-            uiState.meterAudioCtx.close().catch(() => {});
-            uiState.meterAudioCtx = null;
-          }
+          if (uiState.meterAudioCtx) { uiState.meterAudioCtx.close().catch(() => {}); uiState.meterAudioCtx = null; }
           uiState.isRecording = false;
           setAudioSession("playback");
           if (onComplete) onComplete();
@@ -959,19 +937,12 @@
     }
 
     function stopRecording() {
-      if (uiState.mediaRecorder && uiState.mediaRecorder.state !== "inactive") {
-        uiState.mediaRecorder.stop();
-      } else {
-        stopAllAudioCapture();
-        renderActiveTab();
-      }
+      if (uiState.mediaRecorder && uiState.mediaRecorder.state !== "inactive") uiState.mediaRecorder.stop();
+      else { stopAllAudioCapture(); renderActiveTab(); }
     }
 
     function playRecordedAudio() {
-      if (!uiState.recordedUrl) {
-        showToast("还没有录音，请先点击录音", true);
-        return;
-      }
+      if (!uiState.recordedUrl) { showToast("还没有录音，请先点击录音", true); return; }
       stopSpeaking();
       setAudioSession("playback");
       const audio = new Audio(uiState.recordedUrl);
@@ -979,23 +950,18 @@
     }
 
     /*************************************************************************
-     * 6. SMART AUTO-SKIP ENGINE & ERROR BOOK LOGIC
+     * 6. SMART AUTO-SKIP & ERROR BOOK LOGIC
      *************************************************************************/
     function findNextIndex(sentences, currentIdx, direction, progress) {
       const len = sentences.length;
       if (len === 0) return { idx: 0, skippedNums: [], allMastered: false };
-
-      if (!meta.skipMastered) {
-        const next = (currentIdx + direction + len) % len;
-        return { idx: next, skippedNums: [], allMastered: false };
-      }
+      if (!meta.skipMastered) return { idx: (currentIdx + direction + len) % len, skippedNums: [], allMastered: false };
 
       const skippedNums = [];
       let candidate = currentIdx;
       for (let step = 0; step < len; step++) {
         candidate = (candidate + direction + len) % len;
-        const s = sentences[candidate];
-        if (!progress.mastered[s.id]) {
+        if (!progress.mastered[sentences[candidate].id]) {
           return { idx: candidate, skippedNums, allMastered: false };
         }
         skippedNums.push(candidate + 1);
@@ -1006,17 +972,10 @@
     function ensureNonMasteredIndex(sentences, idx, progress) {
       if (sentences.length === 0) return { idx: 0, allMastered: false };
       let safeIdx = Math.min(Math.max(0, idx), sentences.length - 1);
-      if (!meta.skipMastered) return { idx: safeIdx, allMastered: false };
-
-      if (!progress.mastered[sentences[safeIdx].id]) {
-        return { idx: safeIdx, allMastered: false };
-      }
-      // Find first non-mastered
+      if (!meta.skipMastered || !progress.mastered[sentences[safeIdx].id]) return { idx: safeIdx, allMastered: false };
       for (let i = 0; i < sentences.length; i++) {
         const tryIdx = (safeIdx + i) % sentences.length;
-        if (!progress.mastered[sentences[tryIdx].id]) {
-          return { idx: tryIdx, allMastered: false };
-        }
+        if (!progress.mastered[sentences[tryIdx].id]) return { idx: tryIdx, allMastered: false };
       }
       return { idx: safeIdx, allMastered: true };
     }
@@ -1052,8 +1011,7 @@
 
     function toggleMastered(courseId, sentenceId) {
       const prog = getProgress(courseId);
-      const nowMastered = !prog.mastered[sentenceId];
-      if (nowMastered) {
+      if (!prog.mastered[sentenceId]) {
         prog.mastered[sentenceId] = Date.now();
         playSuccessSfx();
         showToast("已标记为「已掌握」✅");
@@ -1066,18 +1024,15 @@
       renderActiveTab();
     }
 
-    function toggleRecited(courseId, sentenceId, silent = false) {
+    function toggleRecited(courseId, sentenceId) {
       const prog = getProgress(courseId);
-      const nowRecited = !prog.recited[sentenceId];
-      if (nowRecited) {
+      if (!prog.recited[sentenceId]) {
         prog.recited[sentenceId] = Date.now();
-        if (!silent) {
-          playSuccessSfx();
-          showToast("已标记为「已背过」🔵");
-        }
+        playSuccessSfx();
+        showToast("已标记为「已背过」🔵");
       } else {
         delete prog.recited[sentenceId];
-        if (!silent) showToast("已取消「已背过」标记");
+        showToast("已取消「已背过」标记");
       }
       saveProgress(courseId, prog);
       updateHeaderStats();
@@ -1085,30 +1040,20 @@
     }
 
     /*************************************************************************
-     * 7. IMMERSIVE AUTO-LOOP (WITH WAKE LOCK & AUTO-SKIP MASTERED)
+     * 7. IMMERSIVE AUTO-LOOP (WAKE LOCK + AUTO-SKIP)
      *************************************************************************/
     async function requestWakeLock() {
-      try {
-        if ("wakeLock" in navigator) {
-          uiState.wakeLock = await navigator.wakeLock.request("screen");
-        }
-      } catch (e) {}
+      try { if ("wakeLock" in navigator) uiState.wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
     }
-
     function releaseWakeLock() {
-      if (uiState.wakeLock) {
-        uiState.wakeLock.release().catch(() => {});
-        uiState.wakeLock = null;
-      }
+      if (uiState.wakeLock) { uiState.wakeLock.release().catch(() => {}); uiState.wakeLock = null; }
     }
-
     function stopLoop() {
       uiState.loopAbort = true;
       uiState.isLooping = false;
       stopSpeaking();
       releaseWakeLock();
     }
-
     function sleepMs(ms) {
       return new Promise(resolve => {
         const start = Date.now();
@@ -1121,11 +1066,8 @@
     }
 
     async function startShadowLoop() {
-      if (uiState.isLooping) {
-        stopLoop();
-        renderActiveTab();
-        return;
-      }
+      if (uiState.isLooping) { stopLoop(); renderActiveTab(); return; }
+      unlockSharedAudio();
       stopAllAudioCapture();
       uiState.isLooping = true;
       uiState.loopAbort = false;
@@ -1136,22 +1078,16 @@
         const course = getActiveCourse();
         const sentences = getFilteredSentences(course);
         const prog = getProgress(course.id);
-
         const check = ensureNonMasteredIndex(sentences, uiState.shadowIdx, prog);
-        if (check.allMastered) {
-          showToast("本组已全部掌握，连播已自动停止 🎉");
-          break;
-        }
+        if (check.allMastered) { showToast("本组已全部掌握，连播已自动停止 🎉"); break; }
         uiState.shadowIdx = check.idx;
         const sent = sentences[uiState.shadowIdx];
         renderActiveTab();
 
-        // 1. Slow read (0.75x)
-        setLoopStatus("🐢 慢速领读中...");
+        setLoopStatus("🐢 慢速领读中 (0.75x)...");
         await speakText(sent.en, 0.75);
         if (uiState.loopAbort) break;
 
-        // 2. Beep + Pause for shadowing
         playBeepSfx();
         const pauseSec = meta.autoPause
           ? Math.min(15, Math.max(2, Math.round(sent.en.split(/\s+/).length * 0.55 + 1.5)))
@@ -1160,23 +1096,16 @@
         await sleepMs(pauseSec * 1000);
         if (uiState.loopAbort) break;
 
-        // 3. Normal speed reinforcement (1.0x)
-        setLoopStatus("⚡ 常速巩固中...");
+        setLoopStatus("⚡ 常速巩固中 (1.0x)...");
         await speakText(sent.en, 1.0);
         if (uiState.loopAbort) break;
         await sleepMs(700);
         if (uiState.loopAbort) break;
 
-        // 4. Advance with Smart Auto-Skip
         const latestProg = getProgress(course.id);
         const nav = findNextIndex(sentences, uiState.shadowIdx, 1, latestProg);
-        if (nav.allMastered) {
-          showToast("本组已全部掌握 🎉");
-          break;
-        }
-        if (nav.skippedNums.length > 0) {
-          showToast(`已自动跳过第 ${nav.skippedNums.join("、")} 句（已掌握）`);
-        }
+        if (nav.allMastered) { showToast("本组已全部掌握 🎉"); break; }
+        if (nav.skippedNums.length > 0) showToast(`已自动跳过已掌握的第 ${nav.skippedNums.join("、")} 句`);
         uiState.shadowIdx = nav.idx;
       }
 
@@ -1190,7 +1119,7 @@
     }
 
     /*************************************************************************
-     * 8. TEXT NORMALIZATION & DIFF (For Dictation & Speech Recognition)
+     * 8. TEXT NORMALIZATION & DIFF
      *************************************************************************/
     const CONTRACTIONS = {
       "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is",
@@ -1203,10 +1132,8 @@
     };
 
     function normalizeForCompare(str) {
-      let s = (str || "").toLowerCase().replace(/[’‘]/g, "'");
-      s = s.replace(/[.,!?;:"()\-]/g, " ");
-      const words = s.split(/\s+/).filter(Boolean).map(w => CONTRACTIONS[w] || w);
-      return words.join(" ").replace(/\s+/g, " ").trim();
+      let s = (str || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:"()\-]/g, " ");
+      return s.split(/\s+/).filter(Boolean).map(w => CONTRACTIONS[w] || w).join(" ").replace(/\s+/g, " ").trim();
     }
 
     function computeSimilarity(a, b) {
@@ -1217,10 +1144,7 @@
       const used = new Set();
       wa.forEach(w => {
         const idx = wb.findIndex((tw, i) => tw === w && !used.has(i));
-        if (idx !== -1) {
-          used.add(idx);
-          match++;
-        }
+        if (idx !== -1) { used.add(idx); match++; }
       });
       return Math.round((match / Math.max(wa.length, wb.length)) * 100);
     }
@@ -1242,17 +1166,13 @@
       }).join("");
     }
 
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
     /*************************************************************************
      * 9. RENDERING: HEADER, GROUP PILLS & 5 TABS
      *************************************************************************/
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function updateHeaderStats() {
       const course = getActiveCourse();
       const prog = getProgress(course.id);
@@ -1263,31 +1183,22 @@
 
       document.getElementById("statRecited").textContent = `${recitedCount}/${total}`;
       document.getElementById("statMastered").textContent = `${masteredCount}/${total}`;
+      document.getElementById("barMastered").style.width = `${total ? (masteredCount / total) * 100 : 0}%`;
+      document.getElementById("barRecitedOnly").style.width = `${total ? (recitedOnlyCount / total) * 100 : 0}%`;
 
-      const mPct = total ? (masteredCount / total) * 100 : 0;
-      const rPct = total ? (recitedOnlyCount / total) * 100 : 0;
-      document.getElementById("barMastered").style.width = `${mPct}%`;
-      document.getElementById("barRecitedOnly").style.width = `${rPct}%`;
-
-      // Count global errors
       let globalErrCount = 0;
-      courses.forEach(c => {
-        const p = getProgress(c.id);
-        globalErrCount += Object.keys(p.errors || {}).length;
-      });
+      courses.forEach(c => { globalErrCount += Object.keys(getProgress(c.id).errors || {}).length; });
       const curErrCount = Object.keys(prog.errors || {}).length;
       document.getElementById("statErrors").textContent = `本课错题 ${curErrCount} · 全局 ${globalErrCount}`;
       document.getElementById("navErrorDot").classList.toggle("hidden", globalErrCount === 0);
 
-      // Update SFX button icon
       const sfxBtn = document.getElementById("btnSfxToggle");
       sfxBtn.textContent = meta.sfxEnabled ? "🔊" : "🔇";
       sfxBtn.classList.toggle("opacity-50", !meta.sfxEnabled);
     }
 
     function populateCourseDropdown() {
-      const sel = document.getElementById("courseSelect");
-      sel.innerHTML = courses.map(c =>
+      document.getElementById("courseSelect").innerHTML = courses.map(c =>
         `<option value="${escapeHtml(c.id)}" ${c.id === currentCourseId ? "selected" : ""}>${escapeHtml(c.title)}</option>`
       ).join("");
     }
@@ -1297,8 +1208,7 @@
       const now = Date.now();
       const sevenDays = 7 * 24 * 60 * 60 * 1000;
       if (meta.backupBannerDismissedAt && now - meta.backupBannerDismissedAt < 24 * 60 * 60 * 1000) {
-        banner.classList.add("hidden");
-        return;
+        banner.classList.add("hidden"); return;
       }
       const needByTime = meta.lastBackupAt > 0 && (now - meta.lastBackupAt > sevenDays);
       const needByCourses = meta.lastBackupAt === 0 && courses.length >= 2;
@@ -1318,13 +1228,11 @@
       const pills = [{ key: "ALL", label: "全部" }, ...groups.map(g => ({ key: g, label: g }))];
       return `
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-2.5">
-          ${pills.map(p => {
-            const active = currentGroup === p.key;
-            return `<button data-group="${escapeHtml(p.key)}"
-              class="group-pill shrink-0 text-xs font-medium px-3 py-1.5 rounded-full transition ${
-                active ? "bg-slate-800 text-white shadow-sm" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
-              }">${escapeHtml(p.label)}</button>`;
-          }).join("")}
+          ${pills.map(p => `
+            <button data-group="${escapeHtml(p.key)}" class="group-pill shrink-0 text-xs font-medium px-3 py-1.5 rounded-full transition ${
+              currentGroup === p.key ? "bg-slate-800 text-white shadow-sm" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+            }">${escapeHtml(p.label)}</button>
+          `).join("")}
         </div>
       `;
     }
@@ -1343,7 +1251,6 @@
     }
 
     function renderActiveTab() {
-      // Update bottom nav active state
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.tab === currentTab;
         btn.classList.toggle("text-sky-600", active);
@@ -1353,7 +1260,6 @@
 
       const main = document.getElementById("appMain");
       const course = getActiveCourse();
-
       if (currentTab === "learn") main.innerHTML = renderLearnTab(course);
       else if (currentTab === "shadow") main.innerHTML = renderShadowTab(course);
       else if (currentTab === "dictation") main.innerHTML = renderDictationTab(course);
@@ -1361,11 +1267,12 @@
       else if (currentTab === "errors") main.innerHTML = renderErrorsTab(course);
 
       bindTabEvents();
+      if (currentTab === "shadow") updateAudioTierPill(uiState.lastAudioTier);
     }
 
-    /* ---------- TAB 1: LEARN (词句扫盲) ---------- */
+    /* ---------- TAB 1: LEARN ---------- */
     function renderLearnTab(course) {
-      const vocabHtml = (course.vocab || []).map((v, i) => `
+      const vocabHtml = (course.vocab || []).map(v => `
         <div class="vocab-card bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs active:scale-[0.99] transition cursor-pointer" data-speak="${escapeHtml(v.word)}">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -1432,7 +1339,6 @@
             <h1 class="text-base font-bold leading-snug">${escapeHtml(course.title)}</h1>
             ${course.subtitle ? `<p class="text-xs opacity-90 mt-1">${escapeHtml(course.subtitle)}</p>` : ""}
           </div>
-
           <section>
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-sm font-bold text-slate-800">核心词汇 (${(course.vocab || []).length})</h2>
@@ -1443,25 +1349,13 @@
             </div>
             <div class="space-y-2">${vocabHtml}</div>
           </section>
-
-          ${grammarHtml ? `
-            <section>
-              <h2 class="text-sm font-bold text-slate-800 mb-2">语法骨架</h2>
-              <div class="space-y-2.5">${grammarHtml}</div>
-            </section>
-          ` : ""}
-
-          ${quizHtml ? `
-            <section>
-              <h2 class="text-sm font-bold text-slate-800 mb-2">随堂快测</h2>
-              <div class="space-y-2.5">${quizHtml}</div>
-            </section>
-          ` : ""}
+          ${grammarHtml ? `<section><h2 class="text-sm font-bold text-slate-800 mb-2">语法骨架</h2><div class="space-y-2.5">${grammarHtml}</div></section>` : ""}
+          ${quizHtml ? `<section><h2 class="text-sm font-bold text-slate-800 mb-2">随堂快测</h2><div class="space-y-2.5">${quizHtml}</div></section>` : ""}
         </div>
       `;
     }
 
-    /* ---------- TAB 2: SHADOWING (精听跟读) ---------- */
+    /* ---------- TAB 2: SHADOWING ---------- */
     function renderShadowTab(course) {
       const sentences = getFilteredSentences(course);
       const prog = getProgress(course.id);
@@ -1469,43 +1363,21 @@
       uiState.shadowIdx = check.idx;
       const sent = sentences[uiState.shadowIdx];
 
-      const voiceTipHtml = !meta.voiceTipDismissed ? `
-        <div class="bg-sky-50 border border-sky-200/80 rounded-2xl p-2.5 mb-2.5 flex items-start justify-between gap-2 text-[11px] text-sky-900 leading-relaxed">
-          <div>
-            <strong>💡 iOS 音色提示：</strong>Safari 网页不支持调用 Siri 声音（声音1-5）。如需高清美音，请在 iPhone <strong>设置 → 辅助功能 → 阅读与朗读 → 声音 → 英语（美国）</strong> 下载非 Siri 的增强版/高品质音色（如 Samantha 增强版 / Ava 高品质），再在下方「音色」中选用。
-          </div>
-          <button id="dismissVoiceTip" class="text-sky-500 hover:text-sky-800 px-1 shrink-0">✕</button>
-        </div>
-      ` : "";
-
       const controlsHtml = `
         <div class="bg-white border border-slate-200/80 rounded-2xl p-3 mb-3 shadow-xs space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <!-- Speed -->
             <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl">
               ${[0.7, 0.85, 1.0].map(sp => `
                 <button data-speed="${sp}" class="speed-btn text-[11px] font-semibold px-2 py-1 rounded-lg transition ${meta.speed === sp ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">${sp}x</button>
               `).join("")}
             </div>
-            <!-- US / UK -->
             <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl">
               <button data-accent="en-US" class="accent-btn text-[11px] font-semibold px-2 py-1 rounded-lg transition ${meta.accent === "en-US" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">🇺🇸 美音</button>
               <button data-accent="en-GB" class="accent-btn text-[11px] font-semibold px-2 py-1 rounded-lg transition ${meta.accent === "en-GB" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">🇬🇧 英音</button>
             </div>
-            <!-- Skip Mastered Toggle -->
-            <label class="flex items-center gap-1.5 text-[11px] font-medium text-slate-700 cursor-pointer">
-              <input id="chkSkipMastered" type="checkbox" ${meta.skipMastered ? "checked" : ""} class="accent-emerald-600 w-3.5 h-3.5 rounded" />
-              跳过已掌握
-            </label>
+            <span id="audioTierPill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">● 音频就绪</span>
           </div>
 
-          <!-- Voice Selector -->
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-medium text-slate-500 shrink-0">音色</span>
-            <select id="voiceSelect" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-          </div>
-
-          <!-- Pause Slider & Prosody Toggle -->
           <div class="flex items-center justify-between gap-3 pt-0.5">
             <div class="flex items-center gap-2 flex-1">
               <span class="text-[11px] text-slate-500 shrink-0">停顿</span>
@@ -1516,12 +1388,16 @@
             <button id="toggleProsody" class="shrink-0 text-[11px] font-medium px-2 py-1 rounded-lg border ${meta.showProsody ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-50 text-slate-500 border-slate-200"}">
               重弱读
             </button>
+            <label class="flex items-center gap-1 text-[11px] font-medium text-slate-700 shrink-0 cursor-pointer">
+              <input id="chkSkipMastered" type="checkbox" ${meta.skipMastered ? "checked" : ""} class="accent-emerald-600 w-3.5 h-3.5 rounded" />
+              跳过已掌握
+            </label>
           </div>
         </div>
       `;
 
       if (check.allMastered || !sent) {
-        return `${renderGroupPills(course)}${voiceTipHtml}${controlsHtml}${renderAllMasteredCard()}`;
+        return `${renderGroupPills(course)}${controlsHtml}${renderAllMasteredCard()}`;
       }
 
       const isMastered = !!prog.mastered[sent.id];
@@ -1530,35 +1406,29 @@
 
       return `
         ${renderGroupPills(course)}
-        ${voiceTipHtml}
         ${controlsHtml}
 
-        <!-- Sentence Card -->
         <div id="shadowCard" class="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 shadow-sm transition">
           <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-xs font-bold text-slate-400">#${uiState.shadowIdx + 1}/${sentences.length}</span>
               ${sent.group ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium">${escapeHtml(sent.group)}</span>` : ""}
               ${isRecited ? `<span class="text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full font-semibold">已背过</span>` : ""}
               ${isMastered ? `<span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">已掌握</span>` : ""}
             </div>
-            <button id="btnToggleMasteredShadow" class="text-xs font-semibold px-3 py-1 rounded-xl border transition active:scale-95 ${
+            <button id="btnToggleMasteredShadow" class="shrink-0 text-xs font-semibold px-3 py-1 rounded-xl border transition active:scale-95 ${
               isMastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-            }">
-              ${isMastered ? "✓ 已掌握" : "标记已掌握"}
-            </button>
+            }">${isMastered ? "✓ 已掌握" : "标记已掌握"}</button>
           </div>
 
-          <!-- English Text (Prosody or Tappable Words) -->
           <div class="text-xl sm:text-2xl font-semibold text-slate-900 leading-relaxed mb-2 ${meta.showProsody ? "prosody-text" : ""}">
             ${meta.showProsody && sent.marked ? sent.marked : renderTappableWords(sent.en)}
           </div>
           <div class="text-sm text-slate-500 mb-3">${escapeHtml(sent.zh)}</div>
           <div class="text-[11px] text-slate-400 mb-4">
-            ${meta.showProsody ? "提示：关闭右上角「重弱读」可点击任意单个单词发音" : "提示：点击上方任意单个英文单词即可单独发音"}
+            ${meta.showProsody ? "提示：关闭「重弱读」可点击任意单个单词发音" : "提示：点击上方任意单个英文单词即可单独发音"}
           </div>
 
-          <!-- Loop Status Banner -->
           ${uiState.isLooping ? `
             <div class="bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold px-3 py-2 rounded-xl mb-3 flex items-center justify-between">
               <span id="loopStatusText">🎧 沉浸连播运行中...</span>
@@ -1566,17 +1436,13 @@
             </div>
           ` : ""}
 
-          <!-- Primary Playback Controls -->
           <div class="grid grid-cols-2 gap-2 mb-3">
-            <button id="btnPlayOriginal" class="bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-sm font-semibold py-3 rounded-2xl shadow-sm transition">
-              🔊 播放原音
-            </button>
+            <button id="btnPlayOriginal" class="bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-sm font-semibold py-3 rounded-2xl shadow-sm transition">🔊 播放原音</button>
             <button id="btnToggleLoop" class="${uiState.isLooping ? "bg-rose-600 hover:bg-rose-700" : "bg-indigo-600 hover:bg-indigo-700"} active:scale-95 text-white text-sm font-semibold py-3 rounded-2xl shadow-sm transition">
               ${uiState.isLooping ? "⏹ 停止连播" : "🔁 沉浸连播"}
             </button>
           </div>
 
-          <!-- A/B Recording Box -->
           <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-xs font-semibold text-slate-700">🎙️ A/B 录音对比</span>
@@ -1596,7 +1462,6 @@
           </div>
         </div>
 
-        <!-- Prev / Next Thumb Controls -->
         <div class="grid grid-cols-2 gap-2.5 mt-3">
           <button id="btnShadowPrev" class="bg-white border border-slate-200 text-slate-700 font-semibold text-sm py-3 rounded-2xl shadow-xs active:scale-95 transition">← 上一句</button>
           <button id="btnShadowNext" class="bg-slate-800 text-white font-semibold text-sm py-3 rounded-2xl shadow-sm active:scale-95 transition">下一句 →</button>
@@ -1604,10 +1469,9 @@
       `;
     }
 
-    /* ---------- TAB 3: DICTATION (听写拼句) ---------- */
+    /* ---------- TAB 3: DICTATION ---------- */
     function initDictationChunks(sent) {
       const pool = [...(sent.chunks || sent.en.split(" ")), ...(sent.distractors || [])];
-      // Shuffle deterministically per sentence load
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -1639,34 +1503,24 @@
         </div>
       `;
 
-      if (check.allMastered || !sent) {
-        return `${renderGroupPills(course)}${topBar}${renderAllMasteredCard()}`;
-      }
-
+      if (check.allMastered || !sent) return `${renderGroupPills(course)}${topBar}${renderAllMasteredCard()}`;
       if (uiState.dictPoolChunks.length === 0 || uiState._lastDictSentId !== sent.id) {
         uiState._lastDictSentId = sent.id;
         initDictationChunks(sent);
       }
 
       const isMastered = !!prog.mastered[sent.id];
-
       let modeBody = "";
       if (uiState.dictMode === "chunk") {
         modeBody = `
-          <div id="chunkAnswerBox" class="min-h-[60px] bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-2.5 flex flex-wrap gap-1.5 mb-3 transition">
+          <div class="min-h-[60px] bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-2.5 flex flex-wrap gap-1.5 mb-3">
             ${uiState.dictSelectedChunks.length === 0
               ? `<span class="text-xs text-slate-400 self-center mx-auto">点击下方词块按顺序拼出完整英文句子</span>`
-              : uiState.dictSelectedChunks.map((c, idx) => `
-                  <button data-rm-chunk="${idx}" class="bg-sky-600 text-white text-sm font-medium px-3 py-1.5 rounded-xl shadow-xs active:scale-95 transition">${escapeHtml(c.text)}</button>
-                `).join("")
+              : uiState.dictSelectedChunks.map((c, idx) => `<button data-rm-chunk="${idx}" class="bg-sky-600 text-white text-sm font-medium px-3 py-1.5 rounded-xl shadow-xs active:scale-95 transition">${escapeHtml(c.text)}</button>`).join("")
             }
           </div>
           <div class="flex flex-wrap gap-2 mb-4">
-            ${uiState.dictPoolChunks.map(c => `
-              <button data-add-chunk="${c.id}" ${c.used ? "disabled" : ""} class="text-sm font-medium px-3 py-1.5 rounded-xl border transition ${
-                c.used ? "bg-slate-100 text-slate-300 border-slate-100 cursor-not-allowed" : "bg-white text-slate-800 border-slate-200 shadow-xs active:scale-95"
-              }">${escapeHtml(c.text)}</button>
-            `).join("")}
+            ${uiState.dictPoolChunks.map(c => `<button data-add-chunk="${c.id}" ${c.used ? "disabled" : ""} class="text-sm font-medium px-3 py-1.5 rounded-xl border transition ${c.used ? "bg-slate-100 text-slate-300 border-slate-100 cursor-not-allowed" : "bg-white text-slate-800 border-slate-200 shadow-xs active:scale-95"}">${escapeHtml(c.text)}</button>`).join("")}
           </div>
           <div class="grid grid-cols-3 gap-2">
             <button id="btnResetChunks" class="bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 rounded-xl">重置</button>
@@ -1684,11 +1538,9 @@
         modeBody = `
           <div class="bg-slate-50 rounded-2xl p-3.5 text-center mb-3">
             <p class="text-xs text-slate-500 mb-2">听音后在纸上默写或口头拼出，再点下方核对答案</p>
-            <div id="selfRevealBox" class="${uiState.dictFeedback ? "" : "hidden"} text-lg font-bold text-slate-900 mt-2 pt-2 border-t border-slate-200">${escapeHtml(sent.en)}</div>
+            <div class="${uiState.dictFeedback ? "" : "hidden"} text-lg font-bold text-slate-900 mt-2 pt-2 border-t border-slate-200">${escapeHtml(sent.en)}</div>
           </div>
-          ${!uiState.dictFeedback ? `
-            <button id="btnRevealSelf" class="w-full bg-slate-800 text-white text-sm font-semibold py-3 rounded-xl">显示原句核对</button>
-          ` : `
+          ${!uiState.dictFeedback ? `<button id="btnRevealSelf" class="w-full bg-slate-800 text-white text-sm font-semibold py-3 rounded-xl">显示原句核对</button>` : `
             <div class="grid grid-cols-2 gap-2">
               <button id="btnSelfWrong" class="bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold py-3 rounded-xl active:scale-95">✗ 写错了（入错题本）</button>
               <button id="btnSelfRight" class="bg-emerald-600 text-white text-sm font-semibold py-3 rounded-xl active:scale-95">✓ 全对</button>
@@ -1698,9 +1550,7 @@
       }
 
       const feedbackHtml = uiState.dictFeedback && uiState.dictMode !== "self" ? `
-        <div class="mt-3 p-3 rounded-2xl text-xs leading-relaxed ${
-          uiState.dictFeedback.ok ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-rose-50 border border-rose-200 text-rose-800"
-        }">
+        <div class="mt-3 p-3 rounded-2xl text-xs leading-relaxed ${uiState.dictFeedback.ok ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-rose-50 border border-rose-200 text-rose-800"}">
           <div class="font-bold mb-1">${uiState.dictFeedback.ok ? "✅ 拼写完全正确！" : "❌ 还有误差（已自动收入错题本）"}</div>
           <div>参考答案：<strong>${escapeHtml(sent.en)}</strong></div>
         </div>
@@ -1709,24 +1559,18 @@
       return `
         ${renderGroupPills(course)}
         ${topBar}
-
         <div id="dictCard" class="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 shadow-sm transition">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold text-slate-400">#${uiState.dictIdx + 1}/${sentences.length} ${sent.group ? "· " + escapeHtml(sent.group) : ""}</span>
-            <button id="btnToggleMasteredDict" class="text-xs font-semibold px-3 py-1 rounded-xl border transition ${
-              isMastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-600 border-slate-200"
-            }">${isMastered ? "✓ 已掌握" : "标记已掌握"}</button>
+            <button id="btnToggleMasteredDict" class="text-xs font-semibold px-3 py-1 rounded-xl border transition ${isMastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-600 border-slate-200"}">${isMastered ? "✓ 已掌握" : "标记已掌握"}</button>
           </div>
-
           <div class="flex items-center justify-between bg-sky-50/70 rounded-2xl p-3 mb-4">
             <div class="text-sm font-medium text-slate-800 pr-2">${escapeHtml(sent.zh)}</div>
             <button id="btnDictSpeak" class="shrink-0 bg-sky-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs active:scale-95 transition">🔊 听音</button>
           </div>
-
           ${modeBody}
           ${feedbackHtml}
         </div>
-
         <div class="grid grid-cols-2 gap-2.5 mt-3">
           <button id="btnDictPrev" class="bg-white border border-slate-200 text-slate-700 font-semibold text-sm py-3 rounded-2xl shadow-xs active:scale-95 transition">← 上一句</button>
           <button id="btnDictNext" class="bg-slate-800 text-white font-semibold text-sm py-3 rounded-2xl shadow-sm active:scale-95 transition">下一句 →</button>
@@ -1734,7 +1578,7 @@
       `;
     }
 
-    /* ---------- TAB 4: VOICE RECITE (开口背诵) ---------- */
+    /* ---------- TAB 4: VOICE RECITE ---------- */
     function renderReciteTab(course) {
       const sentences = getFilteredSentences(course);
       const prog = getProgress(course.id);
@@ -1743,43 +1587,29 @@
       const sent = sentences[uiState.reciteIdx];
 
       const displayModes = [
-        { k: "bilingual", l: "双语" },
-        { k: "zh", l: "仅中文" },
-        { k: "en", l: "仅英文" },
-        { k: "initials", l: "首字母" },
-        { k: "hidden", l: "全隐藏" }
+        { k: "bilingual", l: "双语" }, { k: "zh", l: "仅中文" }, { k: "en", l: "仅英文" },
+        { k: "initials", l: "首字母" }, { k: "hidden", l: "全隐藏" }
       ];
 
       const topControls = `
         <div class="bg-white border border-slate-200/80 rounded-2xl p-2.5 mb-3 shadow-xs space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-              ${displayModes.map(m => `
-                <button data-rmode-disp="${m.k}" class="rdisp-btn shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition ${
-                  meta.reciteDisplayMode === m.k ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600"
-                }">${m.l}</button>
-              `).join("")}
+              ${displayModes.map(m => `<button data-rmode-disp="${m.k}" class="rdisp-btn shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition ${meta.reciteDisplayMode === m.k ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-600"}">${m.l}</button>`).join("")}
             </div>
             <label class="flex items-center gap-1 text-[11px] font-medium text-slate-700 shrink-0 cursor-pointer">
               <input id="chkSkipMasteredRecite" type="checkbox" ${meta.skipMastered ? "checked" : ""} class="accent-emerald-600 w-3.5 h-3.5 rounded" />
               跳过已掌握
             </label>
           </div>
-          <!-- Strict Two-Way Switch: SpeechRecognition vs MediaRecorder -->
           <div class="grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-xl">
-            <button data-recite-engine="auto" class="rengine-btn text-xs font-semibold py-1.5 rounded-lg transition ${
-              meta.reciteMode === "auto" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"
-            }">🤖 自动打分模式</button>
-            <button data-recite-engine="record" class="rengine-btn text-xs font-semibold py-1.5 rounded-lg transition ${
-              meta.reciteMode === "record" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"
-            }">🎙️ 录音自听模式</button>
+            <button data-recite-engine="auto" class="rengine-btn text-xs font-semibold py-1.5 rounded-lg transition ${meta.reciteMode === "auto" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">🤖 自动打分模式</button>
+            <button data-recite-engine="record" class="rengine-btn text-xs font-semibold py-1.5 rounded-lg transition ${meta.reciteMode === "record" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">🎙️ 录音自听模式</button>
           </div>
         </div>
       `;
 
-      if (check.allMastered || !sent) {
-        return `${renderGroupPills(course)}${topControls}${renderAllMasteredCard()}`;
-      }
+      if (check.allMastered || !sent) return `${renderGroupPills(course)}${topControls}${renderAllMasteredCard()}`;
 
       const isMastered = !!prog.mastered[sent.id];
       const isRecited = !!prog.recited[sent.id];
@@ -1795,13 +1625,12 @@
       } else if (meta.reciteDisplayMode === "initials") {
         promptHtml = `<div class="text-base font-bold text-slate-800 mb-1.5">${escapeHtml(sent.zh)}</div><div class="text-base font-mono text-sky-700 bg-sky-50 px-3 py-2 rounded-xl">${escapeHtml(getInitialsHint(sent.en))}</div>`;
       } else {
-        promptHtml = `<div class="text-sm text-slate-400 py-3">全隐藏盲背模式（可点右上角听提示音）</div>`;
+        promptHtml = `<div class="text-sm text-slate-400 py-3">全隐藏盲背模式（可点右上角听原音提示）</div>`;
       }
 
       return `
         ${renderGroupPills(course)}
         ${topControls}
-
         <div id="reciteCard" class="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 shadow-sm transition">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-1.5">
@@ -1817,11 +1646,8 @@
             </div>
           </div>
 
-          <div class="min-h-[88px] flex flex-col justify-center text-center bg-slate-50/80 rounded-2xl p-4 mb-4">
-            ${promptHtml}
-          </div>
+          <div class="min-h-[88px] flex flex-col justify-center text-center bg-slate-50/80 rounded-2xl p-4 mb-4">${promptHtml}</div>
 
-          <!-- Engine Action Area -->
           ${meta.reciteMode === "auto" ? `
             <button id="btnStartSpeechRecog" class="w-full ${uiState.isRecognizing ? "bg-rose-600 animate-pulse" : "bg-sky-600 hover:bg-sky-700"} text-white text-sm font-semibold py-3.5 rounded-2xl shadow-sm active:scale-95 transition mb-3">
               ${uiState.isRecognizing ? "🎙️ 正在聆听，请开口说英文（点击停止）" : "🎙️ 点击开始开口背诵打分"}
@@ -1845,28 +1671,16 @@
                 <button id="btnReciteRecord" class="${uiState.isRecording ? "bg-rose-600 text-white" : "bg-sky-600 text-white"} text-xs font-semibold py-2.5 rounded-xl active:scale-95 transition">
                   ${uiState.isRecording ? "⏹ 停止录音" : "● 录制背诵"}
                 </button>
-                <button id="btnRecitePlayRec" ${hasMyRec ? "" : "disabled"} class="${hasMyRec ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-400 cursor-not-allowed"} text-xs font-semibold py-2.5 rounded-xl">
-                  ▶ 播放自检
-                </button>
+                <button id="btnRecitePlayRec" ${hasMyRec ? "" : "disabled"} class="${hasMyRec ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-400 cursor-not-allowed"} text-xs font-semibold py-2.5 rounded-xl">▶ 播放自检</button>
               </div>
             </div>
           `}
 
-          <!-- Clear Boundary Buttons: Recited vs Mastered -->
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-            <button id="btnToggleRecited" class="text-xs font-semibold py-2.5 rounded-xl border transition active:scale-95 ${
-              isRecited ? "bg-sky-600 text-white border-sky-600" : "bg-white text-sky-700 border-sky-200 hover:bg-sky-50"
-            }">
-              ${isRecited ? "✓ 已背过（能脱稿）" : "标记「已背过」"}
-            </button>
-            <button id="btnToggleMasteredRecite" class="text-xs font-semibold py-2.5 rounded-xl border transition active:scale-95 ${
-              isMastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50"
-            }">
-              ${isMastered ? "✓ 已掌握（自动跳过）" : "标记「已掌握」"}
-            </button>
+            <button id="btnToggleRecited" class="text-xs font-semibold py-2.5 rounded-xl border transition active:scale-95 ${isRecited ? "bg-sky-600 text-white border-sky-600" : "bg-white text-sky-700 border-sky-200 hover:bg-sky-50"}">${isRecited ? "✓ 已背过（能脱稿）" : "标记「已背过」"}</button>
+            <button id="btnToggleMasteredRecite" class="text-xs font-semibold py-2.5 rounded-xl border transition active:scale-95 ${isMastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50"}">${isMastered ? "✓ 已掌握（自动跳过）" : "标记「已掌握」"}</button>
           </div>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5 mt-3">
           <button id="btnRecitePrev" class="bg-white border border-slate-200 text-slate-700 font-semibold text-sm py-3 rounded-2xl shadow-xs active:scale-95 transition">← 上一句</button>
           <button id="btnReciteNext" class="bg-slate-800 text-white font-semibold text-sm py-3 rounded-2xl shadow-sm active:scale-95 transition">下一句 →</button>
@@ -1874,7 +1688,7 @@
       `;
     }
 
-    /* ---------- TAB 5: ERROR BOOK (本课 & 全局跨课错题本) ---------- */
+    /* ---------- TAB 5: ERROR BOOK ---------- */
     function renderErrorsTab(activeCourse) {
       const targetCourses = uiState.errorScope === "global" ? courses : [activeCourse];
       const items = [];
@@ -1888,33 +1702,24 @@
           if (sent) {
             const refTime = info.lastReviewAt || info.lastWrongAt || info.addedAt || now;
             const daysAgo = Math.floor((now - refTime) / dayMs);
-            const dueReview = daysAgo >= 1; // 1d / 3d / 7d spaced review cue
-            items.push({ course: c, sent, info, daysAgo, dueReview });
+            items.push({ course: c, sent, info, daysAgo, dueReview: daysAgo >= 1 });
           }
         });
       });
-
-      // Sort: dueReview first, then most wrong count
       items.sort((a, b) => (b.dueReview - a.dueReview) || ((b.info.count || 0) - (a.info.count || 0)));
 
       return `
         <div class="space-y-3">
           <div class="flex items-center justify-between bg-white border border-slate-200/80 rounded-2xl p-2 shadow-xs">
             <div class="grid grid-cols-2 gap-1 flex-1 bg-slate-100 p-0.5 rounded-xl">
-              <button data-escope="current" class="escope-btn text-xs font-semibold py-2 rounded-lg transition ${
-                uiState.errorScope === "current" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"
-              }">本课错题</button>
-              <button data-escope="global" class="escope-btn text-xs font-semibold py-2 rounded-lg transition ${
-                uiState.errorScope === "global" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"
-              }">🌍 全局跨课错题本</button>
+              <button data-escope="current" class="escope-btn text-xs font-semibold py-2 rounded-lg transition ${uiState.errorScope === "current" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">本课错题</button>
+              <button data-escope="global" class="escope-btn text-xs font-semibold py-2 rounded-lg transition ${uiState.errorScope === "global" ? "bg-white text-sky-600 shadow-xs" : "text-slate-600"}">🌍 全局跨课错题本</button>
             </div>
           </div>
-
           <div class="text-xs text-slate-500 px-1 flex items-center justify-between">
             <span>出狱规则：连续过关 <strong>2 次</strong> 自动移出错题本</span>
             <span class="font-semibold text-slate-700">共 ${items.length} 句</span>
           </div>
-
           ${items.length === 0 ? `
             <div class="bg-white border border-slate-200/80 rounded-3xl p-8 text-center shadow-xs">
               <div class="text-3xl mb-2">✨</div>
@@ -1946,40 +1751,23 @@
     }
 
     /*************************************************************************
-     * 10. EVENT BINDINGS FOR DYNAMIC TAB CONTENT
+     * 10. TAB EVENT BINDINGS
      *************************************************************************/
     function bindTabEvents() {
-      // Group filter pills
       document.querySelectorAll(".group-pill").forEach(btn => {
         btn.addEventListener("click", () => {
-          stopLoop();
-          currentGroup = btn.dataset.group;
-          uiState.shadowIdx = 0;
-          uiState.dictIdx = 0;
-          uiState.reciteIdx = 0;
+          stopLoop(); currentGroup = btn.dataset.group;
+          uiState.shadowIdx = 0; uiState.dictIdx = 0; uiState.reciteIdx = 0;
           renderActiveTab();
         });
       });
 
-      // Disable skip button on All Mastered card
       const btnDisableSkip = document.getElementById("btnDisableSkipNow");
-      if (btnDisableSkip) {
-        btnDisableSkip.addEventListener("click", () => {
-          meta.skipMastered = false;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
+      if (btnDisableSkip) btnDisableSkip.addEventListener("click", () => { meta.skipMastered = false; saveMeta(); renderActiveTab(); });
 
-      // Generic speak buttons
       document.querySelectorAll(".speak-btn").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          speakText(btn.dataset.speak);
-        });
+        btn.addEventListener("click", (e) => { e.stopPropagation(); speakText(btn.dataset.speak); });
       });
-
-      // Tappable words
       document.querySelectorAll(".word-tap").forEach(el => {
         el.addEventListener("click", () => {
           el.classList.add("speaking");
@@ -1987,483 +1775,193 @@
         });
       });
 
-      // --- LEARN TAB ---
-      document.querySelectorAll(".vocab-card").forEach(card => {
-        card.addEventListener("click", () => speakText(card.dataset.speak));
-      });
+      // Learn
+      document.querySelectorAll(".vocab-card").forEach(card => card.addEventListener("click", () => speakText(card.dataset.speak)));
       const tZh = document.getElementById("toggleHideZh");
       if (tZh) tZh.addEventListener("click", () => { uiState.learnHideZh = !uiState.learnHideZh; renderActiveTab(); });
       const tEn = document.getElementById("toggleHideEn");
       if (tEn) tEn.addEventListener("click", () => { uiState.learnHideEn = !uiState.learnHideEn; renderActiveTab(); });
-
       document.querySelectorAll(".quiz-opt").forEach(btn => {
         btn.addEventListener("click", () => {
           const course = getActiveCourse();
-          const qi = Number(btn.dataset.qi);
-          const oi = Number(btn.dataset.oi);
-          const q = course.quiz[qi];
+          const qi = Number(btn.dataset.qi), oi = Number(btn.dataset.oi);
           uiState.quizAnswers[course.id + "_" + qi] = oi;
           renderActiveTab();
           const card = document.getElementById("quizCard_" + qi);
-          if (oi === q.answer) {
-            playSuccessSfx();
-            triggerElementAnim(card, "success");
-          } else {
-            playErrorSfx();
-            triggerElementAnim(card, "error");
-          }
+          if (oi === course.quiz[qi].answer) { playSuccessSfx(); triggerElementAnim(card, "success"); }
+          else { playErrorSfx(); triggerElementAnim(card, "error"); }
         });
       });
 
-      // --- SHADOWING TAB ---
-      const dismissVoiceTip = document.getElementById("dismissVoiceTip");
-      if (dismissVoiceTip) {
-        dismissVoiceTip.addEventListener("click", () => {
-          meta.voiceTipDismissed = true;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
-
-      document.querySelectorAll(".speed-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          meta.speed = Number(btn.dataset.speed);
-          saveMeta();
-          renderActiveTab();
-        });
-      });
-
-      document.querySelectorAll(".accent-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          meta.accent = btn.dataset.accent;
-          meta.voiceURI = ""; // re-auto-select best voice for new accent
-          saveMeta();
-          loadVoices();
-          renderActiveTab();
-        });
-      });
-
-      const voiceSel = document.getElementById("voiceSelect");
-      if (voiceSel) {
-        populateVoiceSelect(voiceSel);
-        voiceSel.addEventListener("change", () => {
-          meta.voiceURI = voiceSel.value;
-          saveMeta();
-          const sent = getFilteredSentences(getActiveCourse())[uiState.shadowIdx];
-          if (sent) speakText(sent.en);
-        });
-      }
-
+      // Shadowing
+      document.querySelectorAll(".speed-btn").forEach(btn => btn.addEventListener("click", () => { meta.speed = Number(btn.dataset.speed); saveMeta(); renderActiveTab(); }));
+      document.querySelectorAll(".accent-btn").forEach(btn => btn.addEventListener("click", () => { meta.accent = btn.dataset.accent; saveMeta(); renderActiveTab(); }));
       const chkSkipShadow = document.getElementById("chkSkipMastered");
-      if (chkSkipShadow) {
-        chkSkipShadow.addEventListener("change", () => {
-          meta.skipMastered = chkSkipShadow.checked;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
-
+      if (chkSkipShadow) chkSkipShadow.addEventListener("change", () => { meta.skipMastered = chkSkipShadow.checked; saveMeta(); renderActiveTab(); });
       const pauseSlider = document.getElementById("pauseSlider");
-      if (pauseSlider) {
-        pauseSlider.addEventListener("input", () => {
-          meta.pauseSec = Number(pauseSlider.value);
-          document.getElementById("pauseValLabel").textContent = meta.pauseSec + "s";
-          saveMeta();
-        });
-      }
-
+      if (pauseSlider) pauseSlider.addEventListener("input", () => { meta.pauseSec = Number(pauseSlider.value); document.getElementById("pauseValLabel").textContent = meta.pauseSec + "s"; saveMeta(); });
       const btnAutoPause = document.getElementById("toggleAutoPause");
-      if (btnAutoPause) {
-        btnAutoPause.addEventListener("click", () => {
-          meta.autoPause = !meta.autoPause;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
-
+      if (btnAutoPause) btnAutoPause.addEventListener("click", () => { meta.autoPause = !meta.autoPause; saveMeta(); renderActiveTab(); });
       const btnProsody = document.getElementById("toggleProsody");
-      if (btnProsody) {
-        btnProsody.addEventListener("click", () => {
-          meta.showProsody = !meta.showProsody;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
-
+      if (btnProsody) btnProsody.addEventListener("click", () => { meta.showProsody = !meta.showProsody; saveMeta(); renderActiveTab(); });
       const btnPlayOriginal = document.getElementById("btnPlayOriginal");
-      if (btnPlayOriginal) {
-        btnPlayOriginal.addEventListener("click", () => {
-          const sent = getFilteredSentences(getActiveCourse())[uiState.shadowIdx];
-          if (sent) speakText(sent.en);
-        });
-      }
-
+      if (btnPlayOriginal) btnPlayOriginal.addEventListener("click", () => { const s = getFilteredSentences(getActiveCourse())[uiState.shadowIdx]; if (s) speakText(s.en); });
       const btnToggleLoop = document.getElementById("btnToggleLoop");
       if (btnToggleLoop) btnToggleLoop.addEventListener("click", startShadowLoop);
-
       const btnToggleMasteredShadow = document.getElementById("btnToggleMasteredShadow");
-      if (btnToggleMasteredShadow) {
-        btnToggleMasteredShadow.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.shadowIdx];
-          if (sent) toggleMastered(course.id, sent.id);
-        });
-      }
-
+      if (btnToggleMasteredShadow) btnToggleMasteredShadow.addEventListener("click", () => { const c = getActiveCourse(); const s = getFilteredSentences(c)[uiState.shadowIdx]; if (s) toggleMastered(c.id, s.id); });
       const btnShadowRecord = document.getElementById("btnShadowRecord");
-      if (btnShadowRecord) {
-        btnShadowRecord.addEventListener("click", () => {
-          if (uiState.isRecording) {
-            stopRecording();
-          } else {
-            const sent = getFilteredSentences(getActiveCourse())[uiState.shadowIdx];
-            if (sent) startRecording("shadow_" + sent.id, "shadowMeterBar", () => renderActiveTab());
-          }
-        });
-      }
-
+      if (btnShadowRecord) btnShadowRecord.addEventListener("click", () => {
+        if (uiState.isRecording) stopRecording();
+        else { const s = getFilteredSentences(getActiveCourse())[uiState.shadowIdx]; if (s) startRecording("shadow_" + s.id, "shadowMeterBar", () => renderActiveTab()); }
+      });
       const btnShadowPlayRec = document.getElementById("btnShadowPlayRec");
       if (btnShadowPlayRec) btnShadowPlayRec.addEventListener("click", playRecordedAudio);
 
       const handleStep = (tabKey, dir) => {
-        stopLoop();
-        stopAllAudioCapture();
+        stopLoop(); stopAllAudioCapture();
         const course = getActiveCourse();
         const sentences = getFilteredSentences(course);
         const prog = getProgress(course.id);
         const curIdx = tabKey === "shadow" ? uiState.shadowIdx : tabKey === "dict" ? uiState.dictIdx : uiState.reciteIdx;
         const nav = findNextIndex(sentences, curIdx, dir, prog);
-        if (nav.skippedNums.length > 0) {
-          showToast(`已自动跳过第 ${nav.skippedNums.join("、")} 句（已掌握）`);
-        }
+        if (nav.skippedNums.length > 0) showToast(`已自动跳过已掌握的第 ${nav.skippedNums.join("、")} 句`);
         if (tabKey === "shadow") uiState.shadowIdx = nav.idx;
         else if (tabKey === "dict") { uiState.dictIdx = nav.idx; uiState.dictFeedback = null; }
         else { uiState.reciteIdx = nav.idx; uiState.reciteResult = null; }
         renderActiveTab();
       };
 
-      const btnShadowPrev = document.getElementById("btnShadowPrev");
-      const btnShadowNext = document.getElementById("btnShadowNext");
+      const btnShadowPrev = document.getElementById("btnShadowPrev"), btnShadowNext = document.getElementById("btnShadowNext");
       if (btnShadowPrev) btnShadowPrev.addEventListener("click", () => handleStep("shadow", -1));
       if (btnShadowNext) btnShadowNext.addEventListener("click", () => handleStep("shadow", 1));
 
-      // --- DICTATION TAB ---
-      document.querySelectorAll(".dmode-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          uiState.dictMode = btn.dataset.dmode;
-          uiState.dictFeedback = null;
-          renderActiveTab();
-        });
-      });
-
+      // Dictation
+      document.querySelectorAll(".dmode-btn").forEach(btn => btn.addEventListener("click", () => { uiState.dictMode = btn.dataset.dmode; uiState.dictFeedback = null; renderActiveTab(); }));
       const chkSkipDict = document.getElementById("chkSkipMasteredDict");
-      if (chkSkipDict) {
-        chkSkipDict.addEventListener("change", () => {
-          meta.skipMastered = chkSkipDict.checked;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
-
+      if (chkSkipDict) chkSkipDict.addEventListener("change", () => { meta.skipMastered = chkSkipDict.checked; saveMeta(); renderActiveTab(); });
       const btnDictSpeak = document.getElementById("btnDictSpeak");
-      if (btnDictSpeak) {
-        btnDictSpeak.addEventListener("click", () => {
-          const sent = getFilteredSentences(getActiveCourse())[uiState.dictIdx];
-          if (sent) speakText(sent.en);
-        });
-      }
-
+      if (btnDictSpeak) btnDictSpeak.addEventListener("click", () => { const s = getFilteredSentences(getActiveCourse())[uiState.dictIdx]; if (s) speakText(s.en); });
       const btnToggleMasteredDict = document.getElementById("btnToggleMasteredDict");
-      if (btnToggleMasteredDict) {
-        btnToggleMasteredDict.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.dictIdx];
-          if (sent) toggleMastered(course.id, sent.id);
-        });
-      }
-
-      document.querySelectorAll("[data-add-chunk]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.addChunk);
-          const item = uiState.dictPoolChunks.find(c => c.id === id);
-          if (item && !item.used) {
-            item.used = true;
-            uiState.dictSelectedChunks.push(item);
-            renderActiveTab();
-          }
-        });
-      });
-
-      document.querySelectorAll("[data-rm-chunk]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.rmChunk);
-          const removed = uiState.dictSelectedChunks.splice(idx, 1)[0];
-          if (removed) removed.used = false;
-          renderActiveTab();
-        });
-      });
-
+      if (btnToggleMasteredDict) btnToggleMasteredDict.addEventListener("click", () => { const c = getActiveCourse(); const s = getFilteredSentences(c)[uiState.dictIdx]; if (s) toggleMastered(c.id, s.id); });
+      document.querySelectorAll("[data-add-chunk]").forEach(btn => btn.addEventListener("click", () => {
+        const item = uiState.dictPoolChunks.find(c => c.id === Number(btn.dataset.addChunk));
+        if (item && !item.used) { item.used = true; uiState.dictSelectedChunks.push(item); renderActiveTab(); }
+      }));
+      document.querySelectorAll("[data-rm-chunk]").forEach(btn => btn.addEventListener("click", () => {
+        const rm = uiState.dictSelectedChunks.splice(Number(btn.dataset.rmChunk), 1)[0];
+        if (rm) rm.used = false; renderActiveTab();
+      }));
       const btnResetChunks = document.getElementById("btnResetChunks");
-      if (btnResetChunks) {
-        btnResetChunks.addEventListener("click", () => {
-          uiState.dictPoolChunks.forEach(c => c.used = false);
-          uiState.dictSelectedChunks = [];
-          uiState.dictFeedback = null;
-          renderActiveTab();
-        });
-      }
-
+      if (btnResetChunks) btnResetChunks.addEventListener("click", () => { uiState.dictPoolChunks.forEach(c => c.used = false); uiState.dictSelectedChunks = []; uiState.dictFeedback = null; renderActiveTab(); });
       const btnCheckChunks = document.getElementById("btnCheckChunks");
-      if (btnCheckChunks) {
-        btnCheckChunks.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.dictIdx];
-          const userStr = uiState.dictSelectedChunks.map(c => c.text).join(" ");
-          const ok = normalizeForCompare(userStr) === normalizeForCompare(sent.en);
-          uiState.dictFeedback = { ok };
-          if (!ok) recordError(course.id, sent.id);
-          renderActiveTab();
-          const card = document.getElementById("dictCard");
-          if (ok) { playSuccessSfx(); triggerElementAnim(card, "success"); }
-          else { playErrorSfx(); triggerElementAnim(card, "error"); }
-        });
-      }
-
+      if (btnCheckChunks) btnCheckChunks.addEventListener("click", () => {
+        const c = getActiveCourse(), s = getFilteredSentences(c)[uiState.dictIdx];
+        const ok = normalizeForCompare(uiState.dictSelectedChunks.map(x => x.text).join(" ")) === normalizeForCompare(s.en);
+        uiState.dictFeedback = { ok };
+        if (!ok) recordError(c.id, s.id);
+        renderActiveTab();
+        const card = document.getElementById("dictCard");
+        if (ok) { playSuccessSfx(); triggerElementAnim(card, "success"); } else { playErrorSfx(); triggerElementAnim(card, "error"); }
+      });
       const typingInput = document.getElementById("dictTypingInput");
-      if (typingInput) {
-        typingInput.addEventListener("input", () => { uiState.dictTyped = typingInput.value; });
-      }
-
+      if (typingInput) typingInput.addEventListener("input", () => { uiState.dictTyped = typingInput.value; });
       const btnCheckTyping = document.getElementById("btnCheckTyping");
-      if (btnCheckTyping) {
-        btnCheckTyping.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.dictIdx];
-          const ok = normalizeForCompare(uiState.dictTyped) === normalizeForCompare(sent.en);
-          uiState.dictFeedback = { ok };
-          if (!ok) recordError(course.id, sent.id);
-          renderActiveTab();
-          const card = document.getElementById("dictCard");
-          if (ok) { playSuccessSfx(); triggerElementAnim(card, "success"); }
-          else { playErrorSfx(); triggerElementAnim(card, "error"); }
-        });
-      }
-
+      if (btnCheckTyping) btnCheckTyping.addEventListener("click", () => {
+        const c = getActiveCourse(), s = getFilteredSentences(c)[uiState.dictIdx];
+        const ok = normalizeForCompare(uiState.dictTyped) === normalizeForCompare(s.en);
+        uiState.dictFeedback = { ok };
+        if (!ok) recordError(c.id, s.id);
+        renderActiveTab();
+        const card = document.getElementById("dictCard");
+        if (ok) { playSuccessSfx(); triggerElementAnim(card, "success"); } else { playErrorSfx(); triggerElementAnim(card, "error"); }
+      });
       const btnRevealSelf = document.getElementById("btnRevealSelf");
-      if (btnRevealSelf) {
-        btnRevealSelf.addEventListener("click", () => {
-          uiState.dictFeedback = { revealed: true };
-          renderActiveTab();
-        });
-      }
-
+      if (btnRevealSelf) btnRevealSelf.addEventListener("click", () => { uiState.dictFeedback = { revealed: true }; renderActiveTab(); });
       const btnSelfRight = document.getElementById("btnSelfRight");
-      if (btnSelfRight) {
-        btnSelfRight.addEventListener("click", () => {
-          playSuccessSfx();
-          triggerElementAnim(document.getElementById("dictCard"), "success");
-          setTimeout(() => handleStep("dict", 1), 350);
-        });
-      }
-
+      if (btnSelfRight) btnSelfRight.addEventListener("click", () => { playSuccessSfx(); triggerElementAnim(document.getElementById("dictCard"), "success"); setTimeout(() => handleStep("dict", 1), 350); });
       const btnSelfWrong = document.getElementById("btnSelfWrong");
-      if (btnSelfWrong) {
-        btnSelfWrong.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.dictIdx];
-          recordError(course.id, sent.id);
-          playErrorSfx();
-          triggerElementAnim(document.getElementById("dictCard"), "error");
-          showToast("已收录到错题本");
-        });
-      }
-
-      const btnDictPrev = document.getElementById("btnDictPrev");
-      const btnDictNext = document.getElementById("btnDictNext");
+      if (btnSelfWrong) btnSelfWrong.addEventListener("click", () => { const c = getActiveCourse(), s = getFilteredSentences(c)[uiState.dictIdx]; recordError(c.id, s.id); playErrorSfx(); triggerElementAnim(document.getElementById("dictCard"), "error"); showToast("已收录到错题本"); });
+      const btnDictPrev = document.getElementById("btnDictPrev"), btnDictNext = document.getElementById("btnDictNext");
       if (btnDictPrev) btnDictPrev.addEventListener("click", () => handleStep("dict", -1));
       if (btnDictNext) btnDictNext.addEventListener("click", () => handleStep("dict", 1));
 
-      // --- RECITE TAB ---
-      document.querySelectorAll(".rdisp-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          meta.reciteDisplayMode = btn.dataset.rmodeDisp;
-          saveMeta();
-          renderActiveTab();
-        });
-      });
-
-      document.querySelectorAll(".rengine-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          stopAllAudioCapture();
-          meta.reciteMode = btn.dataset.reciteEngine;
-          saveMeta();
-          renderActiveTab();
-        });
-      });
-
+      // Recite
+      document.querySelectorAll(".rdisp-btn").forEach(btn => btn.addEventListener("click", () => { meta.reciteDisplayMode = btn.dataset.rmodeDisp; saveMeta(); renderActiveTab(); }));
+      document.querySelectorAll(".rengine-btn").forEach(btn => btn.addEventListener("click", () => { stopAllAudioCapture(); meta.reciteMode = btn.dataset.reciteEngine; saveMeta(); renderActiveTab(); }));
       const chkSkipRecite = document.getElementById("chkSkipMasteredRecite");
-      if (chkSkipRecite) {
-        chkSkipRecite.addEventListener("change", () => {
-          meta.skipMastered = chkSkipRecite.checked;
-          saveMeta();
-          renderActiveTab();
-        });
-      }
-
+      if (chkSkipRecite) chkSkipRecite.addEventListener("change", () => { meta.skipMastered = chkSkipRecite.checked; saveMeta(); renderActiveTab(); });
       const btnReciteHintSpeak = document.getElementById("btnReciteHintSpeak");
-      if (btnReciteHintSpeak) {
-        btnReciteHintSpeak.addEventListener("click", () => {
-          const sent = getFilteredSentences(getActiveCourse())[uiState.reciteIdx];
-          if (sent) speakText(sent.en);
-        });
-      }
-
+      if (btnReciteHintSpeak) btnReciteHintSpeak.addEventListener("click", () => { const s = getFilteredSentences(getActiveCourse())[uiState.reciteIdx]; if (s) speakText(s.en); });
       const btnReciteCountdown = document.getElementById("btnReciteCountdown");
-      if (btnReciteCountdown) {
-        btnReciteCountdown.addEventListener("click", () => {
-          if (uiState.reciteTimer) clearInterval(uiState.reciteTimer);
-          uiState.reciteCountdown = 3;
+      if (btnReciteCountdown) btnReciteCountdown.addEventListener("click", () => {
+        if (uiState.reciteTimer) clearInterval(uiState.reciteTimer);
+        uiState.reciteCountdown = 3; renderActiveTab();
+        uiState.reciteTimer = setInterval(() => {
+          uiState.reciteCountdown--;
+          if (uiState.reciteCountdown <= 0) { clearInterval(uiState.reciteTimer); uiState.reciteTimer = null; playBeepSfx(); }
           renderActiveTab();
-          uiState.reciteTimer = setInterval(() => {
-            uiState.reciteCountdown--;
-            if (uiState.reciteCountdown <= 0) {
-              clearInterval(uiState.reciteTimer);
-              uiState.reciteTimer = null;
-              playBeepSfx();
-            }
-            renderActiveTab();
-          }, 1000);
-        });
-      }
-
+        }, 1000);
+      });
       const btnStartSpeechRecog = document.getElementById("btnStartSpeechRecog");
-      if (btnStartSpeechRecog) {
-        btnStartSpeechRecog.addEventListener("click", () => {
-          if (uiState.isRecognizing) {
-            stopAllAudioCapture();
-            renderActiveTab();
-            return;
-          }
-          stopAllAudioCapture();
-          stopSpeaking();
-          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SpeechRec) {
-            showToast("当前浏览器不支持语音识别，请切换「录音自听模式」", true);
-            return;
-          }
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.reciteIdx];
-          const rec = new SpeechRec();
-          rec.lang = meta.accent;
-          rec.interimResults = false;
-          rec.maxAlternatives = 1;
-          uiState.recognition = rec;
-          uiState.isRecognizing = true;
-          uiState.reciteResult = null;
-          renderActiveTab();
-
-          rec.onresult = (e) => {
-            const transcript = e.results[0][0].transcript || "";
-            const score = computeSimilarity(transcript, sent.en);
-            const pass = score >= 75;
-            uiState.reciteResult = { transcript, score, pass };
-            if (pass) {
-              const prog = getProgress(course.id);
-              prog.recited[sent.id] = Date.now();
-              saveProgress(course.id, prog);
-              updateHeaderStats();
-            } else {
-              recordError(course.id, sent.id);
-            }
-            uiState.isRecognizing = false;
-            renderActiveTab();
-            const card = document.getElementById("reciteCard");
-            if (pass) { playSuccessSfx(); triggerElementAnim(card, "success"); }
-            else { playErrorSfx(); triggerElementAnim(card, "error"); }
-          };
-
-          rec.onerror = () => {
-            uiState.isRecognizing = false;
-            showToast("未识别到清晰语音，可重试或切「录音自听模式」", true);
-            renderActiveTab();
-          };
-          rec.onend = () => {
-            uiState.isRecognizing = false;
-            renderActiveTab();
-          };
-          try { rec.start(); } catch (e) { uiState.isRecognizing = false; renderActiveTab(); }
-        });
-      }
-
+      if (btnStartSpeechRecog) btnStartSpeechRecog.addEventListener("click", () => {
+        if (uiState.isRecognizing) { stopAllAudioCapture(); renderActiveTab(); return; }
+        stopAllAudioCapture(); stopSpeaking();
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) { showToast("当前浏览器不支持语音识别，请切换「录音自听模式」", true); return; }
+        const c = getActiveCourse(), s = getFilteredSentences(c)[uiState.reciteIdx];
+        const rec = new SpeechRec();
+        rec.lang = meta.accent; rec.interimResults = false; rec.maxAlternatives = 1;
+        uiState.recognition = rec; uiState.isRecognizing = true; uiState.reciteResult = null;
+        renderActiveTab();
+        rec.onresult = (e) => {
+          const transcript = e.results[0][0].transcript || "";
+          const score = computeSimilarity(transcript, s.en);
+          const pass = score >= 75;
+          uiState.reciteResult = { transcript, score, pass };
+          if (pass) { const prog = getProgress(c.id); prog.recited[s.id] = Date.now(); saveProgress(c.id, prog); updateHeaderStats(); }
+          else recordError(c.id, s.id);
+          uiState.isRecognizing = false; renderActiveTab();
+          const card = document.getElementById("reciteCard");
+          if (pass) { playSuccessSfx(); triggerElementAnim(card, "success"); } else { playErrorSfx(); triggerElementAnim(card, "error"); }
+        };
+        rec.onerror = () => { uiState.isRecognizing = false; showToast("未识别到清晰语音，可重试或切「录音自听模式」", true); renderActiveTab(); };
+        rec.onend = () => { uiState.isRecognizing = false; renderActiveTab(); };
+        try { rec.start(); } catch (e) { uiState.isRecognizing = false; renderActiveTab(); }
+      });
       const btnReciteRecord = document.getElementById("btnReciteRecord");
-      if (btnReciteRecord) {
-        btnReciteRecord.addEventListener("click", () => {
-          if (uiState.isRecording) {
-            stopRecording();
-          } else {
-            const sent = getFilteredSentences(getActiveCourse())[uiState.reciteIdx];
-            if (sent) startRecording("recite_" + sent.id, "reciteMeterBar", () => renderActiveTab());
-          }
-        });
-      }
-
+      if (btnReciteRecord) btnReciteRecord.addEventListener("click", () => {
+        if (uiState.isRecording) stopRecording();
+        else { const s = getFilteredSentences(getActiveCourse())[uiState.reciteIdx]; if (s) startRecording("recite_" + s.id, "reciteMeterBar", () => renderActiveTab()); }
+      });
       const btnRecitePlayRec = document.getElementById("btnRecitePlayRec");
       if (btnRecitePlayRec) btnRecitePlayRec.addEventListener("click", playRecordedAudio);
-
       const btnToggleRecited = document.getElementById("btnToggleRecited");
-      if (btnToggleRecited) {
-        btnToggleRecited.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.reciteIdx];
-          if (sent) toggleRecited(course.id, sent.id);
-        });
-      }
-
+      if (btnToggleRecited) btnToggleRecited.addEventListener("click", () => { const c = getActiveCourse(), s = getFilteredSentences(c)[uiState.reciteIdx]; if (s) toggleRecited(c.id, s.id); });
       const btnToggleMasteredRecite = document.getElementById("btnToggleMasteredRecite");
-      if (btnToggleMasteredRecite) {
-        btnToggleMasteredRecite.addEventListener("click", () => {
-          const course = getActiveCourse();
-          const sent = getFilteredSentences(course)[uiState.reciteIdx];
-          if (sent) toggleMastered(course.id, sent.id);
-        });
-      }
-
-      const btnRecitePrev = document.getElementById("btnRecitePrev");
-      const btnReciteNext = document.getElementById("btnReciteNext");
+      if (btnToggleMasteredRecite) btnToggleMasteredRecite.addEventListener("click", () => { const c = getActiveCourse(), s = getFilteredSentences(c)[uiState.reciteIdx]; if (s) toggleMastered(c.id, s.id); });
+      const btnRecitePrev = document.getElementById("btnRecitePrev"), btnReciteNext = document.getElementById("btnReciteNext");
       if (btnRecitePrev) btnRecitePrev.addEventListener("click", () => handleStep("recite", -1));
       if (btnReciteNext) btnReciteNext.addEventListener("click", () => handleStep("recite", 1));
 
-      // --- ERRORS TAB ---
-      document.querySelectorAll(".escope-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          uiState.errorScope = btn.dataset.escope;
-          renderActiveTab();
-        });
-      });
-
-      document.querySelectorAll(".err-pass-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const res = recordErrorPass(btn.dataset.cid, btn.dataset.sid);
-          playSuccessSfx();
-          triggerElementAnim(document.getElementById("errCard_" + btn.dataset.idx), "success");
-          showToast(res.graduated ? "🎉 连续过关 2 次，已移出错题本！" : "已记连对 1/2，再过关 1 次即可出狱");
-          setTimeout(() => renderActiveTab(), 380);
-        });
-      });
-
-      document.querySelectorAll(".err-again-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          recordError(btn.dataset.cid, btn.dataset.sid);
-          playErrorSfx();
-          triggerElementAnim(document.getElementById("errCard_" + btn.dataset.idx), "error");
-          showToast("连对次数已重置，继续加油");
-          setTimeout(() => renderActiveTab(), 380);
-        });
-      });
+      // Errors
+      document.querySelectorAll(".escope-btn").forEach(btn => btn.addEventListener("click", () => { uiState.errorScope = btn.dataset.escope; renderActiveTab(); }));
+      document.querySelectorAll(".err-pass-btn").forEach(btn => btn.addEventListener("click", () => {
+        const res = recordErrorPass(btn.dataset.cid, btn.dataset.sid);
+        playSuccessSfx(); triggerElementAnim(document.getElementById("errCard_" + btn.dataset.idx), "success");
+        showToast(res.graduated ? "🎉 连续过关 2 次，已移出错题本！" : "已记连对 1/2，再过关 1 次即可出狱");
+        setTimeout(() => renderActiveTab(), 380);
+      }));
+      document.querySelectorAll(".err-again-btn").forEach(btn => btn.addEventListener("click", () => {
+        recordError(btn.dataset.cid, btn.dataset.sid);
+        playErrorSfx(); triggerElementAnim(document.getElementById("errCard_" + btn.dataset.idx), "error");
+        showToast("连对次数已重置，继续加油");
+        setTimeout(() => renderActiveTab(), 380);
+      }));
     }
 
     /*************************************************************************
-     * 11. MODALS, BACKUP/RESTORE, TOAST & GLOBAL EVENTS
+     * 11. MODALS, TTS TESTER, BACKUP/RESTORE & GLOBAL EVENTS
      *************************************************************************/
     let toastTimer = null;
     function showToast(msg, isError = false) {
@@ -2471,13 +1969,9 @@
       const inner = document.getElementById("toastInner");
       inner.textContent = msg;
       inner.className = `${isError ? "bg-rose-600/95" : "bg-slate-900/90"} text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg backdrop-blur-md text-center`;
-      box.classList.remove("opacity-0", "translate-y-1");
-      box.classList.add("opacity-100");
+      box.classList.remove("opacity-0"); box.classList.add("opacity-100");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.remove("opacity-100");
-        box.classList.add("opacity-0");
-      }, 2400);
+      toastTimer = setTimeout(() => { box.classList.remove("opacity-100"); box.classList.add("opacity-0"); }, 2400);
     }
 
     function showConfirm(title, message, onOk) {
@@ -2492,12 +1986,8 @@
 
     function copyTextToClipboard(text) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
       let ok = false;
       try { ok = document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
@@ -2507,104 +1997,121 @@
     function buildFullBackupJson() {
       const progressMap = {};
       courses.forEach(c => { progressMap[c.id] = getProgress(c.id); });
-      return JSON.stringify({
-        backupVersion: 3,
-        exportedAt: Date.now(),
-        courses,
-        progressMap,
-        meta
-      });
+      return JSON.stringify({ backupVersion: 4, exportedAt: Date.now(), courses, progressMap, meta, ttsConfig });
     }
 
     function bindGlobalEvents() {
-      // Bottom Nav
       document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          stopLoop();
-          stopAllAudioCapture();
-          currentTab = btn.dataset.tab;
-          renderActiveTab();
-        });
+        btn.addEventListener("click", () => { stopLoop(); stopAllAudioCapture(); currentTab = btn.dataset.tab; renderActiveTab(); });
       });
 
-      // Course Switcher
       document.getElementById("courseSelect").addEventListener("change", (e) => {
-        stopLoop();
-        stopAllAudioCapture();
-        currentCourseId = e.target.value;
-        currentGroup = "ALL";
-        uiState.shadowIdx = 0;
-        uiState.dictIdx = 0;
-        uiState.reciteIdx = 0;
-        saveMeta();
-        updateHeaderStats();
-        renderActiveTab();
+        stopLoop(); stopAllAudioCapture();
+        currentCourseId = e.target.value; currentGroup = "ALL";
+        uiState.shadowIdx = 0; uiState.dictIdx = 0; uiState.reciteIdx = 0;
+        saveMeta(); updateHeaderStats(); renderActiveTab();
       });
 
-      // SFX Toggle
       document.getElementById("btnSfxToggle").addEventListener("click", () => {
-        meta.sfxEnabled = !meta.sfxEnabled;
-        saveMeta();
-        updateHeaderStats();
+        meta.sfxEnabled = !meta.sfxEnabled; saveMeta(); updateHeaderStats();
         if (meta.sfxEnabled) playSuccessSfx();
         showToast(meta.sfxEnabled ? "提示音已开启 🔊" : "提示音已静音 🔇");
       });
 
+      // TTS Settings Modal
+      const ttsModal = document.getElementById("ttsModal");
+      const ttsStatusEl = document.getElementById("ttsTestStatus");
+      document.getElementById("btnTtsSettings").addEventListener("click", () => {
+        document.getElementById("ttsBackendUrl").value = ttsConfig.backendUrl || "";
+        document.getElementById("ttsApiKey").value = ttsConfig.apiKey || "";
+        document.getElementById("ttsEdgeVoice").value = ttsConfig.edgeVoice || "en-US-AndrewNeural";
+        ttsStatusEl.classList.add("hidden");
+        ttsModal.classList.remove("hidden");
+      });
+      const closeTts = () => ttsModal.classList.add("hidden");
+      document.getElementById("closeTtsModal").addEventListener("click", closeTts);
+      document.getElementById("cancelTtsModal").addEventListener("click", closeTts);
+
+      document.getElementById("saveTtsSettings").addEventListener("click", () => {
+        ttsConfig.backendUrl = document.getElementById("ttsBackendUrl").value.trim();
+        ttsConfig.apiKey = document.getElementById("ttsApiKey").value.trim();
+        ttsConfig.edgeVoice = document.getElementById("ttsEdgeVoice").value;
+        saveTtsConfig();
+        closeTts();
+        playSuccessSfx();
+        showToast(ttsConfig.backendUrl ? "已保存 Edge-TTS 配置 ✅" : "已保存（当前使用在线美音/英音）");
+      });
+
+      document.getElementById("btnTestTtsBackend").addEventListener("click", async () => {
+        const url = document.getElementById("ttsBackendUrl").value.trim();
+        const key = document.getElementById("ttsApiKey").value.trim();
+        const voice = document.getElementById("ttsEdgeVoice").value;
+        ttsStatusEl.classList.remove("hidden");
+
+        if (!url) {
+          ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-sky-50 border-sky-200 text-sky-800";
+          ttsStatusEl.textContent = "未填写后端地址，将自动使用 Tier 2 在线词典语音播放测试...";
+          await speakText("Welcome to New Concept English.");
+          return;
+        }
+
+        ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-slate-50 border-slate-200 text-slate-600";
+        ttsStatusEl.textContent = "正在连接 Edge-TTS 接口并测速...";
+        const t0 = performance.now();
+        const sep = url.includes("?") ? "&" : "?";
+        const reqUrl = `${url}${sep}text=${encodeURIComponent("Hello, Edge TTS is ready.")}&voice=${encodeURIComponent(voice)}${key ? "&token=" + encodeURIComponent(key) : ""}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        try {
+          const headers = key ? { "x-api-key": key } : {};
+          const resp = await fetch(reqUrl, { signal: controller.signal, headers });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const blob = await resp.blob();
+          const ms = Math.round(performance.now() - t0);
+          const objUrl = URL.createObjectURL(blob);
+          ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 font-medium";
+          ttsStatusEl.textContent = `✅ 连接成功！耗时 ${ms} ms（正在试播...）`;
+          playSuccessSfx();
+          await playAudioElementUrl(objUrl, 1.0, activeSpeakToken);
+          URL.revokeObjectURL(objUrl);
+        } catch (err) {
+          clearTimeout(timer);
+          playErrorSfx();
+          ttsStatusEl.className = "text-xs p-2.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-800";
+          ttsStatusEl.textContent = `❌ 接口不可用或超时（${err.name === "AbortError" ? "超过 4 秒" : err.message}），日常练习将自动无缝回退至在线美音。`;
+        }
+      });
+
       // Import Modal
       const importModal = document.getElementById("importModal");
-      document.getElementById("btnImportCourse").addEventListener("click", () => {
-        document.getElementById("importTextarea").value = "";
-        importModal.classList.remove("hidden");
-      });
+      document.getElementById("btnImportCourse").addEventListener("click", () => { document.getElementById("importTextarea").value = ""; importModal.classList.remove("hidden"); });
       document.getElementById("closeImportModal").addEventListener("click", () => importModal.classList.add("hidden"));
       document.getElementById("cancelImportModal").addEventListener("click", () => importModal.classList.add("hidden"));
-
       document.getElementById("confirmImportCourse").addEventListener("click", () => {
         const raw = document.getElementById("importTextarea").value.trim();
         if (!raw) { showToast("请先粘贴课程 JSON", true); return; }
         try {
           const obj = JSON.parse(raw);
           if (!obj.id || !obj.title || !Array.isArray(obj.sentences) || obj.sentences.length === 0) {
-            showToast("JSON 缺少必要字段 (id / title / sentences)", true);
-            return;
+            showToast("JSON 缺少必要字段 (id / title / sentences)", true); return;
           }
           const idx = courses.findIndex(c => c.id === obj.id);
-          if (idx >= 0) courses[idx] = obj;
-          else courses.push(obj);
-          saveCourses();
-          currentCourseId = obj.id;
-          currentGroup = "ALL";
-          saveMeta();
-          populateCourseDropdown();
-          updateHeaderStats();
-          checkBackupBanner();
-          importModal.classList.add("hidden");
-          playSuccessSfx();
-          showToast(`已导入：${obj.title}`);
-          renderActiveTab();
-        } catch (e) {
-          playErrorSfx();
-          showToast("JSON 格式解析失败，请检查括号或引号", true);
-        }
+          if (idx >= 0) courses[idx] = obj; else courses.push(obj);
+          saveCourses(); currentCourseId = obj.id; currentGroup = "ALL"; saveMeta();
+          populateCourseDropdown(); updateHeaderStats(); checkBackupBanner();
+          importModal.classList.add("hidden"); playSuccessSfx(); showToast(`已导入：${obj.title}`); renderActiveTab();
+        } catch (e) { playErrorSfx(); showToast("JSON 格式解析失败，请检查括号或引号", true); }
       });
 
       document.getElementById("btnDeleteCurrentCourse").addEventListener("click", () => {
-        if (courses.length <= 1) {
-          showToast("至少需要保留 1 组课程", true);
-          return;
-        }
+        if (courses.length <= 1) { showToast("至少需要保留 1 组课程", true); return; }
         const cur = getActiveCourse();
         showConfirm("删除当前课程", `确定要删除「${cur.title}」吗？该操作不可撤销。`, () => {
-          courses = courses.filter(c => c.id !== cur.id);
-          saveCourses();
-          currentCourseId = courses[0].id;
-          currentGroup = "ALL";
-          saveMeta();
-          populateCourseDropdown();
-          updateHeaderStats();
-          importModal.classList.add("hidden");
-          showToast("已删除课程");
-          renderActiveTab();
+          courses = courses.filter(c => c.id !== cur.id); saveCourses();
+          currentCourseId = courses[0].id; currentGroup = "ALL"; saveMeta();
+          populateCourseDropdown(); updateHeaderStats(); importModal.classList.add("hidden");
+          showToast("已删除课程"); renderActiveTab();
         });
       });
 
@@ -2612,9 +2119,7 @@
       const backupModal = document.getElementById("backupModal");
       document.getElementById("btnBackupModal").addEventListener("click", () => {
         document.getElementById("backupTextarea").value = "";
-        document.getElementById("backupMetaInfo").textContent = meta.lastBackupAt
-          ? `上次备份：${new Date(meta.lastBackupAt).toLocaleString()}`
-          : "尚未备份过";
+        document.getElementById("backupMetaInfo").textContent = meta.lastBackupAt ? `上次备份：${new Date(meta.lastBackupAt).toLocaleString()}` : "尚未备份过";
         backupModal.classList.remove("hidden");
       });
       document.getElementById("closeBackupModal").addEventListener("click", () => backupModal.classList.add("hidden"));
@@ -2623,57 +2128,30 @@
         const json = buildFullBackupJson();
         document.getElementById("backupTextarea").value = json;
         const ok = copyTextToClipboard(json);
-        meta.lastBackupAt = Date.now();
-        saveMeta();
-        checkBackupBanner();
-        playSuccessSfx();
-        showToast(ok ? "全部存档已复制到剪贴板 📋" : "已生成存档，请手动全选复制");
+        meta.lastBackupAt = Date.now(); saveMeta(); checkBackupBanner();
+        playSuccessSfx(); showToast(ok ? "全部存档已复制到剪贴板 📋" : "已生成存档，请手动全选复制");
       };
-
       document.getElementById("btnCopyFullBackup").addEventListener("click", doCopyBackup);
       document.getElementById("btnQuickCopyBackup").addEventListener("click", doCopyBackup);
-      document.getElementById("btnDismissBackup").addEventListener("click", () => {
-        meta.backupBannerDismissedAt = Date.now();
-        saveMeta();
-        document.getElementById("backupBanner").classList.add("hidden");
-      });
+      document.getElementById("btnDismissBackup").addEventListener("click", () => { meta.backupBannerDismissedAt = Date.now(); saveMeta(); document.getElementById("backupBanner").classList.add("hidden"); });
 
       document.getElementById("btnRestoreFullBackup").addEventListener("click", () => {
         const raw = document.getElementById("backupTextarea").value.trim();
         if (!raw) { showToast("请先粘贴备份文本", true); return; }
         try {
           const data = JSON.parse(raw);
-          if (!Array.isArray(data.courses) || data.courses.length === 0) {
-            showToast("备份格式无效", true);
-            return;
-          }
-          courses = data.courses;
-          saveCourses();
-          if (data.progressMap) {
-            Object.entries(data.progressMap).forEach(([cid, p]) => saveProgress(cid, p));
-          }
-          if (data.meta) {
-            meta = Object.assign(meta, data.meta);
-            saveMeta();
-          }
-          currentCourseId = courses[0].id;
-          currentGroup = "ALL";
-          populateCourseDropdown();
-          updateHeaderStats();
-          backupModal.classList.add("hidden");
-          playSuccessSfx();
-          showToast(`恢复成功！共恢复 ${courses.length} 组课程`);
-          renderActiveTab();
-        } catch (e) {
-          playErrorSfx();
-          showToast("恢复失败，备份文本不完整或格式错误", true);
-        }
+          if (!Array.isArray(data.courses) || data.courses.length === 0) { showToast("备份格式无效", true); return; }
+          courses = data.courses; saveCourses();
+          if (data.progressMap) Object.entries(data.progressMap).forEach(([cid, p]) => saveProgress(cid, p));
+          if (data.meta) { meta = Object.assign(meta, data.meta); saveMeta(); }
+          if (data.ttsConfig) { ttsConfig = Object.assign(ttsConfig, data.ttsConfig); saveTtsConfig(); }
+          currentCourseId = courses[0].id; currentGroup = "ALL";
+          populateCourseDropdown(); updateHeaderStats(); backupModal.classList.add("hidden");
+          playSuccessSfx(); showToast(`恢复成功！共恢复 ${courses.length} 组课程`); renderActiveTab();
+        } catch (e) { playErrorSfx(); showToast("恢复失败，备份文本不完整或格式错误", true); }
       });
     }
 
-    /*************************************************************************
-     * 12. BOOTSTRAP
-     *************************************************************************/
     window.addEventListener("DOMContentLoaded", () => {
       loadStorage();
       populateCourseDropdown();
