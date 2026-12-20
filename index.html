@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.3</title>
+<title>NCE 手机精练 · v4.3.1 (修复版)</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -78,23 +78,28 @@
     max-width: 720px;
     margin: 0 auto;
     min-height: 100vh;
+    padding-top: calc(max(10px, var(--safe-t)) + 52px);
     padding-bottom: calc(var(--tab-h) + var(--safe-b) + 24px);
   }
 
-  /* Header */
+  /* Header (fixed for rock-solid iOS Safari) */
   .top-header {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 40;
-    background: rgba(244, 246, 245, 0.9);
-    backdrop-filter: saturate(160%) blur(14px);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
-    padding: calc(var(--safe-t) + 10px) 16px 10px;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(244, 246, 245, 0.92);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    padding: max(10px, var(--safe-t)) 16px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border-bottom: 1px solid rgba(230, 236, 233, 0.65);
+    border-bottom: 1px solid rgba(230, 236, 233, 0.72);
   }
   .header-left { min-width: 0; flex: 1; }
   .course-switch-btn {
@@ -175,7 +180,7 @@
   /* Guided Session Banner */
   .guided-bar {
     position: sticky;
-    top: calc(var(--safe-t) + 56px);
+    top: calc(max(10px, var(--safe-t)) + 52px);
     z-index: 38;
     background: #0F7D53;
     color: #FFFFFF;
@@ -539,7 +544,7 @@
      ========================================================= */
   #view-shadow.active {
     display: block;
-    padding: 10px 16px 118px;
+    padding: 10px 16px calc(var(--tab-h) + var(--safe-b) + 128px);
   }
   .reader-clean-head {
     display: flex;
@@ -620,11 +625,12 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: calc(var(--tab-h) + var(--safe-b) + 8px);
+    bottom: calc(var(--tab-h) + var(--safe-b));
     z-index: 46;
     display: none;
     justify-content: center;
-    padding: 0 14px;
+    padding: 10px 14px 10px;
+    background: linear-gradient(180deg, rgba(244, 246, 245, 0) 0%, rgba(244, 246, 245, 0.94) 36%, rgba(244, 246, 245, 1) 100%);
     pointer-events: none;
   }
   .shadow-dock-wrap.open { display: flex; }
@@ -966,13 +972,12 @@
 <!-- Floating 5-Icon Bottom Audio Dock (only shown on 精听) -->
 <div class="shadow-dock-wrap" id="shadowDockWrap">
   <div class="shadow-dock">
-    <div class="dock-popover mid-right" id="popFollow">
-      <button class="pop-item" id="btnPopSpeakRecite" type="button"><span>开口背诵</span><span>→</span></button>
-      <button class="pop-item" id="btnPopScramble" type="button"><span>拼句听写</span><span>→</span></button>
-      <button class="pop-item" id="btnPopWalkman" type="button"><span>随身听连播</span><span id="popWalkmanState">开</span></button>
-    </div>
-
     <div class="dock-popover right" id="popMore">
+      <div class="pop-section-lbl">播放模式</div>
+      <div class="pop-pills">
+        <button class="mini-pill" id="btnPopRepeatOne" type="button">单句循环</button>
+        <button class="mini-pill" id="btnPopSkipDone" type="button">跳过已掌握</button>
+      </div>
       <div class="pop-section-lbl">播放倍速</div>
       <div class="pop-pills" id="popRatePills"></div>
       <div class="pop-section-lbl">句间停顿</div>
@@ -980,8 +985,7 @@
       <div class="pop-section-lbl">朗读辅助</div>
       <div class="pop-pills">
         <button class="mini-pill" id="btnPopProsody" type="button">重弱读</button>
-        <button class="mini-pill" id="btnPopSkipDone" type="button">跳过已掌握</button>
-        <button class="mini-pill" id="btnPopRecToggle" type="button">录音自听</button>
+        <button class="mini-pill" id="btnPopRecToggle" type="button">录音自听 A/B</button>
       </div>
       <div id="popRecBox" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--ink-2);">
@@ -1006,16 +1010,16 @@
         <span style="font-size:13px;font-weight:800;" id="dockLangLbl">中英</span>
         <span>字幕</span>
       </button>
-      <button class="dock-btn" id="dockRepeatBtn" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-        <span>单句</span>
+      <button class="dock-btn" id="dockPrevBtn" type="button" aria-label="上一句">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        <span>上一句</span>
       </button>
       <button class="dock-play" id="dockPlayBtn" type="button" aria-label="播放/暂停">
         <svg id="dockPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
       </button>
-      <button class="dock-btn" id="dockFollowBtn" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
-        <span>跟练</span>
+      <button class="dock-btn" id="dockNextBtn" type="button" aria-label="下一句">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        <span>下一句</span>
       </button>
       <button class="dock-btn" id="dockMoreBtn" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
@@ -1367,14 +1371,15 @@
     shadowAudioUrl: null,
     shadowPopOpen: "", // '' | 'follow' | 'more'
     shadowRecBoxOpen: false,
-    // Quiz
+    // Quiz (strictly keyed by q.id + frozen session snapshot!)
     quizFilter: "ALL",
     quizTag: "ALL",
     quizIdx: 0,
     quizStreak: 0,
-    quizAnswered: null,
+    quizSessionIds: null, // frozen array of q.id strings for current filter session
+    quizAnswersById: {}, // q.id -> { correct, userVal }
     quizMatchSelectedLeft: null,
-    quizMatchPairs: {},
+    quizMatchPairsById: {}, // q.id -> { leftIdx: rightIdx }
     quizSessionDone: false,
     quizSessionWrongTags: [],
     // Recite
@@ -1394,7 +1399,10 @@
 
   let activeAudioEl = null;
   let audioTimer = null;
+  let watchdogTimer = null;
   let loopTimeout = null;
+  let playToken = 0;
+  let wasPlayingBeforeDict = false;
   let mediaRecorder = null;
   let recChunks = [];
   let recStream = null;
@@ -1521,10 +1529,18 @@
     try { if (navigator.audioSession && "type" in navigator.audioSession) navigator.audioSession.type = type; } catch (e) {}
   }
   function stopAllAudio() {
+    playToken += 1;
     clearTimeout(audioTimer);
+    clearTimeout(watchdogTimer);
     clearTimeout(loopTimeout);
     if (activeAudioEl) {
-      try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
+      try {
+        activeAudioEl.onplaying = null;
+        activeAudioEl.onended = null;
+        activeAudioEl.onerror = null;
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+      } catch (e) {}
       activeAudioEl = null;
     }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
@@ -1537,37 +1553,62 @@
     const clean = String(text || "").trim();
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
     stopAllAudio();
+    const myToken = playToken;
     setAudioSession("playback");
     const acc = accentOverride || meta.accent || "us";
     const typeNum = acc === "uk" ? 1 : 2;
+    const rate = Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
     const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`;
-    let finished = false;
+    const wordCount = Math.max(1, clean.split(/\s+/).filter(Boolean).length);
+    const watchdogMs = Math.round(Math.max(4500, wordCount * 750 + 2500) / rate);
+
+    let doneCalled = false;
+    const finishOnce = () => {
+      if (doneCalled || myToken !== playToken) return;
+      doneCalled = true;
+      clearTimeout(audioTimer);
+      clearTimeout(watchdogTimer);
+      if (onDone) onDone();
+    };
+
+    // Hard watchdog: even if iOS Safari silently drops onended/onerror across L29->L30, never freeze!
+    watchdogTimer = setTimeout(finishOnce, watchdogMs);
+
+    let fellBack = false;
     const fallback = () => {
-      if (finished) return;
-      finished = true;
+      if (fellBack || doneCalled || myToken !== playToken) return;
+      fellBack = true;
       clearTimeout(audioTimer);
       setOfflineIndicator(true);
       try {
-        if (!window.speechSynthesis) { if (onDone) onDone(); return; }
+        if (!window.speechSynthesis) { finishOnce(); return; }
+        window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(clean);
         u.lang = acc === "uk" ? "en-GB" : "en-US";
-        u.rate = Math.min(1.5, Math.max(0.6, 0.94 * Number(state.shadowRate || 1.0)));
+        u.rate = Math.min(1.5, Math.max(0.6, 0.94 * rate));
         const voices = window.speechSynthesis.getVoices() || [];
         const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(acc === "uk" ? "en-gb" : "en-us"));
         if (match) u.voice = match;
-        u.onend = () => { if (onDone) onDone(); };
-        u.onerror = () => { if (onDone) onDone(); };
+        u.onend = finishOnce;
+        u.onerror = finishOnce;
+        // Re-arm watchdog for TTS utterance specifically
+        clearTimeout(watchdogTimer);
+        watchdogTimer = setTimeout(finishOnce, watchdogMs);
         window.speechSynthesis.speak(u);
-      } catch (e) { if (onDone) onDone(); }
+      } catch (e) { finishOnce(); }
     };
     try {
       const a = new Audio();
       a.preload = "auto";
-      a.playbackRate = Number(state.shadowRate || 1.0);
+      a.playbackRate = rate;
       activeAudioEl = a;
       audioTimer = setTimeout(fallback, 4000);
-      a.onplaying = () => { clearTimeout(audioTimer); setOfflineIndicator(false); };
-      a.onended = () => { if (!finished) { finished = true; clearTimeout(audioTimer); if (onDone) onDone(); } };
+      a.onplaying = () => {
+        if (myToken !== playToken) return;
+        clearTimeout(audioTimer);
+        setOfflineIndicator(false);
+      };
+      a.onended = finishOnce;
       a.onerror = fallback;
       a.src = url;
       const p = a.play();
@@ -1716,6 +1757,14 @@
   function openDictSheet(rawWord, ctxSentence) {
     const clean = String(rawWord || "").toLowerCase().replace(/[^a-z-]/g, "");
     if (!clean) return;
+    if (state.tab === "shadow" && state.shadowPlaying) {
+      wasPlayingBeforeDict = true;
+      state.shadowPlaying = false;
+      stopAllAudio();
+      syncShadowDock();
+    } else {
+      wasPlayingBeforeDict = false;
+    }
     const entry = lookupWordLocal(clean);
     dictState.activeWord = clean;
     dictState.baseWord = (entry && entry.base) ? entry.base.toLowerCase() : "";
@@ -1747,6 +1796,12 @@
   function closeDictSheet() {
     document.getElementById("dictBackdrop").classList.remove("open");
     document.getElementById("dictSheetWrap").classList.remove("open");
+    if (wasPlayingBeforeDict && state.tab === "shadow") {
+      wasPlayingBeforeDict = false;
+      state.shadowPlaying = true;
+      syncShadowDock();
+      playShadowCurrent();
+    }
   }
 
   /* =========================================================
@@ -1777,9 +1832,7 @@
       switchTab("errors");
     } else {
       state.guidedStep = 1;
-      state.quizFilter = "UNSEEN";
-      state.quizTag = "ALL";
-      state.quizIdx = 0;
+      resetQuizSession("UNSEEN", "ALL");
       switchTab("quiz");
     }
     updateGuidedBar();
@@ -1787,9 +1840,7 @@
   function advanceGuidedStep() {
     if (state.guidedStep === 0) {
       state.guidedStep = 1;
-      state.quizFilter = "UNSEEN";
-      state.quizTag = "ALL";
-      state.quizIdx = 0;
+      resetQuizSession("UNSEEN", "ALL");
       switchTab("quiz");
     } else if (state.guidedStep === 1) {
       state.guidedStep = 2;
@@ -2045,16 +2096,36 @@
   /* =========================================================
      View 2: Workbook-Grade Grammar Quiz (语法题)
      ========================================================= */
-  function getFilteredQuiz() {
+  function computeQuizIds(filterMode, tagMode) {
     const c = getCourse();
     const prog = getProgress(c.id);
     return (c.quiz || []).filter((item) => {
       const res = (prog.quizResults || {})[item.id];
-      if (state.quizFilter === "UNSEEN" && res) return false;
-      if (state.quizFilter === "WRONG" && (!res || res.correct)) return false;
-      if (state.quizTag !== "ALL" && item.tag !== state.quizTag) return false;
+      if (filterMode === "UNSEEN" && res) return false;
+      if (filterMode === "WRONG" && (!res || res.correct)) return false;
+      if (tagMode !== "ALL" && item.tag !== tagMode) return false;
       return true;
-    });
+    }).map((item) => item.id);
+  }
+  function resetQuizSession(filterMode, tagMode) {
+    if (filterMode !== undefined) state.quizFilter = filterMode;
+    if (tagMode !== undefined) state.quizTag = tagMode;
+    state.quizSessionIds = computeQuizIds(state.quizFilter, state.quizTag);
+    state.quizIdx = 0;
+    state.quizSessionDone = false;
+    state.quizSessionWrongTags = [];
+    state.quizMatchSelectedLeft = null;
+    // Clear transient answers for the new session snapshot
+    state.quizAnswersById = {};
+    state.quizMatchPairsById = {};
+  }
+  function getActiveQuizList() {
+    const c = getCourse();
+    const byId = new Map((c.quiz || []).map((q) => [q.id, q]));
+    if (!Array.isArray(state.quizSessionIds)) {
+      state.quizSessionIds = computeQuizIds(state.quizFilter, state.quizTag);
+    }
+    return state.quizSessionIds.map((id) => byId.get(id)).filter(Boolean);
   }
   function getStableOrder(id, len) {
     const arr = Array.from({ length: len }, (_, i) => i);
@@ -2072,7 +2143,7 @@
     const c = getCourse();
     const allQuiz = c.quiz || [];
     const distinctTags = Array.from(new Set(allQuiz.map((q) => q.tag).filter(Boolean)));
-    const filtered = getFilteredQuiz();
+    const filtered = getActiveQuizList();
     const el = document.getElementById("view-quiz");
     if (state.quizIdx >= filtered.length) state.quizIdx = 0;
 
@@ -2109,11 +2180,11 @@
         </div>`;
       bindQuizFilters(el);
       const rw = document.getElementById("btnRetryWrongQuiz");
-      if (rw) rw.addEventListener("click", () => { state.quizFilter = "WRONG"; state.quizTag = "ALL"; state.quizIdx = 0; state.quizSessionDone = false; state.quizAnswered = null; renderQuiz(); });
+      if (rw) rw.addEventListener("click", () => { resetQuizSession("WRONG", "ALL"); renderQuiz(); });
       const qgn = document.getElementById("btnQuizGuidedNext");
       if (qgn) qgn.addEventListener("click", advanceGuidedStep);
       const rs = document.getElementById("btnRestartQuiz");
-      if (rs) rs.addEventListener("click", () => { state.quizIdx = 0; state.quizSessionDone = false; state.quizSessionWrongTags = []; state.quizAnswered = null; renderQuiz(); });
+      if (rs) rs.addEventListener("click", () => { resetQuizSession(state.quizFilter, state.quizTag); renderQuiz(); });
       return;
     }
 
@@ -2124,8 +2195,11 @@
     }
 
     const item = filtered[state.quizIdx];
+    const qAnswerState = state.quizAnswersById[item.id] || null;
+    const qMatchPairs = state.quizMatchPairsById[item.id] || {};
     const stem = item.q || item.question || item.prompt || "请完成下列练习：";
-    const typeLabel = item.type === "mcq" ? "单项选择" : item.type === "fill" ? "填空" : item.type === "transform" ? "句型转换" : "连线配对";
+    const typeLabel = item.type === "mcq" ? "单选题" : item.type === "fill" ? "填空题" : item.type === "transform" ? "句型转换" : "动宾搭配";
+    const showRightTag = item.tag && item.tag !== typeLabel;
     const pct = Math.round(((state.quizIdx + 1) / filtered.length) * 100);
 
     let bodyHtml = "";
@@ -2133,23 +2207,24 @@
       const letters = ["A", "B", "C", "D"];
       bodyHtml = `<div class="quiz-options">${(item.options || []).map((opt, idx) => {
         let cls = "";
-        if (state.quizAnswered) {
+        if (qAnswerState) {
           if (idx === item.answer) cls = "correct";
-          else if (idx === state.quizAnswered.userVal && !state.quizAnswered.correct) cls = "wrong";
+          else if (idx === qAnswerState.userVal && !qAnswerState.correct) cls = "wrong";
         }
-        return `<button class="quiz-opt ${cls}" data-opt="${idx}" type="button" ${state.quizAnswered ? "disabled" : ""}><span class="opt-letter">${letters[idx] || idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+        return `<button class="quiz-opt ${cls}" data-opt="${idx}" type="button" ${qAnswerState ? "disabled" : ""}><span class="opt-letter">${letters[idx] || idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
       }).join("")}</div>`;
     } else if (item.type === "fill" || item.type === "transform") {
+      const valStr = qAnswerState ? String(qAnswerState.userVal ?? "") : "";
       bodyHtml = `<div style="display:flex;flex-direction:column;gap:10px;">
-        <input class="quiz-input" id="quizTextInput" type="text" placeholder="${item.type === "fill" ? "输入答案…" : "输入改写后的完整句子…"}" ${state.quizAnswered ? "disabled" : ""} value="${state.quizAnswered ? escapeHtml(state.quizAnswered.userVal || "") : ""}" />
-        ${!state.quizAnswered ? `<button class="primary-btn" id="btnSubmitTextQuiz" type="button">提交答案</button>` : ""}
+        <input class="quiz-input" id="quizTextInput" data-qid="${escapeHtml(item.id)}" type="text" placeholder="${item.type === "fill" ? "输入答案…" : "输入改写后的完整句子…"}" ${qAnswerState ? "disabled" : ""} value="${escapeHtml(valStr)}" />
+        ${!qAnswerState ? `<button class="primary-btn" id="btnSubmitTextQuiz" type="button">提交答案</button>` : ""}
       </div>`;
     } else if (item.type === "match") {
       const pairs = item.pairs || [];
       const order = getStableOrder(item.id, pairs.length);
-      const pairedR = Object.values(state.quizMatchPairs);
+      const pairedR = Object.values(qMatchPairs);
       bodyHtml = `<div class="match-grid">
-        <div class="match-col">${pairs.map((p, li) => `<button class="match-tile ${state.quizMatchPairs[li] !== undefined ? "paired" : ""} ${state.quizMatchSelectedLeft === li ? "selected" : ""}" data-ml="${li}" type="button" ${state.quizMatchPairs[li] !== undefined ? "disabled" : ""}>${escapeHtml(p[0])}</button>`).join("")}</div>
+        <div class="match-col">${pairs.map((p, li) => `<button class="match-tile ${qMatchPairs[li] !== undefined ? "paired" : ""} ${state.quizMatchSelectedLeft === li ? "selected" : ""}" data-ml="${li}" type="button" ${qMatchPairs[li] !== undefined ? "disabled" : ""}>${escapeHtml(p[0])}</button>`).join("")}</div>
         <div class="match-col">${order.map((ri) => `<button class="match-tile ${pairedR.includes(ri) ? "paired" : ""}" data-mr="${ri}" type="button" ${pairedR.includes(ri) ? "disabled" : ""}>${escapeHtml(pairs[ri][1])}</button>`).join("")}</div>
       </div>`;
     }
@@ -2157,30 +2232,33 @@
     el.innerHTML = `${filterHtml}
       <div class="progress-meta" style="margin-top:8px;"><span>第 ${state.quizIdx + 1} / ${filtered.length} 题</span><span>${pct}%</span></div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <section class="card quiz-card">
+      <section class="card quiz-card" data-active-qid="${escapeHtml(item.id)}">
         <div class="quiz-meta">
           <span class="quiz-type-pill">${typeLabel}</span>
-          ${item.tag ? `<span class="quiz-tag-pill">${escapeHtml(item.tag)}</span>` : ""}
+          ${showRightTag ? `<span class="quiz-tag-pill">${escapeHtml(item.tag)}</span>` : ""}
         </div>
         <div class="quiz-stem">${escapeHtml(stem)}</div>
         ${bodyHtml}
-        ${state.quizAnswered ? `
-          <div class="quiz-explain ${state.quizAnswered.correct ? "good" : "bad"}">
-            <div style="font-weight:700;margin-bottom:4px;">${state.quizAnswered.correct ? "✓ 回答正确" : "✕ 为什么这么用？"}</div>
-            ${!state.quizAnswered.correct && item.answer !== undefined && item.type !== "match" ? `<div style="margin-bottom:4px;">参考答案：<b>${escapeHtml(item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : item.answer))}</b></div>` : ""}
+        ${qAnswerState ? `
+          <div class="quiz-explain ${qAnswerState.correct ? "good" : "bad"}">
+            <div style="font-weight:700;margin-bottom:4px;">${qAnswerState.correct ? "✓ 回答正确" : "✕ 为什么这么用？"}</div>
+            ${!qAnswerState.correct && item.answer !== undefined && item.type !== "match" ? `<div style="margin-bottom:4px;">参考答案：<b>${escapeHtml(item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : item.answer))}</b></div>` : ""}
             <div>${escapeHtml(item.explain || "")}</div>
           </div>
-          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-            <button class="primary-btn" id="btnNextQuiz" type="button">${state.quizIdx + 1 >= filtered.length ? "查看小结" : "下一题 →"}</button>
-          </div>
         ` : ""}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;">
+          <button class="secondary-btn" id="btnPrevQuiz" type="button" ${state.quizIdx === 0 ? "disabled style='opacity:0.4'" : ""}>← 上一题</button>
+          ${qAnswerState
+            ? `<button class="primary-btn" id="btnNextQuiz" type="button">${state.quizIdx + 1 >= filtered.length ? "查看小结" : "下一题 →"}</button>`
+            : `<button class="secondary-btn" id="btnSkipQuiz" type="button">${state.quizIdx + 1 >= filtered.length ? "查看小结" : "跳过 →"}</button>`}
+        </div>
       </section>`;
 
     bindQuizFilters(el);
-    if (item.type === "mcq" && !state.quizAnswered) {
+    if (item.type === "mcq" && !qAnswerState) {
       el.querySelectorAll("[data-opt]").forEach((b) => b.addEventListener("click", () => finishQuizItem(item, Number(b.dataset.opt) === item.answer, Number(b.dataset.opt))));
     }
-    if ((item.type === "fill" || item.type === "transform") && !state.quizAnswered) {
+    if ((item.type === "fill" || item.type === "transform") && !qAnswerState) {
       const inp = document.getElementById("quizTextInput");
       const sub = () => {
         const v = (inp.value || "").trim();
@@ -2191,16 +2269,17 @@
       document.getElementById("btnSubmitTextQuiz").addEventListener("click", sub);
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter") sub(); });
     }
-    if (item.type === "match" && !state.quizAnswered) {
+    if (item.type === "match" && !qAnswerState) {
       el.querySelectorAll("[data-ml]").forEach((b) => b.addEventListener("click", () => { state.quizMatchSelectedLeft = Number(b.dataset.ml); renderQuiz(); }));
       el.querySelectorAll("[data-mr]").forEach((b) => b.addEventListener("click", () => {
         if (state.quizMatchSelectedLeft === null) { showToast("先点选左侧词项"); return; }
         const ri = Number(b.dataset.mr);
         if (state.quizMatchSelectedLeft === ri) {
-          state.quizMatchPairs[state.quizMatchSelectedLeft] = ri;
+          if (!state.quizMatchPairsById[item.id]) state.quizMatchPairsById[item.id] = {};
+          state.quizMatchPairsById[item.id][state.quizMatchSelectedLeft] = ri;
           state.quizMatchSelectedLeft = null;
           playChime("ok");
-          if (Object.keys(state.quizMatchPairs).length === (item.pairs || []).length) finishQuizItem(item, true, "matched");
+          if (Object.keys(state.quizMatchPairsById[item.id]).length === (item.pairs || []).length) finishQuizItem(item, true, "matched");
           else renderQuiz();
         } else {
           b.classList.add("wrong-flash");
@@ -2210,11 +2289,15 @@
         }
       }));
     }
-    const nxt = document.getElementById("btnNextQuiz");
-    if (nxt) nxt.addEventListener("click", () => {
-      state.quizAnswered = null;
+    const prevBtn = document.getElementById("btnPrevQuiz");
+    if (prevBtn && state.quizIdx > 0) prevBtn.addEventListener("click", () => {
+      state.quizIdx -= 1;
       state.quizMatchSelectedLeft = null;
-      state.quizMatchPairs = {};
+      renderQuiz();
+    });
+    const nextBtn = document.getElementById("btnNextQuiz") || document.getElementById("btnSkipQuiz");
+    if (nextBtn) nextBtn.addEventListener("click", () => {
+      state.quizMatchSelectedLeft = null;
       if (state.quizIdx + 1 >= filtered.length) state.quizSessionDone = true;
       else state.quizIdx += 1;
       renderQuiz();
@@ -2226,7 +2309,8 @@
     prog.quizResults[item.id] = { correct, attempts: ((prog.quizResults[item.id] || {}).attempts || 0) + 1, lastVal: userVal };
     saveProgress(prog, c.id);
     bumpDailyActivity();
-    state.quizAnswered = { correct, userVal };
+    // Strictly keyed by item.id so frozen session list never shifts or bleeds state!
+    state.quizAnswersById[item.id] = { correct, userVal };
     if (correct) { state.quizStreak += 1; playChime("ok"); }
     else {
       state.quizStreak = 0;
@@ -2238,8 +2322,8 @@
     renderQuiz();
   }
   function bindQuizFilters(el) {
-    el.querySelectorAll("[data-qf]").forEach((b) => b.addEventListener("click", () => { state.quizFilter = b.dataset.qf; state.quizIdx = 0; state.quizAnswered = null; state.quizSessionDone = false; state.quizMatchPairs = {}; state.quizMatchSelectedLeft = null; renderQuiz(); }));
-    el.querySelectorAll("[data-qt]").forEach((b) => b.addEventListener("click", () => { state.quizTag = b.dataset.qt; state.quizIdx = 0; state.quizAnswered = null; state.quizSessionDone = false; state.quizMatchPairs = {}; state.quizMatchSelectedLeft = null; renderQuiz(); }));
+    el.querySelectorAll("[data-qf]").forEach((b) => b.addEventListener("click", () => { resetQuizSession(b.dataset.qf, state.quizTag); renderQuiz(); }));
+    el.querySelectorAll("[data-qt]").forEach((b) => b.addEventListener("click", () => { resetQuizSession(state.quizFilter, b.dataset.qt); renderQuiz(); }));
   }
 
   /* =========================================================
@@ -2258,15 +2342,12 @@
     document.getElementById("dockFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
     document.getElementById("dockPos").textContent = `第 ${idx + 1} / ${total} 句`;
     document.getElementById("dockLangLbl").textContent = state.shadowLangMode === "both" ? "中英" : (state.shadowLangMode === "en" ? "纯英" : "纯中");
-    document.getElementById("dockRepeatBtn").classList.toggle("active", state.shadowRepeatOne);
-    document.getElementById("dockFollowBtn").classList.toggle("active", state.shadowPopOpen === "follow");
     document.getElementById("dockMoreBtn").classList.toggle("active", state.shadowPopOpen === "more");
-    document.getElementById("popFollow").classList.toggle("open", state.shadowPopOpen === "follow");
     document.getElementById("popMore").classList.toggle("open", state.shadowPopOpen === "more");
     document.getElementById("dockPlayIcon").innerHTML = state.shadowPlaying
       ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
       : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-    document.getElementById("popWalkmanState").textContent = state.shadowPlaying ? "暂停" : "开";
+    document.getElementById("btnPopRepeatOne").classList.toggle("active", state.shadowRepeatOne);
 
     // Rate & pause pills in popover
     const rates = [0.75, 0.85, 1.0, 1.25];
@@ -2372,10 +2453,13 @@
     prog.shadowDone[curr.id] = true;
     saveProgress(prog, c.id);
     syncShadowDock();
+    const expectedIdx = state.shadowIdx;
     speakText(curr.en, meta.accent, () => {
-      if (!state.shadowPlaying || state.tab !== "shadow") return;
+      if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx) return;
+      const myToken = playToken;
+      clearTimeout(loopTimeout);
       loopTimeout = setTimeout(() => {
-        if (!state.shadowPlaying || state.tab !== "shadow") return;
+        if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
         state.shadowIdx = nextShadowIndex();
         renderShadow();
         playShadowCurrent();
@@ -2799,7 +2883,7 @@
     }).join("");
     box.querySelectorAll("[data-switch-cid]").forEach((b) => b.addEventListener("click", () => {
       meta.currentCourseId = b.dataset.switchCid; saveMeta();
-      state.vocabFilter = "ALL"; state.quizIdx = 0; state.quizFilter = "ALL"; state.quizTag = "ALL"; state.quizAnswered = null; state.shadowIdx = 0; state.reciteIdx = 0; state.reciteFeedback = null;
+      state.vocabFilter = "ALL"; resetQuizSession("ALL", "ALL"); state.shadowIdx = 0; state.reciteIdx = 0; state.reciteFeedback = null;
       document.getElementById("courseModal").classList.remove("open");
       updateHeader(); renderActiveView(); showToast("已切换课程");
     }));
@@ -2830,23 +2914,28 @@
       state.shadowLangMode = order[(order.indexOf(state.shadowLangMode) + 1) % order.length];
       renderShadow();
     });
-    document.getElementById("dockRepeatBtn").addEventListener("click", () => { state.shadowRepeatOne = !state.shadowRepeatOne; syncShadowDock(); showToast(state.shadowRepeatOne ? "已开启单句循环" : "已切换顺序连播"); });
+    document.getElementById("dockPrevBtn").addEventListener("click", () => {
+      const len = (getCourse().sentences || []).length || 1;
+      state.shadowIdx = (state.shadowIdx - 1 + len) % len;
+      renderShadow();
+      if (state.shadowPlaying) playShadowCurrent();
+    });
+    document.getElementById("dockNextBtn").addEventListener("click", () => {
+      const len = (getCourse().sentences || []).length || 1;
+      state.shadowIdx = (state.shadowIdx + 1) % len;
+      renderShadow();
+      if (state.shadowPlaying) playShadowCurrent();
+    });
     document.getElementById("dockPlayBtn").addEventListener("click", () => {
       state.shadowPlaying = !state.shadowPlaying;
       if (state.shadowPlaying) playShadowCurrent(); else stopAllAudio();
       syncShadowDock();
     });
-    document.getElementById("dockFollowBtn").addEventListener("click", () => { state.shadowPopOpen = state.shadowPopOpen === "follow" ? "" : "follow"; syncShadowDock(); });
     document.getElementById("dockMoreBtn").addEventListener("click", () => { state.shadowPopOpen = state.shadowPopOpen === "more" ? "" : "more"; syncShadowDock(); });
-
-    // Popover: Follow
-    document.getElementById("btnPopSpeakRecite").addEventListener("click", () => { state.reciteIdx = state.shadowIdx; state.reciteMode = "speak"; switchTab("recite"); });
-    document.getElementById("btnPopScramble").addEventListener("click", () => { state.reciteIdx = state.shadowIdx; state.reciteMode = "scramble"; switchTab("recite"); });
-    document.getElementById("btnPopWalkman").addEventListener("click", () => {
-      state.shadowPopOpen = "";
-      state.shadowPlaying = !state.shadowPlaying;
-      if (state.shadowPlaying) playShadowCurrent(); else stopAllAudio();
+    document.getElementById("btnPopRepeatOne").addEventListener("click", () => {
+      state.shadowRepeatOne = !state.shadowRepeatOne;
       syncShadowDock();
+      showToast(state.shadowRepeatOne ? "已开启单句循环" : "已切换顺序连播");
     });
 
     // Popover: More
@@ -2886,11 +2975,7 @@
       const w = dictState.showingBase ? dictState.baseWord : dictState.activeWord;
       const tag = findRelatedQuizTag(w);
       closeDictSheet();
-      state.quizFilter = "ALL";
-      state.quizTag = tag || "ALL";
-      state.quizIdx = 0;
-      state.quizAnswered = null;
-      state.quizSessionDone = false;
+      resetQuizSession("ALL", tag || "ALL");
       switchTab("quiz");
       showToast(tag ? `已筛选「${tag}」语法题` : "已跳转至本课语法题");
     });
