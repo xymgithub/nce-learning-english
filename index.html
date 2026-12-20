@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.6.3 (修复版)</title>
+<title>NCE 手机精练 · v4.6.4 (修复版)</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -180,18 +180,22 @@
   /* Guided Session Banner */
   .guided-bar {
     position: sticky;
-    top: calc(max(10px, var(--safe-t)) + 52px);
+    top: calc(var(--header-h, 62px) + 6px);
     z-index: 38;
-    background: #0F7D53;
+    margin: 6px 12px 0;
+    border-radius: 12px;
+    background: rgba(15, 125, 83, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: #FFFFFF;
-    padding: 8px 16px;
+    padding: 5px 10px 5px 12px;
     display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 12.5px;
+    gap: 8px;
+    font-size: 12px;
     font-weight: 600;
-    box-shadow: 0 4px 14px rgba(15, 125, 83, 0.22);
+    box-shadow: 0 3px 12px rgba(15, 125, 83, 0.2);
   }
   .guided-bar.open { display: flex; }
   .guided-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -1516,7 +1520,7 @@
   const BUILTIN_COURSES = [
     {
       schemaVersion: 1,
-      dataVersion: 2,
+      dataVersion: 3,
       id: "nce1_l29_30",
       book: 1,
       lesson: "29-30",
@@ -1672,7 +1676,7 @@
         { id: "q8", type: "fill", tag: "动宾搭配", q: "Open the window and _____ (通风) the room.", answer: ["air"], explain: "air 作动词表示“使……通风，换换空气”。" },
         { id: "q9", type: "fill", tag: "动宾搭配", q: "The basket is full of paper. Please _____ (倒空) the basket.", answer: ["empty"], explain: "empty 作动词表示“倒空，使……变空”。" },
         { id: "q10", type: "fill", tag: "动副短语", q: "Come inside and take _____ your shoes.", answer: ["off"], explain: "take off 表示“脱掉（鞋、衣服）”。" },
-        { id: "q11", type: "fill", tag: "情态动词", q: "You must _____ (put) these clothes in the wardrobe.", answer: ["put"], explain: "情态动词 must 后面必须接动词原形 put。" },
+        { id: "q11", type: "fill", tag: "情态动词", q: "You must _____ (放进) these clothes in the wardrobe.", answer: ["put"], explain: "情态动词 must 后面必须接动词原形 put。" },
         { id: "q12", type: "fill", tag: "动宾搭配", q: "After getting up, remember to _____ (整理) the bed.", answer: ["make"], explain: "“铺床、整理床铺”固定搭配 make the bed。" },
         // 3 Transform
         { id: "q13", type: "transform", tag: "句型转换", q: "改为否定祈使句：\nOpen the window, please.", answer: ["Don't open the window, please.", "Do not open the window, please."], explain: "祈使句变否定，直接在句首加 Don't（或 Do not），动词保持原形。" },
@@ -1764,7 +1768,8 @@
     quizSessionIds: null, // frozen array of q.id strings for current filter session
     quizAnswersById: {}, // q.id -> { correct, userVal }
     quizMatchSelectedLeft: null,
-    quizMatchPairsById: {}, // q.id -> { leftIdx: rightIdx }
+    quizMatchPairsById: {},
+    quizHintById: {}, // q.id -> { leftIdx: rightIdx }
     quizSessionDone: false,
     quizSessionWrongTags: [],
     // Recite
@@ -1902,7 +1907,7 @@
         const nv = Number(built.dataVersion || 1);
         if (ov < nv || !ex.wordDict || (ex.quiz || []).length < (built.quiz || []).length) {
           byId.set(built.id, JSON.parse(JSON.stringify(built)));
-          syncedMsg = built.id === "nce1_l29_30" ? "已自动同步 29-30 课新版 18 题与词典" : `已自动同步 ${built.lesson} 课新版内容`;
+          syncedMsg = built.id === "nce1_l29_30" ? "已自动同步 29-30 课新版题库与词典" : `已自动同步 ${built.lesson} 课新版内容`;
         }
       }
     });
@@ -2450,13 +2455,25 @@
     document.getElementById("btnMuteToggle").classList.toggle("muted", !!meta.muted);
     updateErrorBadge();
   }
+  function getGuidedStepRemaining(step) {
+    const c = getCourse();
+    const prog = getProgress(c.id);
+    if (step === 0) return getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
+    if (step === 1) return Math.max(0, (c.quiz || []).filter((q) => !prog.quizResults[q.id]?.correct).length);
+    return Math.max(0, (c.sentences || []).filter((s) => !prog.recited[s.id]).length);
+  }
   function updateGuidedBar() {
     const bar = document.getElementById("guidedBar");
     if (!state.guidedActive) { bar.classList.remove("open"); return; }
-    const names = ["到期错题复习", "未做语法题", "开口背诵"];
-    document.getElementById("guidedLabel").textContent = `快练 ${state.guidedStep + 1}/3 · ${names[state.guidedStep] || ""}`;
+    const rem = getGuidedStepRemaining(state.guidedStep);
+    const labelMap = [
+      `到期错题 · 剩 ${rem} 项`,
+      `语法巩固 · 剩 ${rem} 题`,
+      `开口背诵 · 剩 ${rem} 句`
+    ];
+    document.getElementById("guidedLabel").textContent = `快练 ${state.guidedStep + 1}/3 · ${labelMap[state.guidedStep] || ""}`;
     bar.classList.add("open");
-    document.getElementById("btnGuidedNext").textContent = state.guidedStep >= 2 ? "完成快练 ✓" : "下一步 →";
+    document.getElementById("btnGuidedNext").textContent = state.guidedStep >= 2 ? "完成快练 ✓" : (rem === 0 ? "下一步 ✓" : "跳过 →");
   }
   function startGuidedSession() {
     state.guidedActive = true;
@@ -2491,6 +2508,13 @@
     updateGuidedBar();
   }
   function switchTab(tabName) {
+    if (state.guidedActive) {
+      const expectedTabs = ["errors", "quiz", "recite"];
+      if (tabName !== expectedTabs[state.guidedStep]) {
+        state.guidedActive = false;
+        updateGuidedBar();
+      }
+    }
     state.tab = tabName;
     state.shadowPopOpen = "";
     if (tabName !== "shadow") {
@@ -2865,10 +2889,21 @@
         return `<button class="quiz-opt ${cls}" data-opt="${idx}" type="button" ${qAnswerState ? "disabled" : ""}><span class="opt-letter">${letters[idx] || idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
       }).join("")}</div>`;
     } else if (item.type === "fill" || item.type === "transform") {
-      const valStr = qAnswerState ? String(qAnswerState.userVal ?? "") : "";
+      const hintInfo = !qAnswerState ? state.quizHintById[item.id] : null;
+      const valStr = qAnswerState ? String(qAnswerState.userVal ?? "") : (hintInfo ? hintInfo.lastInput : "");
+      const ansSample = Array.isArray(item.answer) ? String(item.answer[0] || "") : String(item.answer || "");
+      const wordCnt = ansSample.trim().split(/\s+/).filter(Boolean).length;
+      const firstChar = ansSample.trim().charAt(0).toUpperCase();
       bodyHtml = `<div style="display:flex;flex-direction:column;gap:10px;">
         <input class="quiz-input" id="quizTextInput" data-qid="${escapeHtml(item.id)}" type="text" placeholder="${item.type === "fill" ? "输入答案…" : "输入改写后的完整句子…"}" ${qAnswerState ? "disabled" : ""} value="${escapeHtml(valStr)}" />
-        ${!qAnswerState ? `<button class="primary-btn" id="btnSubmitTextQuiz" type="button">提交答案</button>` : ""}
+        ${hintInfo ? `
+          <div class="quiz-explain" style="background:var(--amber-soft);color:#92400E;">
+            <div style="font-weight:700;margin-bottom:3px;">还差一点点，再试一次</div>
+            <div>提示：共 <b>${wordCnt}</b> 个词，首字母 <b>${escapeHtml(firstChar)}</b>${item.tag ? ` · 考点「${escapeHtml(item.tag)}」` : ""}</div>
+            <div style="margin-top:6px;"><button class="mini-pill" id="btnRevealQuizAns" type="button" style="background:rgba(255,255,255,0.85);color:#92400E;">看解析</button></div>
+          </div>
+        ` : ""}
+        ${!qAnswerState ? `<button class="primary-btn" id="btnSubmitTextQuiz" type="button">${hintInfo ? "再试一次" : "提交答案"}</button>` : ""}
       </div>`;
     } else if (item.type === "match") {
       const pairs = item.pairs || [];
@@ -2915,8 +2950,28 @@
         const v = (inp.value || "").trim();
         if (!v) { showToast("请先输入答案"); return; }
         const ans = Array.isArray(item.answer) ? item.answer : [item.answer];
-        finishQuizItem(item, ans.some((a) => normalizeText(a) === normalizeText(v)), v);
+        const ok = ans.some((a) => normalizeText(a) === normalizeText(v));
+        if (ok) {
+          delete state.quizHintById[item.id];
+          finishQuizItem(item, true, v);
+          return;
+        }
+        const prev = state.quizHintById[item.id];
+        if (!prev) {
+          state.quizHintById[item.id] = { tries: 1, lastInput: v };
+          playChime("bad");
+          renderQuiz();
+        } else {
+          delete state.quizHintById[item.id];
+          finishQuizItem(item, false, v);
+        }
       };
+      const revBtn = document.getElementById("btnRevealQuizAns");
+      if (revBtn) revBtn.addEventListener("click", () => {
+        const last = (state.quizHintById[item.id] && state.quizHintById[item.id].lastInput) || (inp.value || "").trim();
+        delete state.quizHintById[item.id];
+        finishQuizItem(item, false, last);
+      });
       document.getElementById("btnSubmitTextQuiz").addEventListener("click", sub);
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter") sub(); });
     }
@@ -2946,6 +3001,7 @@
       state.quizMatchSelectedLeft = null;
       renderQuiz();
     });
+    if (state.guidedActive && state.guidedStep === 1) updateGuidedBar();
     const nextBtn = document.getElementById("btnNextQuiz") || document.getElementById("btnSkipQuiz");
     if (nextBtn) nextBtn.addEventListener("click", () => {
       state.quizMatchSelectedLeft = null;
