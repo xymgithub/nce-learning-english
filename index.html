@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.6.1 (修复版)</title>
+<title>NCE 手机精练 · v4.6.3 (修复版)</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -50,7 +50,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: 15px;
     line-height: 1.5;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   button, input, textarea, select {
@@ -2028,20 +2028,21 @@
         setVocabPlayingUI(clean, "常");
         speakText(clean, null, () => {
           if (playToken === secondToken) clearVocabPlayingUI();
-        }, 1.0);
+        }, 1.0, { preserveVocabUI: true });
       }, 250);
-    }, 0.65);
+    }, 0.6, { preserveVocabUI: true });
   }
   function updateHeaderHeightVar() {
     const h = document.querySelector(".top-header");
     if (h) document.documentElement.style.setProperty("--header-h", Math.ceil(h.getBoundingClientRect().height) + "px");
   }
-  function stopAllAudio() {
+  function stopAllAudio(opts) {
+    const keepVocab = !!(opts && opts.preserveVocabUI);
     playToken += 1;
     clearTimeout(audioTimer);
     clearTimeout(watchdogTimer);
     clearTimeout(loopTimeout);
-    clearVocabPlayingUI();
+    if (!keepVocab) clearVocabPlayingUI();
     if (activeAudioEl) {
       try {
         activeAudioEl.onplaying = null;
@@ -2082,16 +2083,16 @@
       return preferred || null; // Leave null if no trusted voice so iOS picks default by lang
     } catch (e) { return null; }
   }
-  function speakText(text, accentOverride, onDone, rateOverride) {
+  function speakText(text, accentOverride, onDone, rateOverride, opts) {
     const clean = String(text || "").trim();
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
     unlockAudioOnGesture();
-    stopAllAudio();
+    stopAllAudio(opts);
     const myToken = playToken;
     setAudioSession("playback");
     const acc = accentOverride || meta.accent || "us";
     const typeNum = acc === "uk" ? 1 : 2;
-    const rate = rateOverride ? Math.min(1.5, Math.max(0.55, Number(rateOverride))) : Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
+    const rate = rateOverride ? Math.min(1.5, Math.max(0.5, Number(rateOverride))) : Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
     const endpoints = [
       `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`,
       `https://tts.youdao.com/fanyivoice?word=${encodeURIComponent(clean)}&le=eng&keyfrom=speaker-target`
@@ -2122,7 +2123,7 @@
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         const u = new SpeechSynthesisUtterance(clean);
         u.lang = acc === "uk" ? "en-GB" : "en-US";
-        u.rate = Math.min(1.5, Math.max(0.55, 0.94 * rate));
+        u.rate = Math.min(1.5, Math.max(0.5, 0.94 * rate));
         const v = pickCleanEnglishVoice(acc);
         u.voice = v || null;
         u.onend = finishOnce;
@@ -2142,8 +2143,15 @@
       }
       try {
         const a = new Audio();
+        const applyRate = () => {
+          try {
+            a.defaultPlaybackRate = rate;
+            a.playbackRate = rate;
+            if ("preservesPitch" in a) a.preservesPitch = true;
+            if ("webkitPreservesPitch" in a) a.webkitPreservesPitch = true;
+          } catch (e) {}
+        };
         a.preload = "auto";
-        a.playbackRate = rate;
         activeAudioEl = a;
         let settled = false;
         const onFail = (reason) => {
@@ -2158,8 +2166,10 @@
           }
         };
         audioTimer = setTimeout(() => onFail("在线音频加载超时（已切备用）"), 3800);
+        a.onloadedmetadata = applyRate;
         a.onplaying = () => {
           if (myToken !== playToken) return;
+          applyRate();
           clearTimeout(audioTimer);
           lastAudioReason = `在线${acc === "uk" ? "英音" : "美音"}正常`;
           setOfflineIndicator(false);
@@ -2171,7 +2181,9 @@
         };
         a.onerror = () => onFail("在线音频解码失败或被限流");
         a.src = endpoints[attemptIdx];
+        applyRate();
         const p = a.play();
+        if (p && typeof p.then === "function") p.then(applyRate).catch(() => {});
         if (p && typeof p.catch === "function") p.catch(onFail);
       } catch (e) {
         if (attemptIdx + 1 < endpoints.length) setTimeout(() => tryOnline(attemptIdx + 1), 350);
@@ -2668,7 +2680,7 @@
                     <span class="vocab-dot ${starred ? "done" : ""}"></span>
                     <div class="vocab-word ${state.vocabHide === "en" ? "mask-blur" : ""}">${escapeHtml(v.word)}</div>
                   </div>
-                  <button class="vocab-audio-btn" data-vspeak="${escapeHtml(v.word)}" type="button" aria-label="慢速+常速朗读 ${escapeHtml(v.word)}">
+                  <button class="vocab-audio-btn" data-vspeak="${escapeHtml(v.word)}" type="button" aria-label="0.6x慢速+1.0x常速朗读 ${escapeHtml(v.word)}">
                     <span class="spk-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></span>
                   </button>
                 </div>
