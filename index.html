@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.3.1 (修复版)</title>
+<title>NCE 手机精练 · v4.4</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -929,6 +929,178 @@
 
   .empty-state { text-align: center; padding: 36px 20px; color: var(--ink-2); font-size: 14px; }
   .empty-icon { font-size: 30px; margin-bottom: 8px; }
+
+  /* v4.4 Progressive Full-Text Recite & Report Card */
+  .ft-stepper {
+    background: var(--surface);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ft-step-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #B7E4CF;
+    color: var(--accent-dark);
+    font-size: 20px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .ft-step-btn:disabled { opacity: 0.35; cursor: default; }
+  .ft-step-btn:active:not(:disabled) { background: var(--accent-soft); }
+  .ft-step-label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .ft-step-label span { color: var(--accent); margin-left: 4px; }
+
+  .ft-reader-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 16px 20px;
+    margin-bottom: 92px;
+  }
+  .ft-sent { padding: 10px 0; border-bottom: 1px dashed #ECF2EF; }
+  .ft-sent:last-child { border-bottom: none; }
+  .ft-en { font-size: 17.5px; font-weight: 600; line-height: 1.65; color: var(--ink); }
+  .ft-zh { font-size: 13px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
+  .ft-blank {
+    display: inline-block;
+    min-width: 44px;
+    padding: 0 5px;
+    margin: 0 2px;
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent-dark);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    background: rgba(22, 163, 110, 0.06);
+    vertical-align: baseline;
+  }
+  .ft-blank.revealed { background: var(--accent-soft); border-bottom-style: dashed; }
+
+  .ft-live-chip {
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .ft-live-chip b { color: var(--accent-dark); }
+
+  .ft-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tab-h) + var(--safe-b));
+    z-index: 44;
+    padding: 10px 16px 12px;
+    background: linear-gradient(180deg, rgba(244,246,245,0) 0%, rgba(244,246,245,0.96) 35%, rgba(244,246,245,1) 100%);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .ft-action-inner {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  .ft-demo-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ft-big-cta {
+    flex: 1;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 15.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(22, 163, 110, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .ft-big-cta.recording {
+    background: var(--rose);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.32);
+    animation: pulseRing 1.4s infinite;
+  }
+
+  /* Report Card */
+  .report-hero {
+    background: linear-gradient(135deg, #16A36E 0%, #34D399 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 10px 26px rgba(22, 163, 110, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .report-score-badge {
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .report-score-num { font-size: 32px; font-weight: 800; line-height: 1; }
+  .report-score-lbl { font-size: 11px; font-weight: 600; opacity: 0.92; margin-top: 3px; }
+  .report-metrics-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .report-praise { text-align: center; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+  .report-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .report-metric-lbl { font-size: 11.5px; color: var(--ink-2); }
+  .report-metric-val { font-size: 21px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .rep-word-ok { color: var(--accent-dark); font-weight: 700; }
+  .rep-word-miss {
+    color: #B45309;
+    background: var(--amber-soft);
+    padding: 0 4px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -1383,9 +1555,18 @@
     quizSessionDone: false,
     quizSessionWrongTags: [],
     // Recite
-    reciteMode: "speak",
+    reciteMode: "speak", // 'speak' | 'fulltext' | 'scramble'
     reciteIdx: 0,
     reciteHintLevel: 0, // 0: none, 1: first-letter, 2: skeleton, 3: answer
+    ftDiff: 1, // 0: 简单, 1: 适中, 2: 稍难, 3: 挑战
+    ftScope: "ALL", // 'ALL' | group string
+    ftShowZh: true,
+    ftPeeks: {}, // "sId_wordIdx" -> 1 (first letter) | 2 (full)
+    ftRecording: false,
+    ftTranscript: "",
+    ftStartedAt: 0,
+    ftKbOpen: false,
+    ftReport: null,
     reciteKbOpen: false,
     recitePureRecord: false,
     reciteListening: false,
@@ -1403,6 +1584,10 @@
   let loopTimeout = null;
   let playToken = 0;
   let wasPlayingBeforeDict = false;
+  let audioGestureUnlocked = false;
+  let lastAudioStatus = "online"; // 'online' | 'fallback'
+  let ftSpeechRec = null;
+  let ftInterimText = "";
   let mediaRecorder = null;
   let recChunks = [];
   let recStream = null;
@@ -1545,20 +1730,48 @@
     }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   }
+  function unlockAudioOnGesture() {
+    if (audioGestureUnlocked) return;
+    audioGestureUnlocked = true;
+    try {
+      if (window.speechSynthesis) {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        u.rate = 10;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
   function setOfflineIndicator(off) {
+    lastAudioStatus = off ? "fallback" : "online";
     const dot = document.getElementById("audioStatusDot");
     if (dot) dot.classList.toggle("offline", !!off);
+  }
+  function pickCleanEnglishVoice(acc) {
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefix = acc === "uk" ? "en-gb" : "en-us";
+      const whitelist = ["samantha", "ava", "allison", "alex", "daniel", "serena", "kate", "google us english", "google uk english", "karen", "moira", "tessa"];
+      const matches = voices.filter((v) => v && v.lang && v.lang.toLowerCase().startsWith(prefix));
+      const preferred = matches.find((v) => whitelist.some((w) => (v.name || "").toLowerCase().includes(w)));
+      return preferred || null; // Leave null if no trusted voice so iOS picks default by lang
+    } catch (e) { return null; }
   }
   function speakText(text, accentOverride, onDone) {
     const clean = String(text || "").trim();
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
+    unlockAudioOnGesture();
     stopAllAudio();
     const myToken = playToken;
     setAudioSession("playback");
     const acc = accentOverride || meta.accent || "us";
     const typeNum = acc === "uk" ? 1 : 2;
     const rate = Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
-    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`;
+    const endpoints = [
+      `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`,
+      `https://tts.youdao.com/fanyivoice?word=${encodeURIComponent(clean)}&le=eng&keyfrom=speaker-target`
+    ];
     const wordCount = Math.max(1, clean.split(/\s+/).filter(Boolean).length);
     const watchdogMs = Math.round(Math.max(4500, wordCount * 750 + 2500) / rate);
 
@@ -1571,11 +1784,10 @@
       if (onDone) onDone();
     };
 
-    // Hard watchdog: even if iOS Safari silently drops onended/onerror across L29->L30, never freeze!
     watchdogTimer = setTimeout(finishOnce, watchdogMs);
 
     let fellBack = false;
-    const fallback = () => {
+    const fallbackLocalTTS = () => {
       if (fellBack || doneCalled || myToken !== playToken) return;
       fellBack = true;
       clearTimeout(audioTimer);
@@ -1583,37 +1795,65 @@
       try {
         if (!window.speechSynthesis) { finishOnce(); return; }
         window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         const u = new SpeechSynthesisUtterance(clean);
         u.lang = acc === "uk" ? "en-GB" : "en-US";
         u.rate = Math.min(1.5, Math.max(0.6, 0.94 * rate));
-        const voices = window.speechSynthesis.getVoices() || [];
-        const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(acc === "uk" ? "en-gb" : "en-us"));
-        if (match) u.voice = match;
+        const v = pickCleanEnglishVoice(acc);
+        u.voice = v || null;
         u.onend = finishOnce;
         u.onerror = finishOnce;
-        // Re-arm watchdog for TTS utterance specifically
         clearTimeout(watchdogTimer);
         watchdogTimer = setTimeout(finishOnce, watchdogMs);
         window.speechSynthesis.speak(u);
       } catch (e) { finishOnce(); }
     };
-    try {
-      const a = new Audio();
-      a.preload = "auto";
-      a.playbackRate = rate;
-      activeAudioEl = a;
-      audioTimer = setTimeout(fallback, 4000);
-      a.onplaying = () => {
-        if (myToken !== playToken) return;
-        clearTimeout(audioTimer);
-        setOfflineIndicator(false);
-      };
-      a.onended = finishOnce;
-      a.onerror = fallback;
-      a.src = url;
-      const p = a.play();
-      if (p && typeof p.catch === "function") p.catch(fallback);
-    } catch (e) { fallback(); }
+
+    // Always try online endpoint first per sentence (auto-recovers after any yellow fallback!)
+    const tryOnline = (attemptIdx) => {
+      if (doneCalled || myToken !== playToken) return;
+      if (attemptIdx >= endpoints.length) {
+        fallbackLocalTTS();
+        return;
+      }
+      try {
+        const a = new Audio();
+        a.preload = "auto";
+        a.playbackRate = rate;
+        activeAudioEl = a;
+        let settled = false;
+        const onFail = () => {
+          if (settled || doneCalled || myToken !== playToken) return;
+          settled = true;
+          clearTimeout(audioTimer);
+          if (attemptIdx + 1 < endpoints.length) {
+            setTimeout(() => tryOnline(attemptIdx + 1), 350);
+          } else {
+            fallbackLocalTTS();
+          }
+        };
+        audioTimer = setTimeout(onFail, 4000);
+        a.onplaying = () => {
+          if (myToken !== playToken) return;
+          clearTimeout(audioTimer);
+          setOfflineIndicator(false); // Recovered to green online!
+        };
+        a.onended = () => {
+          if (settled) return;
+          settled = true;
+          finishOnce();
+        };
+        a.onerror = onFail;
+        a.src = endpoints[attemptIdx];
+        const p = a.play();
+        if (p && typeof p.catch === "function") p.catch(onFail);
+      } catch (e) {
+        if (attemptIdx + 1 < endpoints.length) setTimeout(() => tryOnline(attemptIdx + 1), 350);
+        else fallbackLocalTTS();
+      }
+    };
+
+    tryOnline(0);
   }
 
   /* =========================================================
@@ -1863,7 +2103,7 @@
       stopRecording();
       stopAllAudio();
     }
-    if (tabName !== "recite") stopReciteCapture();
+    if (tabName !== "recite") { stopReciteCapture(); stopFulltextRec(); }
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     const target = document.getElementById(`view-${tabName}`);
     if (target) target.classList.add("active");
@@ -2562,6 +2802,369 @@
       return w.replace(/[A-Za-z]+/, (m) => "_".repeat(Math.min(5, m.length)));
     }).join(" ");
   }
+  /* =========================================================
+     Progressive Full-Text Recite (全文背诵) & Forgiving Scoring
+     ========================================================= */
+  const FT_DIFF_NAMES = ["简单", "适中", "稍难", "挑战"];
+  const HOMOPHONE_GROUPS = [
+    ["put", "but", "boot"],
+    ["dust", "just"],
+    ["amy", "aiming", "auntie"],
+    ["shut", "shot", "short"],
+    ["air", "ear", "are"],
+    ["wardrobe", "ward", "robe"],
+    ["broom", "room"],
+    ["tap", "top", "tab"],
+    ["sweep", "sweet"],
+    ["clothes", "close", "closed"]
+  ];
+  function expandContractions(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/’/g, "'")
+      .replace(/\bi'm\b/g, "i am")
+      .replace(/\bbedroom's\b/g, "bedroom is")
+      .replace(/\bwhat's\b/g, "what is")
+      .replace(/\bit's\b/g, "it is")
+      .replace(/\bthat's\b/g, "that is")
+      .replace(/\bdon't\b/g, "do not")
+      .replace(/\bdoesn't\b/g, "does not")
+      .replace(/\bmrs\.?\b/g, "mrs")
+      .replace(/\b1\b/g, "one")
+      .replace(/\b2\b/g, "two")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      }
+    }
+    return dp[m][n];
+  }
+  function fuzzyWordMatch(targetWord, spokenSet) {
+    const t = targetWord.toLowerCase();
+    if (spokenSet.has(t)) return true;
+    for (const s of spokenSet) {
+      const maxEdits = t.length >= 7 ? 2 : (t.length >= 4 ? 1 : 0);
+      if (maxEdits > 0 && levenshtein(t, s) <= maxEdits) return true;
+      for (const grp of HOMOPHONE_GROUPS) {
+        if (grp.includes(t) && grp.includes(s)) return true;
+      }
+    }
+    return false;
+  }
+  function getFulltextSentences() {
+    const sents = getCourse().sentences || [];
+    if (state.ftScope === "ALL") return sents;
+    return sents.filter((s) => (s.group || "").includes(state.ftScope));
+  }
+  function isWordHidden(sentIdx, wordIdx, totalWords, diff) {
+    if (diff === 3) return true; // 挑战: hide all English words
+    const ratio = diff === 0 ? 0 : (diff === 1 ? 0.35 : 0.6);
+    if (diff === 0) return wordIdx === totalWords - 1 || (totalWords >= 4 && wordIdx === Math.floor(totalWords / 2));
+    // Deterministic hash per sentence + word
+    const h = ((sentIdx + 1) * 31 + (wordIdx + 1) * 17) % 10;
+    return h < Math.round(ratio * 10);
+  }
+  function computeFulltextReport(sents, transcript, durationSec) {
+    const spokenNorm = expandContractions(transcript);
+    const spokenTokens = spokenNorm.split(" ").filter(Boolean);
+    const spokenSet = new Set(spokenTokens);
+
+    let totalWords = 0;
+    let hitWords = 0;
+    const perSentence = sents.map((s) => {
+      const rawWords = String(s.en || "").split(/\s+/).filter(Boolean);
+      const tokenResults = rawWords.map((rw) => {
+        const expanded = expandContractions(rw).split(" ").filter(Boolean);
+        let ok = expanded.length > 0 && expanded.every((ew) => fuzzyWordMatch(ew, spokenSet));
+        // If contraction multi-word partially matches, give forgiving credit when primary word matches
+        if (!ok && expanded.length > 1 && expanded.some((ew) => fuzzyWordMatch(ew, spokenSet))) ok = true;
+        totalWords += 1;
+        if (ok) hitWords += 1;
+        const cleanLookup = rw.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "").replace(/'s$/i, "").toLowerCase();
+        return { text: rw, lookup: cleanLookup, ok };
+      });
+      return { sent: s, tokens: tokenResults };
+    });
+
+    const completeness = totalWords ? Math.round((hitWords / totalWords) * 100) : 0;
+    // Generous accuracy relative to spoken words vs target
+    const accuracy = totalWords ? Math.min(100, Math.round((hitWords / totalWords) * 100 + (hitWords > 0 && completeness < 96 ? 4 : 0))) : 0;
+    const safeSec = Math.max(4, Number(durationSec || 12));
+    const wpm = Math.round((spokenTokens.length / safeSec) * 60);
+    // Gentle learner pace curve (ideal 95-145 WPM) with humane floor of 65 when >=50% complete
+    let fluency = 78;
+    if (wpm >= 95 && wpm <= 145) fluency = 94;
+    else if (wpm >= 70 && wpm < 95) fluency = Math.round(76 + ((wpm - 70) / 25) * 18);
+    else if (wpm > 145) fluency = Math.max(82, 94 - Math.round((wpm - 145) / 10));
+    else fluency = Math.max(completeness >= 50 ? 68 : 50, Math.round(52 + (wpm / 70) * 24));
+
+    const overall = Math.min(100, Math.round(accuracy * 0.45 + completeness * 0.40 + fluency * 0.15));
+    const praise = overall >= 88
+      ? "太稳了，日常交流完全够用！"
+      : (overall >= 72 ? "已经很棒，再顺一下标黄的词就更地道了。" : "很不错的开头，多顺两遍就能脱口而出！");
+
+    return { overall, accuracy, completeness, fluency, praise, wpm, perSentence, transcript };
+  }
+  function stopFulltextRec() {
+    try { if (ftSpeechRec) { ftSpeechRec.stop(); ftSpeechRec = null; } } catch (e) {}
+    state.ftRecording = false;
+  }
+  function startFulltextRec() {
+    stopAllAudio();
+    stopReciteCapture();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      state.ftKbOpen = true;
+      showToast("当前浏览器不支持连续语音识别，已为你打开文字输入");
+      renderRecite();
+      return;
+    }
+    try {
+      setAudioSession("play-and-record");
+      state.ftTranscript = "";
+      ftInterimText = "";
+      state.ftStartedAt = Date.now();
+      ftSpeechRec = new SR();
+      ftSpeechRec.lang = meta.accent === "uk" ? "en-GB" : "en-US";
+      ftSpeechRec.continuous = true;
+      ftSpeechRec.interimResults = true;
+      ftSpeechRec.onresult = (ev) => {
+        let finalStr = "";
+        let interimStr = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          const txt = ev.results[i][0]?.transcript || "";
+          if (ev.results[i].isFinal) finalStr += " " + txt;
+          else interimStr += " " + txt;
+        }
+        state.ftTranscript = (finalStr + " " + interimStr).trim();
+        ftInterimText = interimStr.trim();
+        const chip = document.getElementById("ftLiveTranscript");
+        if (chip) chip.innerHTML = `<b>实时识别：</b>${escapeHtml(state.ftTranscript || "请开始朗读课文…")}`;
+      };
+      ftSpeechRec.onerror = () => {
+        if (state.ftRecording) showToast("识别短暂波动，可继续朗读或点结束打分");
+      };
+      ftSpeechRec.onend = () => {
+        if (state.ftRecording) {
+          // Auto-restart continuous session if user hasn't tapped Stop
+          try { ftSpeechRec.start(); } catch (e) {}
+        }
+      };
+      ftSpeechRec.start();
+      state.ftRecording = true;
+      renderRecite();
+    } catch (e) {
+      state.ftRecording = false;
+      state.ftKbOpen = true;
+      showToast("无法开启语音识别，可使用文字输入完成打分");
+      renderRecite();
+    }
+  }
+  function finishFulltextAndScore(manualText) {
+    stopFulltextRec();
+    setAudioSession("playback");
+    const c = getCourse();
+    const sents = getFulltextSentences();
+    const text = (manualText !== undefined ? manualText : state.ftTranscript || "").trim();
+    if (!text) {
+      showToast("还没识别到内容，请再试一次或用文字输入");
+      renderRecite();
+      return;
+    }
+    const dur = state.ftStartedAt ? (Date.now() - state.ftStartedAt) / 1000 : 18;
+    const report = computeFulltextReport(sents, text, dur);
+    if (!meta.fulltextAttempts) meta.fulltextAttempts = {};
+    meta.fulltextAttempts[c.id] = (meta.fulltextAttempts[c.id] || 0) + 1;
+    report.attempts = meta.fulltextAttempts[c.id];
+    bumpDailyActivity();
+    if (report.overall >= 72) playChime("win");
+    else playChime("ok");
+    state.ftReport = report;
+    state.ftKbOpen = false;
+    renderRecite();
+  }
+  function renderFulltextRecite(el) {
+    const c = getCourse();
+    const sents = getFulltextSentences();
+    const scopeTabs = ["ALL", "L29", "L30"];
+    const diffName = FT_DIFF_NAMES[state.ftDiff] || "适中";
+
+    const topSeg = `
+      <div class="recite-top-bar" style="flex-wrap:wrap;gap:8px;">
+        <div class="segmented">
+          <button class="seg-btn" data-rmode="speak" type="button">单句开口</button>
+          <button class="seg-btn active" data-rmode="fulltext" type="button">全文背诵</button>
+          <button class="seg-btn" data-rmode="scramble" type="button">拼句</button>
+        </div>
+        <button class="chip-soft ${state.ftShowZh ? "" : "active"}" id="btnFtToggleZh" type="button">${state.ftShowZh ? "隐藏中文" : "显示中文"}</button>
+      </div>`;
+
+    if (state.ftReport) {
+      const r = state.ftReport;
+      el.innerHTML = `${topSeg}
+        <div class="report-hero">
+          <div>
+            <div style="font-size:12px;opacity:0.9;font-weight:600;">NCE${c.book || 1} L${escapeHtml(c.lesson)} · ${escapeHtml(diffName)}</div>
+            <div style="font-size:24px;font-weight:800;margin-top:2px;">背诵结果</div>
+          </div>
+          <div class="report-score-badge">
+            <div class="report-score-num">${r.overall}</div>
+            <div class="report-score-lbl">总得分</div>
+          </div>
+        </div>
+
+        <div class="report-metrics-card">
+          <div class="report-praise">${escapeHtml(r.praise)}</div>
+          <div class="report-grid">
+            <div><div class="report-metric-lbl">流畅度</div><div class="report-metric-val">${r.fluency}</div></div>
+            <div><div class="report-metric-lbl">准确度</div><div class="report-metric-val">${r.accuracy}</div></div>
+            <div><div class="report-metric-lbl">完整度</div><div class="report-metric-val">${r.completeness}</div></div>
+            <div><div class="report-metric-lbl">练习次数</div><div class="report-metric-val">${r.attempts}</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:92px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <span style="font-size:15px;font-weight:700;">详细报告</span>
+            <button class="chip-soft active" id="btnFtModelPlay" type="button">▶ 示范朗读</button>
+          </div>
+          <div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;">点任意标黄词可查词典并加入 1/3/7 天复习</div>
+          ${r.perSentence.map((ps) => `
+            <div class="ft-sent">
+              <div class="ft-en">
+                ${ps.tokens.map((tk) => tk.ok
+                  ? `<span class="rep-word-ok">${escapeHtml(tk.text)}</span>`
+                  : `<span class="rep-word-miss w-tap" data-word="${escapeHtml(tk.lookup)}" data-ctx="${escapeHtml(ps.sent.en)}">${escapeHtml(tk.text)}</span>`
+                ).join(" ")}
+              </div>
+              <div class="ft-zh">${escapeHtml(ps.sent.zh)}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="ft-action-bar">
+          <div class="ft-action-inner">
+            <button class="secondary-btn" id="btnFtRetry" type="button" style="flex:1;height:48px;">再读一遍</button>
+            <button class="ft-big-cta" id="btnFtChallengeUp" type="button" style="flex:1.25;">更高挑战 →</button>
+          </div>
+        </div>`;
+
+      bindReciteModeSwitch(el);
+      document.getElementById("btnFtToggleZh").addEventListener("click", () => { state.ftShowZh = !state.ftShowZh; renderRecite(); });
+      document.getElementById("btnFtModelPlay").addEventListener("click", () => speakText(sents.map((s) => s.en).join(" ")));
+      document.getElementById("btnFtRetry").addEventListener("click", () => { state.ftReport = null; state.ftPeeks = {}; renderRecite(); });
+      document.getElementById("btnFtChallengeUp").addEventListener("click", () => {
+        state.ftDiff = Math.min(3, state.ftDiff + 1);
+        state.ftReport = null;
+        state.ftPeeks = {};
+        showToast(`已提升难度至「${FT_DIFF_NAMES[state.ftDiff]}」`);
+        renderRecite();
+      });
+      return;
+    }
+
+    el.innerHTML = `${topSeg}
+      <div class="pill-row" style="margin-bottom:10px;">
+        ${scopeTabs.map((sc) => `<button class="filter-pill ${state.ftScope === sc ? "active" : ""}" data-ftsc="${sc}" type="button">${sc === "ALL" ? "全课" : sc}</button>`).join("")}
+      </div>
+
+      <div class="ft-stepper">
+        <button class="ft-step-btn" id="btnFtDiffMinus" type="button" ${state.ftDiff <= 0 ? "disabled" : ""} aria-label="降低难度">−</button>
+        <div class="ft-step-label">练习难度<span>${diffName}</span></div>
+        <button class="ft-step-btn" id="btnFtDiffPlus" type="button" ${state.ftDiff >= 3 ? "disabled" : ""} aria-label="提高难度">+</button>
+      </div>
+
+      ${state.ftRecording ? `<div class="ft-live-chip" id="ftLiveTranscript"><b>实时识别：</b>${escapeHtml(state.ftTranscript || "请开始朗读课文…")}</div>` : ""}
+      ${state.ftKbOpen ? `
+        <div class="card" style="margin-bottom:10px;padding:12px;">
+          <textarea class="json-textarea" id="ftKbArea" style="min-height:84px;" placeholder="粘贴或输入你背诵的英文全文…">${escapeHtml(state.ftTranscript || "")}</textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+            <button class="secondary-btn" id="btnFtKbCancel" type="button">收起</button>
+            <button class="primary-btn" id="btnFtKbSubmit" type="button">提交打分</button>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="ft-reader-card">
+        ${sents.map((s, sIdx) => {
+          const words = String(s.en || "").split(/\s+/).filter(Boolean);
+          const rendered = words.map((w, wIdx) => {
+            const hidden = isWordHidden(sIdx, wIdx, words.length, state.ftDiff);
+            if (!hidden) return escapeHtml(w);
+            const pKey = `${s.id}_${wIdx}`;
+            const peekLvl = state.ftPeeks[pKey] || 0;
+            const punct = (w.match(/[.,?!]+$/) || [""])[0];
+            const bare = w.replace(/[.,?!]+$/, "");
+            if (peekLvl === 1) return `<span class="ft-blank revealed" data-peek="${pKey}">${escapeHtml(bare[0] || "")}…</span>${escapeHtml(punct)}`;
+            if (peekLvl >= 2) return `<span class="ft-blank revealed" data-peek="${pKey}">${escapeHtml(bare)}</span>${escapeHtml(punct)}`;
+            return `<span class="ft-blank" data-peek="${pKey}" aria-label="点击提示">___</span>${escapeHtml(punct)}`;
+          }).join(" ");
+          return `<div class="ft-sent">
+            <div class="ft-en">${rendered}</div>
+            ${state.ftShowZh ? `<div class="ft-zh">${escapeHtml(s.zh)}</div>` : ""}
+          </div>`;
+        }).join("")}
+      </div>
+
+      <div class="ft-action-bar">
+        <div class="ft-action-inner">
+          <button class="ft-demo-btn" id="btnFtDemo" type="button" aria-label="播放示范" title="播放示范">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>
+          </button>
+          <button class="ft-demo-btn" id="btnFtKbToggle" type="button" aria-label="文字输入" title="文字输入">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="9" x2="6.01" y2="9"></line><line x1="10" y1="9" x2="10.01" y2="9"></line><line x1="14" y1="9" x2="14.01" y2="9"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
+          </button>
+          <button class="ft-big-cta ${state.ftRecording ? "recording" : ""}" id="btnFtStartStop" type="button">
+            ${state.ftRecording ? "■ 结束并打分" : "● 开始背诵"}
+          </button>
+        </div>
+      </div>`;
+
+    bindReciteModeSwitch(el);
+    document.getElementById("btnFtToggleZh").addEventListener("click", () => { state.ftShowZh = !state.ftShowZh; renderRecite(); });
+    el.querySelectorAll("[data-ftsc]").forEach((b) => b.addEventListener("click", () => { state.ftScope = b.dataset.ftsc; state.ftPeeks = {}; renderRecite(); }));
+    document.getElementById("btnFtDiffMinus").addEventListener("click", () => { if (state.ftDiff > 0) { state.ftDiff -= 1; state.ftPeeks = {}; renderRecite(); } });
+    document.getElementById("btnFtDiffPlus").addEventListener("click", () => { if (state.ftDiff < 3) { state.ftDiff += 1; state.ftPeeks = {}; renderRecite(); } });
+    el.querySelectorAll("[data-peek]").forEach((sp) => sp.addEventListener("click", () => {
+      const k = sp.dataset.peek;
+      state.ftPeeks[k] = ((state.ftPeeks[k] || 0) + 1) % 3;
+      renderRecite();
+    }));
+    document.getElementById("btnFtDemo").addEventListener("click", () => speakText(sents.map((s) => s.en).join(" ")));
+    document.getElementById("btnFtKbToggle").addEventListener("click", () => { state.ftKbOpen = !state.ftKbOpen; renderRecite(); });
+    document.getElementById("btnFtStartStop").addEventListener("click", () => {
+      if (state.ftRecording) finishFulltextAndScore();
+      else startFulltextRec();
+    });
+    const kbc = document.getElementById("btnFtKbCancel");
+    if (kbc) kbc.addEventListener("click", () => { state.ftKbOpen = false; renderRecite(); });
+    const kbs = document.getElementById("btnFtKbSubmit");
+    if (kbs) kbs.addEventListener("click", () => finishFulltextAndScore(document.getElementById("ftKbArea").value));
+  }
+  function bindReciteModeSwitch(el) {
+    el.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => {
+      stopReciteCapture();
+      stopFulltextRec();
+      state.reciteMode = b.dataset.rmode;
+      state.ftReport = null;
+      state.scramblePicked = [];
+      state.scrambleResult = null;
+      renderRecite();
+    }));
+  }
+
   function renderRecite() {
     const c = getCourse();
     const sents = c.sentences || [];
@@ -2572,6 +3175,7 @@
     if (!curr) { el.innerHTML = `<div class="card empty-state">本课暂无背诵句子。</div>`; return; }
     const isDone = !!(prog.recited && prog.recited[curr.id]);
 
+    if (state.reciteMode === "fulltext") { renderFulltextRecite(el); return; }
     if (state.reciteMode === "scramble") {
       const chunks = curr.chunks || curr.en.split(" ");
       const all = chunks.concat((curr.distractors || []).slice(0, 2));
@@ -2581,8 +3185,9 @@
       el.innerHTML = `
         <div class="recite-top-bar">
           <div class="segmented">
+            <button class="seg-btn" data-rmode="speak" type="button">单句开口</button>
+            <button class="seg-btn" data-rmode="fulltext" type="button">全文背诵</button>
             <button class="seg-btn active" data-rmode="scramble" type="button">拼句</button>
-            <button class="seg-btn" data-rmode="speak" type="button">开口背</button>
           </div>
           <span style="font-size:12.5px;color:var(--ink-2);font-weight:600;">${state.reciteIdx + 1} / ${sents.length}</span>
         </div>
@@ -2630,8 +3235,9 @@
     el.innerHTML = `
       <div class="recite-top-bar">
         <div class="segmented">
+          <button class="seg-btn active" data-rmode="speak" type="button">单句开口</button>
+          <button class="seg-btn" data-rmode="fulltext" type="button">全文背诵</button>
           <button class="seg-btn" data-rmode="scramble" type="button">拼句</button>
-          <button class="seg-btn active" data-rmode="speak" type="button">开口背</button>
         </div>
         <span style="font-size:12.5px;color:var(--ink-2);font-weight:600;">${state.reciteIdx + 1} / ${sents.length}</span>
       </div>
@@ -2905,7 +3511,18 @@
     document.getElementById("btnGuidedNext").addEventListener("click", advanceGuidedStep);
 
     // Header
-    document.getElementById("btnAccentToggle").addEventListener("click", () => { meta.accent = meta.accent === "uk" ? "us" : "uk"; saveMeta(); updateHeader(); showToast(meta.accent === "uk" ? "已切换为英音" : "已切换为美音"); });
+    document.getElementById("btnAccentToggle").addEventListener("click", () => {
+      unlockAudioOnGesture();
+      meta.accent = meta.accent === "uk" ? "us" : "uk";
+      saveMeta();
+      updateHeader();
+      const lbl = meta.accent === "uk" ? "英音" : "美音";
+      if (lastAudioStatus === "fallback") {
+        showToast(`网络波动，暂用本地人声；已切到${lbl}并尝试重连`);
+      } else {
+        showToast(`在线${lbl}正常`);
+      }
+    });
     document.getElementById("btnMuteToggle").addEventListener("click", () => { meta.muted = !meta.muted; if (meta.muted) stopAllAudio(); saveMeta(); updateHeader(); showToast(meta.muted ? "已静音" : "已开启声音"); });
 
     // Floating 5-Icon Dock
