@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.5</title>
+<title>NCE 手机精练 · v4.6</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -488,7 +488,114 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .vocab-audio-btn:active { transform: scale(0.9); background: var(--accent-soft); }
+  .vocab-audio-btn:active { transform: scale(0.92); background: var(--accent-soft); }
+  /* v4.6 Sticky Vocab Toolbar */
+  .vocab-sticky-bar {
+    position: sticky;
+    top: var(--header-h, 62px);
+    z-index: 30;
+    background: rgba(244, 246, 245, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin: 10px -16px 8px;
+    padding: 8px 16px 8px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  }
+  .vocab-sticky-bar .toolbar-row { margin: 0; }
+  .vocab-sticky-bar .pill-row { margin: 8px 0 0; }
+  /* v4.6 Upgraded 44x44 Speaker Button & Live Wave State */
+  .vocab-card.is-playing {
+    box-shadow: 0 0 0 2px rgba(22, 163, 110, 0.38), var(--shadow);
+  }
+  .vocab-audio-btn {
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 6px;
+    margin: -8px -8px -8px 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent-dark);
+    gap: 3px;
+    transition: transform 0.12s ease, background 0.15s ease;
+    touch-action: manipulation;
+  }
+  .vocab-audio-btn .spk-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .vocab-audio-btn:active .spk-circle {
+    transform: scale(0.92);
+    background: var(--accent-soft);
+  }
+  .vocab-audio-btn.is-playing .spk-circle {
+    background: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(22, 163, 110, 0.22);
+    animation: spkPulse 1.1s ease-in-out infinite;
+  }
+  .vocab-audio-btn .spk-pass-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 2px 5px;
+    border-radius: 999px;
+    line-height: 1.1;
+  }
+  .spk-waves { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+  .spk-waves i {
+    display: block;
+    width: 2.2px;
+    border-radius: 2px;
+    background: #FFFFFF;
+    animation: spkWave 0.72s ease-in-out infinite;
+  }
+  .spk-waves i:nth-child(1) { height: 5px; animation-delay: 0s; }
+  .spk-waves i:nth-child(2) { height: 11px; animation-delay: 0.15s; }
+  .spk-waves i:nth-child(3) { height: 7px; animation-delay: 0.3s; }
+  @keyframes spkWave {
+    0%, 100% { transform: scaleY(0.45); opacity: 0.75; }
+    50% { transform: scaleY(1.05); opacity: 1; }
+  }
+  @keyframes spkPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 110, 0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(22, 163, 110, 0.1); }
+  }
+  /* Quiet Backup Dot & Multi-Lesson Badge */
+  .import-pill { position: relative; }
+  .backup-dot {
+    display: none;
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F59E0B;
+    border: 1.5px solid var(--surface);
+  }
+  .backup-dot.show { display: block; }
+  .lesson-mastery-mini {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    background: var(--surface-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .reader-prosody-pill {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+  }
   .vocab-ipa { font-size: 11.5px; color: var(--ink-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .vocab-zh { font-size: 13px; color: var(--ink-2); line-height: 1.35; }
   .mask-blur { background: var(--surface-soft); color: transparent !important; border-radius: 6px; user-select: none; }
@@ -1212,7 +1319,7 @@
       <button class="icon-btn-sm" id="btnMuteToggle" type="button" aria-label="静音切换">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
       </button>
-      <button class="import-pill" id="btnOpenImport" type="button">+ 导入新课</button>
+      <button class="import-pill" id="btnOpenImport" type="button">+ 导入新课<span class="backup-dot" id="backupDot" aria-hidden="true"></span></button>
     </div>
   </header>
 
@@ -1679,7 +1786,8 @@
     scramblePicked: [],
     scrambleResult: null,
     // Errors
-    errorFilter: "ALL"
+    errorFilter: "ALL",
+    errorSourceFilter: "ALL"
   };
 
   let activeAudioEl = null;
@@ -1818,11 +1926,74 @@
   function setAudioSession(type) {
     try { if (navigator.audioSession && "type" in navigator.audioSession) navigator.audioSession.type = type; } catch (e) {}
   }
+  let activeVocabWord = "";
+  let vocabDualTimer = null;
+  function clearVocabPlayingUI() {
+    activeVocabWord = "";
+    clearTimeout(vocabDualTimer);
+    vocabDualTimer = null;
+    document.querySelectorAll(".vocab-audio-btn.is-playing").forEach((el) => {
+      el.classList.remove("is-playing");
+      const passLbl = el.querySelector(".spk-pass-lbl");
+      if (passLbl) passLbl.remove();
+      const circ = el.querySelector(".spk-circle");
+      if (circ) circ.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+    });
+    document.querySelectorAll(".vocab-card.is-playing").forEach((c) => c.classList.remove("is-playing"));
+  }
+  function setVocabPlayingUI(word, passLabel) {
+    clearVocabPlayingUI();
+    activeVocabWord = word;
+    const esc = word.replace(/"/g, '&quot;');
+    const btn = document.querySelector(`.vocab-audio-btn[data-vspeak="${esc}"]`);
+    if (!btn) return;
+    btn.classList.add("is-playing");
+    const circ = btn.querySelector(".spk-circle");
+    if (circ) circ.innerHTML = '<span class="spk-waves"><i></i><i></i><i></i></span>';
+    let lbl = btn.querySelector(".spk-pass-lbl");
+    if (!lbl) {
+      lbl = document.createElement("span");
+      lbl.className = "spk-pass-lbl";
+      btn.insertBefore(lbl, circ);
+    }
+    lbl.textContent = passLabel;
+    const card = btn.closest(".vocab-card");
+    if (card) card.classList.add("is-playing");
+  }
+  function speakDualPassVocab(word) {
+    const clean = String(word || "").trim();
+    if (!clean) return;
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    if (activeVocabWord === clean) {
+      stopAllAudio();
+      return;
+    }
+    stopAllAudio();
+    activeVocabWord = clean;
+    const myPassToken = playToken + 1;
+    setVocabPlayingUI(clean, "慢");
+    speakText(clean, null, () => {
+      if (playToken !== myPassToken) { clearVocabPlayingUI(); return; }
+      vocabDualTimer = setTimeout(() => {
+        if (playToken !== myPassToken) { clearVocabPlayingUI(); return; }
+        const secondToken = playToken + 1;
+        setVocabPlayingUI(clean, "常");
+        speakText(clean, null, () => {
+          if (playToken === secondToken) clearVocabPlayingUI();
+        }, 1.0);
+      }, 250);
+    }, 0.65);
+  }
+  function updateHeaderHeightVar() {
+    const h = document.querySelector(".top-header");
+    if (h) document.documentElement.style.setProperty("--header-h", Math.ceil(h.getBoundingClientRect().height) + "px");
+  }
   function stopAllAudio() {
     playToken += 1;
     clearTimeout(audioTimer);
     clearTimeout(watchdogTimer);
     clearTimeout(loopTimeout);
+    clearVocabPlayingUI();
     if (activeAudioEl) {
       try {
         activeAudioEl.onplaying = null;
@@ -1863,7 +2034,7 @@
       return preferred || null; // Leave null if no trusted voice so iOS picks default by lang
     } catch (e) { return null; }
   }
-  function speakText(text, accentOverride, onDone) {
+  function speakText(text, accentOverride, onDone, rateOverride) {
     const clean = String(text || "").trim();
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
     unlockAudioOnGesture();
@@ -1872,7 +2043,7 @@
     setAudioSession("playback");
     const acc = accentOverride || meta.accent || "us";
     const typeNum = acc === "uk" ? 1 : 2;
-    const rate = Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
+    const rate = rateOverride ? Math.min(1.5, Math.max(0.55, Number(rateOverride))) : Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
     const endpoints = [
       `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`,
       `https://tts.youdao.com/fanyivoice?word=${encodeURIComponent(clean)}&le=eng&keyfrom=speaker-target`
@@ -1903,7 +2074,7 @@
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         const u = new SpeechSynthesisUtterance(clean);
         u.lang = acc === "uk" ? "en-GB" : "en-US";
-        u.rate = Math.min(1.5, Math.max(0.6, 0.94 * rate));
+        u.rate = Math.min(1.5, Math.max(0.55, 0.94 * rate));
         const v = pickCleanEnglishVoice(acc);
         u.voice = v || null;
         u.onend = finishOnce;
@@ -2165,6 +2336,7 @@
       state.shadowPlaying = true;
       syncShadowDock();
       playShadowCurrent();
+      showToast("已从本句开头恢复播放");
     }
   }
 
@@ -2295,12 +2467,11 @@
     ` : "";
 
     const daysSinceBackup = Math.floor((Date.now() - (meta.lastBackupAt || Date.now())) / 86400000);
-    const backupHtml = daysSinceBackup >= 7 ? `
-      <div class="backup-banner">
-        <span>距离上次备份已过去 ${daysSinceBackup} 天，建议导出保存进度。</span>
-        <button id="btnBannerBackup" type="button">立即备份</button>
-      </div>
-    ` : "";
+    const backupDot = document.getElementById("backupDot");
+    if (backupDot) backupDot.classList.toggle("show", daysSinceBackup >= 7);
+    const backupHtml = "";
+    const totalCoursesCount = courses.length || 1;
+    const masteredCoursesCount = courses.filter((cr) => getCourseStats(cr).pct >= 100).length;
 
     const lessonTags = Array.from(new Set((c.vocab || []).map((v) => v.lessonTag).filter(Boolean)));
     const vocabList = (c.vocab || []).filter((v) => state.vocabFilter === "ALL" || v.lessonTag === state.vocabFilter);
@@ -2323,7 +2494,10 @@
         <div class="hero-info">
           <div class="hero-top-row">
             <span class="hero-kicker">新概念第 ${c.book || 1} 册 · 第 ${escapeHtml(c.lesson)} 课</span>
-            <span class="streak-pill">🔥 连续 ${meta.streakDays || 1} 天</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <span class="lesson-mastery-mini">已攻克 ${masteredCoursesCount}/${totalCoursesCount} 课</span>
+              <span class="streak-pill">🔥 ${meta.streakDays || 1} 天</span>
+            </div>
           </div>
           <div class="hero-title">${escapeHtml(c.subtitle || c.title)}</div>
           <div class="hero-urgency ${hasPending ? "" : "done"}">
@@ -2364,26 +2538,28 @@
         `;
       })()}
 
-      <div class="toolbar-row">
-        <div class="segmented">
-          <button class="seg-btn ${state.overviewSub === "vocab" ? "active" : ""}" data-osub="vocab" type="button">词表</button>
-          <button class="seg-btn ${state.overviewSub === "grammar" ? "active" : ""}" data-osub="grammar" type="button">语法骨架</button>
+      <div class="vocab-sticky-bar">
+        <div class="toolbar-row">
+          <div class="segmented">
+            <button class="seg-btn ${state.overviewSub === "vocab" ? "active" : ""}" data-osub="vocab" type="button">词表</button>
+            <button class="seg-btn ${state.overviewSub === "grammar" ? "active" : ""}" data-osub="grammar" type="button">语法骨架</button>
+          </div>
+          ${state.overviewSub === "vocab" ? `
+            <div style="display:flex;gap:6px;">
+              <button class="filter-pill ${state.vocabHide === "zh" ? "soft-active" : ""}" id="btnHideZh" type="button">隐中文</button>
+              <button class="filter-pill ${state.vocabHide === "en" ? "soft-active" : ""}" id="btnHideEn" type="button">隐英文</button>
+            </div>
+          ` : ""}
         </div>
-        ${state.overviewSub === "vocab" ? `
-          <div style="display:flex;gap:6px;">
-            <button class="filter-pill ${state.vocabHide === "zh" ? "soft-active" : ""}" id="btnHideZh" type="button">隐中文</button>
-            <button class="filter-pill ${state.vocabHide === "en" ? "soft-active" : ""}" id="btnHideEn" type="button">隐英文</button>
+        ${state.overviewSub === "vocab" && lessonTags.length >= 2 ? `
+          <div class="pill-row">
+            <button class="filter-pill ${state.vocabFilter === "ALL" ? "active" : ""}" data-vfilter="ALL" type="button">全部 (${(c.vocab || []).length})</button>
+            ${lessonTags.map((t) => `<button class="filter-pill ${state.vocabFilter === t ? "active" : ""}" data-vfilter="${escapeHtml(t)}" type="button">${escapeHtml(t)} (${(c.vocab || []).filter((v) => v.lessonTag === t).length})</button>`).join("")}
           </div>
         ` : ""}
       </div>
 
       ${state.overviewSub === "vocab" ? `
-        ${lessonTags.length >= 2 ? `
-          <div class="pill-row" style="margin-bottom:10px;">
-            <button class="filter-pill ${state.vocabFilter === "ALL" ? "active" : ""}" data-vfilter="ALL" type="button">全部 (${(c.vocab || []).length})</button>
-            ${lessonTags.map((t) => `<button class="filter-pill ${state.vocabFilter === t ? "active" : ""}" data-vfilter="${escapeHtml(t)}" type="button">${escapeHtml(t)} (${(c.vocab || []).filter((v) => v.lessonTag === t).length})</button>`).join("")}
-          </div>
-        ` : ""}
         <div class="vocab-grid">
           ${vocabList.map((v) => {
             const tagCls = v.lessonTag === "L29" ? "l29" : (v.lessonTag === "L30" ? "l30" : "");
@@ -2395,8 +2571,8 @@
                     <span class="vocab-dot ${starred ? "done" : ""}"></span>
                     <div class="vocab-word ${state.vocabHide === "en" ? "mask-blur" : ""}">${escapeHtml(v.word)}</div>
                   </div>
-                  <button class="vocab-audio-btn" data-vspeak="${escapeHtml(v.word)}" type="button" aria-label="朗读 ${escapeHtml(v.word)}">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  <button class="vocab-audio-btn" data-vspeak="${escapeHtml(v.word)}" type="button" aria-label="慢速+常速朗读 ${escapeHtml(v.word)}">
+                    <span class="spk-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></span>
                   </button>
                 </div>
                 <div class="vocab-meta-row">
@@ -2431,7 +2607,6 @@
 
     const cBtn = document.getElementById("btnCloseCelebrate");
     if (cBtn) cBtn.addEventListener("click", () => { state.showCelebration = false; renderOverview(); });
-    const bBtn = document.getElementById("btnBannerBackup");
     if (bBtn) bBtn.addEventListener("click", exportAllBackup);
     document.getElementById("btnQuickSession").addEventListener("click", startGuidedSession);
     el.querySelectorAll(".module-pill").forEach((b) => {
@@ -2449,7 +2624,8 @@
     if (hz) hz.addEventListener("click", () => { state.vocabHide = state.vocabHide === "zh" ? "none" : "zh"; renderOverview(); });
     if (he) he.addEventListener("click", () => { state.vocabHide = state.vocabHide === "en" ? "none" : "en"; renderOverview(); });
     el.querySelectorAll("[data-vfilter]").forEach((b) => b.addEventListener("click", () => { state.vocabFilter = b.dataset.vfilter; renderOverview(); }));
-    el.querySelectorAll("[data-vspeak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakText(b.dataset.vspeak); }));
+    el.querySelectorAll("[data-vspeak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakDualPassVocab(b.dataset.vspeak); }));
+    updateHeaderHeightVar();
     el.querySelectorAll("[data-gspeak]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); speakText(b.dataset.gspeak); }));
     el.querySelectorAll(".vocab-card").forEach((card) => {
       card.addEventListener("click", (e) => {
@@ -2779,10 +2955,7 @@
     }).join("");
 
     el.innerHTML = `
-      <div class="reader-clean-head">
-        <span class="reader-clean-title">点击任意英文单词查词 · 点句子跳转播放</span>
-        ${state.shadowProsody ? `<span class="lesson-tag l30">重弱读</span>` : ""}
-      </div>
+      ${state.shadowProsody ? `<div class="reader-prosody-pill"><span class="lesson-tag l30">重弱读</span></div>` : ""}
       <div class="reader-stream">${rowsHtml}</div>
     `;
 
@@ -3537,16 +3710,30 @@
     const el = document.getElementById("view-errors");
     const all = getErrorList();
     const now = Date.now();
-    const list = all.filter((e) => state.errorFilter === "DUE" ? (e.nextReviewAt || 0) <= now : (state.errorFilter === "STAR" ? !!e.starred : true));
+    const statusList = all.filter((e) => state.errorFilter === "DUE" ? (e.nextReviewAt || 0) <= now : (state.errorFilter === "STAR" ? !!e.starred : true));
+    const list = statusList.filter((e) => {
+      if (state.errorSourceFilter === "ALL") return true;
+      if (state.errorSourceFilter === "quiz") return e.kind !== "word" && e.kind !== "recite";
+      return e.kind === state.errorSourceFilter;
+    });
     const dueCount = all.filter((e) => (e.nextReviewAt || 0) <= now).length;
     const starCount = all.filter((e) => e.starred).length;
+    const quizSrcCount = statusList.filter((e) => e.kind !== "word" && e.kind !== "recite").length;
+    const wordSrcCount = statusList.filter((e) => e.kind === "word").length;
+    const reciteSrcCount = statusList.filter((e) => e.kind === "recite").length;
 
     el.innerHTML = `
-      <div class="quiz-header-row">
+      <div class="quiz-header-row" style="flex-direction:column;align-items:stretch;gap:8px;">
         <div class="pill-row">
           <button class="filter-pill ${state.errorFilter === "ALL" ? "active" : ""}" data-ef="ALL" type="button">全部 (${all.length})</button>
           <button class="filter-pill ${state.errorFilter === "DUE" ? "active" : ""}" data-ef="DUE" type="button">待复习 (${dueCount})</button>
           <button class="filter-pill ${state.errorFilter === "STAR" ? "active" : ""}" data-ef="STAR" type="button">生词星标 (${starCount})</button>
+        </div>
+        <div class="pill-row">
+          <button class="filter-pill ${state.errorSourceFilter === "ALL" ? "soft-active" : ""}" data-esf="ALL" type="button">全来源 (${statusList.length})</button>
+          <button class="filter-pill ${state.errorSourceFilter === "quiz" ? "soft-active" : ""}" data-esf="quiz" type="button">语法 (${quizSrcCount})</button>
+          <button class="filter-pill ${state.errorSourceFilter === "word" ? "soft-active" : ""}" data-esf="word" type="button">词卡 (${wordSrcCount})</button>
+          <button class="filter-pill ${state.errorSourceFilter === "recite" ? "soft-active" : ""}" data-esf="recite" type="button">口语 (${reciteSrcCount})</button>
         </div>
       </div>
       ${list.length === 0 ? `<div class="card empty-state" style="margin-top:10px;"><div class="empty-icon">🌿</div><div>${all.length === 0 ? "目前还没有错题或星标生词，练习时会自动收集到这里。" : "当前筛选下暂无待复习项。"}</div></div>` :
@@ -3570,6 +3757,7 @@
         }).join("")}`;
 
     el.querySelectorAll("[data-ef]").forEach((b) => b.addEventListener("click", () => { state.errorFilter = b.dataset.ef; renderErrors(); }));
+    el.querySelectorAll("[data-esf]").forEach((b) => b.addEventListener("click", () => { state.errorSourceFilter = b.dataset.esf; renderErrors(); }));
     el.querySelectorAll("[data-eok]").forEach((b) => b.addEventListener("click", () => {
       const item = meta.globalErrors[b.dataset.eok];
       if (!item) return;
@@ -3787,6 +3975,8 @@
     loadCoursesWithSync();
     bindGlobalEvents();
     updateHeader();
+    updateHeaderHeightVar();
+    window.addEventListener("resize", updateHeaderHeightVar);
     updateGuidedBar();
     renderOverview();
   }
