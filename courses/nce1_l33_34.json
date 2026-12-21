@@ -1,0 +1,2071 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l33_34",
+  "book": 1,
+  "lesson": "33-34",
+  "title": "NCE1 L33-34",
+  "subtitle": "复数现在进行时、天气描述与 over / under",
+  "vocab": [
+    {
+      "word": "day",
+      "ipa": "/deɪ/",
+      "pos": "n.",
+      "zh": "日子",
+      "lessonTag": "L33",
+      "example": "It is a fine day today."
+    },
+    {
+      "word": "cloud",
+      "ipa": "/klaʊd/",
+      "pos": "n.",
+      "zh": "云",
+      "lessonTag": "L33",
+      "example": "There are some clouds in the sky, but the sun is shining."
+    },
+    {
+      "word": "sky",
+      "ipa": "/skaɪ/",
+      "pos": "n.",
+      "zh": "天空",
+      "lessonTag": "L33",
+      "example": "There are some clouds in the sky, but the sun is shining."
+    },
+    {
+      "word": "sun",
+      "ipa": "/sʌn/",
+      "pos": "n.",
+      "zh": "太阳",
+      "lessonTag": "L33",
+      "example": "There are some clouds in the sky, but the sun is shining."
+    },
+    {
+      "word": "shine",
+      "ipa": "/ʃaɪn/",
+      "pos": "v.",
+      "zh": "照耀",
+      "lessonTag": "L33",
+      "example": "There are some clouds in the sky, but the sun is shining."
+    },
+    {
+      "word": "with",
+      "ipa": "/wɪð/",
+      "pos": "prep.",
+      "zh": "和……在一起",
+      "lessonTag": "L33",
+      "example": "Mr Jones is with his family."
+    },
+    {
+      "word": "family",
+      "ipa": "/ˈfæməli/",
+      "pos": "n.",
+      "zh": "家庭，家人",
+      "lessonTag": "L33",
+      "example": "Mr Jones is with his family."
+    },
+    {
+      "word": "walk",
+      "ipa": "/wɔːk/",
+      "pos": "v.",
+      "zh": "走路，步行",
+      "lessonTag": "L33",
+      "example": "They are walking over the bridge."
+    },
+    {
+      "word": "over",
+      "ipa": "/ˈəʊvə/",
+      "pos": "prep.",
+      "zh": "跨越，在……之上",
+      "lessonTag": "L33",
+      "example": "They are walking over the bridge."
+    },
+    {
+      "word": "bridge",
+      "ipa": "/brɪdʒ/",
+      "pos": "n.",
+      "zh": "桥",
+      "lessonTag": "L33",
+      "example": "They are walking over the bridge."
+    },
+    {
+      "word": "boat",
+      "ipa": "/bəʊt/",
+      "pos": "n.",
+      "zh": "船",
+      "lessonTag": "L33",
+      "example": "There are some boats on the river."
+    },
+    {
+      "word": "river",
+      "ipa": "/ˈrɪvə/",
+      "pos": "n.",
+      "zh": "河",
+      "lessonTag": "L33",
+      "example": "There are some boats on the river."
+    },
+    {
+      "word": "ship",
+      "ipa": "/ʃɪp/",
+      "pos": "n.",
+      "zh": "轮船",
+      "lessonTag": "L33",
+      "example": "Sally is looking at a big ship."
+    },
+    {
+      "word": "aeroplane",
+      "ipa": "/ˈeərəpleɪn/",
+      "pos": "n.",
+      "zh": "飞机",
+      "lessonTag": "L33",
+      "example": "Tim is looking at an aeroplane."
+    },
+    {
+      "word": "fly",
+      "ipa": "/flaɪ/",
+      "pos": "v.",
+      "zh": "飞",
+      "lessonTag": "L33",
+      "example": "The aeroplane is flying over the river."
+    },
+    {
+      "word": "sleep",
+      "ipa": "/sliːp/",
+      "pos": "v.",
+      "zh": "睡觉",
+      "lessonTag": "L34",
+      "example": "No, they aren't crying. They're sleeping."
+    },
+    {
+      "word": "cry",
+      "ipa": "/kraɪ/",
+      "pos": "v.",
+      "zh": "哭，喊",
+      "lessonTag": "L34",
+      "example": "No, they aren't sleeping. They're crying."
+    },
+    {
+      "word": "wash",
+      "ipa": "/wɒʃ/",
+      "pos": "v.",
+      "zh": "洗",
+      "lessonTag": "L34",
+      "example": "No, they aren't sweeping the floor. They're washing dishes."
+    },
+    {
+      "word": "shave",
+      "ipa": "/ʃeɪv/",
+      "pos": "v.",
+      "zh": "刮脸",
+      "lessonTag": "L34",
+      "example": "No, they aren't cooking. They're shaving."
+    },
+    {
+      "word": "wait",
+      "ipa": "/weɪt/",
+      "pos": "v.",
+      "zh": "等",
+      "lessonTag": "L34",
+      "example": "No, they aren't walking over the bridge. They're waiting for a bus."
+    },
+    {
+      "word": "jump",
+      "ipa": "/dʒʌmp/",
+      "pos": "v.",
+      "zh": "跳",
+      "lessonTag": "L34",
+      "example": "No, they aren't climbing a tree. They're jumping off the wall."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "现在进行时的复数",
+      "formula": "主语（复数）+ are + V-ing\nWhat are + 主语 + doing?",
+      "note": "主语是 they、复数名词或 you 时，be 动词用 are。否定是 aren't + V-ing。",
+      "examples": [
+        "They are walking over the bridge.",
+        "What are the cooks doing?",
+        "They're cooking."
+      ]
+    },
+    {
+      "title": "动词加 -ing",
+      "formula": "一般加 -ing: walk -> walking, fly -> flying\n去 e 加 -ing: shine -> shining, shave -> shaving\n不双写: wait -> waiting",
+      "note": "shine、shave、type 这类以不发音 e 结尾的动词，先去 e 再加 -ing。wait 不是重读闭音节，不加双写。",
+      "examples": [
+        "There are some clouds in the sky, but the sun is shining.",
+        "They're shaving.",
+        "They're waiting for a bus."
+      ]
+    },
+    {
+      "title": "over、under 与 on",
+      "formula": "walk over the bridge | go under the bridge | boats on the river",
+      "note": "over 表示从上方越过；under 表示从下方经过；on 表示在表面上。",
+      "examples": [
+        "They are walking over the bridge.",
+        "The ship is going under the bridge.",
+        "There are some boats on the river."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L33 课文原句",
+      "en": "It is a fine day today.",
+      "zh": "今天天气好。",
+      "marked": "<strong>It</strong> <span class=\"weak\">is a</span> <strong>fine</strong> <strong>day</strong> <strong>today</strong>.",
+      "chunks": [
+        "It is",
+        "a fine day",
+        "today."
+      ],
+      "distractors": [
+        "was",
+        "night"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L33 课文原句",
+      "en": "There are some clouds in the sky, but the sun is shining.",
+      "zh": "天空中飘着几朵云，但阳光灿烂。",
+      "marked": "<span class=\"weak\">There are some</span> <strong>clouds</strong> <span class=\"weak\">in the</span> <strong>sky</strong>, <span class=\"weak\">but the</span> <strong>sun</strong> <span class=\"weak\">is</span> <strong>shining</strong>.",
+      "chunks": [
+        "There are",
+        "some clouds",
+        "in the sky,",
+        "but the sun",
+        "is shining."
+      ],
+      "distractors": [
+        "is",
+        "raining"
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L33 课文原句",
+      "en": "Mr Jones is with his family.",
+      "zh": "琼斯先生同他的家人在一起。",
+      "marked": "<strong>Mr Jones</strong> <span class=\"weak\">is</span> <strong>with</strong> <span class=\"weak\">his</span> <strong>family</strong>.",
+      "chunks": [
+        "Mr Jones",
+        "is with",
+        "his family."
+      ],
+      "distractors": [
+        "Mrs",
+        "without"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L33 课文原句",
+      "en": "They are walking over the bridge.",
+      "zh": "他们正在过桥。",
+      "marked": "<strong>They</strong> <span class=\"weak\">are</span> <strong>walking</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>bridge</strong>.",
+      "chunks": [
+        "They are walking",
+        "over the bridge."
+      ],
+      "distractors": [
+        "under",
+        "sitting"
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L33 课文原句",
+      "en": "There are some boats on the river.",
+      "zh": "河上有几艘船。",
+      "marked": "<span class=\"weak\">There are some</span> <strong>boats</strong> <strong>on</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
+      "chunks": [
+        "There are",
+        "some boats",
+        "on the river."
+      ],
+      "distractors": [
+        "under",
+        "ships"
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L33 课文原句",
+      "en": "Mr Jones and his wife are looking at them.",
+      "zh": "琼斯先生和他的妻子正在看这些船。",
+      "marked": "<strong>Mr Jones</strong> <span class=\"weak\">and his</span> <strong>wife</strong> <span class=\"weak\">are</span> <strong>looking</strong> <span class=\"weak\">at</span> <strong>them</strong>.",
+      "chunks": [
+        "Mr Jones and his wife",
+        "are looking at",
+        "them."
+      ],
+      "distractors": [
+        "it",
+        "children"
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L33 课文原句",
+      "en": "Sally is looking at a big ship.",
+      "zh": "莎莉正在观看一艘大船。",
+      "marked": "<strong>Sally</strong> <span class=\"weak\">is</span> <strong>looking</strong> <span class=\"weak\">at a</span> <strong>big</strong> <strong>ship</strong>.",
+      "chunks": [
+        "Sally is looking at",
+        "a big ship."
+      ],
+      "distractors": [
+        "boat",
+        "small"
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L33 课文原句",
+      "en": "The ship is going under the bridge.",
+      "zh": "那艘船正从桥下驶过。",
+      "marked": "<span class=\"weak\">The</span> <strong>ship</strong> <span class=\"weak\">is</span> <strong>going</strong> <strong>under</strong> <span class=\"weak\">the</span> <strong>bridge</strong>.",
+      "chunks": [
+        "The ship",
+        "is going",
+        "under the bridge."
+      ],
+      "distractors": [
+        "over",
+        "boat"
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L33 课文原句",
+      "en": "Tim is looking at an aeroplane.",
+      "zh": "蒂姆正望着一架飞机。",
+      "marked": "<strong>Tim</strong> <span class=\"weak\">is</span> <strong>looking</strong> <span class=\"weak\">at an</span> <strong>aeroplane</strong>.",
+      "chunks": [
+        "Tim is looking at",
+        "an aeroplane."
+      ],
+      "distractors": [
+        "a",
+        "ship"
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L33 课文原句",
+      "en": "The aeroplane is flying over the river.",
+      "zh": "飞机正从河上飞过。",
+      "marked": "<span class=\"weak\">The</span> <strong>aeroplane</strong> <span class=\"weak\">is</span> <strong>flying</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
+      "chunks": [
+        "The aeroplane",
+        "is flying",
+        "over the river."
+      ],
+      "distractors": [
+        "under",
+        "walking"
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L34 动作操练",
+      "en": "What are the cooks doing?",
+      "zh": "厨师们正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <strong>cooks</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "the cooks doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L34 动作操练",
+      "en": "Are they washing dishes?",
+      "zh": "他们正在洗盘子吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>washing</strong> <strong>dishes?</strong>",
+      "chunks": [
+        "Are they",
+        "washing dishes?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L34 动作操练",
+      "en": "No, they aren't washing dishes.",
+      "zh": "不，他们没有在洗盘子。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>washing</strong> <strong>dishes.</strong>",
+      "chunks": [
+        "No they",
+        "aren't washing dishes."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L34 动作操练",
+      "en": "They're cooking.",
+      "zh": "他们正在做饭。",
+      "marked": "<strong>They're</strong> <strong>cooking.</strong>",
+      "chunks": [
+        "They're cooking."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L34 动作操练",
+      "en": "What are the children doing?",
+      "zh": "孩子们正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <strong>children</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "the children doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L34 动作操练",
+      "en": "Are they crying?",
+      "zh": "他们正在哭吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>crying?</strong>",
+      "chunks": [
+        "Are they crying?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L34 动作操练",
+      "en": "No, they aren't crying.",
+      "zh": "不，他们没有在哭。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>crying.</strong>",
+      "chunks": [
+        "No they",
+        "aren't crying."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L34 动作操练",
+      "en": "They're sleeping.",
+      "zh": "他们正在睡觉。",
+      "marked": "<strong>They're</strong> <strong>sleeping.</strong>",
+      "chunks": [
+        "They're sleeping."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L34 动作操练",
+      "en": "What are the men doing?",
+      "zh": "那些男人正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <span class=\"weak\">men</span> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "the men doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L34 动作操练",
+      "en": "Are they cooking?",
+      "zh": "他们正在做饭吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>cooking?</strong>",
+      "chunks": [
+        "Are they cooking?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L34 动作操练",
+      "en": "No, they aren't cooking.",
+      "zh": "不，他们没有在做饭。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>cooking.</strong>",
+      "chunks": [
+        "No they",
+        "aren't cooking."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L34 动作操练",
+      "en": "They're shaving.",
+      "zh": "他们正在刮脸。",
+      "marked": "<strong>They're</strong> <strong>shaving.</strong>",
+      "chunks": [
+        "They're shaving."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L34 动作操练",
+      "en": "Are they sleeping?",
+      "zh": "他们正在睡觉吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>sleeping?</strong>",
+      "chunks": [
+        "Are they sleeping?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L34 动作操练",
+      "en": "No, they aren't sleeping.",
+      "zh": "不，他们没有在睡觉。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>sleeping.</strong>",
+      "chunks": [
+        "No they",
+        "aren't sleeping."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L34 动作操练",
+      "en": "They're crying.",
+      "zh": "他们正在哭。",
+      "marked": "<strong>They're</strong> <strong>crying.</strong>",
+      "chunks": [
+        "They're crying."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L34 动作操练",
+      "en": "What are the dogs doing?",
+      "zh": "那些狗正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <strong>dogs</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "the dogs doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L34 动作操练",
+      "en": "Are they drinking milk?",
+      "zh": "它们正在喝牛奶吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>drinking</strong> <strong>milk?</strong>",
+      "chunks": [
+        "Are they",
+        "drinking milk?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L34 动作操练",
+      "en": "No, they aren't drinking milk.",
+      "zh": "不，它们没有在喝牛奶。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>drinking</strong> <strong>milk.</strong>",
+      "chunks": [
+        "No they",
+        "aren't drinking milk."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L34 动作操练",
+      "en": "They're eating bones.",
+      "zh": "它们正在啃骨头。",
+      "marked": "<strong>They're</strong> <strong>eating</strong> <strong>bones.</strong>",
+      "chunks": [
+        "They're eating bones."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L34 动作操练",
+      "en": "What are the women doing?",
+      "zh": "那些女人正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <strong>women</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "the women doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L34 动作操练",
+      "en": "Are they airing the room?",
+      "zh": "她们正在给房间通风吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>airing</strong> <span class=\"weak\">the</span> <strong>room?</strong>",
+      "chunks": [
+        "Are they",
+        "airing the room?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L34 动作操练",
+      "en": "No, they aren't airing the room.",
+      "zh": "不，她们没有在给房间通风。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>airing</strong> <span class=\"weak\">the</span> <strong>room.</strong>",
+      "chunks": [
+        "No they aren't",
+        "airing the room."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L34 动作操练",
+      "en": "They're typing letters.",
+      "zh": "她们正在打信。",
+      "marked": "<strong>They're</strong> <strong>typing</strong> <strong>letters.</strong>",
+      "chunks": [
+        "They're typing letters."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L34 动作操练",
+      "en": "Are they looking at a picture?",
+      "zh": "他们正在看一幅画吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>looking</strong> <span class=\"weak\">at</span> <span class=\"weak\">a</span> <strong>picture?</strong>",
+      "chunks": [
+        "Are they looking",
+        "at a picture?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L34 动作操练",
+      "en": "No, they aren't looking at a picture.",
+      "zh": "不，他们没有在看一幅画。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>looking</strong> <span class=\"weak\">at</span> <span class=\"weak\">a</span> <strong>picture.</strong>",
+      "chunks": [
+        "No they aren't",
+        "looking at a picture."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L34 动作操练",
+      "en": "They're doing their homework.",
+      "zh": "他们正在做家庭作业。",
+      "marked": "<strong>They're</strong> <strong>doing</strong> <strong>their</strong> <strong>homework.</strong>",
+      "chunks": [
+        "They're doing",
+        "their homework."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L34 动作操练",
+      "en": "Are they sweeping the floor?",
+      "zh": "她们正在扫地吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>sweeping</strong> <span class=\"weak\">the</span> <strong>floor?</strong>",
+      "chunks": [
+        "Are they",
+        "sweeping the floor?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L34 动作操练",
+      "en": "No, they aren't sweeping the floor.",
+      "zh": "不，她们没有在扫地。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>sweeping</strong> <span class=\"weak\">the</span> <strong>floor.</strong>",
+      "chunks": [
+        "No they aren't",
+        "sweeping the floor."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L34 动作操练",
+      "en": "They're washing dishes.",
+      "zh": "她们正在洗盘子。",
+      "marked": "<strong>They're</strong> <strong>washing</strong> <strong>dishes.</strong>",
+      "chunks": [
+        "They're washing dishes."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L34 动作操练",
+      "en": "What are the birds doing?",
+      "zh": "那些鸟正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <strong>birds</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "the birds doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L34 动作操练",
+      "en": "Are they sitting on a tree?",
+      "zh": "它们正停在树上吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>sitting</strong> <span class=\"weak\">on</span> <span class=\"weak\">a</span> <strong>tree?</strong>",
+      "chunks": [
+        "Are they sitting",
+        "on a tree?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L34 动作操练",
+      "en": "No, they aren't sitting on a tree.",
+      "zh": "不，它们没有停在树上。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>sitting</strong> <span class=\"weak\">on</span> <span class=\"weak\">a</span> <strong>tree.</strong>",
+      "chunks": [
+        "No they aren't",
+        "sitting on a tree."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L34 动作操练",
+      "en": "They're flying over the river.",
+      "zh": "它们正从河上飞过。",
+      "marked": "<strong>They're</strong> <strong>flying</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>river.</strong>",
+      "chunks": [
+        "They're flying",
+        "over the river."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L34 动作操练",
+      "en": "What are the man and the woman doing?",
+      "zh": "那个男人和那个女人正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <span class=\"weak\">man</span> <span class=\"weak\">and</span> <span class=\"weak\">the</span> <strong>woman</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are the",
+        "man and the woman doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L34 动作操练",
+      "en": "Are they waiting for a bus?",
+      "zh": "他们正在等公共汽车吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>waiting</strong> <span class=\"weak\">for</span> <span class=\"weak\">a</span> <span class=\"weak\">bus?</span>",
+      "chunks": [
+        "Are they waiting",
+        "for a bus?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L34 动作操练",
+      "en": "No, they aren't waiting for a bus.",
+      "zh": "不，他们没有在等公共汽车。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>waiting</strong> <span class=\"weak\">for</span> <span class=\"weak\">a</span> <span class=\"weak\">bus.</span>",
+      "chunks": [
+        "No they aren't",
+        "waiting for a bus."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L34 动作操练",
+      "en": "They're walking over the bridge.",
+      "zh": "他们正在过桥。",
+      "marked": "<strong>They're</strong> <strong>walking</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>bridge.</strong>",
+      "chunks": [
+        "They're walking",
+        "over the bridge."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L34 动作操练",
+      "en": "Are they walking over the bridge?",
+      "zh": "他们正在过桥吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>walking</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>bridge?</strong>",
+      "chunks": [
+        "Are they walking",
+        "over the bridge?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L34 动作操练",
+      "en": "No, they aren't walking over the bridge.",
+      "zh": "不，他们没有在过桥。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>walking</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>bridge.</strong>",
+      "chunks": [
+        "No they aren't",
+        "walking over the bridge."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L34 动作操练",
+      "en": "They're waiting for a bus.",
+      "zh": "他们正在等公共汽车。",
+      "marked": "<strong>They're</strong> <strong>waiting</strong> <span class=\"weak\">for</span> <span class=\"weak\">a</span> <span class=\"weak\">bus.</span>",
+      "chunks": [
+        "They're waiting",
+        "for a bus."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L34 动作操练",
+      "en": "What are the boy and the girl doing?",
+      "zh": "那个男孩和那个女孩正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are</span> <span class=\"weak\">the</span> <span class=\"weak\">boy</span> <span class=\"weak\">and</span> <span class=\"weak\">the</span> <strong>girl</strong> <strong>doing?</strong>",
+      "chunks": [
+        "What are the",
+        "boy and the girl doing?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s52",
+      "group": "L34 动作操练",
+      "en": "Are they climbing a tree?",
+      "zh": "他们正在爬树吗？",
+      "marked": "<span class=\"weak\">Are</span> <strong>they</strong> <strong>climbing</strong> <span class=\"weak\">a</span> <strong>tree?</strong>",
+      "chunks": [
+        "Are they",
+        "climbing a tree?"
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s53",
+      "group": "L34 动作操练",
+      "en": "No, they aren't climbing a tree.",
+      "zh": "不，他们没有在爬树。",
+      "marked": "<span class=\"weak\">No,</span> <strong>they</strong> <strong>aren't</strong> <strong>climbing</strong> <span class=\"weak\">a</span> <strong>tree.</strong>",
+      "chunks": [
+        "No they aren't",
+        "climbing a tree."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    },
+    {
+      "id": "s54",
+      "group": "L34 动作操练",
+      "en": "They're jumping off the wall.",
+      "zh": "他们正从墙上跳下来。",
+      "marked": "<strong>They're</strong> <strong>jumping</strong> <span class=\"weak\">off</span> <span class=\"weak\">the</span> <strong>wall.</strong>",
+      "chunks": [
+        "They're jumping",
+        "off the wall."
+      ],
+      "distractors": [
+        "is",
+        "was"
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "aeroplane": {
+      "base": "aeroplane",
+      "us": "/ˈerəpleɪn/",
+      "uk": "/ˈeərəpleɪn/",
+      "pos": "n.",
+      "zh": "飞机（英式）"
+    },
+    "airing": {
+      "base": "air",
+      "us": "/ˈerɪŋ/",
+      "uk": "/ˈeərɪŋ/",
+      "pos": "v.",
+      "zh": "通风（现在分词）"
+    },
+    "air": {
+      "base": "air",
+      "us": "/er/",
+      "uk": "/eə/",
+      "pos": "v.",
+      "zh": "使通风"
+    },
+    "an": {
+      "base": "an",
+      "us": "/æn/",
+      "uk": "/æn/",
+      "pos": "art.",
+      "zh": "一个（用于元音前）"
+    },
+    "and": {
+      "base": "and",
+      "us": "/ænd/",
+      "uk": "/ænd/",
+      "pos": "conj.",
+      "zh": "和"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "aren't": {
+      "base": "be",
+      "us": "/ɑːrnt/",
+      "uk": "/ɑːnt/",
+      "pos": "v.",
+      "zh": "不是（are not）"
+    },
+    "at": {
+      "base": "at",
+      "us": "/æt/",
+      "uk": "/æt/",
+      "pos": "prep.",
+      "zh": "对着，在"
+    },
+    "big": {
+      "base": "big",
+      "us": "/bɪɡ/",
+      "uk": "/bɪɡ/",
+      "pos": "adj.",
+      "zh": "大的"
+    },
+    "birds": {
+      "base": "bird",
+      "us": "/bɜːrdz/",
+      "uk": "/bɜːdz/",
+      "pos": "n.",
+      "zh": "鸟（复数）"
+    },
+    "bird": {
+      "base": "bird",
+      "us": "/bɜːrd/",
+      "uk": "/bɜːd/",
+      "pos": "n.",
+      "zh": "鸟"
+    },
+    "boat": {
+      "base": "boat",
+      "us": "/boʊt/",
+      "uk": "/bəʊt/",
+      "pos": "n.",
+      "zh": "船"
+    },
+    "boats": {
+      "base": "boat",
+      "us": "/boʊts/",
+      "uk": "/bəʊts/",
+      "pos": "n.",
+      "zh": "小船（复数）"
+    },
+    "bones": {
+      "base": "bone",
+      "us": "/boʊnz/",
+      "uk": "/bəʊnz/",
+      "pos": "n.",
+      "zh": "骨头（复数）"
+    },
+    "bone": {
+      "base": "bone",
+      "us": "/boʊn/",
+      "uk": "/bəʊn/",
+      "pos": "n.",
+      "zh": "骨头"
+    },
+    "boy": {
+      "base": "boy",
+      "us": "/bɔɪ/",
+      "uk": "/bɔɪ/",
+      "pos": "n.",
+      "zh": "男孩"
+    },
+    "bridge": {
+      "base": "bridge",
+      "us": "/brɪdʒ/",
+      "uk": "/brɪdʒ/",
+      "pos": "n.",
+      "zh": "桥"
+    },
+    "bus": {
+      "base": "bus",
+      "us": "/bʌs/",
+      "uk": "/bʌs/",
+      "pos": "n.",
+      "zh": "公共汽车"
+    },
+    "but": {
+      "base": "but",
+      "us": "/bʌt/",
+      "uk": "/bʌt/",
+      "pos": "conj.",
+      "zh": "但是"
+    },
+    "children": {
+      "base": "child",
+      "us": "/ˈtʃɪldrən/",
+      "uk": "/ˈtʃɪldrən/",
+      "pos": "n.",
+      "zh": "孩子们"
+    },
+    "child": {
+      "base": "child",
+      "us": "/tʃaɪld/",
+      "uk": "/tʃaɪld/",
+      "pos": "n.",
+      "zh": "孩子"
+    },
+    "climbing": {
+      "base": "climb",
+      "us": "/ˈklaɪmɪŋ/",
+      "uk": "/ˈklaɪmɪŋ/",
+      "pos": "v.",
+      "zh": "爬（现在分词）"
+    },
+    "climb": {
+      "base": "climb",
+      "us": "/klaɪm/",
+      "uk": "/klaɪm/",
+      "pos": "v.",
+      "zh": "爬"
+    },
+    "cloud": {
+      "base": "cloud",
+      "us": "/klaʊd/",
+      "uk": "/klaʊd/",
+      "pos": "n.",
+      "zh": "云"
+    },
+    "clouds": {
+      "base": "cloud",
+      "us": "/klaʊdz/",
+      "uk": "/klaʊdz/",
+      "pos": "n.",
+      "zh": "云（复数）"
+    },
+    "cooking": {
+      "base": "cook",
+      "us": "/ˈkʊkɪŋ/",
+      "uk": "/ˈkʊkɪŋ/",
+      "pos": "v.",
+      "zh": "做饭（现在分词）"
+    },
+    "cook": {
+      "base": "cook",
+      "us": "/kʊk/",
+      "uk": "/kʊk/",
+      "pos": "v.",
+      "zh": "做饭"
+    },
+    "cooks": {
+      "base": "cook",
+      "us": "/kʊks/",
+      "uk": "/kʊks/",
+      "pos": "n.",
+      "zh": "厨师（复数）"
+    },
+    "cry": {
+      "base": "cry",
+      "us": "/kraɪ/",
+      "uk": "/kraɪ/",
+      "pos": "v.",
+      "zh": "哭，喊"
+    },
+    "crying": {
+      "base": "cry",
+      "us": "/ˈkraɪɪŋ/",
+      "uk": "/ˈkraɪɪŋ/",
+      "pos": "v.",
+      "zh": "哭（现在分词）"
+    },
+    "day": {
+      "base": "day",
+      "us": "/deɪ/",
+      "uk": "/deɪ/",
+      "pos": "n.",
+      "zh": "日子，天"
+    },
+    "dishes": {
+      "base": "dish",
+      "us": "/ˈdɪʃɪz/",
+      "uk": "/ˈdɪʃɪz/",
+      "pos": "n.",
+      "zh": "盘子，碗碟"
+    },
+    "dish": {
+      "base": "dish",
+      "us": "/dɪʃ/",
+      "uk": "/dɪʃ/",
+      "pos": "n.",
+      "zh": "盘子"
+    },
+    "dogs": {
+      "base": "dog",
+      "us": "/dɔːɡz/",
+      "uk": "/dɒɡz/",
+      "pos": "n.",
+      "zh": "狗（复数）"
+    },
+    "dog": {
+      "base": "dog",
+      "us": "/dɔːɡ/",
+      "uk": "/dɒɡ/",
+      "pos": "n.",
+      "zh": "狗"
+    },
+    "doing": {
+      "base": "do",
+      "us": "/ˈduːɪŋ/",
+      "uk": "/ˈduːɪŋ/",
+      "pos": "v.",
+      "zh": "做（现在分词）"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "做"
+    },
+    "drinking": {
+      "base": "drink",
+      "us": "/ˈdrɪŋkɪŋ/",
+      "uk": "/ˈdrɪŋkɪŋ/",
+      "pos": "v.",
+      "zh": "喝（现在分词）"
+    },
+    "drink": {
+      "base": "drink",
+      "us": "/drɪŋk/",
+      "uk": "/drɪŋk/",
+      "pos": "v.",
+      "zh": "喝"
+    },
+    "eating": {
+      "base": "eat",
+      "us": "/ˈiːtɪŋ/",
+      "uk": "/ˈiːtɪŋ/",
+      "pos": "v.",
+      "zh": "吃（现在分词）"
+    },
+    "eat": {
+      "base": "eat",
+      "us": "/iːt/",
+      "uk": "/iːt/",
+      "pos": "v.",
+      "zh": "吃"
+    },
+    "family": {
+      "base": "family",
+      "us": "/ˈfæməli/",
+      "uk": "/ˈfæməli/",
+      "pos": "n.",
+      "zh": "家庭，家人"
+    },
+    "fine": {
+      "base": "fine",
+      "us": "/faɪn/",
+      "uk": "/faɪn/",
+      "pos": "adj.",
+      "zh": "晴朗的，美好的"
+    },
+    "floor": {
+      "base": "floor",
+      "us": "/flɔːr/",
+      "uk": "/flɔː/",
+      "pos": "n.",
+      "zh": "地板"
+    },
+    "fly": {
+      "base": "fly",
+      "us": "/flaɪ/",
+      "uk": "/flaɪ/",
+      "pos": "v.",
+      "zh": "飞"
+    },
+    "flying": {
+      "base": "fly",
+      "us": "/ˈflaɪɪŋ/",
+      "uk": "/ˈflaɪɪŋ/",
+      "pos": "v.",
+      "zh": "飞（现在分词）"
+    },
+    "for": {
+      "base": "for",
+      "us": "/fɔːr/",
+      "uk": "/fɔː/",
+      "pos": "prep.",
+      "zh": "为了（wait for 等候）"
+    },
+    "girl": {
+      "base": "girl",
+      "us": "/ɡɜːrl/",
+      "uk": "/ɡɜːl/",
+      "pos": "n.",
+      "zh": "女孩"
+    },
+    "going": {
+      "base": "go",
+      "us": "/ˈɡoʊɪŋ/",
+      "uk": "/ˈɡəʊɪŋ/",
+      "pos": "v.",
+      "zh": "去，行进（现在分词）"
+    },
+    "go": {
+      "base": "go",
+      "us": "/ɡoʊ/",
+      "uk": "/ɡəʊ/",
+      "pos": "v.",
+      "zh": "去"
+    },
+    "his": {
+      "base": "his",
+      "us": "/hɪz/",
+      "uk": "/hɪz/",
+      "pos": "pron.",
+      "zh": "他的"
+    },
+    "homework": {
+      "base": "homework",
+      "us": "/ˈhoʊmwɜːrk/",
+      "uk": "/ˈhəʊmwɜːk/",
+      "pos": "n.",
+      "zh": "家庭作业"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "prep.",
+      "zh": "在……里"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（be 的第三人称单数）"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它（这里指天气）"
+    },
+    "jones": {
+      "base": "jones",
+      "us": "/dʒoʊnz/",
+      "uk": "/dʒəʊnz/",
+      "pos": "n.",
+      "zh": "琼斯（姓）"
+    },
+    "jump": {
+      "base": "jump",
+      "us": "/dʒʌmp/",
+      "uk": "/dʒʌmp/",
+      "pos": "v.",
+      "zh": "跳"
+    },
+    "jumping": {
+      "base": "jump",
+      "us": "/ˈdʒʌmpɪŋ/",
+      "uk": "/ˈdʒʌmpɪŋ/",
+      "pos": "v.",
+      "zh": "跳（现在分词）"
+    },
+    "letters": {
+      "base": "letter",
+      "us": "/ˈletərz/",
+      "uk": "/ˈletəz/",
+      "pos": "n.",
+      "zh": "信（复数）"
+    },
+    "letter": {
+      "base": "letter",
+      "us": "/ˈletər/",
+      "uk": "/ˈletə/",
+      "pos": "n.",
+      "zh": "信"
+    },
+    "looking": {
+      "base": "look",
+      "us": "/ˈlʊkɪŋ/",
+      "uk": "/ˈlʊkɪŋ/",
+      "pos": "v.",
+      "zh": "看（现在分词）"
+    },
+    "look": {
+      "base": "look",
+      "us": "/lʊk/",
+      "uk": "/lʊk/",
+      "pos": "v.",
+      "zh": "看"
+    },
+    "man": {
+      "base": "man",
+      "us": "/mæn/",
+      "uk": "/mæn/",
+      "pos": "n.",
+      "zh": "男人"
+    },
+    "men": {
+      "base": "man",
+      "us": "/men/",
+      "uk": "/men/",
+      "pos": "n.",
+      "zh": "男人们"
+    },
+    "milk": {
+      "base": "milk",
+      "us": "/mɪlk/",
+      "uk": "/mɪlk/",
+      "pos": "n.",
+      "zh": "牛奶"
+    },
+    "mr": {
+      "base": "mr",
+      "us": "/ˈmɪstər/",
+      "uk": "/ˈmɪstə/",
+      "pos": "n.",
+      "zh": "先生"
+    },
+    "no": {
+      "base": "no",
+      "us": "/noʊ/",
+      "uk": "/nəʊ/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "off": {
+      "base": "off",
+      "us": "/ɔːf/",
+      "uk": "/ɒf/",
+      "pos": "prep.",
+      "zh": "离开，从……下来"
+    },
+    "on": {
+      "base": "on",
+      "us": "/ɑːn/",
+      "uk": "/ɒn/",
+      "pos": "prep.",
+      "zh": "在……上"
+    },
+    "over": {
+      "base": "over",
+      "us": "/ˈoʊvər/",
+      "uk": "/ˈəʊvə/",
+      "pos": "prep.",
+      "zh": "跨越，在……之上"
+    },
+    "picture": {
+      "base": "picture",
+      "us": "/ˈpɪktʃər/",
+      "uk": "/ˈpɪktʃə/",
+      "pos": "n.",
+      "zh": "图画"
+    },
+    "river": {
+      "base": "river",
+      "us": "/ˈrɪvər/",
+      "uk": "/ˈrɪvə/",
+      "pos": "n.",
+      "zh": "河"
+    },
+    "room": {
+      "base": "room",
+      "us": "/ruːm/",
+      "uk": "/ruːm/",
+      "pos": "n.",
+      "zh": "房间"
+    },
+    "sally": {
+      "base": "sally",
+      "us": "/ˈsæli/",
+      "uk": "/ˈsæli/",
+      "pos": "n.",
+      "zh": "萨莉（人名）"
+    },
+    "shave": {
+      "base": "shave",
+      "us": "/ʃeɪv/",
+      "uk": "/ʃeɪv/",
+      "pos": "v.",
+      "zh": "刮脸"
+    },
+    "shaving": {
+      "base": "shave",
+      "us": "/ˈʃeɪvɪŋ/",
+      "uk": "/ˈʃeɪvɪŋ/",
+      "pos": "v.",
+      "zh": "刮脸（现在分词）"
+    },
+    "shine": {
+      "base": "shine",
+      "us": "/ʃaɪn/",
+      "uk": "/ʃaɪn/",
+      "pos": "v.",
+      "zh": "照耀"
+    },
+    "shining": {
+      "base": "shine",
+      "us": "/ˈʃaɪnɪŋ/",
+      "uk": "/ˈʃaɪnɪŋ/",
+      "pos": "v.",
+      "zh": "照耀（现在分词）"
+    },
+    "ship": {
+      "base": "ship",
+      "us": "/ʃɪp/",
+      "uk": "/ʃɪp/",
+      "pos": "n.",
+      "zh": "轮船"
+    },
+    "sitting": {
+      "base": "sit",
+      "us": "/ˈsɪtɪŋ/",
+      "uk": "/ˈsɪtɪŋ/",
+      "pos": "v.",
+      "zh": "坐（现在分词）"
+    },
+    "sit": {
+      "base": "sit",
+      "us": "/sɪt/",
+      "uk": "/sɪt/",
+      "pos": "v.",
+      "zh": "坐"
+    },
+    "sky": {
+      "base": "sky",
+      "us": "/skaɪ/",
+      "uk": "/skaɪ/",
+      "pos": "n.",
+      "zh": "天空"
+    },
+    "sleep": {
+      "base": "sleep",
+      "us": "/sliːp/",
+      "uk": "/sliːp/",
+      "pos": "v.",
+      "zh": "睡觉"
+    },
+    "sleeping": {
+      "base": "sleep",
+      "us": "/ˈsliːpɪŋ/",
+      "uk": "/ˈsliːpɪŋ/",
+      "pos": "v.",
+      "zh": "睡觉（现在分词）"
+    },
+    "some": {
+      "base": "some",
+      "us": "/sʌm/",
+      "uk": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些"
+    },
+    "sun": {
+      "base": "sun",
+      "us": "/sʌn/",
+      "uk": "/sʌn/",
+      "pos": "n.",
+      "zh": "太阳"
+    },
+    "sweeping": {
+      "base": "sweep",
+      "us": "/ˈswiːpɪŋ/",
+      "uk": "/ˈswiːpɪŋ/",
+      "pos": "v.",
+      "zh": "扫（现在分词）"
+    },
+    "sweep": {
+      "base": "sweep",
+      "us": "/swiːp/",
+      "uk": "/swiːp/",
+      "pos": "v.",
+      "zh": "扫"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那"
+    },
+    "their": {
+      "base": "their",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们的"
+    },
+    "them": {
+      "base": "them",
+      "us": "/ðem/",
+      "uk": "/ðem/",
+      "pos": "pron.",
+      "zh": "它们，他们"
+    },
+    "there": {
+      "base": "there",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "adv.",
+      "zh": "在那里（there are 表示有）"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "they're": {
+      "base": "they",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们（they are）"
+    },
+    "tim": {
+      "base": "tim",
+      "us": "/tɪm/",
+      "uk": "/tɪm/",
+      "pos": "n.",
+      "zh": "蒂姆（人名）"
+    },
+    "today": {
+      "base": "today",
+      "us": "/təˈdeɪ/",
+      "uk": "/təˈdeɪ/",
+      "pos": "n.",
+      "zh": "今天"
+    },
+    "tree": {
+      "base": "tree",
+      "us": "/triː/",
+      "uk": "/triː/",
+      "pos": "n.",
+      "zh": "树"
+    },
+    "typing": {
+      "base": "type",
+      "us": "/ˈtaɪpɪŋ/",
+      "uk": "/ˈtaɪpɪŋ/",
+      "pos": "v.",
+      "zh": "打字（现在分词）"
+    },
+    "type": {
+      "base": "type",
+      "us": "/taɪp/",
+      "uk": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字"
+    },
+    "under": {
+      "base": "under",
+      "us": "/ˈʌndər/",
+      "uk": "/ˈʌndə/",
+      "pos": "prep.",
+      "zh": "在……之下"
+    },
+    "wait": {
+      "base": "wait",
+      "us": "/weɪt/",
+      "uk": "/weɪt/",
+      "pos": "v.",
+      "zh": "等"
+    },
+    "waiting": {
+      "base": "wait",
+      "us": "/ˈweɪtɪŋ/",
+      "uk": "/ˈweɪtɪŋ/",
+      "pos": "v.",
+      "zh": "等（现在分词）"
+    },
+    "walk": {
+      "base": "walk",
+      "us": "/wɔːk/",
+      "uk": "/wɔːk/",
+      "pos": "v.",
+      "zh": "走路，步行"
+    },
+    "walking": {
+      "base": "walk",
+      "us": "/ˈwɔːkɪŋ/",
+      "uk": "/ˈwɔːkɪŋ/",
+      "pos": "v.",
+      "zh": "步行（现在分词）"
+    },
+    "wall": {
+      "base": "wall",
+      "us": "/wɔːl/",
+      "uk": "/wɔːl/",
+      "pos": "n.",
+      "zh": "墙"
+    },
+    "wash": {
+      "base": "wash",
+      "us": "/wɑːʃ/",
+      "uk": "/wɒʃ/",
+      "pos": "v.",
+      "zh": "洗"
+    },
+    "washing": {
+      "base": "wash",
+      "us": "/ˈwɑːʃɪŋ/",
+      "uk": "/ˈwɒʃɪŋ/",
+      "pos": "v.",
+      "zh": "洗（现在分词）"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wʌt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么"
+    },
+    "wife": {
+      "base": "wife",
+      "us": "/waɪf/",
+      "uk": "/waɪf/",
+      "pos": "n.",
+      "zh": "妻子"
+    },
+    "with": {
+      "base": "with",
+      "us": "/wɪð/",
+      "uk": "/wɪð/",
+      "pos": "prep.",
+      "zh": "和……在一起"
+    },
+    "woman": {
+      "base": "woman",
+      "us": "/ˈwʊmən/",
+      "uk": "/ˈwʊmən/",
+      "pos": "n.",
+      "zh": "女人"
+    },
+    "women": {
+      "base": "woman",
+      "us": "/ˈwɪmɪn/",
+      "uk": "/ˈwɪmɪn/",
+      "pos": "n.",
+      "zh": "女人们"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "现在进行时复数",
+      "q": "They _____ walking over the bridge.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "answer": 1,
+      "explain": "主语 They 是复数，be 动词用 are。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "现在进行时复数",
+      "q": "What _____ the cooks doing?",
+      "options": [
+        "is",
+        "are",
+        "do",
+        "does"
+      ],
+      "answer": 1,
+      "explain": "复数主语前用 are：What are the cooks doing?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "动词-ing变化",
+      "q": "Look! The sun is _____.",
+      "options": [
+        "shineing",
+        "shining",
+        "shine",
+        "shines"
+      ],
+      "answer": 1,
+      "explain": "shine 去 e 再加 -ing，变成 shining。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "动词-ing变化",
+      "q": "The men are _____.",
+      "options": [
+        "shaveing",
+        "shaving",
+        "shaves",
+        "shave"
+      ],
+      "answer": 1,
+      "explain": "shave 去 e 加 -ing，变成 shaving。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "方位介词",
+      "q": "The ship is going _____ the bridge.",
+      "options": [
+        "over",
+        "under",
+        "on",
+        "at"
+      ],
+      "answer": 1,
+      "explain": "船从桥下驶过，用 under。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "方位介词",
+      "q": "They are walking _____ the bridge.",
+      "options": [
+        "under",
+        "over",
+        "in",
+        "of"
+      ],
+      "answer": 1,
+      "explain": "人从桥上走过，用 over。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "一般疑问句",
+      "q": "_____ they washing dishes?",
+      "options": [
+        "Is",
+        "Are",
+        "Do",
+        "Does"
+      ],
+      "answer": 1,
+      "explain": "复数主语的现在进行时一般疑问句，把 Are 提到句首。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "The aeroplane is _____ (飞) over the river.",
+      "answer": [
+        "flying"
+      ],
+      "explain": "fly 直接加 -ing，变成 flying。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "现在进行时复数",
+      "q": "There _____ (be) some boats on the river.",
+      "answer": [
+        "are"
+      ],
+      "explain": "boats 是复数，用 There are。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "They're _____ (等) for a bus.",
+      "answer": [
+        "waiting"
+      ],
+      "explain": "wait 直接加 -ing，变成 waiting。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "The children are _____ (睡觉).",
+      "answer": [
+        "sleeping"
+      ],
+      "explain": "sleep 加 -ing，变成 sleeping。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "否定回答",
+      "q": "No, they _____ (are not) crying.",
+      "answer": [
+        "aren't",
+        "are not"
+      ],
+      "explain": "are not 可缩写成 aren't。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "疑问与回答",
+      "q": "对划线部分提问：\nThey are walking over the bridge.（划线：walking over the bridge）",
+      "answer": [
+        "What are they doing?"
+      ],
+      "explain": "对正在进行的动作提问，用 What are + 主语 + doing?"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "疑问与回答",
+      "q": "改为一般疑问句：\nThey are cooking.",
+      "answer": [
+        "Are they cooking?"
+      ],
+      "explain": "把 are 提到主语 they 前面。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "现在进行时",
+      "q": "用现在进行时改写：\nThe sun shines.",
+      "answer": [
+        "The sun is shining."
+      ],
+      "explain": "主语是单数 The sun，用 is shining。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "动宾搭配",
+      "q": "将 L34 动作与对应的宾语连线：",
+      "pairs": [
+        [
+          "washing",
+          "dishes"
+        ],
+        [
+          "typing",
+          "letters"
+        ],
+        [
+          "eating",
+          "bones"
+        ],
+        [
+          "doing",
+          "their homework"
+        ]
+      ],
+      "explain": "washing dishes、typing letters、eating bones、doing their homework。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "方位与介词",
+      "q": "将短语与正确中文含义配对：",
+      "pairs": [
+        [
+          "over the bridge",
+          "过桥"
+        ],
+        [
+          "under the bridge",
+          "在桥下"
+        ],
+        [
+          "on the river",
+          "在河上"
+        ],
+        [
+          "for a bus",
+          "等公共汽车"
+        ]
+      ],
+      "explain": "over the bridge 过桥；under the bridge 在桥下；on the river 在河上；wait for a bus 等公共汽车。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "课文人物",
+      "q": "将人物与课文中的动作配对：",
+      "pairs": [
+        [
+          "Sally",
+          "looking at a big ship"
+        ],
+        [
+          "Tim",
+          "looking at an aeroplane"
+        ],
+        [
+          "Mr Jones and his wife",
+          "looking at the boats"
+        ],
+        [
+          "the family",
+          "walking over the bridge"
+        ]
+      ],
+      "explain": "莎莉看大船，蒂姆看飞机，琼斯夫妇看船上的船，一家人正在过桥。"
+    }
+  ]
+}
