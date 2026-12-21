@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 from generate_nce_audio import VOICES, collect_courses, collect_items, ensure_model, synth_one
+from pocket_audio import passages, prepare_tracks, verify_tracks
 
 # Change when the model, voices, synthesis dependencies or encoding recipe changes.
 RECIPE = "kokoro-model-v1.1-kokoro-onnx0.6.1-mp3q4-v1"
@@ -24,7 +25,7 @@ def audio_items(course):
     items = dict(collect_items(course))
     for sentence in course["sentences"]:
         key = sentence["id"]
-        if not KEY.fullmatch(key) or key.startswith(("w_", "p_")):
+        if not KEY.fullmatch(key) or key.startswith(("w_", "p_", "pocket-")):
             raise ValueError(f"{course['id']}: invalid sentence audio key {key}")
     return items
 
@@ -39,20 +40,25 @@ def valid_audio_name(key, name):
 
 def verify(released, audio):
     courses = published_courses(released)
+    verify_courses(courses, audio)
+    return courses
+
+
+def verify_courses(courses, audio):
     if not courses:
         raise ValueError("No complete course releases")
     for cid, course in courses.items():
         if not ID.fullmatch(cid) or not isinstance(course.get("audioRecipe"), str):
             raise ValueError(f"{cid}: invalid release metadata")
         for accent in VOICES:
-            links = course.get("audioFiles", {}).get(accent, {})
+            links = course["audioFiles"][accent]
             for key in audio_items(course):
                 name = links.get(key, f"{key}.mp3")
                 if not valid_audio_name(key, name):
                     raise ValueError(f"{cid}/{accent}/{key}: invalid audio path")
                 if not mp3_exists(audio / cid / accent / name):
                     raise ValueError(f"Missing audio: {cid}/{accent}/{name}")
-    return courses
+        verify_tracks(course, audio, VOICES)
 
 
 def release(sources, released, audio, synthesize, *, bootstrap=False):
@@ -66,6 +72,7 @@ def release(sources, released, audio, synthesize, *, bootstrap=False):
         cid = course["id"]
         if not ID.fullmatch(cid):
             raise ValueError(f"Invalid course id: {cid}")
+        passages(course)
         previous = old.get(cid, {})
         same_recipe = previous.get("audioRecipe") == RECIPE
         prior_items = audio_items(previous) if same_recipe else {}
@@ -96,8 +103,10 @@ def release(sources, released, audio, synthesize, *, bootstrap=False):
                     links[key] = name
             audio_files[accent] = links
         results[cid] = {**course, "audioRecipe": RECIPE, "audioFiles": audio_files}
+        results[cid]["pocketTracks"] = prepare_tracks(results[cid], previous, audio, VOICES)
 
-    # Do not replace any previous course JSON until every new MP3 is present.
+    # Do not replace any previous course JSON until all media has been checked.
+    verify_courses(results, audio)
     released.mkdir(parents=True, exist_ok=True)
     for cid, data in results.items():
         path = released / f"{cid}.json"
@@ -106,7 +115,6 @@ def release(sources, released, audio, synthesize, *, bootstrap=False):
             path.write_text(payload, encoding="utf-8")
     for cid in old.keys() - results.keys():
         (released / f"{cid}.json").unlink()
-    verify(released, audio)
 
 
 def main():
