@@ -675,6 +675,39 @@
     gap: 4px;
     padding-bottom: 32px;
   }
+  .shadow-follow-btn {
+    position: fixed;
+    left: 50%;
+    top: calc(var(--header-h) + 8px);
+    bottom: auto;
+    transform: translateX(-50%);
+    z-index: 47;
+    display: none;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  }
+  .shadow-follow-btn.show { display: block; }
+  .pop-custom-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .pop-custom-row input {
+    width: 72px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface-soft);
+  }
   .reader-group-divider {
     font-size: 11.5px;
     font-weight: 700;
@@ -1359,10 +1392,16 @@
         <button class="mini-pill" id="btnPopRepeatOne" type="button">单句循环</button>
         <button class="mini-pill" id="btnPopSkipDone" type="button">跳过已掌握</button>
       </div>
+      <div class="pop-section-lbl">单句循环次数</div>
+      <div class="pop-pills" id="popLoopPills"></div>
       <div class="pop-section-lbl">播放倍速</div>
       <div class="pop-pills" id="popRatePills"></div>
       <div class="pop-section-lbl">句间停顿</div>
       <div class="pop-pills" id="popPausePills"></div>
+      <div class="pop-custom-row">
+        <input id="popPauseCustom" type="number" min="0" max="15" step="0.5" inputmode="decimal" aria-label="自定义句间停顿秒数" />
+        <span style="font-size:12px;color:var(--ink-2);font-weight:600;">秒，可自定义</span>
+      </div>
       <div class="pop-section-lbl">朗读辅助</div>
       <div class="pop-pills">
         <button class="mini-pill" id="btnPopProsody" type="button">重弱读</button>
@@ -1409,6 +1448,8 @@
     </div>
   </div>
 </div>
+
+<button class="shadow-follow-btn" id="btnShadowFollow" type="button">回到当前句</button>
 
 <!-- Bottom Tab Bar -->
 <nav class="bottom-tabs" aria-label="主导航">
@@ -1722,6 +1763,10 @@
     currentCourseId: "nce1_l29_30",
     accent: "us",
     muted: false,
+    shadowRate: 1.0,
+    shadowPause: "auto",
+    shadowLoopTarget: 1,
+    shadowRepeatOne: false,
     lastBackupAt: Date.now(),
     streakDays: 0,
     lastStudyDate: "",
@@ -1743,9 +1788,12 @@
     shadowIdx: 0,
     shadowPlaying: false,
     shadowRepeatOne: false,
+    shadowLoopTarget: 1, // 1 | 2 | 3 | 5 | 0 = infinite
+    shadowLoopPlayed: 0,
+    shadowFollow: true,
     shadowLangMode: "both", // 'both' | 'en' | 'zh'
     shadowRate: 1.0,
-    shadowPause: "auto", // 1 | 2 | 3 | 5 | 'auto'
+    shadowPause: "auto", // 1 | 2 | 3 | 5 | 'auto' | custom seconds
     shadowProsody: false,
     shadowSkipDone: false,
     shadowRecording: false,
@@ -1824,6 +1872,17 @@
       meta.todayDate = todayStr();
       meta.todayCount = 0;
     }
+    if (meta.shadowRate) state.shadowRate = Number(meta.shadowRate) || 1;
+    if (meta.shadowPause !== undefined) state.shadowPause = meta.shadowPause;
+    if (meta.shadowLoopTarget !== undefined) state.shadowLoopTarget = Number(meta.shadowLoopTarget);
+    if (meta.shadowRepeatOne !== undefined) state.shadowRepeatOne = !!meta.shadowRepeatOne;
+  }
+  function saveShadowPrefs() {
+    meta.shadowRate = state.shadowRate;
+    meta.shadowPause = state.shadowPause;
+    meta.shadowLoopTarget = state.shadowLoopTarget;
+    meta.shadowRepeatOne = state.shadowRepeatOne;
+    saveMeta();
   }
   function saveMeta() { safeSet(STORAGE_META_KEY, JSON.stringify(meta)); }
 
@@ -2077,6 +2136,7 @@
       } catch (e) {}
     }
     activeAudioEl = null;
+    activeWatchdogRearm = null;
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function unlockAudioOnGesture() {
@@ -2191,14 +2251,30 @@
     clearVocabPlayingUI();
     if (onDone) onDone();
   }
+  let livePlaybackRate = 1;
+  let activeWatchdogRearm = null;
+  function setLessonPlaybackRate(rate) {
+    livePlaybackRate = Math.min(1.5, Math.max(0.5, Number(rate) || 1));
+    const player = activeAudioEl || singletonAudio;
+    if (player) {
+      try {
+        player.defaultPlaybackRate = livePlaybackRate;
+        player.playbackRate = livePlaybackRate;
+        if ("preservesPitch" in player) player.preservesPitch = true;
+        if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
+      } catch (e) {}
+    }
+    if (typeof activeWatchdogRearm === "function") activeWatchdogRearm();
+  }
   function playMediaUrl(src, rate, onDone, onBlocked) {
     const myToken = playToken;
     const player = getSingletonAudio();
     activeAudioEl = player;
+    livePlaybackRate = Math.min(1.5, Math.max(0.5, Number(rate) || 1));
     const applyRate = () => {
       try {
-        player.defaultPlaybackRate = rate;
-        player.playbackRate = rate;
+        player.defaultPlaybackRate = livePlaybackRate;
+        player.playbackRate = livePlaybackRate;
         if ("preservesPitch" in player) player.preservesPitch = true;
         if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
       } catch (e) {}
@@ -2208,6 +2284,7 @@
     const finish = () => {
       if (settled || myToken !== playToken) return;
       settled = true;
+      activeWatchdogRearm = null;
       clearTimeout(audioTimer);
       clearTimeout(watchdogTimer);
       if (onDone) onDone();
@@ -2215,11 +2292,28 @@
     const failPlayback = (missing) => {
       if (settled || myToken !== playToken) return;
       settled = true;
+      activeWatchdogRearm = null;
       clearTimeout(audioTimer);
       clearTimeout(watchdogTimer);
       showToast(missing ? "这句静态音频还没生成" : "这句音频播放失败，请再点一次");
       haltFailedPlayback(onDone);
     };
+    const armWatchdog = () => {
+      if (settled || myToken !== playToken) return;
+      clearTimeout(watchdogTimer);
+      const dur = Number(player.duration);
+      const remain = Number.isFinite(dur) && dur > 0 ? Math.max(0.2, dur - Number(player.currentTime || 0)) : 20;
+      const waitMs = Math.round((remain * 1000) / livePlaybackRate) + 2500;
+      watchdogTimer = setTimeout(() => {
+        if (settled || myToken !== playToken) return;
+        if (!player.paused && !player.ended && Number.isFinite(player.duration) && player.currentTime < player.duration - 0.08) {
+          armWatchdog();
+          return;
+        }
+        finish();
+      }, waitMs);
+    };
+    activeWatchdogRearm = armWatchdog;
     const startPlayback = () => {
       if (settled || myToken !== playToken) return;
       applyRate();
@@ -2230,6 +2324,7 @@
           if (err && err.name === "AbortError") return;
           if (err && err.name === "NotAllowedError") {
             settled = true;
+            activeWatchdogRearm = null;
             if (state.shadowPlaying) {
               state.shadowPlaying = false;
               syncShadowDock();
@@ -2255,10 +2350,7 @@
       clearTimeout(audioTimer);
       sessionAudioMode = "static";
       setOfflineIndicator(false);
-      const dur = Number(player.duration);
-      const waitMs = Number.isFinite(dur) && dur > 0 ? Math.round((dur * 1000) / rate) + 2500 : 20000;
-      clearTimeout(watchdogTimer);
-      watchdogTimer = setTimeout(finish, waitMs);
+      armWatchdog();
     };
     player.onended = finish;
     player.onerror = () => {
@@ -2647,6 +2739,12 @@
     if (target) target.classList.add("active");
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
     document.getElementById("shadowDockWrap").classList.toggle("open", tabName === "shadow");
+    if (tabName !== "shadow") {
+      const followBtn = document.getElementById("btnShadowFollow");
+      if (followBtn) followBtn.classList.remove("show");
+    } else {
+      state.shadowFollow = true;
+    }
     renderActiveView();
     if (tabName !== "shadow") window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -3156,15 +3254,37 @@
      View 3: 纯净精听 (Clean Textbook Reader + Floating Dock)
      ========================================================= */
   function computePauseMs(sent) {
-    if (state.shadowPause !== "auto") return Number(state.shadowPause) * 1000;
+    if (state.shadowPause !== "auto") return Math.max(0, Number(state.shadowPause) || 0) * 1000;
     const words = String((sent && sent.en) || "").trim().split(/\s+/).filter(Boolean).length;
     return Math.min(4500, Math.max(850, words * 270));
+  }
+  function shadowLoopLimit() {
+    if (state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0) return Infinity;
+    return Math.max(1, Number(state.shadowLoopTarget) || 1);
+  }
+  function ensureShadowPopPills() {
+    const rateBox = document.getElementById("popRatePills");
+    if (rateBox && !rateBox.dataset.ready) {
+      rateBox.innerHTML = [0.75, 0.85, 1.0, 1.25].map((r) => `<button class="mini-pill" data-prate="${r}" type="button">${r}x</button>`).join("");
+      rateBox.dataset.ready = "1";
+    }
+    const pauseBox = document.getElementById("popPausePills");
+    if (pauseBox && !pauseBox.dataset.ready) {
+      pauseBox.innerHTML = [{ v: 1, l: "1s" }, { v: 2, l: "2s" }, { v: 3, l: "3s" }, { v: 5, l: "5s" }, { v: "auto", l: "Auto" }].map((p) => `<button class="mini-pill" data-ppause="${p.v}" type="button">${p.l}</button>`).join("");
+      pauseBox.dataset.ready = "1";
+    }
+    const loopBox = document.getElementById("popLoopPills");
+    if (loopBox && !loopBox.dataset.ready) {
+      loopBox.innerHTML = [{ v: 1, l: "1次" }, { v: 2, l: "2次" }, { v: 3, l: "3次" }, { v: 5, l: "5次" }, { v: 0, l: "循环" }].map((p) => `<button class="mini-pill" data-ploop="${p.v}" type="button">${p.l}</button>`).join("");
+      loopBox.dataset.ready = "1";
+    }
   }
   function syncShadowDock() {
     const c = getCourse();
     const sents = c.sentences || [];
     const total = sents.length || 1;
     const idx = Math.min(total - 1, Math.max(0, state.shadowIdx));
+    ensureShadowPopPills();
     document.getElementById("dockFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
     document.getElementById("dockPos").textContent = `第 ${idx + 1} / ${total} 句`;
     document.getElementById("dockLangLbl").textContent = state.shadowLangMode === "both" ? "中英" : (state.shadowLangMode === "en" ? "纯英" : "纯中");
@@ -3173,24 +3293,17 @@
     document.getElementById("dockPlayIcon").innerHTML = state.shadowPlaying
       ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
       : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-    document.getElementById("btnPopRepeatOne").classList.toggle("active", state.shadowRepeatOne);
-
-    // Rate & pause pills in popover
-    const rates = [0.75, 0.85, 1.0, 1.25];
-    document.getElementById("popRatePills").innerHTML = rates.map((r) => `<button class="mini-pill ${Number(state.shadowRate) === r ? "active" : ""}" data-prate="${r}" type="button">${r}x</button>`).join("");
-    document.querySelectorAll("[data-prate]").forEach((b) => b.addEventListener("click", () => {
-      state.shadowRate = Number(b.dataset.prate);
-      if (activeAudioEl) activeAudioEl.playbackRate = state.shadowRate;
-      syncShadowDock();
-    }));
-
-    const pauses = [{ v: 1, l: "1s" }, { v: 2, l: "2s" }, { v: 3, l: "3s" }, { v: 5, l: "5s" }, { v: "auto", l: "Auto" }];
-    document.getElementById("popPausePills").innerHTML = pauses.map((p) => `<button class="mini-pill ${String(state.shadowPause) === String(p.v) ? "active" : ""}" data-ppause="${p.v}" type="button">${p.l}</button>`).join("");
-    document.querySelectorAll("[data-ppause]").forEach((b) => b.addEventListener("click", () => {
-      state.shadowPause = b.dataset.ppause === "auto" ? "auto" : Number(b.dataset.ppause);
-      syncShadowDock();
-    }));
-
+    document.getElementById("btnPopRepeatOne").classList.toggle("active", state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0);
+    document.querySelectorAll("[data-prate]").forEach((b) => b.classList.toggle("active", Number(state.shadowRate) === Number(b.dataset.prate)));
+    document.querySelectorAll("[data-ppause]").forEach((b) => b.classList.toggle("active", String(state.shadowPause) === String(b.dataset.ppause)));
+    document.querySelectorAll("[data-ploop]").forEach((b) => {
+      const infinite = state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0;
+      b.classList.toggle("active", infinite ? Number(b.dataset.ploop) === 0 : Number(state.shadowLoopTarget) === Number(b.dataset.ploop));
+    });
+    const customPause = document.getElementById("popPauseCustom");
+    if (customPause && document.activeElement !== customPause) {
+      customPause.value = state.shadowPause === "auto" ? "" : String(state.shadowPause);
+    }
     document.getElementById("btnPopProsody").classList.toggle("active", state.shadowProsody);
     document.getElementById("btnPopSkipDone").classList.toggle("active", state.shadowSkipDone);
     document.getElementById("btnPopRecToggle").classList.toggle("active", state.shadowRecBoxOpen);
@@ -3202,13 +3315,48 @@
     if (pm) { pm.disabled = !state.shadowAudioUrl; pm.style.opacity = state.shadowAudioUrl ? "1" : "0.45"; }
     if (pab) { pab.disabled = !state.shadowAudioUrl; pab.style.opacity = state.shadowAudioUrl ? "1" : "0.45"; }
   }
+  let shadowProgrammaticScroll = false;
+  let shadowTouchMoved = false;
+  function isActiveShadowRowVisible() {
+    const active = document.querySelector("#view-shadow .reader-row.active");
+    if (!active) return true;
+    const rect = active.getBoundingClientRect();
+    return rect.bottom > 90 && rect.top < (window.innerHeight - 150);
+  }
+  function updateShadowFollowBtn() {
+    const btn = document.getElementById("btnShadowFollow");
+    if (!btn) return;
+    const show = state.tab === "shadow" && !state.shadowFollow && !isActiveShadowRowVisible();
+    btn.classList.toggle("show", show);
+  }
+  function syncShadowCursor(opts) {
+    const follow = !opts || opts.follow !== false;
+    document.querySelectorAll("#view-shadow .reader-row").forEach((row) => {
+      row.classList.toggle("active", Number(row.dataset.ridx) === state.shadowIdx);
+    });
+    syncShadowDock();
+    if (follow && state.shadowFollow) scrollActiveReaderRow();
+    else updateShadowFollowBtn();
+  }
   function scrollActiveReaderRow() {
     requestAnimationFrame(() => {
       const active = document.querySelector("#view-shadow .reader-row.active");
       if (active && typeof active.scrollIntoView === "function") {
+        shadowProgrammaticScroll = true;
         active.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { shadowProgrammaticScroll = false; updateShadowFollowBtn(); }, 800);
       }
     });
+  }
+  function selectShadowSentence(idx, playNow) {
+    const len = (getCourse().sentences || []).length || 1;
+    state.shadowIdx = ((Number(idx) % len) + len) % len;
+    state.shadowLoopPlayed = 0;
+    state.shadowFollow = true;
+    shadowProgrammaticScroll = true;
+    if (playNow) state.shadowPlaying = true;
+    syncShadowCursor({ follow: true });
+    if (playNow) playShadowCurrent();
   }
   function renderShadow() {
     const c = getCourse();
@@ -3246,21 +3394,18 @@
     el.querySelectorAll(".reader-row").forEach((row) => {
       row.addEventListener("click", (e) => {
         if (e.target.closest(".w-tap")) return;
-        state.shadowIdx = Number(row.dataset.ridx);
-        state.shadowPlaying = true;
-        renderShadow();
-        playShadowCurrent();
+        if (shadowTouchMoved) { shadowTouchMoved = false; return; }
+        selectShadowSentence(Number(row.dataset.ridx), true);
       });
     });
 
-    syncShadowDock();
-    scrollActiveReaderRow();
+    syncShadowCursor({ follow: true });
   }
   function nextShadowIndex() {
     const c = getCourse();
     const sents = c.sentences || [];
     const prog = getProgress(c.id);
-    if (state.shadowRepeatOne) return state.shadowIdx;
+    if (shadowLoopLimit() === Infinity) return state.shadowIdx;
     for (let step = 1; step <= sents.length; step++) {
       const cand = (state.shadowIdx + step) % sents.length;
       if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
@@ -3275,7 +3420,7 @@
     const prog = getProgress(c.id);
     prog.shadowDone[curr.id] = true;
     saveProgress(prog, c.id);
-    syncShadowDock();
+    syncShadowCursor({ follow: state.shadowFollow });
     const expectedIdx = state.shadowIdx;
     prefetchShadowWindow();
     preloadNextShadowMp3(sents[nextShadowIndex()]);
@@ -3285,8 +3430,14 @@
       clearTimeout(loopTimeout);
       loopTimeout = setTimeout(() => {
         if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
+        state.shadowLoopPlayed += 1;
+        if (state.shadowLoopPlayed < shadowLoopLimit()) {
+          playShadowCurrent();
+          return;
+        }
+        state.shadowLoopPlayed = 0;
         state.shadowIdx = nextShadowIndex();
-        renderShadow();
+        syncShadowCursor({ follow: state.shadowFollow });
         playShadowCurrent();
       }, computePauseMs(curr));
     }, null, { audioKey: curr.id });
@@ -4151,33 +4302,99 @@
       renderShadow();
     });
     document.getElementById("dockPrevBtn").addEventListener("click", () => {
-      const len = (getCourse().sentences || []).length || 1;
-      state.shadowIdx = (state.shadowIdx - 1 + len) % len;
-      renderShadow();
-      if (state.shadowPlaying) playShadowCurrent();
+      selectShadowSentence(state.shadowIdx - 1, state.shadowPlaying);
     });
     document.getElementById("dockNextBtn").addEventListener("click", () => {
-      const len = (getCourse().sentences || []).length || 1;
-      state.shadowIdx = (state.shadowIdx + 1) % len;
-      renderShadow();
-      if (state.shadowPlaying) playShadowCurrent();
+      selectShadowSentence(state.shadowIdx + 1, state.shadowPlaying);
     });
     document.getElementById("dockPlayBtn").addEventListener("click", () => {
       state.shadowPlaying = !state.shadowPlaying;
-      if (state.shadowPlaying) playShadowCurrent(); else stopAllAudio();
+      if (state.shadowPlaying) {
+        state.shadowFollow = true;
+        playShadowCurrent();
+      } else stopAllAudio();
       syncShadowDock();
     });
-    document.getElementById("dockMoreBtn").addEventListener("click", () => { state.shadowPopOpen = state.shadowPopOpen === "more" ? "" : "more"; syncShadowDock(); });
-    document.getElementById("btnPopRepeatOne").addEventListener("click", () => {
+    document.getElementById("dockMoreBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.shadowPopOpen = state.shadowPopOpen === "more" ? "" : "more";
+      syncShadowDock();
+    });
+    document.getElementById("btnPopRepeatOne").addEventListener("click", (e) => {
+      e.stopPropagation();
       state.shadowRepeatOne = !state.shadowRepeatOne;
+      state.shadowLoopTarget = state.shadowRepeatOne ? 0 : 1;
+      state.shadowLoopPlayed = 0;
+      saveShadowPrefs();
       syncShadowDock();
       showToast(state.shadowRepeatOne ? "已开启单句循环" : "已切换顺序连播");
     });
+    document.getElementById("btnShadowFollow").addEventListener("click", () => {
+      state.shadowFollow = true;
+      shadowProgrammaticScroll = true;
+      syncShadowCursor({ follow: true });
+    });
+    ensureShadowPopPills();
+    document.getElementById("popMore").addEventListener("click", (e) => e.stopPropagation());
+    document.getElementById("popRatePills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-prate]");
+      if (!btn) return;
+      e.stopPropagation();
+      state.shadowRate = Number(btn.dataset.prate);
+      setLessonPlaybackRate(state.shadowRate);
+      saveShadowPrefs();
+      syncShadowDock();
+    });
+    document.getElementById("popPausePills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ppause]");
+      if (!btn) return;
+      e.stopPropagation();
+      state.shadowPause = btn.dataset.ppause === "auto" ? "auto" : Number(btn.dataset.ppause);
+      saveShadowPrefs();
+      syncShadowDock();
+    });
+    document.getElementById("popLoopPills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ploop]");
+      if (!btn) return;
+      e.stopPropagation();
+      state.shadowLoopTarget = Number(btn.dataset.ploop);
+      state.shadowRepeatOne = state.shadowLoopTarget === 0;
+      state.shadowLoopPlayed = 0;
+      saveShadowPrefs();
+      syncShadowDock();
+    });
+    document.getElementById("popPauseCustom").addEventListener("change", (e) => {
+      e.stopPropagation();
+      const raw = String(e.target.value || "").trim();
+      if (!raw) {
+        state.shadowPause = "auto";
+      } else {
+        const sec = Math.min(15, Math.max(0, Number(raw)));
+        state.shadowPause = Number.isFinite(sec) ? sec : "auto";
+      }
+      saveShadowPrefs();
+      syncShadowDock();
+    });
+    const markShadowBrowse = () => {
+      if (state.tab !== "shadow" || shadowProgrammaticScroll) return;
+      state.shadowFollow = false;
+      updateShadowFollowBtn();
+    };
+    window.addEventListener("scrollend", () => {
+      if (shadowProgrammaticScroll) {
+        shadowProgrammaticScroll = false;
+        updateShadowFollowBtn();
+      }
+    });
+    window.addEventListener("scroll", markShadowBrowse, { passive: true });
+    const shadowView = document.getElementById("view-shadow");
+    shadowView.addEventListener("touchstart", () => { shadowTouchMoved = false; }, { passive: true });
+    shadowView.addEventListener("touchmove", () => { shadowTouchMoved = true; markShadowBrowse(); }, { passive: true });
 
     // Popover: More
-    document.getElementById("btnPopProsody").addEventListener("click", () => { state.shadowProsody = !state.shadowProsody; renderShadow(); });
-    document.getElementById("btnPopSkipDone").addEventListener("click", () => { state.shadowSkipDone = !state.shadowSkipDone; syncShadowDock(); });
-    document.getElementById("btnPopRecToggle").addEventListener("click", () => { state.shadowRecBoxOpen = !state.shadowRecBoxOpen; syncShadowDock(); });
+    document.getElementById("btnPopProsody").addEventListener("click", (e) => { e.stopPropagation(); state.shadowProsody = !state.shadowProsody; renderShadow(); });
+    document.getElementById("btnPopSkipDone").addEventListener("click", (e) => { e.stopPropagation(); state.shadowSkipDone = !state.shadowSkipDone; syncShadowDock(); });
+    document.getElementById("btnPopRecToggle").addEventListener("click", (e) => { e.stopPropagation(); state.shadowRecBoxOpen = !state.shadowRecBoxOpen; syncShadowDock(); });
     document.getElementById("btnPopRecStart").addEventListener("click", () => { if (state.shadowRecording) stopRecording(); else startShadowRecording(); });
     document.getElementById("btnPopPlayMine").addEventListener("click", () => {
       if (!state.shadowAudioUrl) return;
