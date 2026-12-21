@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.6.4 (修复版)</title>
+<title>NCE 手机精练 · v4.7</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -693,20 +693,21 @@
   }
   .reader-row:hover { background: rgba(255, 255, 255, 0.55); }
   .reader-row.active {
-    background: var(--accent-soft);
-    box-shadow: inset 3px 0 0 var(--accent);
+    background: rgba(22, 163, 110, 0.055);
+    box-shadow: inset 2.5px 0 0 rgba(22, 163, 110, 0.8);
+    border-radius: 12px;
   }
   .reader-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #D5DFDA;
-    margin-top: 9px;
+    margin-top: 10px;
     flex-shrink: 0;
     transition: background 0.18s ease;
   }
-  .reader-dot.done { background: var(--accent); }
-  .reader-row.active .reader-dot { background: var(--accent-dark); transform: scale(1.15); }
+  .reader-dot.done { background: rgba(22, 163, 110, 0.45); }
+  .reader-row.active .reader-dot { background: var(--accent); box-shadow: 0 0 0 3px rgba(22, 163, 110, 0.16); }
   .reader-body { flex: 1; min-width: 0; }
   .reader-en {
     font-size: 18px;
@@ -715,7 +716,7 @@
     color: var(--ink);
     letter-spacing: -0.01em;
   }
-  .reader-row.active .reader-en { color: #0B5D3E; }
+  .reader-row.active .reader-en { color: #0F172A; }
   .reader-zh {
     font-size: 13px;
     color: var(--ink-2);
@@ -742,56 +743,60 @@
     z-index: 46;
     display: none;
     justify-content: center;
-    padding: 10px 14px 10px;
-    background: linear-gradient(180deg, rgba(244, 246, 245, 0) 0%, rgba(244, 246, 245, 0.94) 36%, rgba(244, 246, 245, 1) 100%);
+    padding: 4px 12px 6px;
+    background: linear-gradient(180deg, rgba(244, 246, 245, 0) 0%, rgba(244, 246, 245, 0.9) 52%, rgba(244, 246, 245, 1) 100%);
     pointer-events: none;
   }
   .shadow-dock-wrap.open { display: flex; }
   .shadow-dock {
     width: 100%;
-    max-width: 560px;
-    background: rgba(255, 255, 255, 0.96);
+    max-width: 540px;
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: saturate(180%) blur(18px);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
-    border-radius: 22px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-    padding: 8px 12px 10px;
+    border-radius: 999px;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.10);
+    padding: 5px 10px 4px;
     pointer-events: auto;
     position: relative;
   }
   .dock-progress-row {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 6px;
+    pointer-events: none;
   }
-  .dock-track { flex: 1; height: 4px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+  .dock-track { flex: 1; height: 2.5px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); overflow: hidden; }
   .dock-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
-  .dock-pos { font-size: 11px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+  .dock-pos { display: none; }
   .dock-icons {
     display: grid;
     grid-template-columns: 1fr 1fr auto 1fr 1fr;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
   }
   .dock-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    height: 44px;
-    border-radius: 12px;
+    gap: 1px;
+    height: 38px;
+    border-radius: 999px;
     color: var(--ink-2);
-    font-size: 10.5px;
+    font-size: 9.5px;
     font-weight: 600;
     transition: background 0.12s ease, color 0.12s ease;
   }
   .dock-btn:active { transform: scale(0.94); }
   .dock-btn.active { color: var(--accent-dark); background: var(--accent-soft); }
   .dock-play {
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: var(--accent);
     color: #FFFFFF;
@@ -2025,6 +2030,7 @@
     activeVocabWord = clean;
     const myPassToken = playToken + 1;
     setVocabPlayingUI(clean, "慢");
+    const vKey = "w_" + slugifyAudioKey(clean);
     speakText(clean, null, () => {
       if (playToken !== myPassToken) { clearVocabPlayingUI(); return; }
       vocabDualTimer = setTimeout(() => {
@@ -2033,9 +2039,9 @@
         setVocabPlayingUI(clean, "常");
         speakText(clean, null, () => {
           if (playToken === secondToken) clearVocabPlayingUI();
-        }, 1.0, { preserveVocabUI: true });
+        }, 1.0, { preserveVocabUI: true, audioKey: vKey });
       }, 250);
-    }, 0.6, { preserveVocabUI: true });
+    }, 0.6, { preserveVocabUI: true, audioKey: vKey });
   }
   function updateHeaderHeightVar() {
     const h = document.querySelector(".top-header");
@@ -2088,6 +2094,30 @@
       return preferred || null; // Leave null if no trusted voice so iOS picks default by lang
     } catch (e) { return null; }
   }
+  let sessionAudioMode = "auto"; // "auto" | "static" | "online" | "local"
+  let onlineFailStreak = 0;
+  const missingStaticAudio = new Set();
+  function slugifyAudioKey(str) {
+    return String(str || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 64) || "item";
+  }
+  function getStaticMp3Url(audioKey, acc) {
+    if (!audioKey) return "";
+    const c = getCourse();
+    const base = (c && c.audioBase) ? String(c.audioBase).replace(/\/+$/, "") : `./audio/${c.id}`;
+    return `${base}/${acc}/${audioKey}.mp3`;
+  }
+  function preloadNextShadowMp3(nextSent) {
+    if (!nextSent || !nextSent.id) return;
+    const acc = meta.accent || "us";
+    const url = getStaticMp3Url(nextSent.id, acc);
+    if (!url || missingStaticAudio.has(url)) return;
+    try {
+      const pre = new Audio();
+      pre.preload = "auto";
+      pre.src = url;
+    } catch (e) {}
+  }
+
   function speakText(text, accentOverride, onDone, rateOverride, opts) {
     const clean = String(text || "").trim();
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
@@ -2098,10 +2128,16 @@
     const acc = accentOverride || meta.accent || "us";
     const typeNum = acc === "uk" ? 1 : 2;
     const rate = rateOverride ? Math.min(1.5, Math.max(0.5, Number(rateOverride))) : Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
-    const endpoints = [
-      `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`,
-      `https://tts.youdao.com/fanyivoice?word=${encodeURIComponent(clean)}&le=eng&keyfrom=speaker-target`
-    ];
+    const staticUrl = (opts && opts.audioKey) ? getStaticMp3Url(opts.audioKey, acc) : "";
+    const candidateList = [];
+    if (staticUrl && !missingStaticAudio.has(staticUrl) && sessionAudioMode !== "local") {
+      candidateList.push({ url: staticUrl, kind: "static" });
+    }
+    if (sessionAudioMode !== "local") {
+      candidateList.push({ url: `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeNum}`, kind: "online" });
+      candidateList.push({ url: `https://tts.youdao.com/fanyivoice?word=${encodeURIComponent(clean)}&le=eng&keyfrom=speaker-target`, kind: "online" });
+    }
+    const endpoints = candidateList.map((e) => e.url);
     const wordCount = Math.max(1, clean.split(/\s+/).filter(Boolean).length);
     const watchdogMs = Math.round(Math.max(4500, wordCount * 750 + 2500) / rate);
 
@@ -2142,10 +2178,16 @@
     // Always try online endpoint first per sentence (auto-recovers after any yellow fallback!)
     const tryOnline = (attemptIdx) => {
       if (doneCalled || myToken !== playToken) return;
-      if (attemptIdx >= endpoints.length) {
+      if (attemptIdx >= candidateList.length) {
+        onlineFailStreak += 1;
+        if (onlineFailStreak >= 2) {
+          sessionAudioMode = "local";
+          lastAudioReason = "在线连续失败，本轮已锁定本地单一音色（点重试在线可恢复）";
+        }
         fallbackLocalTTS();
         return;
       }
+      const cand = candidateList[attemptIdx];
       try {
         const a = new Audio();
         const applyRate = () => {
@@ -2163,20 +2205,31 @@
           if (settled || doneCalled || myToken !== playToken) return;
           settled = true;
           clearTimeout(audioTimer);
-          lastAudioReason = reason || "在线音频加载失败";
-          if (attemptIdx + 1 < endpoints.length) {
-            setTimeout(() => tryOnline(attemptIdx + 1), 250);
+          if (cand.kind === "static") {
+            missingStaticAudio.add(cand.url);
           } else {
+            lastAudioReason = reason || "在线音频加载失败";
+          }
+          if (attemptIdx + 1 < candidateList.length) {
+            setTimeout(() => tryOnline(attemptIdx + 1), cand.kind === "static" ? 0 : 200);
+          } else {
+            onlineFailStreak += 1;
+            if (onlineFailStreak >= 2) {
+              sessionAudioMode = "local";
+              lastAudioReason = "在线连续失败，本轮已锁定本地单一音色（点重试在线可恢复）";
+            }
             fallbackLocalTTS();
           }
         };
-        audioTimer = setTimeout(() => onFail("在线音频加载超时（已切备用）"), 3800);
+        audioTimer = setTimeout(() => onFail("在线音频加载超时"), cand.kind === "static" ? 2000 : 3200);
         a.onloadedmetadata = applyRate;
         a.onplaying = () => {
           if (myToken !== playToken) return;
           applyRate();
           clearTimeout(audioTimer);
-          lastAudioReason = `在线${acc === "uk" ? "英音" : "美音"}正常`;
+          onlineFailStreak = 0;
+          sessionAudioMode = cand.kind;
+          lastAudioReason = cand.kind === "static" ? `静态神经${acc === "uk" ? "英音" : "美音"}（零掉线）` : `在线${acc === "uk" ? "英音" : "美音"}正常`;
           setOfflineIndicator(false);
         };
         a.onended = () => {
@@ -2184,14 +2237,14 @@
           settled = true;
           finishOnce();
         };
-        a.onerror = () => onFail("在线音频解码失败或被限流");
-        a.src = endpoints[attemptIdx];
+        a.onerror = () => onFail(cand.kind === "static" ? "未找到预生成 MP3" : "在线音频解码失败或被限流");
+        a.src = cand.url;
         applyRate();
         const p = a.play();
         if (p && typeof p.then === "function") p.then(applyRate).catch(() => {});
         if (p && typeof p.catch === "function") p.catch(onFail);
       } catch (e) {
-        if (attemptIdx + 1 < endpoints.length) setTimeout(() => tryOnline(attemptIdx + 1), 350);
+        if (attemptIdx + 1 < candidateList.length) setTimeout(() => tryOnline(attemptIdx + 1), 200);
         else fallbackLocalTTS();
       }
     };
@@ -3158,6 +3211,7 @@
     saveProgress(prog, c.id);
     syncShadowDock();
     const expectedIdx = state.shadowIdx;
+    preloadNextShadowMp3(sents[nextShadowIndex()]);
     speakText(curr.en, meta.accent, () => {
       if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx) return;
       const myToken = playToken;
@@ -3168,7 +3222,7 @@
         renderShadow();
         playShadowCurrent();
       }, computePauseMs(curr));
-    });
+    }, null, { audioKey: curr.id });
   }
 
   /* Recorder helpers (strictly separated from SpeechRecognition) */
@@ -4012,7 +4066,7 @@
     // Header
     const syncAudioDiag = () => {
       const lbl = meta.accent === "uk" ? "英音" : "美音";
-      document.getElementById("audioDiagTitle").textContent = lastAudioStatus === "fallback" ? `本地${lbl}兜底中` : `在线${lbl}正常`;
+      document.getElementById("audioDiagTitle").textContent = sessionAudioMode === "static" ? `静态神经${lbl}` : (lastAudioStatus === "fallback" ? `本地${lbl}锁定中` : `在线${lbl}正常`);
       document.getElementById("audioDiagReason").textContent = lastAudioStatus === "fallback" ? `上次切换原因：${lastAudioReason}` : `HTTPS 在线发音畅通，每句自动优先在线。`;
     };
     document.getElementById("btnAccentToggle").addEventListener("click", (e) => {
@@ -4029,8 +4083,11 @@
     });
     document.getElementById("btnAudioRetryNow").addEventListener("click", () => {
       document.getElementById("audioDiagPop").classList.remove("open");
+      sessionAudioMode = "auto";
+      onlineFailStreak = 0;
+      missingStaticAudio.clear();
       setOfflineIndicator(false);
-      lastAudioReason = "正在重试在线连接";
+      lastAudioReason = "正在重新检测静态 MP3 / 在线音频";
       speakText("Open the window", meta.accent);
       showToast("正在重试在线发音…");
     });
