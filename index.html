@@ -2132,6 +2132,7 @@
         player.onplaying = null;
         player.onended = null;
         player.onerror = null;
+        player.loop = false;
         player.pause();
       } catch (e) {}
     }
@@ -2366,7 +2367,7 @@
       }
       failPlayback(code === 4);
     };
-    try { player.pause(); } catch (e) {}
+    try { player.loop = false; player.pause(); } catch (e) {}
     if (!playerMatchesSrc(player, src)) player.src = src;
     else {
       try { player.currentTime = 0; } catch (e) {}
@@ -2607,14 +2608,7 @@
   function openDictSheet(rawWord, ctxSentence) {
     const clean = String(rawWord || "").toLowerCase().replace(/[^a-z-]/g, "");
     if (!clean) return;
-    if (state.tab === "shadow" && state.shadowPlaying) {
-      wasPlayingBeforeDict = true;
-      state.shadowPlaying = false;
-      stopAllAudio();
-      syncShadowDock();
-    } else {
-      wasPlayingBeforeDict = false;
-    }
+    wasPlayingBeforeDict = false;
     const entry = lookupWordLocal(clean);
     dictState.activeWord = clean;
     dictState.baseWord = (entry && entry.base) ? entry.base.toLowerCase() : "";
@@ -2646,13 +2640,7 @@
   function closeDictSheet() {
     document.getElementById("dictBackdrop").classList.remove("open");
     document.getElementById("dictSheetWrap").classList.remove("open");
-    if (wasPlayingBeforeDict && state.tab === "shadow") {
-      wasPlayingBeforeDict = false;
-      state.shadowPlaying = true;
-      syncShadowDock();
-      playShadowCurrent();
-      showToast("已从本句开头恢复播放");
-    }
+    wasPlayingBeforeDict = false;
   }
 
   /* =========================================================
@@ -3393,9 +3381,11 @@
 
     el.querySelectorAll(".reader-row").forEach((row) => {
       row.addEventListener("click", (e) => {
-        if (e.target.closest(".w-tap")) return;
         if (shadowTouchMoved) { shadowTouchMoved = false; return; }
+        e.stopPropagation();
         selectShadowSentence(Number(row.dataset.ridx), true);
+        const tap = e.target.closest(".w-tap");
+        if (tap && tap.dataset.word) openDictSheet(tap.dataset.word, tap.dataset.ctx || "");
       });
     });
 
@@ -3412,15 +3402,69 @@
     }
     return (state.shadowIdx + 1) % sents.length;
   }
+  function updateShadowMediaSession() {
+    if (!navigator.mediaSession || typeof MediaMetadata !== "function") return;
+    const c = getCourse() || {};
+    const curr = (c.sentences || [])[state.shadowIdx];
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: curr ? curr.en : (c.title || "精听"),
+        artist: c.title || "NCE 精听",
+        album: "精听"
+      });
+      navigator.mediaSession.playbackState = state.shadowPlaying ? "playing" : "paused";
+    } catch (e) {}
+  }
+  function bindShadowMediaSession() {
+    if (!navigator.mediaSession || bindShadowMediaSession.done) return;
+    bindShadowMediaSession.done = true;
+    const safe = (fn) => { try { fn(); } catch (e) {} };
+    safe(() => navigator.mediaSession.setActionHandler("play", () => {
+      if (state.tab !== "shadow") return;
+      state.shadowPlaying = true;
+      state.shadowFollow = true;
+      playShadowCurrent();
+      syncShadowDock();
+    }));
+    safe(() => navigator.mediaSession.setActionHandler("pause", () => {
+      state.shadowPlaying = false;
+      stopAllAudio();
+      updateShadowMediaSession();
+      syncShadowDock();
+    }));
+    safe(() => navigator.mediaSession.setActionHandler("previoustrack", () => {
+      if (state.tab !== "shadow") return;
+      selectShadowSentence(state.shadowIdx - 1, true);
+    }));
+    safe(() => navigator.mediaSession.setActionHandler("nexttrack", () => {
+      if (state.tab !== "shadow") return;
+      selectShadowSentence(state.shadowIdx + 1, true);
+    }));
+  }
+  function playShadowKeepAlive() {
+    const player = getSingletonAudio();
+    activeAudioEl = player;
+    try {
+      player.onplaying = null;
+      player.onended = null;
+      player.onerror = null;
+      player.loop = true;
+      player.src = SILENT_WAV;
+      const played = player.play();
+      if (played && typeof played.catch === "function") played.catch(() => {});
+    } catch (e) {}
+  }
   function playShadowCurrent() {
     const c = getCourse();
     const sents = c.sentences || [];
     const curr = sents[state.shadowIdx];
     if (!curr) return;
+    bindShadowMediaSession();
     const prog = getProgress(c.id);
     prog.shadowDone[curr.id] = true;
     saveProgress(prog, c.id);
     syncShadowCursor({ follow: state.shadowFollow });
+    updateShadowMediaSession();
     const expectedIdx = state.shadowIdx;
     prefetchShadowWindow();
     preloadNextShadowMp3(sents[nextShadowIndex()]);
@@ -3428,6 +3472,8 @@
       if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx) return;
       const myToken = playToken;
       clearTimeout(loopTimeout);
+      playShadowKeepAlive();
+      updateShadowMediaSession();
       loopTimeout = setTimeout(() => {
         if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
         state.shadowLoopPlayed += 1;
@@ -4312,7 +4358,10 @@
       if (state.shadowPlaying) {
         state.shadowFollow = true;
         playShadowCurrent();
-      } else stopAllAudio();
+      } else {
+        stopAllAudio();
+        updateShadowMediaSession();
+      }
       syncShadowDock();
     });
     document.getElementById("dockMoreBtn").addEventListener("click", (e) => {
@@ -4463,6 +4512,9 @@
       meta.currentCourseId = normObj.id; saveMeta();
       state.vocabFilter = "ALL";
       state.shadowIdx = 0;
+      state.shadowPlaying = false;
+      state.shadowLoopPlayed = 0;
+      stopAllAudio();
       state.reciteIdx = 0;
       state.reciteFeedback = null;
       resetQuizSession("ALL", "ALL");
