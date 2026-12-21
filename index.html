@@ -1966,7 +1966,7 @@
   }
 
   /* =========================================================
-     Static Kokoro MP3 first, system speech only if a file is missing
+     Static Kokoro MP3 playback. Unlock must never steal the lesson player.
      ========================================================= */
   function setAudioSession(type) {
     try { if (navigator.audioSession && "type" in navigator.audioSession) navigator.audioSession.type = type; } catch (e) {}
@@ -2034,19 +2034,31 @@
     const h = document.querySelector(".top-header");
     if (h) document.documentElement.style.setProperty("--header-h", Math.ceil(h.getBoundingClientRect().height) + "px");
   }
-  const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+  // Valid 44-byte silent PCM WAV. The previous data URL had two padding bytes
+  // before the data chunk, so Chrome rejected it and unlock never stuck.
+  const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
   let singletonAudio = null;
-  const audioBlobCache = new Map();
-  const audioFetchInflight = new Map();
+  let unlockAudioEl = null;
+  let unlockInFlight = false;
+  const warmedStaticAudio = new Set();
+  const audioWarmInflight = new Map();
 
+  function bindInlineAudio(player) {
+    player.preload = "auto";
+    player.setAttribute("playsinline", "true");
+    player.setAttribute("webkit-playsinline", "true");
+    return player;
+  }
   function getSingletonAudio() {
-    if (!singletonAudio) {
-      singletonAudio = new Audio();
-      singletonAudio.preload = "auto";
-      singletonAudio.setAttribute("playsinline", "true");
-      singletonAudio.setAttribute("webkit-playsinline", "true");
-    }
+    if (!singletonAudio) singletonAudio = bindInlineAudio(new Audio());
     return singletonAudio;
+  }
+  function getUnlockAudio() {
+    if (!unlockAudioEl) {
+      unlockAudioEl = bindInlineAudio(new Audio());
+      unlockAudioEl.src = SILENT_WAV;
+    }
+    return unlockAudioEl;
   }
   function stopAllAudio(opts) {
     const keepVocab = !!(opts && opts.preserveVocabUI);
@@ -2068,17 +2080,27 @@
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function unlockAudioOnGesture() {
-    if (audioGestureUnlocked) return;
-    audioGestureUnlocked = true;
+    if (audioGestureUnlocked || unlockInFlight) return;
+    unlockInFlight = true;
     try {
-      const player = getSingletonAudio();
-      player.src = SILENT_WAV;
-      const played = player.play();
+      const unlocker = getUnlockAudio();
+      if (unlocker.src !== SILENT_WAV) unlocker.src = SILENT_WAV;
+      const played = unlocker.play();
+      const markUnlocked = () => {
+        audioGestureUnlocked = true;
+        unlockInFlight = false;
+        try { unlocker.pause(); unlocker.currentTime = 0; } catch (e) {}
+      };
       if (played && typeof played.then === "function") {
-        played.then(() => { try { player.pause(); } catch (e) {} }).catch(() => { audioGestureUnlocked = false; });
+        played.then(markUnlocked).catch((err) => {
+          unlockInFlight = false;
+          if (err && err.name === "AbortError") return;
+        });
+      } else {
+        markUnlocked();
       }
     } catch (e) {
-      audioGestureUnlocked = false;
+      unlockInFlight = false;
     }
   }
   function setOfflineIndicator(off) {
@@ -2123,38 +2145,20 @@
     const base = (c && c.audioBase) ? String(c.audioBase).replace(/\/+$/, "") : `./audio/${c.id}`;
     return `${base}/${acc}/${audioKey}.mp3`;
   }
-  function fetchStaticBlobUrl(url) {
-    if (!url) return Promise.reject(Object.assign(new Error("missing"), { status: 404 }));
-    if (audioBlobCache.has(url)) return Promise.resolve(audioBlobCache.get(url));
-    if (missingStaticAudio.has(url)) return Promise.reject(Object.assign(new Error("missing"), { status: 404 }));
-    if (audioFetchInflight.has(url)) return audioFetchInflight.get(url);
-    const task = (async () => {
-      let lastErr = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-        const timer = setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 6000);
-        try {
-          const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "force-cache" });
-          clearTimeout(timer);
-          if (res.status === 404 || res.status === 410) {
-            missingStaticAudio.add(url);
-            throw Object.assign(new Error("missing"), { status: res.status });
-          }
-          if (!res.ok) throw Object.assign(new Error("http " + res.status), { status: res.status });
-          const blob = await res.blob();
-          const blobUrl = URL.createObjectURL(blob);
-          audioBlobCache.set(url, blobUrl);
-          return blobUrl;
-        } catch (err) {
-          clearTimeout(timer);
-          lastErr = err;
-          if (err && (err.status === 404 || err.status === 410)) throw err;
-        }
+  function warmStaticAudio(url) {
+    if (!url || missingStaticAudio.has(url) || warmedStaticAudio.has(url)) return Promise.resolve(url);
+    if (audioWarmInflight.has(url)) return audioWarmInflight.get(url);
+    const task = fetch(url, { cache: "force-cache" }).then((res) => {
+      if (res.status === 404 || res.status === 410) {
+        missingStaticAudio.add(url);
+        throw Object.assign(new Error("missing"), { status: res.status });
       }
-      throw lastErr || new Error("fetch failed");
-    })();
-    audioFetchInflight.set(url, task);
-    return task.finally(() => { audioFetchInflight.delete(url); });
+      if (!res.ok) throw Object.assign(new Error("http " + res.status), { status: res.status });
+      warmedStaticAudio.add(url);
+      return url;
+    }).finally(() => { audioWarmInflight.delete(url); });
+    audioWarmInflight.set(url, task);
+    return task;
   }
   function prefetchShadowWindow() {
     const course = getCourse();
@@ -2165,16 +2169,27 @@
     for (let i = 0; i < 5; i++) {
       const sent = sents[(start + i) % sents.length];
       if (!sent || !sent.id) continue;
-      const url = getStaticMp3Url(sent.id, acc);
-      if (!url || missingStaticAudio.has(url) || audioBlobCache.has(url)) continue;
-      fetchStaticBlobUrl(url).catch(() => {});
+      warmStaticAudio(getStaticMp3Url(sent.id, acc)).catch(() => {});
     }
   }
   function preloadNextShadowMp3(nextSent) {
     if (!nextSent || !nextSent.id) return;
-    const url = getStaticMp3Url(nextSent.id, meta.accent || "us");
-    if (!url || missingStaticAudio.has(url)) return;
-    fetchStaticBlobUrl(url).catch(() => {});
+    warmStaticAudio(getStaticMp3Url(nextSent.id, meta.accent || "us")).catch(() => {});
+  }
+  function resolvePlayableSrc(src) {
+    try { return new URL(src, window.location.href).href; } catch (e) { return String(src || ""); }
+  }
+  function playerMatchesSrc(player, src) {
+    const expected = resolvePlayableSrc(src);
+    return player.src === expected || player.currentSrc === expected || player.getAttribute("src") === src;
+  }
+  function haltFailedPlayback(onDone) {
+    if (state.shadowPlaying) {
+      state.shadowPlaying = false;
+      syncShadowDock();
+    }
+    clearVocabPlayingUI();
+    if (onDone) onDone();
   }
   function playMediaUrl(src, rate, onDone, onBlocked) {
     const myToken = playToken;
@@ -2189,11 +2204,50 @@
       } catch (e) {}
     };
     let settled = false;
+    let retried = false;
     const finish = () => {
       if (settled || myToken !== playToken) return;
       settled = true;
+      clearTimeout(audioTimer);
       clearTimeout(watchdogTimer);
       if (onDone) onDone();
+    };
+    const failPlayback = (missing) => {
+      if (settled || myToken !== playToken) return;
+      settled = true;
+      clearTimeout(audioTimer);
+      clearTimeout(watchdogTimer);
+      showToast(missing ? "这句静态音频还没生成" : "这句音频播放失败，请再点一次");
+      haltFailedPlayback(onDone);
+    };
+    const startPlayback = () => {
+      if (settled || myToken !== playToken) return;
+      applyRate();
+      const played = player.play();
+      if (played && typeof played.catch === "function") {
+        played.catch((err) => {
+          if (settled || myToken !== playToken) return;
+          if (err && err.name === "AbortError") return;
+          if (err && err.name === "NotAllowedError") {
+            settled = true;
+            if (state.shadowPlaying) {
+              state.shadowPlaying = false;
+              syncShadowDock();
+            }
+            showToast("点一下继续播放");
+            if (onBlocked) onBlocked();
+            else if (onDone) onDone();
+            return;
+          }
+          if (!retried) {
+            retried = true;
+            try { player.load(); } catch (e) {}
+            setTimeout(startPlayback, 80);
+            return;
+          }
+          failPlayback(false);
+        });
+      }
     };
     player.onplaying = () => {
       if (myToken !== playToken) return;
@@ -2209,31 +2263,35 @@
     player.onended = finish;
     player.onerror = () => {
       if (settled || myToken !== playToken) return;
-      settled = true;
-      showToast("这句音频播放失败，请再点一次");
-      if (onDone) onDone();
+      if (!playerMatchesSrc(player, src)) return;
+      const code = player.error && player.error.code;
+      if (code === 1) return; // MEDIA_ERR_ABORTED: src swap / pause, not a bad file
+      if (!retried) {
+        retried = true;
+        try { player.load(); } catch (e) {}
+        setTimeout(startPlayback, 80);
+        return;
+      }
+      failPlayback(code === 4);
     };
-    player.src = src;
-    applyRate();
-    const played = player.play();
-    if (played && typeof played.catch === "function") {
-      played.catch((err) => {
-        if (myToken !== playToken) return;
-        if (err && err.name === "AbortError") return;
-        if (err && err.name === "NotAllowedError") {
-          if (state.shadowPlaying) {
-            state.shadowPlaying = false;
-            syncShadowDock();
-          }
-          showToast("点一下继续播放");
-          if (onBlocked) onBlocked();
-          else if (onDone) onDone();
-          return;
-        }
-        showToast("播放失败，请再点一次");
-        if (onDone) onDone();
-      });
+    try { player.pause(); } catch (e) {}
+    if (!playerMatchesSrc(player, src)) player.src = src;
+    else {
+      try { player.currentTime = 0; } catch (e) {}
     }
+    applyRate();
+    audioTimer = setTimeout(() => {
+      if (settled || myToken !== playToken) return;
+      if (!player.paused && player.currentTime > 0) return;
+      if (!retried) {
+        retried = true;
+        try { player.load(); } catch (e) {}
+        startPlayback();
+        return;
+      }
+      failPlayback(false);
+    }, 8000);
+    startPlayback();
   }
 
   function speakText(text, accentOverride, onDone, rateOverride, opts) {
@@ -2241,7 +2299,6 @@
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
     unlockAudioOnGesture();
     stopAllAudio(opts);
-    const myToken = playToken;
     setAudioSession("playback");
     const acc = accentOverride || meta.accent || "us";
     const rate = rateOverride ? Math.min(1.5, Math.max(0.5, Number(rateOverride))) : Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
@@ -2252,19 +2309,13 @@
       if (onDone) onDone();
       return;
     }
-    fetchStaticBlobUrl(staticUrl).then((blobUrl) => {
-      if (myToken !== playToken) return;
-      playMediaUrl(blobUrl, rate, onDone);
-    }).catch((err) => {
-      if (myToken !== playToken) return;
-      if (err && (err.status === 404 || err.status === 410)) showToast("这句静态音频还没生成");
-      else showToast("音频加载失败，请再点一次");
-      if (state.shadowPlaying) {
-        state.shadowPlaying = false;
-        syncShadowDock();
-      }
-      if (onDone) onDone();
-    });
+    if (missingStaticAudio.has(staticUrl)) {
+      showToast("这句静态音频还没生成");
+      haltFailedPlayback(onDone);
+      return;
+    }
+    warmStaticAudio(staticUrl).catch(() => {});
+    playMediaUrl(staticUrl, rate, onDone);
   }
 
   function speakSequence(texts, accentOverride) {
