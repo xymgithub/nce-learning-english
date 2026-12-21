@@ -655,7 +655,7 @@
      ========================================================= */
   #view-shadow.active {
     display: block;
-    padding: 10px 16px calc(var(--tab-h) + var(--safe-b) + 128px);
+    padding: 10px 16px calc(var(--tab-h) + var(--safe-b) + var(--sp-h, 150px) + 28px);
   }
   .reader-clean-head {
     display: flex;
@@ -767,7 +767,7 @@
   .prosody-on .weak, .prosody-weak { opacity: 0.62; font-weight: 400; font-size: 0.94em; }
   .render-error-card { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 20px 18px; margin: 16px 0; text-align: center; color: var(--ink-2); }
 
-  /* Floating 5-Icon Bottom Dock (only shown on 精听) */
+  /* 精听 unified player (only shown on 精听) */
   .shadow-dock-wrap {
     position: fixed;
     left: 0;
@@ -776,41 +776,91 @@
     z-index: 46;
     display: none;
     justify-content: center;
-    padding: 4px 12px 6px;
-    background: linear-gradient(180deg, rgba(244, 246, 245, 0) 0%, rgba(244, 246, 245, 0.9) 52%, rgba(244, 246, 245, 1) 100%);
+    padding: 10px 12px 6px;
+    background: linear-gradient(180deg, rgba(244, 246, 245, 0) 0%, rgba(244, 246, 245, 0.92) 30%, rgba(244, 246, 245, 1) 100%);
     pointer-events: none;
   }
   .shadow-dock-wrap.open { display: flex; }
   .shadow-dock {
     width: 100%;
     max-width: 540px;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: saturate(180%) blur(18px);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
-    border-radius: 999px;
+    border-radius: 22px;
     box-shadow: 0 6px 22px rgba(15, 23, 42, 0.10);
-    padding: 5px 10px 4px;
+    padding: 8px 10px 6px;
     pointer-events: auto;
-    position: relative;
   }
-  .dock-progress-row {
-    position: absolute;
-    top: 0;
-    left: 20px;
-    right: 20px;
+  .sp-chips {
     display: flex;
     align-items: center;
-    gap: 6px;
-    pointer-events: none;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .dock-track { flex: 1; height: 2.5px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); overflow: hidden; }
+  .sp-chips::-webkit-scrollbar { display: none; }
+  .sp-chip {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sp-chip.accent { background: var(--accent-soft); color: var(--accent-dark); }
+  .sp-chip.dim { opacity: 0.5; }
+  .sp-chip:active { transform: scale(0.95); }
+  .sp-pos {
+    margin-left: auto;
+    flex-shrink: 0;
+    padding-left: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .dock-track {
+    position: relative;
+    height: 3px;
+    margin: 7px 4px 2px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+  }
   .dock-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
-  .dock-pos { display: none; }
+  .sp-gap-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: var(--amber, #D97706);
+    opacity: 0.85;
+    border-radius: 999px;
+  }
+  .sp-rec {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 6px 2px 2px;
+    padding: 7px 8px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+  }
+  .sp-rec.show { display: flex; }
+  .sp-rec-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin-right: auto; }
+  .sp-rec-lbl.live { color: var(--rose); }
+  .sp-rec .rec-wave-track { flex-basis: 100%; margin: 2px 0 0; }
   .dock-icons {
     display: grid;
     grid-template-columns: 1fr 1fr auto 1fr 1fr;
     align-items: center;
     gap: 2px;
+    margin-top: 2px;
   }
   .dock-btn {
     display: flex;
@@ -818,18 +868,19 @@
     align-items: center;
     justify-content: center;
     gap: 1px;
-    height: 38px;
-    border-radius: 999px;
+    height: 44px;
+    border-radius: 14px;
     color: var(--ink-2);
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 600;
     transition: background 0.12s ease, color 0.12s ease;
   }
   .dock-btn:active { transform: scale(0.94); }
   .dock-btn.active { color: var(--accent-dark); background: var(--accent-soft); }
+  .dock-btn.rec-live { color: #FFFFFF; background: var(--rose); }
   .dock-play {
-    width: 42px;
-    height: 42px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     background: var(--accent);
     color: #FFFFFF;
@@ -841,42 +892,71 @@
   }
   .dock-play:active { transform: scale(0.94); }
 
-  /* Floating Popovers above Dock */
-  .dock-popover {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    background: var(--surface);
-    border-radius: 18px;
-    box-shadow: var(--shadow-lg);
-    padding: 12px;
+  /* Active sentence status badge (what the player is doing right now) */
+  .reader-badge {
     display: none;
-    z-index: 48;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-variant-numeric: tabular-nums;
   }
-  .dock-popover.open { display: block; animation: fadeIn 0.16s ease; }
-  .dock-popover.right { right: 0; width: 280px; max-width: calc(100vw - 32px); }
-  .dock-popover.mid-right { right: 44px; width: 176px; }
-  .pop-item {
-    width: 100%;
-    text-align: left;
-    padding: 9px 12px;
-    border-radius: 11px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink);
+  .reader-row.active .reader-badge.show { display: inline-block; }
+  .reader-badge.gap { background: var(--amber-soft); color: #B45309; }
+  .reader-badge.rec { background: var(--rose-soft); color: #9F1239; }
+  .reader-badge.idle { background: var(--surface-soft); color: var(--ink-2); }
+
+  /* 精听 settings bottom sheet */
+  .sp-sheet {
+    max-height: 78vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sp-sheet-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 6px;
   }
-  .pop-item:hover, .pop-item:active { background: var(--surface-soft); }
-  .pop-section-lbl { font-size: 11px; font-weight: 700; color: var(--ink-3); margin: 8px 0 5px; }
-  .pop-section-lbl:first-child { margin-top: 0; }
-  .pop-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .sp-done {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .sp-seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+  }
+  .sp-seg button {
+    padding: 8px 4px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .sp-seg button.active { background: var(--surface); color: var(--accent-dark); box-shadow: 0 1px 6px rgba(15, 23, 42, 0.10); }
+  .sp-hint { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; margin-top: 6px; }
+  .pop-section-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin: 14px 0 6px; }
+  .pop-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pop-pills.disabled .mini-pill { opacity: 0.5; }
+  .pop-pills.disabled .mini-pill.active { opacity: 1; background: var(--surface); color: var(--accent-dark); box-shadow: inset 0 0 0 1.5px var(--accent); }
   .mini-pill {
-    padding: 5px 10px;
+    padding: 7px 12px;
     border-radius: 999px;
     background: var(--surface-soft);
     color: var(--ink-2);
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 600;
   }
   .mini-pill.active { background: var(--accent-soft); color: var(--accent-dark); }
@@ -1383,73 +1463,89 @@
   <main class="view" id="view-errors"></main>
 </div>
 
-<!-- Floating 5-Icon Bottom Audio Dock (only shown on 精听) -->
+<!-- 精听 unified player (only shown on 精听) -->
 <div class="shadow-dock-wrap" id="shadowDockWrap">
-  <div class="shadow-dock">
-    <div class="dock-popover right" id="popMore">
-      <div class="pop-section-lbl">播放模式</div>
-      <div class="pop-pills">
-        <button class="mini-pill" id="btnPopRepeatOne" type="button">单句循环</button>
-        <button class="mini-pill" id="btnPopSkipDone" type="button">跳过已掌握</button>
-      </div>
-      <div class="pop-section-lbl">单句循环次数</div>
-      <div class="pop-pills" id="popLoopPills"></div>
-      <div class="pop-section-lbl">播放倍速</div>
-      <div class="pop-pills" id="popRatePills"></div>
-      <div class="pop-section-lbl">句间停顿</div>
-      <div class="pop-pills" id="popPausePills"></div>
-      <div class="pop-custom-row">
-        <input id="popPauseCustom" type="number" min="0" max="15" step="0.5" inputmode="decimal" aria-label="自定义句间停顿秒数" />
-        <span style="font-size:12px;color:var(--ink-2);font-weight:600;">秒，可自定义</span>
-      </div>
-      <div class="pop-section-lbl">朗读辅助</div>
-      <div class="pop-pills">
-        <button class="mini-pill" id="btnPopProsody" type="button">重弱读</button>
-        <button class="mini-pill" id="btnPopRecToggle" type="button">录音自听 A/B</button>
-      </div>
-      <div id="popRecBox" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
-        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--ink-2);">
-          <span>A/B 录音对比</span>
-          <span id="popRecStatus">未录音</span>
-        </div>
-        <div class="rec-wave-track"><div class="rec-wave-fill" id="popWaveFill"></div></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="mini-pill active" id="btnPopRecStart" type="button">开始录音</button>
-          <button class="mini-pill" id="btnPopPlayMine" type="button" disabled style="opacity:0.45">播我的</button>
-          <button class="mini-pill" id="btnPopPlayAB" type="button" disabled style="opacity:0.45">原音→我的</button>
-        </div>
-      </div>
+  <div class="shadow-dock" id="shadowPlayer">
+    <div class="sp-chips">
+      <button class="sp-chip accent" id="spModeChip" type="button" aria-label="切换播放方式">顺序连播</button>
+      <button class="sp-chip" id="spRepeatChip" type="button" aria-label="切换每句遍数">每句 1 遍</button>
+      <button class="sp-chip" id="spRateChip" type="button" aria-label="切换语速">1.0x</button>
+      <button class="sp-chip" id="spLangChip" type="button" aria-label="切换字幕">中英</button>
+      <span class="sp-pos" id="dockPos">1/16</span>
     </div>
-
-    <div class="dock-progress-row">
-      <div class="dock-track"><div class="dock-fill" id="dockFill" style="width:0%"></div></div>
-      <span class="dock-pos" id="dockPos">第 1 / 16 句</span>
+    <div class="dock-track"><div class="dock-fill" id="dockFill" style="width:0%"></div><div class="sp-gap-fill" id="spGapFill"></div></div>
+    <div class="sp-rec" id="spRecStrip">
+      <span class="sp-rec-lbl" id="spRecLbl">我的跟读</span>
+      <button class="mini-pill" id="btnPopPlayMine" type="button">听我的</button>
+      <button class="mini-pill active" id="btnPopPlayAB" type="button">原音→我的</button>
+      <button class="mini-pill" id="btnPopRecDelete" type="button" aria-label="删除这句录音">删除</button>
+      <div class="rec-wave-track" id="spRecWave" style="display:none"><div class="rec-wave-fill" id="popWaveFill"></div></div>
     </div>
     <div class="dock-icons">
-      <button class="dock-btn active" id="dockLangBtn" type="button">
-        <span style="font-size:13px;font-weight:800;" id="dockLangLbl">中英</span>
-        <span>字幕</span>
+      <button class="dock-btn" id="dockRecBtn" type="button" aria-label="跟读录音">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+        <span id="dockRecLbl">录音</span>
       </button>
       <button class="dock-btn" id="dockPrevBtn" type="button" aria-label="上一句">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
         <span>上一句</span>
       </button>
       <button class="dock-play" id="dockPlayBtn" type="button" aria-label="播放/暂停">
-        <svg id="dockPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <svg id="dockPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
       </button>
       <button class="dock-btn" id="dockNextBtn" type="button" aria-label="下一句">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
         <span>下一句</span>
       </button>
-      <button class="dock-btn" id="dockMoreBtn" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-        <span>更多</span>
+      <button class="dock-btn" id="dockMoreBtn" type="button" aria-label="播放设置">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line><circle cx="9" cy="6" r="2" fill="#fff"></circle><circle cx="15" cy="12" r="2" fill="#fff"></circle><circle cx="8" cy="18" r="2" fill="#fff"></circle></svg>
+        <span>设置</span>
       </button>
     </div>
   </div>
 </div>
 
 <button class="shadow-follow-btn" id="btnShadowFollow" type="button">回到当前句</button>
+
+<!-- 精听 settings sheet -->
+<div class="sheet-backdrop" id="spSheetBackdrop"></div>
+<div class="dict-sheet-wrap" id="spSheetWrap" role="dialog" aria-modal="true" aria-label="精听播放设置">
+  <div class="dict-sheet sp-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sp-sheet-head">
+      <div class="modal-title">精听设置</div>
+      <button class="sp-done" id="spSheetDone" type="button">完成</button>
+    </div>
+    <div class="pop-section-lbl">播放方式</div>
+    <div class="sp-seg" id="spModeSeg">
+      <button type="button" data-pmode="seq">顺序连播</button>
+      <button type="button" data-pmode="single">单句循环</button>
+      <button type="button" data-pmode="step">逐句暂停</button>
+    </div>
+    <div class="sp-hint" id="spModeHint"></div>
+    <div class="pop-section-lbl" id="spRepeatLbl">每句播放遍数</div>
+    <div class="pop-pills" id="popLoopPills"></div>
+    <div class="pop-section-lbl">语速</div>
+    <div class="pop-pills" id="popRatePills"></div>
+    <div class="pop-section-lbl">每遍之后的跟读停顿</div>
+    <div class="pop-pills" id="popPausePills"></div>
+    <div class="pop-custom-row">
+      <input id="popPauseCustom" type="number" min="0" max="15" step="0.5" inputmode="decimal" aria-label="自定义跟读停顿秒数" />
+      <span style="font-size:12px;color:var(--ink-2);font-weight:600;">秒，可自定义；自动＝按句子长短</span>
+    </div>
+    <div class="pop-section-lbl">字幕</div>
+    <div class="sp-seg" id="spLangSeg">
+      <button type="button" data-plang="both">中英</button>
+      <button type="button" data-plang="en">只看英文</button>
+      <button type="button" data-plang="zh">只看中文</button>
+    </div>
+    <div class="pop-section-lbl">辅助</div>
+    <div class="pop-pills">
+      <button class="mini-pill" id="btnPopProsody" type="button">显示重弱读</button>
+      <button class="mini-pill" id="btnPopSkipDone" type="button">连播时跳过已背会</button>
+    </div>
+  </div>
+</div>
 
 <!-- Bottom Tab Bar -->
 <nav class="bottom-tabs" aria-label="主导航">
@@ -1765,8 +1861,11 @@
     muted: false,
     shadowRate: 1.0,
     shadowPause: "auto",
-    shadowLoopTarget: 1,
-    shadowRepeatOne: false,
+    shadowMode: "seq",
+    shadowRepeat: 1,
+    shadowLangMode: "both",
+    shadowProsody: false,
+    shadowSkipDone: false,
     lastBackupAt: Date.now(),
     streakDays: 0,
     lastStudyDate: "",
@@ -1784,12 +1883,14 @@
     guidedActive: false,
     guidedStep: 0, // 0: errors, 1: quiz, 2: recite
     showCelebration: false,
-    // Shadowing (纯净精听)
+    // Shadowing (纯净精听): one player, one state machine
     shadowIdx: 0,
-    shadowPlaying: false,
-    shadowRepeatOne: false,
-    shadowLoopTarget: 1, // 1 | 2 | 3 | 5 | 0 = infinite
+    shadowPlaying: false, // true while a run is active (audio or follow-along gap)
+    shadowPhase: "idle", // 'idle' | 'audio' | 'gap'
+    shadowMode: "seq", // 'seq' 顺序连播 | 'single' 单句循环 | 'step' 逐句暂停
+    shadowRepeat: 1, // plays per sentence in seq/step; kept untouched while in single mode
     shadowLoopPlayed: 0,
+    shadowStepWaiting: false,
     shadowFollow: true,
     shadowLangMode: "both", // 'both' | 'en' | 'zh'
     shadowRate: 1.0,
@@ -1797,9 +1898,8 @@
     shadowProsody: false,
     shadowSkipDone: false,
     shadowRecording: false,
-    shadowAudioUrl: null,
-    shadowPopOpen: "", // '' | 'follow' | 'more'
-    shadowRecBoxOpen: false,
+    shadowRecordingSid: "",
+    shadowSheetOpen: false,
     // Quiz (strictly keyed by q.id + frozen session snapshot!)
     quizFilter: "ALL",
     quizTag: "ALL",
@@ -1872,16 +1972,29 @@
       meta.todayDate = todayStr();
       meta.todayCount = 0;
     }
+    if ("shadowLoopTarget" in meta || "shadowRepeatOne" in meta) {
+      const oldTarget = Number(meta.shadowLoopTarget);
+      if (meta.shadowRepeatOne || oldTarget === 0) meta.shadowMode = "single";
+      if (oldTarget > 0) meta.shadowRepeat = oldTarget;
+      delete meta.shadowLoopTarget;
+      delete meta.shadowRepeatOne;
+    }
     if (meta.shadowRate) state.shadowRate = Number(meta.shadowRate) || 1;
     if (meta.shadowPause !== undefined) state.shadowPause = meta.shadowPause;
-    if (meta.shadowLoopTarget !== undefined) state.shadowLoopTarget = Number(meta.shadowLoopTarget);
-    if (meta.shadowRepeatOne !== undefined) state.shadowRepeatOne = !!meta.shadowRepeatOne;
+    if (SHADOW_MODES[meta.shadowMode]) state.shadowMode = meta.shadowMode;
+    if (Number(meta.shadowRepeat) > 0) state.shadowRepeat = Number(meta.shadowRepeat);
+    if (["both", "en", "zh"].includes(meta.shadowLangMode)) state.shadowLangMode = meta.shadowLangMode;
+    state.shadowProsody = !!meta.shadowProsody;
+    state.shadowSkipDone = !!meta.shadowSkipDone;
   }
   function saveShadowPrefs() {
     meta.shadowRate = state.shadowRate;
     meta.shadowPause = state.shadowPause;
-    meta.shadowLoopTarget = state.shadowLoopTarget;
-    meta.shadowRepeatOne = state.shadowRepeatOne;
+    meta.shadowMode = state.shadowMode;
+    meta.shadowRepeat = state.shadowRepeat;
+    meta.shadowLangMode = state.shadowLangMode;
+    meta.shadowProsody = state.shadowProsody;
+    meta.shadowSkipDone = state.shadowSkipDone;
     saveMeta();
   }
   function saveMeta() { safeSet(STORAGE_META_KEY, JSON.stringify(meta)); }
@@ -2245,10 +2358,7 @@
     return player.src === expected || player.currentSrc === expected || player.getAttribute("src") === src;
   }
   function haltFailedPlayback(onDone) {
-    if (state.shadowPlaying) {
-      state.shadowPlaying = false;
-      syncShadowDock();
-    }
+    markShadowStopped();
     clearVocabPlayingUI();
     if (onDone) onDone();
   }
@@ -2326,10 +2436,7 @@
           if (err && err.name === "NotAllowedError") {
             settled = true;
             activeWatchdogRearm = null;
-            if (state.shadowPlaying) {
-              state.shadowPlaying = false;
-              syncShadowDock();
-            }
+            markShadowStopped();
             showToast("点一下继续播放");
             if (onBlocked) onBlocked();
             else if (onDone) onDone();
@@ -2390,6 +2497,7 @@
   function speakText(text, accentOverride, onDone, rateOverride, opts) {
     const clean = String(text || "").trim();
     if (!clean || meta.muted) { if (onDone) onDone(); return; }
+    if (!(opts && opts.shadow)) markShadowStopped();
     unlockAudioOnGesture();
     stopAllAudio(opts);
     setAudioSession("playback");
@@ -2608,7 +2716,9 @@
   function openDictSheet(rawWord, ctxSentence) {
     const clean = String(rawWord || "").toLowerCase().replace(/[^a-z-]/g, "");
     if (!clean) return;
-    wasPlayingBeforeDict = false;
+    closeShadowSheet();
+    wasPlayingBeforeDict = state.tab === "shadow" && state.shadowPlaying;
+    if (wasPlayingBeforeDict) shadowStop();
     const entry = lookupWordLocal(clean);
     dictState.activeWord = clean;
     dictState.baseWord = (entry && entry.base) ? entry.base.toLowerCase() : "";
@@ -2637,10 +2747,13 @@
     document.getElementById("dictBackdrop").classList.add("open");
     document.getElementById("dictSheetWrap").classList.add("open");
   }
-  function closeDictSheet() {
+  function closeDictSheet(resume) {
+    const wasOpen = document.getElementById("dictSheetWrap").classList.contains("open");
     document.getElementById("dictBackdrop").classList.remove("open");
     document.getElementById("dictSheetWrap").classList.remove("open");
+    const shouldResume = wasOpen && wasPlayingBeforeDict && resume !== false && state.tab === "shadow";
     wasPlayingBeforeDict = false;
+    if (shouldResume) shadowResume();
   }
 
   /* =========================================================
@@ -2715,9 +2828,9 @@
       }
     }
     state.tab = tabName;
-    state.shadowPopOpen = "";
+    closeShadowSheet();
     if (tabName !== "shadow") {
-      state.shadowPlaying = false;
+      shadowStop();
       stopRecording();
       stopAllAudio();
     }
@@ -2727,6 +2840,7 @@
     if (target) target.classList.add("active");
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
     document.getElementById("shadowDockWrap").classList.toggle("open", tabName === "shadow");
+    if (tabName !== "shadow") state.shadowStepWaiting = false;
     if (tabName !== "shadow") {
       const followBtn = document.getElementById("btnShadowFollow");
       if (followBtn) followBtn.classList.remove("show");
@@ -3239,69 +3353,331 @@
   }
 
   /* =========================================================
-     View 3: 纯净精听 (Clean Textbook Reader + Floating Dock)
+     View 3: 纯净精听 — one player, one state machine
+     Every control (dock, chips, settings sheet, row taps, lock-screen
+     buttons, word lookup) goes through shadowPlayFrom / shadowResume /
+     shadowStop, so the highlighted sentence is always the one being heard.
      ========================================================= */
+  const SHADOW_MODES = { seq: "顺序连播", single: "单句循环", step: "逐句暂停" };
+  const SHADOW_MODE_ORDER = ["seq", "single", "step"];
+  const SHADOW_MODE_HINTS = {
+    seq: "每句按设定遍数播放，每遍后留出跟读停顿，然后自动进入下一句。",
+    single: "一直重复当前这一句，直到你换句或暂停。下面设的遍数会保留，切回其它方式时生效。",
+    step: "每句按设定遍数播完就停下，留给你跟读或录音。按 ▶ 重听这一句，按“下一句”继续。"
+  };
+  const SHADOW_REPEATS = [1, 2, 3, 5];
+  const SHADOW_RATES = [0.6, 0.75, 0.85, 1.0, 1.25];
+  const SHADOW_PAUSES = [{ v: 0, l: "不停顿" }, { v: 1, l: "1 秒" }, { v: 2, l: "2 秒" }, { v: 3, l: "3 秒" }, { v: 5, l: "5 秒" }, { v: "auto", l: "自动" }];
+  const SHADOW_LANG_ORDER = ["both", "en", "zh"];
+  const SHADOW_LANG_LABELS = { both: "中英", en: "只英文", zh: "只中文" };
+  let shadowRunId = 0;
+  let shadowGapTimer = null;
+  let shadowGapTick = null;
+  let shadowGapStart = 0;
+  let shadowGapMs = 0;
+  const shadowRecordings = new Map(); // sentence id -> object URL (this lesson only)
+
+  function shadowSentences() { return (getCourse().sentences || []); }
+  function currentShadowSentence() { return shadowSentences()[state.shadowIdx] || null; }
   function computePauseMs(sent) {
     if (state.shadowPause !== "auto") return Math.max(0, Number(state.shadowPause) || 0) * 1000;
     const words = String((sent && sent.en) || "").trim().split(/\s+/).filter(Boolean).length;
     return Math.min(4500, Math.max(850, words * 270));
   }
-  function shadowLoopLimit() {
-    if (state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0) return Infinity;
-    return Math.max(1, Number(state.shadowLoopTarget) || 1);
+  function shadowRepeatTarget() {
+    return state.shadowMode === "single" ? Infinity : Math.max(1, Number(state.shadowRepeat) || 1);
   }
-  function ensureShadowPopPills() {
+  function formatRate(r) { return Number(r).toFixed(2).replace(/0$/, "") + "x"; }
+
+  /* ---------- Playback control ---------- */
+  function clearShadowGap() {
+    clearTimeout(shadowGapTimer);
+    clearInterval(shadowGapTick);
+    shadowGapTimer = null;
+    shadowGapTick = null;
+    shadowGapMs = 0;
+  }
+  // Flip the player to idle without touching the audio element (callers that
+  // are about to play something else handle the audio themselves).
+  function markShadowStopped() {
+    if (!state.shadowPlaying && state.shadowPhase === "idle") return;
+    shadowRunId += 1;
+    clearShadowGap();
+    state.shadowPlaying = false;
+    state.shadowPhase = "idle";
+    syncShadowUI();
+    updateShadowMediaSession();
+  }
+  function shadowStop() {
+    const wasActive = state.shadowPlaying || state.shadowPhase !== "idle";
+    markShadowStopped();
+    if (wasActive) stopAllAudio();
+  }
+  function shadowRunCurrent() {
+    const c = getCourse();
+    const curr = currentShadowSentence();
+    if (!curr) return;
+    if (meta.muted) { showToast("已静音，先点右上角喇叭开启声音"); markShadowStopped(); return; }
+    if (state.shadowRecording) stopRecording();
+    clearShadowGap();
+    const runId = ++shadowRunId;
+    state.shadowPlaying = true;
+    state.shadowPhase = "audio";
+    state.shadowStepWaiting = false;
+    bindShadowMediaSession();
+    const prog = getProgress(c.id);
+    if (!prog.shadowDone[curr.id]) {
+      prog.shadowDone[curr.id] = true;
+      saveProgress(prog, c.id);
+      const dot = document.querySelector(`#view-shadow .reader-row[data-ridx="${state.shadowIdx}"] .reader-dot`);
+      if (dot) dot.classList.add("done");
+    }
+    syncShadowCursor({ follow: state.shadowFollow });
+    updateShadowMediaSession();
+    prefetchShadowWindow();
+    speakText(curr.en, meta.accent, () => {
+      if (runId !== shadowRunId || !state.shadowPlaying) return;
+      onShadowSentenceEnded(runId, curr);
+    }, null, { audioKey: curr.id, shadow: true });
+  }
+  function onShadowSentenceEnded(runId, curr) {
+    state.shadowLoopPlayed += 1;
+    if (state.shadowMode === "step" && state.shadowLoopPlayed >= shadowRepeatTarget()) {
+      finishShadowStep();
+      return;
+    }
+    const ms = computePauseMs(curr);
+    state.shadowPhase = "gap";
+    shadowGapStart = Date.now();
+    shadowGapMs = ms;
+    if (ms > 0) playShadowKeepAlive();
+    else preloadNextShadowMp3(shadowSentences()[nextShadowIndex()]);
+    syncShadowUI();
+    updateShadowMediaSession();
+    if (ms > 0) shadowGapTick = setInterval(updateShadowGapUI, 100);
+    // The next step is decided when the gap ends, so mode / repeat changes
+    // made during the gap take effect right away.
+    shadowGapTimer = setTimeout(() => {
+      if (runId !== shadowRunId || !state.shadowPlaying) return;
+      clearShadowGap();
+      if (state.shadowLoopPlayed < shadowRepeatTarget()) { shadowRunCurrent(); return; }
+      if (state.shadowMode === "step") { finishShadowStep(); return; }
+      state.shadowLoopPlayed = 0;
+      const next = nextShadowIndex();
+      if (next <= state.shadowIdx) showToast("本课已播完一轮，从头继续");
+      state.shadowIdx = next;
+      shadowRunCurrent();
+    }, ms);
+  }
+  function finishShadowStep() {
+    state.shadowLoopPlayed = 0;
+    shadowStop();
+    state.shadowStepWaiting = true;
+    syncShadowUI();
+  }
+  function nextShadowIndex() {
+    const sents = shadowSentences();
+    if (!sents.length) return 0;
+    const prog = getProgress(getCourse().id);
+    for (let step = 1; step <= sents.length; step++) {
+      const cand = (state.shadowIdx + step) % sents.length;
+      if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
+    }
+    return (state.shadowIdx + 1) % sents.length;
+  }
+  function shadowPlayFrom(idx) {
+    const len = shadowSentences().length;
+    if (!len) return;
+    unlockAudioOnGesture();
+    state.shadowIdx = ((Number(idx) % len) + len) % len;
+    state.shadowLoopPlayed = 0;
+    state.shadowFollow = true;
+    shadowRunCurrent();
+  }
+  function shadowResume() {
+    unlockAudioOnGesture();
+    if (state.shadowLoopPlayed >= shadowRepeatTarget()) state.shadowLoopPlayed = 0;
+    state.shadowFollow = true;
+    shadowRunCurrent();
+  }
+  function shadowTogglePlay() {
+    if (state.shadowPlaying) shadowStop();
+    else shadowResume();
+  }
+  function resetShadowForCourse() {
+    shadowStop();
+    if (state.shadowRecording) stopRecording();
+    shadowRecordings.forEach((url) => { try { URL.revokeObjectURL(url); } catch (e) {} });
+    shadowRecordings.clear();
+    state.shadowIdx = 0;
+    state.shadowLoopPlayed = 0;
+    state.shadowStepWaiting = false;
+  }
+
+  /* ---------- Settings ---------- */
+  function setShadowMode(mode, withToast) {
+    if (!SHADOW_MODES[mode]) return;
+    state.shadowMode = mode;
+    state.shadowStepWaiting = false;
+    saveShadowPrefs();
+    syncShadowUI();
+    if (withToast) showToast(mode === "single" ? "单句循环：一直重复当前句" : (mode === "step" ? `逐句暂停：每句 ${state.shadowRepeat} 遍后停下等你跟读` : `顺序连播：每句 ${state.shadowRepeat} 遍`));
+  }
+  function setShadowRepeat(n, withToast) {
+    state.shadowRepeat = Math.max(1, Number(n) || 1);
+    saveShadowPrefs();
+    syncShadowUI();
+    if (withToast || state.shadowMode === "single") {
+      showToast(state.shadowMode === "single" ? `已设为每句 ${state.shadowRepeat} 遍，切出单句循环后生效` : `每句播放 ${state.shadowRepeat} 遍`);
+    }
+  }
+  function setShadowRate(r, withToast) {
+    state.shadowRate = Number(r) || 1;
+    if (state.shadowPhase === "audio") setLessonPlaybackRate(state.shadowRate);
+    saveShadowPrefs();
+    syncShadowUI();
+    if (withToast) showToast(`语速 ${formatRate(state.shadowRate)}`);
+  }
+  function setShadowPause(v) {
+    state.shadowPause = v;
+    saveShadowPrefs();
+    syncShadowUI();
+  }
+  function setShadowLang(mode, withToast) {
+    if (!SHADOW_LANG_LABELS[mode]) return;
+    state.shadowLangMode = mode;
+    saveShadowPrefs();
+    renderShadow();
+    if (withToast) showToast(`字幕：${SHADOW_LANG_LABELS[mode]}`);
+  }
+  function cycleValue(list, current) {
+    const i = list.findIndex((v) => String(v) === String(current));
+    return list[(i + 1) % list.length];
+  }
+  function openShadowSheet() {
+    state.shadowSheetOpen = true;
+    syncShadowSheet();
+  }
+  function closeShadowSheet() {
+    if (!state.shadowSheetOpen) return;
+    const wrap = document.getElementById("spSheetWrap");
+    if (wrap && wrap.contains(document.activeElement)) { try { document.activeElement.blur(); } catch (e) {} }
+    state.shadowSheetOpen = false;
+    syncShadowSheet();
+  }
+  function syncShadowSheet() {
+    const open = !!state.shadowSheetOpen;
+    document.getElementById("spSheetBackdrop").classList.toggle("open", open);
+    document.getElementById("spSheetWrap").classList.toggle("open", open);
+    document.getElementById("dockMoreBtn").classList.toggle("active", open);
+    if (open) syncShadowUI();
+  }
+  function ensureShadowPills() {
     const rateBox = document.getElementById("popRatePills");
     if (rateBox && !rateBox.dataset.ready) {
-      rateBox.innerHTML = [0.75, 0.85, 1.0, 1.25].map((r) => `<button class="mini-pill" data-prate="${r}" type="button">${r}x</button>`).join("");
+      rateBox.innerHTML = SHADOW_RATES.map((r) => `<button class="mini-pill" data-prate="${r}" type="button">${formatRate(r)}</button>`).join("");
       rateBox.dataset.ready = "1";
     }
     const pauseBox = document.getElementById("popPausePills");
     if (pauseBox && !pauseBox.dataset.ready) {
-      pauseBox.innerHTML = [{ v: 1, l: "1s" }, { v: 2, l: "2s" }, { v: 3, l: "3s" }, { v: 5, l: "5s" }, { v: "auto", l: "Auto" }].map((p) => `<button class="mini-pill" data-ppause="${p.v}" type="button">${p.l}</button>`).join("");
+      pauseBox.innerHTML = SHADOW_PAUSES.map((p) => `<button class="mini-pill" data-ppause="${p.v}" type="button">${p.l}</button>`).join("");
       pauseBox.dataset.ready = "1";
     }
     const loopBox = document.getElementById("popLoopPills");
     if (loopBox && !loopBox.dataset.ready) {
-      loopBox.innerHTML = [{ v: 1, l: "1次" }, { v: 2, l: "2次" }, { v: 3, l: "3次" }, { v: 5, l: "5次" }, { v: 0, l: "循环" }].map((p) => `<button class="mini-pill" data-ploop="${p.v}" type="button">${p.l}</button>`).join("");
+      loopBox.innerHTML = SHADOW_REPEATS.map((n) => `<button class="mini-pill" data-ploop="${n}" type="button">${n} 遍</button>`).join("");
       loopBox.dataset.ready = "1";
     }
   }
-  function syncShadowDock() {
-    const c = getCourse();
-    const sents = c.sentences || [];
+
+  /* ---------- UI sync ---------- */
+  function shadowBadgeInfo() {
+    const curr = currentShadowSentence();
+    if (state.shadowRecording && curr && state.shadowRecordingSid === curr.id) return { cls: "rec", text: "● 录音中 · 读完点“停止”" };
+    if (state.shadowPhase === "audio") {
+      const target = shadowRepeatTarget();
+      const nth = state.shadowLoopPlayed + 1;
+      if (target === Infinity) return { cls: "", text: `♪ 单句循环 · 第 ${nth} 遍` };
+      return { cls: "", text: target > 1 ? `♪ 播放中 · 第 ${nth}/${target} 遍` : "♪ 播放中" };
+    }
+    if (state.shadowPhase === "gap") {
+      const remain = Math.max(0, shadowGapMs - (Date.now() - shadowGapStart)) / 1000;
+      return { cls: "gap", text: `跟读 ${remain.toFixed(1)}s` };
+    }
+    if (state.shadowStepWaiting) return { cls: "idle", text: "轮到你跟读 · ▶ 重听 · 下一句继续" };
+    return null;
+  }
+  function updateShadowBadge() {
+    const info = shadowBadgeInfo();
+    document.querySelectorAll("#view-shadow .reader-badge").forEach((b) => {
+      const row = b.closest(".reader-row");
+      const isAct = row && Number(row.dataset.ridx) === state.shadowIdx;
+      const show = !!(isAct && info);
+      b.className = "reader-badge" + (show ? " show" + (info.cls ? " " + info.cls : "") : "");
+      b.textContent = show ? info.text : "";
+    });
+  }
+  function updateShadowGapUI() {
+    const fill = document.getElementById("spGapFill");
+    if (state.shadowPhase !== "gap" || !shadowGapMs) {
+      if (fill) fill.style.width = "0%";
+      return;
+    }
+    const left = Math.max(0, 1 - (Date.now() - shadowGapStart) / shadowGapMs);
+    if (fill) fill.style.width = `${Math.round(left * 100)}%`;
+    updateShadowBadge();
+  }
+  function syncShadowUI() {
+    const sents = shadowSentences();
     const total = sents.length || 1;
     const idx = Math.min(total - 1, Math.max(0, state.shadowIdx));
-    ensureShadowPopPills();
-    document.getElementById("dockFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
-    document.getElementById("dockPos").textContent = `第 ${idx + 1} / ${total} 句`;
-    document.getElementById("dockLangLbl").textContent = state.shadowLangMode === "both" ? "中英" : (state.shadowLangMode === "en" ? "纯英" : "纯中");
-    document.getElementById("dockMoreBtn").classList.toggle("active", state.shadowPopOpen === "more");
-    document.getElementById("popMore").classList.toggle("open", state.shadowPopOpen === "more");
-    document.getElementById("dockPlayIcon").innerHTML = state.shadowPlaying
+    const curr = sents[idx];
+    const $ = (id) => document.getElementById(id);
+    if (!$("shadowPlayer")) return;
+    ensureShadowPills();
+    const single = state.shadowMode === "single";
+    $("dockFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+    $("dockPos").textContent = `${idx + 1}/${total}`;
+    $("spModeChip").textContent = SHADOW_MODES[state.shadowMode];
+    $("spRepeatChip").textContent = `每句 ${state.shadowRepeat} 遍`;
+    $("spRepeatChip").classList.toggle("dim", single);
+    $("spRateChip").textContent = formatRate(state.shadowRate);
+    $("spLangChip").textContent = SHADOW_LANG_LABELS[state.shadowLangMode];
+    $("dockPlayIcon").innerHTML = state.shadowPlaying
       ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
       : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-    document.getElementById("btnPopRepeatOne").classList.toggle("active", state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0);
-    document.querySelectorAll("[data-prate]").forEach((b) => b.classList.toggle("active", Number(state.shadowRate) === Number(b.dataset.prate)));
-    document.querySelectorAll("[data-ppause]").forEach((b) => b.classList.toggle("active", String(state.shadowPause) === String(b.dataset.ppause)));
-    document.querySelectorAll("[data-ploop]").forEach((b) => {
-      const infinite = state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0;
-      b.classList.toggle("active", infinite ? Number(b.dataset.ploop) === 0 : Number(state.shadowLoopTarget) === Number(b.dataset.ploop));
-    });
-    const customPause = document.getElementById("popPauseCustom");
-    if (customPause && document.activeElement !== customPause) {
-      customPause.value = state.shadowPause === "auto" ? "" : String(state.shadowPause);
+    $("dockPlayBtn").setAttribute("aria-label", state.shadowPlaying ? "暂停" : "播放");
+
+    const recHere = !!(state.shadowRecording && curr && state.shadowRecordingSid === curr.id);
+    const myUrl = curr ? shadowRecordings.get(curr.id) : null;
+    $("dockRecBtn").classList.toggle("rec-live", !!state.shadowRecording);
+    $("dockRecLbl").textContent = state.shadowRecording ? "停止" : (myUrl ? "重录" : "录音");
+    $("spRecStrip").classList.toggle("show", recHere || !!myUrl);
+    $("spRecLbl").textContent = recHere ? "● 录音中…" : "我的跟读";
+    $("spRecLbl").classList.toggle("live", recHere);
+    $("spRecWave").style.display = recHere ? "block" : "none";
+    ["btnPopPlayMine", "btnPopPlayAB", "btnPopRecDelete"].forEach((id) => { $(id).style.display = recHere ? "none" : ""; });
+
+    if (state.shadowSheetOpen) {
+      document.querySelectorAll("[data-pmode]").forEach((b) => b.classList.toggle("active", b.dataset.pmode === state.shadowMode));
+      $("spModeHint").textContent = SHADOW_MODE_HINTS[state.shadowMode];
+      $("popLoopPills").classList.toggle("disabled", single);
+      $("spRepeatLbl").textContent = single ? "每句播放遍数（单句循环时不生效）" : "每句播放遍数";
+      document.querySelectorAll("[data-ploop]").forEach((b) => b.classList.toggle("active", Number(state.shadowRepeat) === Number(b.dataset.ploop)));
+      document.querySelectorAll("[data-prate]").forEach((b) => b.classList.toggle("active", Number(state.shadowRate) === Number(b.dataset.prate)));
+      document.querySelectorAll("[data-ppause]").forEach((b) => b.classList.toggle("active", String(state.shadowPause) === String(b.dataset.ppause)));
+      document.querySelectorAll("[data-plang]").forEach((b) => b.classList.toggle("active", b.dataset.plang === state.shadowLangMode));
+      const customPause = $("popPauseCustom");
+      if (customPause && document.activeElement !== customPause) {
+        customPause.value = state.shadowPause === "auto" ? "" : String(state.shadowPause);
+      }
+      $("btnPopProsody").classList.toggle("active", state.shadowProsody);
+      $("btnPopSkipDone").classList.toggle("active", state.shadowSkipDone);
     }
-    document.getElementById("btnPopProsody").classList.toggle("active", state.shadowProsody);
-    document.getElementById("btnPopSkipDone").classList.toggle("active", state.shadowSkipDone);
-    document.getElementById("btnPopRecToggle").classList.toggle("active", state.shadowRecBoxOpen);
-    document.getElementById("popRecBox").style.display = state.shadowRecBoxOpen ? "block" : "none";
-    document.getElementById("btnPopRecStart").textContent = state.shadowRecording ? "停止录音" : "开始录音";
-    document.getElementById("popRecStatus").textContent = state.shadowRecording ? "录音中…" : (state.shadowAudioUrl ? "已录好" : "未录音");
-    const pm = document.getElementById("btnPopPlayMine");
-    const pab = document.getElementById("btnPopPlayAB");
-    if (pm) { pm.disabled = !state.shadowAudioUrl; pm.style.opacity = state.shadowAudioUrl ? "1" : "0.45"; }
-    if (pab) { pab.disabled = !state.shadowAudioUrl; pab.style.opacity = state.shadowAudioUrl ? "1" : "0.45"; }
+    updateShadowBadge();
+    updateShadowGapUI();
+    const h = $("shadowPlayer").offsetHeight;
+    if (h) document.documentElement.style.setProperty("--sp-h", h + "px");
   }
   let shadowProgrammaticScroll = false;
   let shadowTouchMoved = false;
@@ -3309,7 +3685,9 @@
     const active = document.querySelector("#view-shadow .reader-row.active");
     if (!active) return true;
     const rect = active.getBoundingClientRect();
-    return rect.bottom > 90 && rect.top < (window.innerHeight - 150);
+    const player = document.getElementById("shadowPlayer");
+    const bottomLimit = player && player.offsetHeight ? player.getBoundingClientRect().top : window.innerHeight - 150;
+    return rect.bottom > 90 && rect.top < bottomLimit - 8;
   }
   function updateShadowFollowBtn() {
     const btn = document.getElementById("btnShadowFollow");
@@ -3322,7 +3700,7 @@
     document.querySelectorAll("#view-shadow .reader-row").forEach((row) => {
       row.classList.toggle("active", Number(row.dataset.ridx) === state.shadowIdx);
     });
-    syncShadowDock();
+    syncShadowUI();
     if (follow && state.shadowFollow) scrollActiveReaderRow();
     else updateShadowFollowBtn();
   }
@@ -3336,16 +3714,6 @@
       }
     });
   }
-  function selectShadowSentence(idx, playNow) {
-    const len = (getCourse().sentences || []).length || 1;
-    state.shadowIdx = ((Number(idx) % len) + len) % len;
-    state.shadowLoopPlayed = 0;
-    state.shadowFollow = true;
-    shadowProgrammaticScroll = true;
-    if (playNow) state.shadowPlaying = true;
-    syncShadowCursor({ follow: true });
-    if (playNow) playShadowCurrent();
-  }
   function renderShadow() {
     const c = getCourse();
     const sents = c.sentences || [];
@@ -3355,13 +3723,13 @@
     if (state.shadowIdx >= sents.length) state.shadowIdx = 0;
 
     let lastGroup = "";
+    const showEn = state.shadowLangMode !== "zh";
+    const showZh = state.shadowLangMode !== "en";
     const rowsHtml = sents.map((s, idx) => {
       const header = s.group && s.group !== lastGroup ? `<div class="reader-group-divider">${escapeHtml(s.group)}</div>` : "";
       lastGroup = s.group || lastGroup;
       const isAct = idx === state.shadowIdx;
       const isDone = !!(prog.shadowDone && prog.shadowDone[s.id]);
-      const showEn = state.shadowLangMode !== "zh";
-      const showZh = state.shadowLangMode !== "en";
       return `
         ${header}
         <div class="reader-row ${isAct ? "active" : ""}" data-ridx="${idx}">
@@ -3369,6 +3737,7 @@
           <div class="reader-body">
             ${showEn ? `<div class="reader-en ${state.shadowProsody ? "prosody-on" : ""}">${state.shadowProsody ? renderProsodyMarked(s, true) : renderTappableEnglish(s.en, true)}</div>` : ""}
             ${showZh ? `<div class="reader-zh">${escapeHtml(s.zh)}</div>` : ""}
+            <span class="reader-badge"></span>
           </div>
         </div>
       `;
@@ -3383,24 +3752,16 @@
       row.addEventListener("click", (e) => {
         if (shadowTouchMoved) { shadowTouchMoved = false; return; }
         e.stopPropagation();
-        selectShadowSentence(Number(row.dataset.ridx), true);
         const tap = e.target.closest(".w-tap");
-        if (tap && tap.dataset.word) openDictSheet(tap.dataset.word, tap.dataset.ctx || "");
+        if (tap && tap.dataset.word) {
+          openDictSheet(tap.dataset.word, tap.dataset.ctx || "");
+          return;
+        }
+        shadowPlayFrom(Number(row.dataset.ridx));
       });
     });
 
     syncShadowCursor({ follow: true });
-  }
-  function nextShadowIndex() {
-    const c = getCourse();
-    const sents = c.sentences || [];
-    const prog = getProgress(c.id);
-    if (shadowLoopLimit() === Infinity) return state.shadowIdx;
-    for (let step = 1; step <= sents.length; step++) {
-      const cand = (state.shadowIdx + step) % sents.length;
-      if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
-    }
-    return (state.shadowIdx + 1) % sents.length;
   }
   function updateShadowMediaSession() {
     if (!navigator.mediaSession || typeof MediaMetadata !== "function") return;
@@ -3421,26 +3782,22 @@
     const safe = (fn) => { try { fn(); } catch (e) {} };
     safe(() => navigator.mediaSession.setActionHandler("play", () => {
       if (state.tab !== "shadow") return;
-      state.shadowPlaying = true;
-      state.shadowFollow = true;
-      playShadowCurrent();
-      syncShadowDock();
+      shadowResume();
     }));
     safe(() => navigator.mediaSession.setActionHandler("pause", () => {
-      state.shadowPlaying = false;
-      stopAllAudio();
-      updateShadowMediaSession();
-      syncShadowDock();
+      shadowStop();
     }));
     safe(() => navigator.mediaSession.setActionHandler("previoustrack", () => {
       if (state.tab !== "shadow") return;
-      selectShadowSentence(state.shadowIdx - 1, true);
+      shadowPlayFrom(state.shadowIdx - 1);
     }));
     safe(() => navigator.mediaSession.setActionHandler("nexttrack", () => {
       if (state.tab !== "shadow") return;
-      selectShadowSentence(state.shadowIdx + 1, true);
+      shadowPlayFrom(state.shadowIdx + 1);
     }));
   }
+  // Keeps iOS's audio session alive during the follow-along gap so the next
+  // sentence can start without a fresh user gesture (lock screen / background).
   function playShadowKeepAlive() {
     const player = getSingletonAudio();
     activeAudioEl = player;
@@ -3453,43 +3810,10 @@
       const played = player.play();
       if (played && typeof played.catch === "function") played.catch(() => {});
     } catch (e) {}
-  }
-  function playShadowCurrent() {
-    const c = getCourse();
-    const sents = c.sentences || [];
-    const curr = sents[state.shadowIdx];
-    if (!curr) return;
-    bindShadowMediaSession();
-    const prog = getProgress(c.id);
-    prog.shadowDone[curr.id] = true;
-    saveProgress(prog, c.id);
-    syncShadowCursor({ follow: state.shadowFollow });
-    updateShadowMediaSession();
-    const expectedIdx = state.shadowIdx;
-    prefetchShadowWindow();
-    preloadNextShadowMp3(sents[nextShadowIndex()]);
-    speakText(curr.en, meta.accent, () => {
-      if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx) return;
-      const myToken = playToken;
-      clearTimeout(loopTimeout);
-      playShadowKeepAlive();
-      updateShadowMediaSession();
-      loopTimeout = setTimeout(() => {
-        if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
-        state.shadowLoopPlayed += 1;
-        if (state.shadowLoopPlayed < shadowLoopLimit()) {
-          playShadowCurrent();
-          return;
-        }
-        state.shadowLoopPlayed = 0;
-        state.shadowIdx = nextShadowIndex();
-        syncShadowCursor({ follow: state.shadowFollow });
-        playShadowCurrent();
-      }, computePauseMs(curr));
-    }, null, { audioKey: curr.id });
+    preloadNextShadowMp3(shadowSentences()[nextShadowIndex()]);
   }
 
-  /* Recorder helpers (strictly separated from SpeechRecognition) */
+  /* ---------- 跟读录音 (per sentence) ---------- */
   function pickRecorderMime() {
     if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
     for (const t of ["audio/mp4", "audio/mp4;codecs=mp4a.40.2", "audio/webm;codecs=opus", "audio/webm"]) {
@@ -3498,36 +3822,85 @@
     return "";
   }
   async function startShadowRecording() {
+    const curr = currentShadowSentence();
+    if (!curr) return;
+    shadowStop();
     stopAllAudio();
     stopReciteCapture();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { showToast("当前浏览器不支持录音"); return; }
+    const sid = curr.id;
     try {
       setAudioSession("play-and-record");
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (state.tab !== "shadow" || state.shadowPlaying) {
+        try { stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+        setAudioSession("playback");
+        return;
+      }
       recStream = stream;
       recChunks = [];
       const mime = pickRecorderMime();
-      mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
-      mediaRecorder.onstop = () => {
-        if (state.shadowAudioUrl) { try { URL.revokeObjectURL(state.shadowAudioUrl); } catch (e) {} }
-        state.shadowAudioUrl = URL.createObjectURL(new Blob(recChunks, { type: mime || "audio/mp4" }));
+      const recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      mediaRecorder = recorder;
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(recChunks, { type: mime || "audio/mp4" });
+        if (blob.size > 0) {
+          const prev = shadowRecordings.get(sid);
+          if (prev) { try { URL.revokeObjectURL(prev); } catch (e) {} }
+          shadowRecordings.set(sid, URL.createObjectURL(blob));
+        }
         state.shadowRecording = false;
+        state.shadowRecordingSid = "";
         cleanupAudioMeter();
         setAudioSession("playback");
-        syncShadowDock();
+        syncShadowUI();
       };
-      mediaRecorder.start();
+      recorder.start();
       state.shadowRecording = true;
+      state.shadowRecordingSid = sid;
+      state.shadowStepWaiting = false;
+      syncShadowUI();
       startAudioMeter(stream, "popWaveFill");
-      syncShadowDock();
-    } catch (e) { showToast("无法开启麦克风，请检查权限"); }
+    } catch (e) {
+      setAudioSession("playback");
+      showToast("无法开启麦克风，请检查权限");
+    }
   }
   function stopRecording() {
     try { if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); } catch (e) {}
     cleanupAudioMeter();
     if (recStream) { try { recStream.getTracks().forEach((t) => t.stop()); } catch (e) {} recStream = null; }
     state.shadowRecording = false;
+    state.shadowRecordingSid = "";
+    if (state.tab === "shadow") syncShadowUI();
+  }
+  function toggleShadowRecording() {
+    if (state.shadowRecording) stopRecording();
+    else startShadowRecording();
+  }
+  function playMyShadowRecording(withOriginal) {
+    const curr = currentShadowSentence();
+    const url = curr ? shadowRecordings.get(curr.id) : null;
+    if (!url) return;
+    if (state.shadowRecording) stopRecording();
+    shadowStop();
+    unlockAudioOnGesture();
+    const playMine = () => { playMediaUrl(url, 1, null, () => showToast("请再点一次播放")); };
+    if (withOriginal) {
+      speakText(curr.en, meta.accent, () => { loopTimeout = setTimeout(playMine, 300); }, null, { audioKey: curr.id });
+    } else {
+      stopAllAudio();
+      playMine();
+    }
+  }
+  function deleteShadowRecording() {
+    const curr = currentShadowSentence();
+    if (!curr) return;
+    const url = shadowRecordings.get(curr.id);
+    if (url) { stopAllAudio(); try { URL.revokeObjectURL(url); } catch (e) {} }
+    shadowRecordings.delete(curr.id);
+    syncShadowUI();
   }
   function startAudioMeter(stream, barId) {
     try {
@@ -4305,7 +4678,7 @@
     }).join("");
     box.querySelectorAll("[data-switch-cid]").forEach((b) => b.addEventListener("click", () => {
       meta.currentCourseId = b.dataset.switchCid; saveMeta();
-      state.vocabFilter = "ALL"; resetQuizSession("ALL", "ALL"); state.shadowIdx = 0; state.reciteIdx = 0; state.reciteFeedback = null;
+      state.vocabFilter = "ALL"; resetQuizSession("ALL", "ALL"); resetShadowForCourse(); state.reciteIdx = 0; state.reciteFeedback = null;
       document.getElementById("courseModal").classList.remove("open");
       updateHeader(); renderActiveView(); showToast("已切换课程");
     }));
@@ -4319,7 +4692,6 @@
     document.body.addEventListener("click", (e) => {
       const w = e.target.closest(".w-tap");
       if (w && w.dataset.word) { e.stopPropagation(); openDictSheet(w.dataset.word, w.dataset.ctx || ""); return; }
-      if (state.shadowPopOpen && !e.target.closest(".shadow-dock")) { state.shadowPopOpen = ""; syncShadowDock(); }
     });
 
     // Guided Bar
@@ -4336,93 +4708,64 @@
       showToast(meta.accent === "uk" ? "已切换到英音" : "已切换到美音");
       if (state.tab === "shadow") {
         prefetchShadowWindow();
-        if (state.shadowPlaying) playShadowCurrent();
+        if (state.shadowPlaying) shadowRunCurrent();
       }
     });
-    document.getElementById("btnMuteToggle").addEventListener("click", () => { meta.muted = !meta.muted; if (meta.muted) stopAllAudio(); saveMeta(); updateHeader(); showToast(meta.muted ? "已静音" : "已开启声音"); });
+    document.getElementById("btnMuteToggle").addEventListener("click", () => { meta.muted = !meta.muted; if (meta.muted) { shadowStop(); stopAllAudio(); } saveMeta(); updateHeader(); showToast(meta.muted ? "已静音" : "已开启声音"); });
 
-    // Floating 5-Icon Dock
-    document.getElementById("dockLangBtn").addEventListener("click", () => {
-      const order = ["both", "en", "zh"];
-      state.shadowLangMode = order[(order.indexOf(state.shadowLangMode) + 1) % order.length];
-      renderShadow();
-    });
-    document.getElementById("dockPrevBtn").addEventListener("click", () => {
-      selectShadowSentence(state.shadowIdx - 1, state.shadowPlaying);
-    });
-    document.getElementById("dockNextBtn").addEventListener("click", () => {
-      selectShadowSentence(state.shadowIdx + 1, state.shadowPlaying);
-    });
-    document.getElementById("dockPlayBtn").addEventListener("click", () => {
-      state.shadowPlaying = !state.shadowPlaying;
-      if (state.shadowPlaying) {
-        state.shadowFollow = true;
-        playShadowCurrent();
-      } else {
-        stopAllAudio();
-        updateShadowMediaSession();
-      }
-      syncShadowDock();
-    });
-    document.getElementById("dockMoreBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      state.shadowPopOpen = state.shadowPopOpen === "more" ? "" : "more";
-      syncShadowDock();
-    });
-    document.getElementById("btnPopRepeatOne").addEventListener("click", (e) => {
-      e.stopPropagation();
-      state.shadowRepeatOne = !state.shadowRepeatOne;
-      state.shadowLoopTarget = state.shadowRepeatOne ? 0 : 1;
-      state.shadowLoopPlayed = 0;
-      saveShadowPrefs();
-      syncShadowDock();
-      showToast(state.shadowRepeatOne ? "已开启单句循环" : "已切换顺序连播");
-    });
-    document.getElementById("btnShadowFollow").addEventListener("click", () => {
+    // 精听 player
+    const onTap = (id, fn) => document.getElementById(id).addEventListener("click", (e) => { e.stopPropagation(); fn(e); });
+    onTap("dockPlayBtn", shadowTogglePlay);
+    onTap("dockPrevBtn", () => shadowPlayFrom(state.shadowIdx - 1));
+    onTap("dockNextBtn", () => shadowPlayFrom(state.shadowIdx + 1));
+    onTap("dockRecBtn", toggleShadowRecording);
+    onTap("dockMoreBtn", () => { if (state.shadowSheetOpen) closeShadowSheet(); else openShadowSheet(); });
+    onTap("spModeChip", () => setShadowMode(cycleValue(SHADOW_MODE_ORDER, state.shadowMode), true));
+    onTap("spRepeatChip", () => setShadowRepeat(cycleValue(SHADOW_REPEATS, state.shadowRepeat), true));
+    onTap("spRateChip", () => setShadowRate(cycleValue(SHADOW_RATES, state.shadowRate), true));
+    onTap("spLangChip", () => setShadowLang(cycleValue(SHADOW_LANG_ORDER, state.shadowLangMode), true));
+    onTap("btnPopPlayMine", () => playMyShadowRecording(false));
+    onTap("btnPopPlayAB", () => playMyShadowRecording(true));
+    onTap("btnPopRecDelete", deleteShadowRecording);
+    onTap("btnShadowFollow", () => {
       state.shadowFollow = true;
       shadowProgrammaticScroll = true;
       syncShadowCursor({ follow: true });
     });
-    ensureShadowPopPills();
-    document.getElementById("popMore").addEventListener("click", (e) => e.stopPropagation());
-    document.getElementById("popRatePills").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-prate]");
-      if (!btn) return;
-      e.stopPropagation();
-      state.shadowRate = Number(btn.dataset.prate);
-      setLessonPlaybackRate(state.shadowRate);
-      saveShadowPrefs();
-      syncShadowDock();
-    });
-    document.getElementById("popPausePills").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-ppause]");
-      if (!btn) return;
-      e.stopPropagation();
-      state.shadowPause = btn.dataset.ppause === "auto" ? "auto" : Number(btn.dataset.ppause);
-      saveShadowPrefs();
-      syncShadowDock();
-    });
-    document.getElementById("popLoopPills").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-ploop]");
-      if (!btn) return;
-      e.stopPropagation();
-      state.shadowLoopTarget = Number(btn.dataset.ploop);
-      state.shadowRepeatOne = state.shadowLoopTarget === 0;
-      state.shadowLoopPlayed = 0;
-      saveShadowPrefs();
-      syncShadowDock();
+
+    // 精听 settings sheet: closes on backdrop tap, 完成, Esc, tab switch or word lookup
+    document.getElementById("spSheetBackdrop").addEventListener("click", closeShadowSheet);
+    onTap("spSheetDone", closeShadowSheet);
+    ensureShadowPills();
+    const sheet = document.getElementById("spSheetWrap");
+    sheet.addEventListener("click", (e) => {
+      const pick = (attr) => { const b = e.target.closest(`[${attr}]`); return b ? b.getAttribute(attr) : null; };
+      let v;
+      if ((v = pick("data-pmode")) !== null) setShadowMode(v);
+      else if ((v = pick("data-ploop")) !== null) setShadowRepeat(Number(v));
+      else if ((v = pick("data-prate")) !== null) setShadowRate(Number(v));
+      else if ((v = pick("data-ppause")) !== null) setShadowPause(v === "auto" ? "auto" : Number(v));
+      else if ((v = pick("data-plang")) !== null) setShadowLang(v);
+      else if (e.target.closest("#btnPopProsody")) { state.shadowProsody = !state.shadowProsody; saveShadowPrefs(); renderShadow(); }
+      else if (e.target.closest("#btnPopSkipDone")) { state.shadowSkipDone = !state.shadowSkipDone; saveShadowPrefs(); syncShadowUI(); }
+      else if (e.target === sheet) closeShadowSheet();
     });
     document.getElementById("popPauseCustom").addEventListener("change", (e) => {
-      e.stopPropagation();
       const raw = String(e.target.value || "").trim();
-      if (!raw) {
-        state.shadowPause = "auto";
-      } else {
-        const sec = Math.min(15, Math.max(0, Number(raw)));
-        state.shadowPause = Number.isFinite(sec) ? sec : "auto";
+      const sec = Math.min(15, Math.max(0, Number(raw)));
+      setShadowPause(raw && Number.isFinite(sec) ? sec : "auto");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (state.shadowSheetOpen) { closeShadowSheet(); return; }
+        if (document.getElementById("dictSheetWrap").classList.contains("open")) { closeDictSheet(); return; }
       }
-      saveShadowPrefs();
-      syncShadowDock();
+      if (state.tab !== "shadow" || state.shadowSheetOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (document.querySelector(".modal-backdrop.open, .dict-sheet-wrap.open")) return;
+      if (e.key === " ") { e.preventDefault(); shadowTogglePlay(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); shadowPlayFrom(state.shadowIdx - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); shadowPlayFrom(state.shadowIdx + 1); }
     });
     const markShadowBrowse = () => {
       if (state.tab !== "shadow" || shadowProgrammaticScroll) return;
@@ -4437,24 +4780,20 @@
     });
     window.addEventListener("scroll", markShadowBrowse, { passive: true });
     const shadowView = document.getElementById("view-shadow");
-    shadowView.addEventListener("touchstart", () => { shadowTouchMoved = false; }, { passive: true });
-    shadowView.addEventListener("touchmove", () => { shadowTouchMoved = true; markShadowBrowse(); }, { passive: true });
-
-    // Popover: More
-    document.getElementById("btnPopProsody").addEventListener("click", (e) => { e.stopPropagation(); state.shadowProsody = !state.shadowProsody; renderShadow(); });
-    document.getElementById("btnPopSkipDone").addEventListener("click", (e) => { e.stopPropagation(); state.shadowSkipDone = !state.shadowSkipDone; syncShadowDock(); });
-    document.getElementById("btnPopRecToggle").addEventListener("click", (e) => { e.stopPropagation(); state.shadowRecBoxOpen = !state.shadowRecBoxOpen; syncShadowDock(); });
-    document.getElementById("btnPopRecStart").addEventListener("click", () => { if (state.shadowRecording) stopRecording(); else startShadowRecording(); });
-    document.getElementById("btnPopPlayMine").addEventListener("click", () => {
-      if (!state.shadowAudioUrl) return;
-      stopAllAudio(); unlockAudioOnGesture(); playMediaUrl(state.shadowAudioUrl, 1, null, () => showToast("请再点一次播放"));
-    });
-    document.getElementById("btnPopPlayAB").addEventListener("click", () => {
-      if (!state.shadowAudioUrl) return;
-      const curr = (getCourse().sentences || [])[state.shadowIdx];
-      if (!curr) return;
-      speakText(curr.en, meta.accent, () => { setTimeout(() => { playMediaUrl(state.shadowAudioUrl, 1); }, 250); }, null, { audioKey: curr.id });
-    });
+    let touchStartX = 0;
+    let touchStartY = 0;
+    shadowView.addEventListener("touchstart", (e) => {
+      shadowTouchMoved = false;
+      const t = e.touches && e.touches[0];
+      if (t) { touchStartX = t.clientX; touchStartY = t.clientY; }
+    }, { passive: true });
+    shadowView.addEventListener("touchmove", (e) => {
+      const t = e.touches && e.touches[0];
+      if (!t || (Math.abs(t.clientX - touchStartX) < 10 && Math.abs(t.clientY - touchStartY) < 10)) return;
+      shadowTouchMoved = true;
+      markShadowBrowse();
+    }, { passive: true });
+    window.addEventListener("resize", () => { if (state.tab === "shadow") syncShadowUI(); });
 
     // Dictionary Sheet + Closed-Loop Actions
     document.getElementById("dictBackdrop").addEventListener("click", closeDictSheet);
@@ -4482,7 +4821,7 @@
     document.getElementById("dictGoQuizBtn").addEventListener("click", () => {
       const w = dictState.showingBase ? dictState.baseWord : dictState.activeWord;
       const tag = findRelatedQuizTag(w);
-      closeDictSheet();
+      closeDictSheet(false);
       resetQuizSession("ALL", tag || "ALL");
       switchTab("quiz");
       showToast(tag ? `已筛选「${tag}」语法题` : "已跳转至本课语法题");
@@ -4511,10 +4850,7 @@
       safeSet(STORAGE_COURSES_KEY, JSON.stringify(courses));
       meta.currentCourseId = normObj.id; saveMeta();
       state.vocabFilter = "ALL";
-      state.shadowIdx = 0;
-      state.shadowPlaying = false;
-      state.shadowLoopPlayed = 0;
-      stopAllAudio();
+      resetShadowForCourse();
       state.reciteIdx = 0;
       state.reciteFeedback = null;
       resetQuizSession("ALL", "ALL");
