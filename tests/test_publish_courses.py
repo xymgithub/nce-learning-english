@@ -1,5 +1,6 @@
 import json
 import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -119,6 +120,30 @@ class PublishTests(unittest.TestCase):
         self.course["sentences"] = [drill]
         with self.assertRaisesRegex(ValueError, "mark original sentences"):
             passages(self.course)
+
+    def test_long_single_lesson_produces_one_continuous_track_per_accent(self):
+        # Exercise a representative long release without adding any real course or downloading Kokoro.
+        fixture_dir = self.audio.parent
+        self.course["sentences"] = [
+            {"id": f"s{i}", "en": f"Sample sentence {i}.", "group": "L1 课文原句"}
+            for i in range(1, 49)
+        ] + [{"id": "s49", "en": "Excluded practice.", "group": "L1 操练"}]
+        for accent, length in (("us", 10), ("uk", 10.25)):
+            subprocess.check_call([
+                "ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"sine=frequency=440:duration={length}",
+                "-ar", "24000", str(fixture_dir / f"{accent}.mp3")
+            ])
+
+        def synth(_text, voice, file):
+            file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(fixture_dir / ("uk.mp3" if voice["lang"] == "en-gb" else "us.mp3"), file)
+
+        published = self.publish(synth)
+        self.assertEqual([track["id"] for track in published["pocketTracks"]], ["L1"])
+        for accent, length in (("us", 10000), ("uk", 10250)):
+            variant = published["pocketTracks"][0]["audio"][accent]
+            self.assertEqual(variant["durationMs"], 48 * length)
+            self.assertEqual(variant["cues"][-1], {"sentenceId": "s48", "startMs": 47 * length})
 
 
 if __name__ == "__main__":
