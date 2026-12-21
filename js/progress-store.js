@@ -11,6 +11,9 @@
   const idOK = (id) => typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id) &&
     !Object.prototype.hasOwnProperty.call(Object.prototype, id);
   const number = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+  const validPocket = (v) => record(v) && typeof v.trackId === "string" && /^L[1-9]\d*$/.test(v.trackId) &&
+    typeof v.file === "string" && new RegExp(`^pocket-${v.trackId.toLowerCase()}-[a-f0-9]{20}\\.mp3$`).test(v.file) &&
+    idOK(v.sentenceId) && number(v.time) && typeof v.finished === "boolean";
   const progressFields = ["shadowDone", "recited", "mastered", "quizResults"];
   const metaChecks = {
     currentCourseId: idOK,
@@ -25,6 +28,8 @@
     lastStudyDate: (v) => typeof v === "string",
     todayCount: number,
     todayDate: (v) => typeof v === "string",
+    studyMinutes: (v) => [15, 30, 45].includes(v),
+    daily: (v) => (typeof module !== "undefined" && module.exports ? require("./study-flow") : window.NceStudy)?.validPlan(v),
     globalErrors: (v) => record(v) && Object.values(v).every((e) => record(e) && typeof e.key === "string" && typeof e.title === "string"),
     fulltextHistory: (v) => record(v) && Object.values(v).every(record)
   };
@@ -51,6 +56,19 @@
         }
         return [field, values];
       }));
+      if (has(item, "pocket")) {
+        if (!validPocket(item.pocket)) throw new Error(`备份中的口袋听进度无效：${id}`);
+        const { trackId, file, sentenceId, time, finished } = item.pocket;
+        progress[id].pocket = { trackId, file, sentenceId, time, finished };
+      }
+      for (const field of ["hardSentences", "listened"]) {
+        if (!has(item, field)) continue;
+        const values = item[field];
+        if (!record(values) || !Object.keys(values).every(idOK) || !Object.values(values).every((v) => v === true)) {
+          throw new Error(`备份中的进度无效：${id} / ${field}`);
+        }
+        progress[id][field] = values;
+      }
     }
     return { meta, progress, legacyCourses: legacy ? value.courses : [] };
   }
