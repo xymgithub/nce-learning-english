@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l31_32",
+  "book": 1,
+  "lesson": "31-32",
+  "title": "NCE1 L31-32",
+  "subtitle": "现在进行时、动作描述与常见介词",
+  "vocab": [
+    {
+      "word": "garden",
+      "ipa": "/ˈɡɑːrdn/",
+      "pos": "n.",
+      "zh": "花园",
+      "lessonTag": "L31",
+      "example": "She's in the garden, Jean."
+    },
+    {
+      "word": "under",
+      "ipa": "/ˈʌndər/",
+      "pos": "prep.",
+      "zh": "在……之下",
+      "lessonTag": "L31",
+      "example": "She's sitting under the tree."
+    },
+    {
+      "word": "tree",
+      "ipa": "/triː/",
+      "pos": "n.",
+      "zh": "树",
+      "lessonTag": "L31",
+      "example": "She's sitting under the tree."
+    },
+    {
+      "word": "climb",
+      "ipa": "/klaɪm/",
+      "pos": "v.",
+      "zh": "爬，攀登",
+      "lessonTag": "L31",
+      "example": "He's climbing the tree."
+    },
+    {
+      "word": "who",
+      "ipa": "/huː/",
+      "pos": "pron.",
+      "zh": "谁",
+      "lessonTag": "L31",
+      "example": "Who's climbing the tree?"
+    },
+    {
+      "word": "run",
+      "ipa": "/rʌn/",
+      "pos": "v.",
+      "zh": "跑",
+      "lessonTag": "L31",
+      "example": "It's running across the grass."
+    },
+    {
+      "word": "grass",
+      "ipa": "/ɡræs/",
+      "pos": "n.",
+      "zh": "草，草地",
+      "lessonTag": "L31",
+      "example": "It's running across the grass."
+    },
+    {
+      "word": "after",
+      "ipa": "/ˈæftər/",
+      "pos": "prep.",
+      "zh": "离开，在……之后",
+      "lessonTag": "L31",
+      "example": "It's running after a cat."
+    },
+    {
+      "word": "across",
+      "ipa": "/əˈkrɔːs/",
+      "pos": "prep.",
+      "zh": "横过，穿过",
+      "lessonTag": "L31",
+      "example": "It's running across the grass."
+    },
+    {
+      "word": "cat",
+      "ipa": "/kæt/",
+      "pos": "n.",
+      "zh": "猫",
+      "lessonTag": "L31",
+      "example": "It's running after a cat."
+    },
+    {
+      "word": "type",
+      "ipa": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字",
+      "lessonTag": "L32",
+      "example": "She's typing a letter."
+    },
+    {
+      "word": "letter",
+      "ipa": "/ˈletər/",
+      "pos": "n.",
+      "zh": "信",
+      "lessonTag": "L32",
+      "example": "She's typing a letter."
+    },
+    {
+      "word": "basket",
+      "ipa": "/ˈbæskɪt/",
+      "pos": "n.",
+      "zh": "篮子",
+      "lessonTag": "L32",
+      "example": "She's emptying a basket."
+    },
+    {
+      "word": "eat",
+      "ipa": "/iːt/",
+      "pos": "v.",
+      "zh": "吃",
+      "lessonTag": "L32",
+      "example": "He's eating a bone."
+    },
+    {
+      "word": "bone",
+      "ipa": "/boʊn/",
+      "pos": "n.",
+      "zh": "骨头",
+      "lessonTag": "L32",
+      "example": "He's eating a bone."
+    },
+    {
+      "word": "clean",
+      "ipa": "/kliːn/",
+      "pos": "v.",
+      "zh": "清洗",
+      "lessonTag": "L32",
+      "example": "He's cleaning his teeth."
+    },
+    {
+      "word": "tooth",
+      "ipa": "/tuːθ/",
+      "pos": "n.",
+      "zh": "牙齿",
+      "lessonTag": "L32",
+      "example": "He's cleaning his teeth."
+    },
+    {
+      "word": "cook",
+      "ipa": "/kʊk/",
+      "pos": "v.",
+      "zh": "做（饭菜）",
+      "lessonTag": "L32",
+      "example": "She's cooking a meal."
+    },
+    {
+      "word": "milk",
+      "ipa": "/mɪlk/",
+      "pos": "n.",
+      "zh": "牛奶",
+      "lessonTag": "L32",
+      "example": "The cat's drinking its milk."
+    },
+    {
+      "word": "meal",
+      "ipa": "/miːl/",
+      "pos": "n.",
+      "zh": "一顿饭",
+      "lessonTag": "L32",
+      "example": "She's cooking a meal."
+    },
+    {
+      "word": "drink",
+      "ipa": "/drɪŋk/",
+      "pos": "v.",
+      "zh": "喝",
+      "lessonTag": "L32",
+      "example": "The cat's drinking its milk."
+    },
+    {
+      "word": "tap",
+      "ipa": "/tæp/",
+      "pos": "n.",
+      "zh": "水龙头",
+      "lessonTag": "L32",
+      "example": "She's turning on the tap."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "现在进行时 (Present Continuous)",
+      "formula": "肯定：主语 + am/is/are + V-ing\n特殊疑问：What + is/are + 主语 + doing?",
+      "note": "表示此时此刻正在进行的动作。注意 be 动词和主语搭配，不要漏掉 is/are。",
+      "examples": [
+        "She's sitting under the tree.",
+        "What's Tim doing? He's climbing the tree."
+      ]
+    },
+    {
+      "title": "动词 -ing 变形规则",
+      "formula": "一般加 -ing: climb -> climbing, eat -> eating\n去 e 加 -ing: type -> typing\n双写尾字母: sit -> sitting, run -> running",
+      "note": "以重读闭音节结尾（辅-元-辅）的单音节动词要先双写末尾辅音再加 -ing。",
+      "examples": [
+        "She's typing a letter.",
+        "It's running across the grass."
+      ]
+    },
+    {
+      "title": "常用方位与动态介词",
+      "formula": "in the garden | under the tree\nacross the grass | run after a cat",
+      "note": "across 强调从表面穿过（草地/马路）；run after 表示追赶。",
+      "examples": [
+        "The dog's running across the grass.",
+        "It's running after a cat."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L31 课文原句",
+      "en": "Where's Sally, Jack?",
+      "zh": "杰克，萨莉在哪里？",
+      "marked": "<strong>Where's</strong> <strong>Sally</strong>, <strong>Jack</strong>?",
+      "chunks": [
+        "Where's",
+        "Sally,",
+        "Jack?"
+      ],
+      "distractors": [
+        "What's",
+        "doing"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L31 课文原句",
+      "en": "She's in the garden, Jean.",
+      "zh": "琼，她在花园里。",
+      "marked": "<strong>She's</strong> <span class=\"weak\">in the</span> <strong>garden</strong>, <strong>Jean</strong>.",
+      "chunks": [
+        "She's",
+        "in the garden,",
+        "Jean."
+      ],
+      "distractors": [
+        "on",
+        "under"
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L31 课文原句",
+      "en": "What's she doing?",
+      "zh": "她正在做什么？",
+      "marked": "<strong>What's</strong> <span class=\"weak\">she</span> <strong>doing</strong>?",
+      "chunks": [
+        "What's",
+        "she",
+        "doing?"
+      ],
+      "distractors": [
+        "Where's",
+        "does"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L31 课文原句",
+      "en": "She's sitting under the tree.",
+      "zh": "她正坐在树下。",
+      "marked": "<strong>She's</strong> <strong>sitting</strong>‿<strong>under</strong> <span class=\"weak\">the</span> <strong>tree</strong>.",
+      "chunks": [
+        "She's",
+        "sitting",
+        "under the tree."
+      ],
+      "distractors": [
+        "siting",
+        "in"
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L31 课文原句",
+      "en": "Is Tim in the garden, too?",
+      "zh": "蒂姆也在花园里吗？",
+      "marked": "<span class=\"weak\">Is</span> <strong>Tim</strong> <span class=\"weak\">in the</span> <strong>garden</strong>, <strong>too</strong>?",
+      "chunks": [
+        "Is Tim",
+        "in the garden,",
+        "too?"
+      ],
+      "distractors": [
+        "Are",
+        "either"
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L31 课文原句",
+      "en": "Yes, he is. He's climbing the tree.",
+      "zh": "是的，他在。他正在爬树。",
+      "marked": "<strong>Yes</strong>, he <strong>is</strong>. <strong>He's</strong> <strong>climbing</strong> <span class=\"weak\">the</span> <strong>tree</strong>.",
+      "chunks": [
+        "Yes, he is.",
+        "He's climbing",
+        "the tree."
+      ],
+      "distractors": [
+        "climb",
+        "No"
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L31 课文原句",
+      "en": "I beg your pardon?",
+      "zh": "你说什么？请再说一遍。",
+      "marked": "I <strong>beg</strong> <span class=\"weak\">your</span> <strong>pardon</strong>?",
+      "chunks": [
+        "I",
+        "beg",
+        "your pardon?"
+      ],
+      "distractors": [
+        "my",
+        "please"
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L31 课文原句",
+      "en": "Who's climbing the tree?",
+      "zh": "谁在爬树？",
+      "marked": "<strong>Who's</strong> <strong>climbing</strong> <span class=\"weak\">the</span> <strong>tree</strong>?",
+      "chunks": [
+        "Who's",
+        "climbing",
+        "the tree?"
+      ],
+      "distractors": [
+        "What's",
+        "Where's"
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L31 课文原句",
+      "en": "Tim is.",
+      "zh": "蒂姆在爬。",
+      "marked": "<strong>Tim</strong> <strong>is</strong>.",
+      "chunks": [
+        "Tim",
+        "is."
+      ],
+      "distractors": [
+        "are",
+        "does"
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L31 课文原句",
+      "en": "What about the dog?",
+      "zh": "那只狗呢？",
+      "marked": "<strong>What</strong>‿<strong>about</strong> <span class=\"weak\">the</span> <strong>dog</strong>?",
+      "chunks": [
+        "What about",
+        "the dog?"
+      ],
+      "distractors": [
+        "Who",
+        "cat"
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L31 课文原句",
+      "en": "The dog's in the garden, too.",
+      "zh": "狗也在花园里。",
+      "marked": "<span class=\"weak\">The</span> <strong>dog's</strong> <span class=\"weak\">in the</span> <strong>garden</strong>, <strong>too</strong>.",
+      "chunks": [
+        "The dog's",
+        "in the garden,",
+        "too."
+      ],
+      "distractors": [
+        "under",
+        "cats"
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L31 课文原句",
+      "en": "It's running across the grass.",
+      "zh": "它正跑过草地。",
+      "marked": "<strong>It's</strong> <strong>running</strong>‿<strong>across</strong> <span class=\"weak\">the</span> <strong>grass</strong>.",
+      "chunks": [
+        "It's running",
+        "across",
+        "the grass."
+      ],
+      "distractors": [
+        "runing",
+        "after"
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L31 课文原句",
+      "en": "It's running after a cat.",
+      "zh": "它正在追一只猫。",
+      "marked": "<strong>It's</strong> <strong>running</strong>‿<strong>after</strong> <span class=\"weak\">a</span> <strong>cat</strong>.",
+      "chunks": [
+        "It's running",
+        "after",
+        "a cat."
+      ],
+      "distractors": [
+        "across",
+        "dog"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L32 动作操练",
+      "en": "She's typing a letter.",
+      "zh": "她正在打一封信。",
+      "marked": "<strong>She's</strong> <strong>typing</strong>‿<span class=\"weak\">a</span> <strong>letter</strong>.",
+      "chunks": [
+        "She's typing",
+        "a letter."
+      ],
+      "distractors": [
+        "typeing",
+        "reading"
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L32 动作操练",
+      "en": "She's emptying a basket.",
+      "zh": "她正在倒空一个篮子。",
+      "marked": "<strong>She's</strong> <strong>emptying</strong>‿<span class=\"weak\">a</span> <strong>basket</strong>.",
+      "chunks": [
+        "She's emptying",
+        "a basket."
+      ],
+      "distractors": [
+        "making",
+        "full"
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L32 动作操练",
+      "en": "He's eating a bone.",
+      "zh": "它（狗）正在啃一块骨头。",
+      "marked": "<strong>He's</strong> <strong>eating</strong>‿<span class=\"weak\">a</span> <strong>bone</strong>.",
+      "chunks": [
+        "He's eating",
+        "a bone."
+      ],
+      "distractors": [
+        "drinking",
+        "milk"
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L32 动作操练",
+      "en": "He's cleaning his teeth.",
+      "zh": "他正在刷牙。",
+      "marked": "<strong>He's</strong> <strong>cleaning</strong> <span class=\"weak\">his</span> <strong>teeth</strong>.",
+      "chunks": [
+        "He's cleaning",
+        "his teeth."
+      ],
+      "distractors": [
+        "tooth",
+        "her"
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L32 动作操练",
+      "en": "She's cooking a meal.",
+      "zh": "她正在做饭。",
+      "marked": "<strong>She's</strong> <strong>cooking</strong>‿<span class=\"weak\">a</span> <strong>meal</strong>.",
+      "chunks": [
+        "She's cooking",
+        "a meal."
+      ],
+      "distractors": [
+        "eating",
+        "milk"
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L32 动作操练",
+      "en": "The cat's drinking its milk.",
+      "zh": "猫正在喝它的牛奶。",
+      "marked": "<span class=\"weak\">The</span> <strong>cat's</strong> <strong>drinking</strong> <span class=\"weak\">its</span> <strong>milk</strong>.",
+      "chunks": [
+        "The cat's",
+        "drinking",
+        "its milk."
+      ],
+      "distractors": [
+        "eating",
+        "bone"
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L32 动作操练",
+      "en": "He's reading a magazine.",
+      "zh": "他正在看一本杂志。",
+      "marked": "<strong>He's</strong> <strong>reading</strong>‿<span class=\"weak\">a</span> <strong>magazine</strong>.",
+      "chunks": [
+        "He's reading",
+        "a magazine."
+      ],
+      "distractors": [
+        "typing",
+        "letter"
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L32 动作操练",
+      "en": "She's turning on the tap.",
+      "zh": "她正在开水龙头。",
+      "marked": "<strong>She's</strong> <strong>turning</strong>‿<strong>on</strong> <span class=\"weak\">the</span> <strong>tap</strong>.",
+      "chunks": [
+        "She's turning on",
+        "the tap."
+      ],
+      "distractors": [
+        "off",
+        "light"
+      ]
+    }
+  ],
+  "wordDict": {
+    "where": {
+      "base": "where",
+      "us": "/wer/",
+      "uk": "/weə/",
+      "pos": "adv.",
+      "zh": "在哪里"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（第三人称单数）"
+    },
+    "sally": {
+      "base": "Sally",
+      "us": "/ˈsæli/",
+      "uk": "/ˈsæli/",
+      "pos": "n.",
+      "zh": "萨莉（人名）"
+    },
+    "jack": {
+      "base": "Jack",
+      "us": "/dʒæk/",
+      "uk": "/dʒæk/",
+      "pos": "n.",
+      "zh": "杰克（人名）"
+    },
+    "jean": {
+      "base": "Jean",
+      "us": "/dʒiːn/",
+      "uk": "/dʒiːn/",
+      "pos": "n.",
+      "zh": "琼（人名）"
+    },
+    "tim": {
+      "base": "Tim",
+      "us": "/tɪm/",
+      "uk": "/tɪm/",
+      "pos": "n.",
+      "zh": "蒂姆（人名）"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "prep.",
+      "zh": "在……里面"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那"
+    },
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "garden": {
+      "base": "garden",
+      "us": "/ˈɡɑːrdn/",
+      "uk": "/ˈɡɑːdn/",
+      "pos": "n.",
+      "zh": "花园"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wɑːt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么"
+    },
+    "doing": {
+      "base": "do",
+      "us": "/ˈduːɪŋ/",
+      "uk": "/ˈduːɪŋ/",
+      "pos": "v.",
+      "zh": "做（现在分词）"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "做"
+    },
+    "sitting": {
+      "base": "sit",
+      "us": "/ˈsɪtɪŋ/",
+      "uk": "/ˈsɪtɪŋ/",
+      "pos": "v.",
+      "zh": "坐（现在分词，双写 t）"
+    },
+    "sit": {
+      "base": "sit",
+      "us": "/sɪt/",
+      "uk": "/sɪt/",
+      "pos": "v.",
+      "zh": "坐"
+    },
+    "under": {
+      "base": "under",
+      "us": "/ˈʌndər/",
+      "uk": "/ˈʌndə/",
+      "pos": "prep.",
+      "zh": "在……之下"
+    },
+    "tree": {
+      "base": "tree",
+      "us": "/triː/",
+      "uk": "/triː/",
+      "pos": "n.",
+      "zh": "树"
+    },
+    "too": {
+      "base": "too",
+      "us": "/tuː/",
+      "uk": "/tuː/",
+      "pos": "adv.",
+      "zh": "也（放肯定句末）"
+    },
+    "yes": {
+      "base": "yes",
+      "us": "/jes/",
+      "uk": "/jes/",
+      "pos": "adv.",
+      "zh": "是的"
+    },
+    "climbing": {
+      "base": "climb",
+      "us": "/ˈklaɪmɪŋ/",
+      "uk": "/ˈklaɪmɪŋ/",
+      "pos": "v.",
+      "zh": "爬，攀登（现在分词）"
+    },
+    "climb": {
+      "base": "climb",
+      "us": "/klaɪm/",
+      "uk": "/klaɪm/",
+      "pos": "v.",
+      "zh": "爬，攀登（b 不发音）"
+    },
+    "beg": {
+      "base": "beg",
+      "us": "/beɡ/",
+      "uk": "/beɡ/",
+      "pos": "v.",
+      "zh": "恳求，请求"
+    },
+    "your": {
+      "base": "your",
+      "us": "/jʊr/",
+      "uk": "/jɔː/",
+      "pos": "pron.",
+      "zh": "你的"
+    },
+    "pardon": {
+      "base": "pardon",
+      "us": "/ˈpɑːrdn/",
+      "uk": "/ˈpɑːdn/",
+      "pos": "n.",
+      "zh": "原谅，请再说一遍"
+    },
+    "who": {
+      "base": "who",
+      "us": "/huː/",
+      "uk": "/huː/",
+      "pos": "pron.",
+      "zh": "谁"
+    },
+    "about": {
+      "base": "about",
+      "us": "/əˈbaʊt/",
+      "uk": "/əˈbaʊt/",
+      "pos": "prep.",
+      "zh": "关于（what about……呢）"
+    },
+    "dog": {
+      "base": "dog",
+      "us": "/dɔːɡ/",
+      "uk": "/dɒɡ/",
+      "pos": "n.",
+      "zh": "狗"
+    },
+    "running": {
+      "base": "run",
+      "us": "/ˈrʌnɪŋ/",
+      "uk": "/ˈrʌnɪŋ/",
+      "pos": "v.",
+      "zh": "跑（现在分词，双写 n）"
+    },
+    "run": {
+      "base": "run",
+      "us": "/rʌn/",
+      "uk": "/rʌn/",
+      "pos": "v.",
+      "zh": "跑"
+    },
+    "across": {
+      "base": "across",
+      "us": "/əˈkrɔːs/",
+      "uk": "/əˈkrɒs/",
+      "pos": "prep.",
+      "zh": "横过，穿过"
+    },
+    "grass": {
+      "base": "grass",
+      "us": "/ɡræs/",
+      "uk": "/ɡrɑːs/",
+      "pos": "n.",
+      "zh": "草，草地"
+    },
+    "after": {
+      "base": "after",
+      "us": "/ˈæftər/",
+      "uk": "/ˈɑːftə/",
+      "pos": "prep.",
+      "zh": "在……之后（run after 追赶）"
+    },
+    "cat": {
+      "base": "cat",
+      "us": "/kæt/",
+      "uk": "/kæt/",
+      "pos": "n.",
+      "zh": "猫"
+    },
+    "typing": {
+      "base": "type",
+      "us": "/ˈtaɪpɪŋ/",
+      "uk": "/ˈtaɪpɪŋ/",
+      "pos": "v.",
+      "zh": "打字（去 e 加 -ing）"
+    },
+    "type": {
+      "base": "type",
+      "us": "/taɪp/",
+      "uk": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字"
+    },
+    "letter": {
+      "base": "letter",
+      "us": "/ˈletər/",
+      "uk": "/ˈletə/",
+      "pos": "n.",
+      "zh": "信"
+    },
+    "emptying": {
+      "base": "empty",
+      "us": "/ˈemptiɪŋ/",
+      "uk": "/ˈemptiɪŋ/",
+      "pos": "v.",
+      "zh": "倒空（现在分词）"
+    },
+    "empty": {
+      "base": "empty",
+      "us": "/ˈempti/",
+      "uk": "/ˈempti/",
+      "pos": "v.",
+      "zh": "倒空"
+    },
+    "basket": {
+      "base": "basket",
+      "us": "/ˈbæskɪt/",
+      "uk": "/ˈbɑːskɪt/",
+      "pos": "n.",
+      "zh": "篮子"
+    },
+    "eating": {
+      "base": "eat",
+      "us": "/ˈiːtɪŋ/",
+      "uk": "/ˈiːtɪŋ/",
+      "pos": "v.",
+      "zh": "吃（现在分词）"
+    },
+    "eat": {
+      "base": "eat",
+      "us": "/iːt/",
+      "uk": "/iːt/",
+      "pos": "v.",
+      "zh": "吃"
+    },
+    "bone": {
+      "base": "bone",
+      "us": "/boʊn/",
+      "uk": "/bəʊn/",
+      "pos": "n.",
+      "zh": "骨头"
+    },
+    "cleaning": {
+      "base": "clean",
+      "us": "/ˈkliːnɪŋ/",
+      "uk": "/ˈkliːnɪŋ/",
+      "pos": "v.",
+      "zh": "清洗，刷（现在分词）"
+    },
+    "clean": {
+      "base": "clean",
+      "us": "/kliːn/",
+      "uk": "/kliːn/",
+      "pos": "v.",
+      "zh": "清洗，打扫"
+    },
+    "his": {
+      "base": "his",
+      "us": "/hɪz/",
+      "uk": "/hɪz/",
+      "pos": "pron.",
+      "zh": "他的"
+    },
+    "teeth": {
+      "base": "tooth",
+      "us": "/tiːθ/",
+      "uk": "/tiːθ/",
+      "pos": "n.",
+      "zh": "牙齿（复数）"
+    },
+    "tooth": {
+      "base": "tooth",
+      "us": "/tuːθ/",
+      "uk": "/tuːθ/",
+      "pos": "n.",
+      "zh": "牙齿（单数）"
+    },
+    "cooking": {
+      "base": "cook",
+      "us": "/ˈkʊkɪŋ/",
+      "uk": "/ˈkʊkɪŋ/",
+      "pos": "v.",
+      "zh": "做饭（现在分词）"
+    },
+    "cook": {
+      "base": "cook",
+      "us": "/kʊk/",
+      "uk": "/kʊk/",
+      "pos": "v.",
+      "zh": "做（饭菜）"
+    },
+    "meal": {
+      "base": "meal",
+      "us": "/miːl/",
+      "uk": "/miːl/",
+      "pos": "n.",
+      "zh": "一顿饭"
+    },
+    "drinking": {
+      "base": "drink",
+      "us": "/ˈdrɪŋkɪŋ/",
+      "uk": "/ˈdrɪŋkɪŋ/",
+      "pos": "v.",
+      "zh": "喝（现在分词）"
+    },
+    "drink": {
+      "base": "drink",
+      "us": "/drɪŋk/",
+      "uk": "/drɪŋk/",
+      "pos": "v.",
+      "zh": "喝"
+    },
+    "its": {
+      "base": "its",
+      "us": "/ɪts/",
+      "uk": "/ɪts/",
+      "pos": "pron.",
+      "zh": "它的"
+    },
+    "milk": {
+      "base": "milk",
+      "us": "/mɪlk/",
+      "uk": "/mɪlk/",
+      "pos": "n.",
+      "zh": "牛奶"
+    },
+    "reading": {
+      "base": "read",
+      "us": "/ˈriːdɪŋ/",
+      "uk": "/ˈriːdɪŋ/",
+      "pos": "v.",
+      "zh": "阅读（现在分词）"
+    },
+    "read": {
+      "base": "read",
+      "us": "/riːd/",
+      "uk": "/riːd/",
+      "pos": "v.",
+      "zh": "读，看"
+    },
+    "magazine": {
+      "base": "magazine",
+      "us": "/ˌmæɡəˈziːn/",
+      "uk": "/ˌmæɡəˈziːn/",
+      "pos": "n.",
+      "zh": "杂志"
+    },
+    "turning": {
+      "base": "turn",
+      "us": "/ˈtɜːrnɪŋ/",
+      "uk": "/ˈtɜːnɪŋ/",
+      "pos": "v.",
+      "zh": "转动，打开（现在分词）"
+    },
+    "turn": {
+      "base": "turn",
+      "us": "/tɜːrn/",
+      "uk": "/tɜːn/",
+      "pos": "v.",
+      "zh": "转动，打开"
+    },
+    "on": {
+      "base": "on",
+      "us": "/ɑːn/",
+      "uk": "/ɒn/",
+      "pos": "adv.",
+      "zh": "开着（turn on 打开）"
+    },
+    "tap": {
+      "base": "tap",
+      "us": "/tæp/",
+      "uk": "/tæp/",
+      "pos": "n.",
+      "zh": "水龙头"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "现在进行时",
+      "q": "What is Sally doing? She _____ under the tree.",
+      "options": [
+        "sit",
+        "siting",
+        "is sitting",
+        "sits"
+      ],
+      "answer": 2,
+      "explain": "现在进行时结构为 be + V-ing，且 sit 为重读闭音节，要双写 t 再加 -ing。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "动词-ing变化",
+      "q": "Look! Nicola is _____ a letter on the computer.",
+      "options": [
+        "typeing",
+        "typing",
+        "type",
+        "types"
+      ],
+      "answer": 1,
+      "explain": "type 以不发音的 e 结尾，变现在分词要去 e 再加 -ing：typing。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "方位与介词",
+      "q": "The dog is running _____ the grass.",
+      "options": [
+        "across",
+        "under",
+        "on",
+        "at"
+      ],
+      "answer": 0,
+      "explain": "run across the grass 表示从草地表面跑过去。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "方位与介词",
+      "q": "Look! The dog is running _____ a cat!",
+      "options": [
+        "across",
+        "after",
+        "under",
+        "in"
+      ],
+      "answer": 1,
+      "explain": "run after 是固定搭配，表示“追赶”。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "疑问与回答",
+      "q": "_____ is climbing the tree? Tim is.",
+      "options": [
+        "Where",
+        "What",
+        "Who",
+        "Which"
+      ],
+      "answer": 2,
+      "explain": "答语是人名 Tim is，因此对主语提问用 Who。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "动宾搭配",
+      "q": "He is cleaning his _____ before going to bed.",
+      "options": [
+        "tooth",
+        "teeth",
+        "milk",
+        "bone"
+      ],
+      "answer": 1,
+      "explain": "刷牙通常用复数 teeth（tooth 的不规则复数形式）。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "现在进行时",
+      "q": "The cat is _____ its milk in the kitchen.",
+      "options": [
+        "eating",
+        "drinking",
+        "cooking",
+        "typing"
+      ],
+      "answer": 1,
+      "explain": "牛奶 milk 是液体，用动词 drink，现在分词为 drinking。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "It's _____ (跑) across the grass.",
+      "answer": [
+        "running"
+      ],
+      "explain": "run 是辅-元-辅重读闭音节，先双写 n 再加 -ing。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "方位与介词",
+      "q": "She's sitting _____ (在……下面) the tree.",
+      "answer": [
+        "under"
+      ],
+      "explain": "在树下用介词 under。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "He's _____ (爬) the tree.",
+      "answer": [
+        "climbing"
+      ],
+      "explain": "climb 直接加 -ing 构成 climbing（注意字母 b 不发音）。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "动宾搭配",
+      "q": "She's _____ (做饭) a meal for the family.",
+      "answer": [
+        "cooking"
+      ],
+      "explain": "cook a meal 表示做饭，现在进行时用 cooking。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "动宾搭配",
+      "q": "She's turning _____ (打开) the tap.",
+      "answer": [
+        "on"
+      ],
+      "explain": "turn on 表示打开水龙头或电器；turn off 表示关掉。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "疑问与回答",
+      "q": "对划线部分提问：\nHe is climbing the tree.（划线：climbing the tree）",
+      "answer": [
+        "What is he doing?",
+        "What's he doing?"
+      ],
+      "explain": "对正在进行的动作提问用 What + be + 主语 + doing?"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "疑问与回答",
+      "q": "改为一般疑问句：\nTim is in the garden.",
+      "answer": [
+        "Is Tim in the garden?"
+      ],
+      "explain": "含有 be 动词的陈述句变一般疑问句，将 is 提到句首并大写。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "现在进行时",
+      "q": "用现在进行时改写句子：\nShe types a letter.",
+      "answer": [
+        "She is typing a letter.",
+        "She's typing a letter."
+      ],
+      "explain": "把一般现在时改为现在进行时：is + typing（去 e 加 -ing）。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "动宾搭配",
+      "q": "将 L32 动作与对应的宾语连线：",
+      "pairs": [
+        [
+          "typing",
+          "a letter"
+        ],
+        [
+          "emptying",
+          "a basket"
+        ],
+        [
+          "eating",
+          "a bone"
+        ],
+        [
+          "cooking",
+          "a meal"
+        ]
+      ],
+      "explain": "typing a letter（打信）、emptying a basket（倒篮子）、eating a bone（啃骨头）、cooking a meal（做饭）。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "方位与介词",
+      "q": "将介词短语与正确中文含义配对：",
+      "pairs": [
+        [
+          "in the garden",
+          "在花园里"
+        ],
+        [
+          "under the tree",
+          "在树下"
+        ],
+        [
+          "across the grass",
+          "跑过草地"
+        ],
+        [
+          "after a cat",
+          "追一只猫"
+        ]
+      ],
+      "explain": "注意 across 表示穿过表面，after 表示追在后面。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "动词-ing变化",
+      "q": "将动词原形与正确的现在分词配对：",
+      "pairs": [
+        [
+          "sit",
+          "sitting"
+        ],
+        [
+          "run",
+          "running"
+        ],
+        [
+          "type",
+          "typing"
+        ],
+        [
+          "climb",
+          "climbing"
+        ]
+      ],
+      "explain": "sit/run 双写尾字母；type 去 e 加 -ing；climb 直接加 -ing。"
+    }
+  ]
+}
