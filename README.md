@@ -30,14 +30,8 @@ audio/<课程id>/uk/<音频键>.mp3
 
 这些 MP3 由 GitHub Action 使用 Kokoro 生成。不要把有道音频、`edge-tts` 产物或教材原声放进这个公开仓库。
 
-当前已有课程：
-
-| 课程 id | 来源 | 说明 |
-|---|---|---|
-| `nce1_l29_30` | 写在 `index.html` 的 `BUILTIN_COURSES` 里 | 打开页面就有，不用再导入 |
-| `nce1_l31_32` | `courses/nce1_l31_32.json` | 音频已生成；手机上仍要导入一次 JSON 才会出现在课程列表 |
-
-App 的课程列表读的是浏览器本地数据，不会自动读取 `courses/*.json`。所以新课要做两件事：把 JSON 提交到仓库以生成音频，再在手机页面里导入同一份 JSON。
+当前已有 `nce1_l29_30` 和 `nce1_l31_32`，都以 `courses/` 里的 JSON 为准。
+GitHub Pages 在构建时自动生成 `courses/catalog.json`，课程列表按册和课号排序，点选后才加载课文。已经导入过这些课也无需重复操作：正式课走站点发布的版本，旧练习进度按原 ID 保留；其他本地自定义课仍可使用。
 
 ---
 
@@ -45,7 +39,7 @@ App 的课程列表读的是浏览器本地数据，不会自动读取 `courses/
 
 1. 用 iPhone 的 Safari 打开 https://xymgithub.github.io/nce-learning-english/
 2. 如果刚更新过页面，先下拉刷新。
-3. 点左上角课程名，切换已有课程。
+3. 点左上角课程名，从课程目录切换。正式课无需粘贴 JSON。
 4. 底部五个入口：
    - **总览**：单词卡、语法讲解。点单词旁的喇叭听单词。点句子里的单词可查词。
    - **语法题**：做本课练习。
@@ -53,8 +47,8 @@ App 的课程列表读的是浏览器本地数据，不会自动读取 `courses/
    - **背诵**：单句开口、全文背诵、拼句。可先点“听原音”。
    - **错题**：查看收藏和错题。
 5. 点顶部“美音”或“英音”，会直接切换口音。
-6. 右上角 **+ 导入新课**：粘贴课程 JSON，确认导入。
-7. 同一菜单里可以复制当前课 JSON，或导出进度备份。
+6. 右上角 **数据 → 下载进度备份**：将 JSON 保存到 iPhone 的「文件」。它包含练习、错题、收藏和设置，不包含课程文件、MP3 或录音。
+7. 在同一入口点 **从文件恢复**，选备份文件并确认。恢复会替换本机学习记录；旧版从剪贴板复制的备份也可以在 **自定义课程 / 粘贴旧备份** 里恢复。自定义课可以单独通过 **复制当前课 JSON** 留存。
 
 朗读时如果提示“点一下继续播放”，再点一次即可。这是 iPhone 暂时拦住了自动播放，不是改用了机器音。
 
@@ -80,7 +74,9 @@ audio/nce1_l33_34/us/
 audio/nce1_l33_34/uk/
 ```
 
-6. 等 GitHub Pages 更新后，在手机页面导入同一份 JSON。
+6. 等 GitHub Pages 更新后在 iPhone 刷新一次，新课会自动出现在目录；不需要再导入 JSON。
+
+音频生成与 Pages 发布目前仍是两条流程：课文可能先上线，音频后到。如果 Actions 已生成 MP3 但线上仍未更新，重新运行 `pages build and deployment`；[使用 `GITHUB_TOKEN` 推送的提交不会自行触发分支式 Pages 构建](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#troubleshooting-publishing-from-a-branch)。
 
 不要把 JSON 放在仓库根目录。不要手工改 MP3 文件名。不要只导入 JSON 却不提交到 `courses/`，否则页面能显示课文，但没有对应静态音频。
 
@@ -93,7 +89,10 @@ audio/nce1_l33_34/uk/
 | 路径 | 作用 |
 |---|---|
 | `index.html` | 唯一正在使用的 App |
-| `courses/*.json` | 新课数据。Action 靠它生成音频 |
+| `courses/nce*.json` | 正式课程来源，页面和音频生成共用 |
+| `courses/catalog.json` | Jekyll 模板，构建后生成正式课程 ID 列表，无需手工维护 |
+| `js/course-library.js` | 课程目录、按需加载、可替换课程缓存和本地自定义课 |
+| `js/progress-store.js` | 本地进度、备份和恢复，与可重新下载的课程数据分开 |
 | `audio/<课程id>/us/` | 美音 MP3 |
 | `audio/<课程id>/uk/` | 英音 MP3 |
 | `scripts/generate_nce_audio.py` | 生成缺失的 MP3，已有文件默认不重做 |
@@ -101,7 +100,7 @@ audio/nce1_l33_34/uk/
 
 维护时不要改这些约定，除非同时改 App、生成脚本和 Action。
 
-内置课 `nce1_l29_30` 如果改内容，要改 `index.html` 里的 `BUILTIN_COURSES`，并提高它的 `dataVersion`。只改 JSON 文件不会更新这门内置课。
+修改任何已发布课程，都改 `courses/<id>.json` 并提高 `dataVersion`。句子和题目的 ID 会关联现有进度：已有 ID 不要重排或复用给不同内容。逐课准备新内容仍然只需要改相应的 JSON。
 
 如果某课英文改了，需要重新生成对应 MP3。默认脚本会跳过已存在的文件。这时要运行：
 
@@ -111,6 +110,10 @@ python3 scripts/generate_nce_audio.py --accent both --force
 
 或者删掉该课 `audio/<课程id>/` 后再让 Action 重新生成。
 
+本地预览使用 `jekyll serve --baseurl /nce-learning-english`，打开 `http://localhost:4000/nce-learning-english/`；直接双击 HTML 或用普通文件服务器服务源目录，不会渲染课程目录模板。可用 `node --test tests/*.test.js` 检查课程和进度逻辑。
+
+音频容量看总字节和发布耗时，不看一个目录里有几个文件。现有两个双口音课程组共 372 个 MP3、约 2.59 MiB。按第一册每两课一组粗估，100–200 个课号约是 65–130 MiB，不包括整篇音轨，也不能代表第二册长课文。后续可以从同一份课程内容生成整篇音轨给「口袋听」，保留句子音轨给点句、跟读和拼句；不需要录两套，也不需要把整册塞进一个 MP3。
+
 ---
 
 ## 5. 课程 JSON 的唯一规则
@@ -119,8 +122,8 @@ python3 scripts/generate_nce_audio.py --accent both --force
 
 ### 5.1 文件和课程 id
 
-- 两课一组，文件名和 `id` 必须完全一致。
-- 格式固定为：`nce<册数>_l<起始课>_<结束课>`
+- 第一册继续两课一组，文件名和 `id` 必须完全一致。
+- 分组用 `nce<册数>_l<起始课>_<结束课>`；单独发布长课文时可用 `nce<册数>_l<课号>`，例如 `nce2_l1`，其 `lesson` 为 `"1"`。
 - 课号不足两位时不补零，但必须写成用户指定的课号。当前项目使用：
   - `nce1_l29_30`
   - `nce1_l31_32`
@@ -236,7 +239,7 @@ python3 scripts/generate_nce_audio.py --accent both --force
 
 规则：
 
-- `id` 必须从 `s1` 连续编号到最后一句：`s1`、`s2`、`s3`……不要跳号，不要写成 `S1` 或 `sentence1`。
+- 新课 `id` 从 `s1` 连续编号。已发布课新增句子用未使用的 `sN`；修订时保留仍在使用的 ID，不为编号连续重排。
 - 音频文件名直接使用这个 `id`，例如 `s1.mp3`。
 - `en` 是要朗读的英文原句。不要在 `en` 里加 HTML。
 - `zh` 是对应中文。
@@ -400,8 +403,8 @@ python3 scripts/generate_nce_audio.py --accent both --force
 
 1. 文件名、`id`、`lesson` 三者对应。
 2. `schemaVersion` 是数字 `1`。
-3. `sentences[].id` 从 `s1` 连续编号。
-4. 每个 `quiz[].id` 从 `q1` 连续编号，且 `type` 只使用 `mcq`、`fill`、`transform`、`match`。
+3. 新课 `sentences[].id` 从 `s1` 连续编号；已有课保留旧 ID。
+4. 新课 `quiz[].id` 从 `q1` 连续编号；已有课保留旧 ID。`type` 只使用 `mcq`、`fill`、`transform`、`match`。
 5. `mcq.answer` 是数字下标。
 6. `fill`、`transform` 的 `answer` 是数组。
 7. `wordDict` 覆盖课文中的单词。

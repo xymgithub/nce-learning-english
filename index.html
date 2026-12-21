@@ -1062,6 +1062,9 @@
   .modal-backdrop.open { display: flex; }
   @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
   .modal-card { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-lg); padding: 18px 18px calc(var(--safe-b) + 18px); }
+  .data-note { font-size: 12.5px; color: var(--ink-2); margin: 0 0 10px; }
+  #importDetails > summary { cursor: pointer; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .course-book-heading { font-size: 13px; margin: 12px 0 2px; color: var(--ink-2); }
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .modal-title { font-size: 17px; font-weight: 700; }
   .json-textarea { width: 100%; min-height: 180px; border-radius: 14px; border: 1.5px solid var(--line); background: #FAFCFB; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; resize: vertical; }
@@ -1350,10 +1353,10 @@
   <header class="top-header">
     <div class="header-left">
       <button class="course-switch-btn" id="btnCourseSwitch" type="button" aria-label="切换课程">
-        <span class="course-title" id="headerTitle">NCE1 L29-30</span>
+        <span class="course-title" id="headerTitle">课程目录</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
-      <div class="course-sub" id="headerSub">祈使句、房间整理与动副短语指令</div>
+      <div class="course-sub" id="headerSub">新概念英语</div>
     </div>
     <div class="header-actions">
       <button class="badge-pill" id="btnAccentToggle" type="button" title="点一下切换美音或英音">
@@ -1363,7 +1366,7 @@
       <button class="icon-btn-sm" id="btnMuteToggle" type="button" aria-label="静音切换">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
       </button>
-      <button class="import-pill" id="btnOpenImport" type="button">+ 导入新课<span class="backup-dot" id="backupDot" aria-hidden="true"></span></button>
+      <button class="import-pill" id="btnOpenImport" type="button">数据<span class="backup-dot" id="backupDot" aria-hidden="true"></span></button>
     </div>
   </header>
 
@@ -1509,258 +1512,86 @@
 
 <!-- Import Modal -->
 <div class="modal-backdrop" id="importModal">
-  <div class="modal-card">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
     <div class="modal-head">
-      <div class="modal-title">导入新课 / 备份数据</div>
+      <div class="modal-title" id="dataModalTitle">学习数据</div>
       <button class="icon-btn-sm" id="btnCloseImport" type="button" aria-label="关闭">✕</button>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px;">
-      粘贴符合 <code>schemaVersion: 1</code> 的课程 JSON 数据包，校验通过后自动保存并切换。
-    </p>
-    <textarea class="json-textarea" id="importJsonInput" placeholder='{"schemaVersion": 1, "dataVersion": 2, "id": "nce1_l31_32", ...}'></textarea>
-    <div id="importErrorBox" style="display:none"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-      <button class="primary-btn" id="btnConfirmImport" type="button" style="flex:1">校验并导入</button>
-      <button class="secondary-btn" id="btnCopyCurrentJson" type="button">复制当前课 JSON</button>
+    <p class="data-note">下载练习进度、错题、收藏和设置，保存到 iPhone 的「文件」。课程和音频不在备份里。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;">
+      <button class="primary-btn" id="btnExportAllBackup" type="button" style="flex:1">下载进度备份</button>
+      <button class="secondary-btn" id="btnRestoreBackup" type="button" style="flex:1">从文件恢复</button>
+      <input id="backupFileInput" type="file" accept=".json,application/json" hidden />
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-      <button class="secondary-btn" id="btnExportAllBackup" type="button" style="flex:1">导出全部进度备份</button>
-    </div>
+    <details id="importDetails">
+      <summary>自定义课程 / 粘贴旧备份</summary>
+      <p class="data-note">正式课程会自动出现在课程目录，不用导入。自定义课可以单独复制其 JSON 留存。</p>
+      <textarea class="json-textarea" id="importJsonInput" aria-label="课程或旧备份 JSON" placeholder="粘贴 JSON"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button class="secondary-btn" id="btnConfirmImport" type="button">校验并导入</button>
+        <button class="secondary-btn" id="btnCopyCurrentJson" type="button">复制当前课 JSON</button>
+      </div>
+    </details>
+    <div class="error-list" id="importErrorBox" role="alert" style="display:none"></div>
   </div>
 </div>
 
 <!-- Course Switch Modal -->
 <div class="modal-backdrop" id="courseModal">
-  <div class="modal-card">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
     <div class="modal-head">
-      <div class="modal-title">选择课程</div>
+      <div class="modal-title" id="courseModalTitle">选择课程</div>
       <button class="icon-btn-sm" id="btnCloseCourse" type="button" aria-label="关闭">✕</button>
     </div>
+    <p class="data-note" id="courseStatus" role="status"></p>
     <div id="courseListBox" style="display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="./js/course-library.js"></script>
+<script src="./js/progress-store.js"></script>
 <script>
 (function () {
   "use strict";
 
-  const STORAGE_COURSES_KEY = "nce_shell_courses_v1";
-  const STORAGE_META_KEY = "nce_shell_meta_v3";
-  const progressKey = (id) => `nce_shell_progress_${id}`;
-
-  const BUILTIN_COURSES = [
-    {
-      schemaVersion: 1,
-      dataVersion: 3,
-      id: "nce1_l29_30",
-      book: 1,
-      lesson: "29-30",
-      title: "Lesson 29 & 30: Come in, Amy. / What must I do?",
-      subtitle: "祈使句、房间整理与动副短语指令",
-      vocab: [
-        { word: "shut", ipa: "/ʃʌt/", pos: "v.", zh: "关门，关闭", lessonTag: "L29", example: "Shut the door, please." },
-        { word: "bedroom", ipa: "/ˈbedruːm/", pos: "n.", zh: "卧室", lessonTag: "L29", example: "This bedroom's very untidy." },
-        { word: "untidy", ipa: "/ʌnˈtaɪdi/", pos: "adj.", zh: "乱，不整齐", lessonTag: "L29", example: "This bedroom's very untidy." },
-        { word: "must", ipa: "/mʌst/", pos: "modal v.", zh: "必须，应该", lessonTag: "L29", example: "What must I do, Mrs. Jones?" },
-        { word: "open", ipa: "/ˈəʊpən/", pos: "v.", zh: "打开", lessonTag: "L29", example: "Open the window and air the room." },
-        { word: "air", ipa: "/eə/", pos: "v.", zh: "使……通风，换换空气", lessonTag: "L29", example: "Open the window and air the room." },
-        { word: "put", ipa: "/pʊt/", pos: "v.", zh: "放置", lessonTag: "L29", example: "Then put these clothes in the wardrobe." },
-        { word: "clothes", ipa: "/kləʊðz/", pos: "n.", zh: "衣服", lessonTag: "L29", example: "Then put these clothes in the wardrobe." },
-        { word: "wardrobe", ipa: "/ˈwɔːdrəʊb/", pos: "n.", zh: "大衣柜，衣橱", lessonTag: "L29", example: "Then put these clothes in the wardrobe." },
-        { word: "dust", ipa: "/dʌst/", pos: "v.", zh: "掸掉灰尘", lessonTag: "L29", example: "Dust the dressing table." },
-        { word: "sweep", ipa: "/swiːp/", pos: "v.", zh: "扫", lessonTag: "L29", example: "Then sweep the floor." },
-        { word: "empty", ipa: "/ˈempti/", pos: "v.", zh: "倒空，使……变空", lessonTag: "L30", example: "Empty the basket." },
-        { word: "read", ipa: "/riːd/", pos: "v.", zh: "读", lessonTag: "L30", example: "Read this newspaper." },
-        { word: "sharpen", ipa: "/ˈʃɑːpən/", pos: "v.", zh: "削尖，使锋利", lessonTag: "L30", example: "Sharpen these pencils." },
-        { word: "put on", ipa: "/pʊt ɒn/", pos: "phr.", zh: "穿上", lessonTag: "L30", example: "Put on your coat." },
-        { word: "take off", ipa: "/teɪk ɒf/", pos: "phr.", zh: "脱掉", lessonTag: "L30", example: "Take off your shoes." },
-        { word: "turn on", ipa: "/tɜːn ɒn/", pos: "phr.", zh: "打开（电器/水龙头）", lessonTag: "L30", example: "Turn on the light." },
-        { word: "turn off", ipa: "/tɜːn ɒf/", pos: "phr.", zh: "关掉（电器/水龙头）", lessonTag: "L30", example: "Turn off the radio." }
-      ],
-      wordDict: {
-        come: { us: "/kʌm/", uk: "/kʌm/", pos: "v.", zh: "来；come in 进来" },
-        in: { us: "/ɪn/", uk: "/ɪn/", pos: "adv./prep.", zh: "进来；在……里面" },
-        amy: { us: "/ˈeɪmi/", uk: "/ˈeɪmi/", pos: "n.", zh: "艾米（人名）" },
-        shut: { us: "/ʃʌt/", uk: "/ʃʌt/", pos: "v.", zh: "关上，关闭（多指门、窗）" },
-        door: { us: "/dɔːr/", uk: "/dɔː/", pos: "n.", zh: "门" },
-        doors: { base: "door", us: "/dɔːrz/", uk: "/dɔːz/", pos: "n.", zh: "门（door 的复数）" },
-        please: { us: "/pliːz/", uk: "/pliːz/", pos: "adv.", zh: "请（使祈使句更礼貌）" },
-        this: { us: "/ðɪs/", uk: "/ðɪs/", pos: "pron.", zh: "这，这个" },
-        these: { us: "/ðiːz/", uk: "/ðiːz/", pos: "pron.", zh: "这些（this 的复数）" },
-        bedroom: { us: "/ˈbedruːm/", uk: "/ˈbedruːm/", pos: "n.", zh: "卧室" },
-        very: { us: "/ˈveri/", uk: "/ˈveri/", pos: "adv.", zh: "非常，很" },
-        untidy: { us: "/ʌnˈtaɪdi/", uk: "/ʌnˈtaɪdi/", pos: "adj.", zh: "乱，不整齐（tidy 的反义词）" },
-        what: { us: "/wɑːt/", uk: "/wɒt/", pos: "pron.", zh: "什么" },
-        must: { us: "/mʌst/", uk: "/mʌst/", pos: "modal v.", zh: "必须，应该（后接动词原形，不加 to）" },
-        mrs: { us: "/ˈmɪsɪz/", uk: "/ˈmɪsɪz/", pos: "n.", zh: "夫人，太太（用于已婚女性姓氏前）" },
-        jones: { us: "/dʒoʊnz/", uk: "/dʒəʊnz/", pos: "n.", zh: "琼斯（姓氏）" },
-        open: { us: "/ˈoʊpən/", uk: "/ˈəʊpən/", pos: "v.", zh: "打开（门、窗、盒子等）" },
-        window: { us: "/ˈwɪndoʊ/", uk: "/ˈwɪndəʊ/", pos: "n.", zh: "窗户" },
-        windows: { base: "window", us: "/ˈwɪndoʊz/", uk: "/ˈwɪndəʊz/", pos: "n.", zh: "窗户（window 的复数）" },
-        air: { us: "/er/", uk: "/eə/", pos: "v.", zh: "在句中作动词：使……通风，换空气" },
-        room: { us: "/ruːm/", uk: "/ruːm/", pos: "n.", zh: "房间" },
-        rooms: { base: "room", us: "/ruːmz/", uk: "/ruːmz/", pos: "n.", zh: "房间（room 的复数）" },
-        then: { us: "/ðen/", uk: "/ðen/", pos: "adv.", zh: "然后，接着" },
-        put: { us: "/pʊt/", uk: "/pʊt/", pos: "v.", zh: "放，放置；put on 穿上" },
-        clothes: { us: "/kloʊðz/", uk: "/kləʊðz/", pos: "n.", zh: "衣服（总是复数形式，不加 a/an）" },
-        wardrobe: { us: "/ˈwɔːrdroʊb/", uk: "/ˈwɔːdrəʊb/", pos: "n.", zh: "大衣柜，衣橱（英式）" },
-        make: { us: "/meɪk/", uk: "/meɪk/", pos: "v.", zh: "整理；make the bed 铺床" },
-        bed: { us: "/bed/", uk: "/bed/", pos: "n.", zh: "床" },
-        beds: { base: "bed", us: "/bedz/", uk: "/bedz/", pos: "n.", zh: "床（bed 的复数）" },
-        dust: { us: "/dʌst/", uk: "/dʌst/", pos: "v.", zh: "在句中作动词：掸掉灰尘" },
-        dressing: { us: "/ˈdresɪŋ/", uk: "/ˈdresɪŋ/", pos: "n./adj.", zh: "梳妆用的；dressing table 梳妆台" },
-        table: { us: "/ˈteɪbəl/", uk: "/ˈteɪbəl/", pos: "n.", zh: "桌子" },
-        tables: { base: "table", us: "/ˈteɪbəlz/", uk: "/ˈteɪbəlz/", pos: "n.", zh: "桌子（table 的复数）" },
-        sweep: { us: "/swiːp/", uk: "/swiːp/", pos: "v.", zh: "扫，清扫" },
-        floor: { us: "/flɔːr/", uk: "/flɔː/", pos: "n.", zh: "地板" },
-        floors: { base: "floor", us: "/flɔːrz/", uk: "/flɔːz/", pos: "n.", zh: "地板（floor 的复数）" },
-        empty: { us: "/ˈempti/", uk: "/ˈempti/", pos: "v.", zh: "倒空（也可作形容词：空的）" },
-        basket: { us: "/ˈbæskɪt/", uk: "/ˈbɑːskɪt/", pos: "n.", zh: "篮子，废纸篓" },
-        baskets: { base: "basket", us: "/ˈbæskɪts/", uk: "/ˈbɑːskɪts/", pos: "n.", zh: "篮子（basket 的复数）" },
-        read: { us: "/riːd/", uk: "/riːd/", pos: "v.", zh: "读，阅读" },
-        newspaper: { us: "/ˈnuːzpeɪpər/", uk: "/ˈnjuːzpeɪpə/", pos: "n.", zh: "报纸" },
-        sharpen: { us: "/ˈʃɑːrpən/", uk: "/ˈʃɑːpən/", pos: "v.", zh: "削尖，使锋利" },
-        pencil: { us: "/ˈpensəl/", uk: "/ˈpensəl/", pos: "n.", zh: "铅笔" },
-        pencils: { base: "pencil", us: "/ˈpensəlz/", uk: "/ˈpensəlz/", pos: "n.", zh: "铅笔（pencil 的复数）" },
-        knife: { us: "/naɪf/", uk: "/naɪf/", pos: "n.", zh: "刀，餐刀" },
-        knives: { base: "knife", us: "/naɪvz/", uk: "/naɪvz/", pos: "n.", zh: "在句中表示为刀（名词 knife 的不规则复数）" },
-        coat: { us: "/koʊt/", uk: "/kəʊt/", pos: "n.", zh: "外套，上衣" },
-        coats: { base: "coat", us: "/koʊts/", uk: "/kəʊts/", pos: "n.", zh: "外套（coat 的复数）" },
-        shoe: { us: "/ʃuː/", uk: "/ʃuː/", pos: "n.", zh: "鞋子" },
-        shoes: { base: "shoe", us: "/ʃuːz/", uk: "/ʃuːz/", pos: "n.", zh: "鞋子（shoe 的复数）" },
-        take: { us: "/teɪk/", uk: "/teɪk/", pos: "v.", zh: "拿；take off 脱掉" },
-        off: { us: "/ɔːf/", uk: "/ɒf/", pos: "adv.", zh: "离开；关掉；脱下" },
-        on: { us: "/ɑːn/", uk: "/ɒn/", pos: "adv.", zh: "打开；穿上" },
-        turn: { us: "/tɜːrn/", uk: "/tɜːn/", pos: "v.", zh: "转动；turn on/off 开/关（电器、水龙头）" },
-        light: { us: "/laɪt/", uk: "/laɪt/", pos: "n.", zh: "电灯；光线" },
-        lights: { base: "light", us: "/laɪts/", uk: "/laɪts/", pos: "n.", zh: "电灯（light 的复数）" },
-        radio: { us: "/ˈreɪdioʊ/", uk: "/ˈreɪdiəʊ/", pos: "n.", zh: "收音机" },
-        radios: { base: "radio", us: "/ˈreɪdioʊz/", uk: "/ˈreɪdiəʊz/", pos: "n.", zh: "收音机（radio 的复数）" },
-        tap: { us: "/tæp/", uk: "/tæp/", pos: "n.", zh: "水龙头（英式）" },
-        taps: { base: "tap", us: "/tæps/", uk: "/tæps/", pos: "n.", zh: "水龙头（tap 的复数）" },
-        bottle: { us: "/ˈbɑːtəl/", uk: "/ˈbɒtəl/", pos: "n.", zh: "瓶子" },
-        bottles: { base: "bottle", us: "/ˈbɑːtəlz/", uk: "/ˈbɒtəlz/", pos: "n.", zh: "瓶子（bottle 的复数）" },
-        plate: { us: "/pleɪt/", uk: "/pleɪt/", pos: "n.", zh: "盘子" },
-        plates: { base: "plate", us: "/pleɪts/", uk: "/pleɪts/", pos: "n.", zh: "盘子（plate 的复数）" },
-        glass: { us: "/ɡlæs/", uk: "/ɡlɑːs/", pos: "n.", zh: "玻璃杯" },
-        glasses: { base: "glass", us: "/ˈɡlæsɪz/", uk: "/ˈɡlɑːsɪz/", pos: "n.", zh: "玻璃杯（glass 的复数）" },
-        clean: { us: "/kliːn/", uk: "/kliːn/", pos: "v./adj.", zh: "擦干净，清洗；干净的" },
-        your: { us: "/jʊr/", uk: "/jɔː/", pos: "det.", zh: "你的，你们的" },
-        the: { us: "/ðə/", uk: "/ðə/", pos: "art.", zh: "这，那（特指双方已知的人或物）" },
-        and: { us: "/ænd/", uk: "/ænd/", pos: "conj.", zh: "和，并且" },
-        do: { us: "/duː/", uk: "/duː/", pos: "v.", zh: "做" }
-      },
-      grammar: [
-        {
-          title: "祈使句（发出指令或请求）",
-          formula: "肯定：动词原形 + 宾语 ( + please)\n否定：Don't + 动词原形 + 宾语",
-          note: "祈使句省略主语 you，句首直接用动词原形。加上 please（放句首或句尾加逗号）语气更礼貌。",
-          examples: ["Shut the door, please.", "Open the window and air the room."]
-        },
-        {
-          title: "情态动词 must（必须 / 应该）",
-          formula: "What must + 主语 + 动词原形?\n主语 + must + 动词原形",
-          note: "must 是情态动词，没有人称和数的变化，后面直接跟动词原形，绝对不能加 to。",
-          examples: ["What must I do, Mrs. Jones?", "You must put these clothes in the wardrobe."]
-        },
-        {
-          title: "开/关动作辨析：open/shut vs turn on/off",
-          formula: "门窗/书/箱子 → open / shut\n电器/灯光/水龙头 → turn on / turn off",
-          note: "物理上“推开/关上”用 open/shut；需要旋转或按开关通电通水的用 turn on/off。",
-          examples: ["Turn on the light.", "Turn off the taps."]
-        },
-        {
-          title: "穿脱与固定家务动宾搭配",
-          formula: "put on (穿上) ↔ take off (脱掉)\nmake the bed / dust the table / sweep the floor",
-          note: "注意代词位置：动副短语接代词 it/them 时，必须放中间（put it on / turn them off）。",
-          examples: ["Put on your coat.", "Take off your shoes."]
-        }
-      ],
-      sentences: [
-        { id: "s1", group: "L29 课文原句", en: "Come in, Amy.", zh: "进来，艾米。", marked: "<strong>Come</strong>‿in, <strong>Amy</strong>.", chunks: ["Come", "in,", "Amy."], distractors: ["Comes", "on"] },
-        { id: "s2", group: "L29 课文原句", en: "Shut the door, please.", zh: "请把门关上。", marked: "<strong>Shut</strong> the <strong>door</strong>, please.", chunks: ["Shut", "the door,", "please."], distractors: ["Turn off", "window"] },
-        { id: "s3", group: "L29 课文原句", en: "This bedroom's very untidy.", zh: "这间卧室太乱了。", marked: "This <strong>bedroom's</strong> very <strong>untidy</strong>.", chunks: ["This bedroom's", "very", "untidy."], distractors: ["tidy", "are"] },
-        { id: "s4", group: "L29 课文原句", en: "What must I do, Mrs. Jones?", zh: "琼斯夫人，我应该做什么呢？", marked: "What <strong>must</strong> I <strong>do</strong>, Mrs. Jones?", chunks: ["What must", "I do,", "Mrs. Jones?"], distractors: ["to do", "am"] },
-        { id: "s5", group: "L29 课文原句", en: "Open the window and air the room.", zh: "打开窗户，给房间通通风。", marked: "<strong>Open</strong> the <strong>window</strong> and <strong>air</strong> the <strong>room</strong>.", chunks: ["Open", "the window", "and air", "the room."], distractors: ["Turn on", "shut"] },
-        { id: "s6", group: "L29 课文原句", en: "Then put these clothes in the wardrobe.", zh: "然后把这些衣服放进衣柜里。", marked: "Then <strong>put</strong> these <strong>clothes</strong> in the <strong>wardrobe</strong>.", chunks: ["Then put", "these clothes", "in the wardrobe."], distractors: ["this", "on"] },
-        { id: "s7", group: "L29 课文原句", en: "Then make the bed.", zh: "然后整理床铺。", marked: "Then <strong>make</strong> the <strong>bed</strong>.", chunks: ["Then", "make", "the bed."], distractors: ["do", "dust"] },
-        { id: "s8", group: "L29 课文原句", en: "Dust the dressing table.", zh: "掸掉梳妆台上的灰尘。", marked: "<strong>Dust</strong> the <strong>dressing table</strong>.", chunks: ["Dust", "the dressing", "table."], distractors: ["Sweep", "chair"] },
-        { id: "s9", group: "L29 课文原句", en: "Then sweep the floor.", zh: "然后扫扫地。", marked: "Then <strong>sweep</strong> the <strong>floor</strong>.", chunks: ["Then", "sweep", "the floor."], distractors: ["dust", "wall"] },
-        { id: "s10", group: "L30 核心指令", en: "Empty the basket.", zh: "把废纸篓倒空。", marked: "<strong>Empty</strong> the <strong>basket</strong>.", chunks: ["Empty", "the basket."], distractors: ["Open", "bottles"] },
-        { id: "s11", group: "L30 核心指令", en: "Read this newspaper.", zh: "读这张报纸。", marked: "<strong>Read</strong> this <strong>newspaper</strong>.", chunks: ["Read", "this", "newspaper."], distractors: ["these", "sharpen"] },
-        { id: "s12", group: "L30 核心指令", en: "Sharpen these pencils.", zh: "把这些铅笔削尖。", marked: "<strong>Sharpen</strong> these <strong>pencils</strong>.", chunks: ["Sharpen", "these", "pencils."], distractors: ["this", "knives"] },
-        { id: "s13", group: "L30 核心指令", en: "Put on your coat and take off your shoes.", zh: "穿上你的外套，脱掉鞋子。", marked: "<strong>Put on</strong> your <strong>coat</strong> and <strong>take off</strong> your <strong>shoes</strong>.", chunks: ["Put on", "your coat", "and take off", "your shoes."], distractors: ["turn on", "turn off"] },
-        { id: "s14", group: "L30 核心指令", en: "Turn on the light and turn off the radio.", zh: "打开电灯，关掉收音机。", marked: "<strong>Turn on</strong> the <strong>light</strong> and <strong>turn off</strong> the <strong>radio</strong>.", chunks: ["Turn on", "the light", "and turn off", "the radio."], distractors: ["open", "shut"] },
-        { id: "s15", group: "L30 核心指令", en: "Clean the knives, plates, bottles and glasses.", zh: "把刀、盘子、瓶子和玻璃杯擦干净。", marked: "<strong>Clean</strong> the <strong>knives</strong>, <strong>plates</strong>, <strong>bottles</strong> and <strong>glasses</strong>.", chunks: ["Clean the knives,", "plates, bottles", "and glasses."], distractors: ["knife", "sweep"] },
-        { id: "s16", group: "L30 核心指令", en: "Please turn off the taps.", zh: "请把水龙头关掉。", marked: "Please <strong>turn off</strong> the <strong>taps</strong>.", chunks: ["Please", "turn off", "the taps."], distractors: ["shut", "open"] }
-      ],
-      quiz: [
-        // 7 MCQ
-        { id: "q1", type: "mcq", tag: "动副短语", q: "The bedroom is dark. Please _____ the light.", options: ["open", "turn on", "put on", "shut"], answer: 1, explain: "开关电灯、电器用 turn on / turn off；门窗用 open / shut。" },
-        { id: "q2", type: "mcq", tag: "动副短语", q: "It is cold outside. _____ your coat before you go out.", options: ["Take off", "Turn on", "Put on", "Dust"], answer: 2, explain: "“穿上”外套用 put on，反义词“脱掉”用 take off。" },
-        { id: "q3", type: "mcq", tag: "情态动词", q: "What _____ I do to make the room tidy, Mrs. Jones?", options: ["must to", "must", "musts", "am must"], answer: 1, explain: "must 是情态动词，无人称变化，后面直接跟动词原形，不能加 to。" },
-        { id: "q4", type: "mcq", tag: "动宾搭配", q: "The floor is dirty. Please _____ the floor now.", options: ["sweep", "dust", "make", "air"], answer: 0, explain: "扫地用 sweep the floor；掸灰尘用 dust；铺床用 make the bed。" },
-        { id: "q5", type: "mcq", tag: "祈使句", q: "_____ the door, please. It is windy outside.", options: ["Shuts", "Shutting", "Shut", "To shut"], answer: 2, explain: "肯定祈使句以动词原形开头，不需要三单或 to。" },
-        { id: "q6", type: "mcq", tag: "动宾搭配", q: "This pencil is broken. Can you _____ these pencils?", options: ["empty", "read", "sharpen", "open"], answer: 2, explain: "“削铅笔”固定搭配 sharpen the pencils。" },
-        { id: "q7", type: "mcq", tag: "动副短语", q: "Water is running everywhere! _____ the taps right now!", options: ["Shut", "Turn off", "Take off", "Empty"], answer: 1, explain: "关掉水龙头用 turn off the taps。" },
-        // 5 Fill
-        { id: "q8", type: "fill", tag: "动宾搭配", q: "Open the window and _____ (通风) the room.", answer: ["air"], explain: "air 作动词表示“使……通风，换换空气”。" },
-        { id: "q9", type: "fill", tag: "动宾搭配", q: "The basket is full of paper. Please _____ (倒空) the basket.", answer: ["empty"], explain: "empty 作动词表示“倒空，使……变空”。" },
-        { id: "q10", type: "fill", tag: "动副短语", q: "Come inside and take _____ your shoes.", answer: ["off"], explain: "take off 表示“脱掉（鞋、衣服）”。" },
-        { id: "q11", type: "fill", tag: "情态动词", q: "You must _____ (放进) these clothes in the wardrobe.", answer: ["put"], explain: "情态动词 must 后面必须接动词原形 put。" },
-        { id: "q12", type: "fill", tag: "动宾搭配", q: "After getting up, remember to _____ (整理) the bed.", answer: ["make"], explain: "“铺床、整理床铺”固定搭配 make the bed。" },
-        // 3 Transform
-        { id: "q13", type: "transform", tag: "句型转换", q: "改为否定祈使句：\nOpen the window, please.", answer: ["Don't open the window, please.", "Do not open the window, please."], explain: "祈使句变否定，直接在句首加 Don't（或 Do not），动词保持原形。" },
-        { id: "q14", type: "transform", tag: "句型转换", q: "用 must 改写（表示“我必须关掉收音机”）：\nTurn off the radio.", answer: ["I must turn off the radio.", "I must turn the radio off."], explain: "情态动词 must 后接动词原形，结构为 I must + 动词原形。" },
-        { id: "q15", type: "transform", tag: "祈使句", q: "改为更礼貌的祈使句（句尾加 please）：\nShut the door.", answer: ["Shut the door, please."], explain: "句尾加 please 时，前面通常要加逗号。" },
-        // 3 Match
-        {
-          id: "q16", type: "match", tag: "动宾搭配",
-          q: "将左边的动词与右边最合适的家务宾语连线：",
-          pairs: [
-            ["sweep", "the floor"],
-            ["dust", "the dressing table"],
-            ["make", "the bed"],
-            ["air", "the room"]
-          ],
-          explain: "sweep the floor（扫地）、dust the dressing table（掸梳妆台灰尘）、make the bed（铺床）、air the room（给房间通风）。"
-        },
-        {
-          id: "q17", type: "match", tag: "动副短语",
-          q: "将左边的短语与其正确中文含义配对：",
-          pairs: [
-            ["put on", "穿上"],
-            ["take off", "脱掉"],
-            ["turn on", "打开电器"],
-            ["turn off", "关掉电器"]
-          ],
-          explain: "put on ↔ take off 表示穿脱衣物；turn on ↔ turn off 表示开关电器或水龙头。"
-        },
-        {
-          id: "q18", type: "match", tag: "动宾搭配",
-          q: "将 L30 动词与对应的宾语连线：",
-          pairs: [
-            ["empty", "the basket"],
-            ["sharpen", "these pencils"],
-            ["read", "this newspaper"],
-            ["put on", "your coat"]
-          ],
-          explain: "empty the basket（倒空篮子）、sharpen these pencils（削铅笔）、read this newspaper（读报纸）、put on your coat（穿上外套）。"
-        }
-      ]
-    }
-  ];
+  const { DEFAULT_ID, validateCourse, scopeOf, createLibrary } = window.NceCourses;
+  const { createStore, parseBackup } = window.NceProgress;
+  const storage = {
+    get length() { return localStorage.length; },
+    key: (i) => localStorage.key(i),
+    getItem: (key) => localStorage.getItem(key),
+    setItem: (key, value) => localStorage.setItem(key, value),
+    removeItem: (key) => localStorage.removeItem(key)
+  };
+  const learning = createStore(storage);
+  const library = createLibrary({
+    storage,
+    fetchJson: async (url) => {
+      const request = new AbortController();
+      const timer = setTimeout(() => request.abort(), 4500);
+      try {
+        const response = await fetch(url, { cache: "no-cache", signal: request.signal });
+        if (!response.ok) throw new Error(`课程文件 HTTP ${response.status}`);
+        return await response.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    readCustom: learning.readCourses,
+    writeCustom: learning.writeCourses
+  });
 
   /* =========================================================
      App State & Persistence
      ========================================================= */
   const todayStr = () => new Date().toISOString().slice(0, 10);
 
-  let courses = [];
-  let meta = {
-    currentCourseId: "nce1_l29_30",
+  let currentCourse = null;
+  let courseRequest = 0;
+  const defaultMeta = () => ({
+    currentCourseId: DEFAULT_ID,
     accent: "us",
     muted: false,
     shadowRate: 1.0,
@@ -1773,7 +1604,8 @@
     todayCount: 0,
     todayDate: todayStr(),
     globalErrors: {}
-  };
+  });
+  let meta = defaultMeta();
 
   let state = {
     tab: "overview",
@@ -1857,17 +1689,9 @@
   let speechRec = null;
   let dictState = { activeWord: "", baseWord: "", showingBase: false, contextSentence: "" };
 
-  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
   function loadMeta() {
-    const raw = safeGet(STORAGE_META_KEY);
-    if (raw) {
-      try {
-        meta = Object.assign({}, meta, JSON.parse(raw));
-        if (!meta.globalErrors || typeof meta.globalErrors !== "object") meta.globalErrors = {};
-      } catch (e) {}
-    }
+    meta = { ...defaultMeta(), ...learning.readMeta() };
+    if (!meta.globalErrors || typeof meta.globalErrors !== "object") meta.globalErrors = {};
     if (meta.todayDate !== todayStr()) {
       meta.todayDate = todayStr();
       meta.todayCount = 0;
@@ -1884,7 +1708,12 @@
     meta.shadowRepeatOne = state.shadowRepeatOne;
     saveMeta();
   }
-  function saveMeta() { safeSet(STORAGE_META_KEY, JSON.stringify(meta)); }
+  function reportSaveError(error) {
+    showToast(error.name === "QuotaExceededError" ? "设备存储空间不足，进度未能保存" : (error.message.includes("刷新") ? error.message : "无法保存进度，请检查浏览器存储设置"));
+  }
+  function saveMeta() {
+    try { learning.writeMeta(meta); } catch (error) { reportSaveError(error); }
+  }
 
   function bumpDailyActivity() {
     const t = todayStr();
@@ -1904,6 +1733,8 @@
   function normalizeCourse(raw) {
     if (!raw || typeof raw !== "object") return raw;
     const c = Object.assign({}, raw);
+    c.book = Number.isSafeInteger(Number(c.book)) && Number(c.book) > 0 ? Number(c.book) : 1;
+    c.lesson = String(c.lesson || c.id);
     c.vocab = Array.isArray(c.vocab) ? c.vocab.filter(Boolean).map((v) => ({
       ...v,
       word: String(v.word || "").trim(),
@@ -1914,7 +1745,7 @@
     c.sentences = Array.isArray(c.sentences) ? c.sentences.filter(Boolean).map((s, idx) => ({
       ...s,
       id: s.id || `s${idx + 1}`,
-      group: s.group || "",
+      group: String(s.group || ""),
       en: String(s.en || ""),
       zh: String(s.zh || ""),
       marked: typeof s.marked === "string" ? s.marked : "",
@@ -1937,59 +1768,19 @@
     return c;
   }
 
-  function loadCoursesWithSync() {
-    let cached = [];
-    const raw = safeGet(STORAGE_COURSES_KEY);
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) cached = parsed;
-      } catch (e) {}
-    }
-    let syncedMsg = "";
-    const byId = new Map();
-    cached.forEach((c) => { if (c && c.id) byId.set(c.id, c); });
-    BUILTIN_COURSES.forEach((built) => {
-      const ex = byId.get(built.id);
-      if (!ex) {
-        byId.set(built.id, JSON.parse(JSON.stringify(built)));
-      } else {
-        const ov = Number(ex.dataVersion || 0);
-        const nv = Number(built.dataVersion || 1);
-        if (ov < nv || !ex.wordDict || (ex.quiz || []).length < (built.quiz || []).length) {
-          byId.set(built.id, JSON.parse(JSON.stringify(built)));
-          syncedMsg = built.id === "nce1_l29_30" ? "已自动同步 29-30 课新版题库与词典" : `已自动同步 ${built.lesson} 课新版内容`;
-        }
-      }
-    });
-    courses = Array.from(byId.values()).map(normalizeCourse);
-    safeSet(STORAGE_COURSES_KEY, JSON.stringify(courses));
-    if (!courses.some((c) => c.id === meta.currentCourseId)) {
-      meta.currentCourseId = courses[0].id;
-      saveMeta();
-    }
-    if (syncedMsg) setTimeout(() => showToast(syncedMsg), 350);
-  }
-
-  function getCourse() { return courses.find((c) => c.id === meta.currentCourseId) || courses[0]; }
+  function getCourse() { return currentCourse; }
   function getProgress(cid) {
     const id = cid || getCourse().id;
-    let p = { shadowDone: {}, recited: {}, mastered: {}, quizResults: {} };
-    const raw = safeGet(progressKey(id));
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          p.shadowDone = (parsed.shadowDone && typeof parsed.shadowDone === "object") ? parsed.shadowDone : {};
-          p.recited = (parsed.recited && typeof parsed.recited === "object") ? parsed.recited : {};
-          p.mastered = (parsed.mastered && typeof parsed.mastered === "object") ? parsed.mastered : {};
-          p.quizResults = (parsed.quizResults && typeof parsed.quizResults === "object") ? parsed.quizResults : {};
-        }
-      } catch (e) {}
+    const saved = learning.readProgress(id);
+    const progress = { shadowDone: {}, recited: {}, mastered: {}, quizResults: {} };
+    for (const key of Object.keys(progress)) {
+      if (saved?.[key] && typeof saved[key] === "object" && !Array.isArray(saved[key])) progress[key] = saved[key];
     }
-    return p;
+    return progress;
   }
-  function saveProgress(p, cid) { safeSet(progressKey(cid || getCourse().id), JSON.stringify(p)); }
+  function saveProgress(progress, id) {
+    try { learning.writeProgress(id || getCourse().id, progress); } catch (error) { reportSaveError(error); }
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -2648,8 +2439,8 @@
      ========================================================= */
   function updateHeader() {
     const c = getCourse();
-    document.getElementById("headerTitle").textContent = `NCE${c.book || 1} L${c.lesson}`;
-    document.getElementById("headerSub").textContent = c.subtitle || c.title || "";
+    document.getElementById("headerTitle").textContent = c ? `NCE${c.book || 1} L${c.lesson || c.id}` : "课程目录";
+    document.getElementById("headerSub").textContent = c ? c.subtitle || c.title : "新概念英语";
     document.getElementById("accentLabel").textContent = meta.accent === "uk" ? "英音" : "美音";
     document.getElementById("btnMuteToggle").classList.toggle("muted", !!meta.muted);
     updateErrorBadge();
@@ -2707,6 +2498,7 @@
     updateGuidedBar();
   }
   function switchTab(tabName) {
+    if (!getCourse()) return;
     if (state.guidedActive) {
       const expectedTabs = ["errors", "quiz", "recite"];
       if (tabName !== expectedTabs[state.guidedStep]) {
@@ -2760,10 +2552,10 @@
   function calcStats(c, prog) {
     const totalSent = (c.sentences || []).length || 1;
     const totalQuiz = (c.quiz || []).length || 1;
-    const recitedCount = Object.keys(prog.recited || {}).filter((k) => prog.recited[k]).length;
-    const shadowCount = Object.keys(prog.shadowDone || {}).filter((k) => prog.shadowDone[k]).length;
-    const quizCorrect = Object.values(prog.quizResults || {}).filter((r) => r && r.correct).length;
-    const quizDone = Object.keys(prog.quizResults || {}).length;
+    const recitedCount = (c.sentences || []).filter((s) => prog.recited?.[s.id]).length;
+    const shadowCount = (c.sentences || []).filter((s) => prog.shadowDone?.[s.id]).length;
+    const quizCorrect = (c.quiz || []).filter((q) => prog.quizResults?.[q.id]?.correct).length;
+    const quizDone = (c.quiz || []).filter((q) => prog.quizResults?.[q.id]).length;
     const pct = Math.min(100, Math.round(((recitedCount / totalSent) * 0.4 + (shadowCount / totalSent) * 0.25 + (quizCorrect / totalQuiz) * 0.35) * 100));
     return { totalSent, totalQuiz, recitedCount, shadowCount, quizCorrect, quizDone, pct };
   }
@@ -2808,8 +2600,7 @@
     const backupDot = document.getElementById("backupDot");
     if (backupDot) backupDot.classList.toggle("show", daysSinceBackup >= 7);
     const backupHtml = "";
-    const totalCoursesCount = courses.length || 1;
-    const masteredCoursesCount = courses.filter((cr) => calcStats(cr, getProgress(cr.id)).pct >= 100).length;
+    const totalCoursesCount = library.list().length;
 
     const lessonTags = Array.from(new Set((c.vocab || []).map((v) => v.lessonTag).filter(Boolean)));
     const vocabList = (c.vocab || []).filter((v) => state.vocabFilter === "ALL" || v.lessonTag === state.vocabFilter);
@@ -2833,7 +2624,7 @@
           <div class="hero-top-row">
             <span class="hero-kicker">新概念第 ${c.book || 1} 册 · 第 ${escapeHtml(c.lesson)} 课</span>
             <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-              <span class="lesson-mastery-mini">已攻克 ${masteredCoursesCount}/${totalCoursesCount} 课</span>
+              <span class="lesson-mastery-mini">目录 ${totalCoursesCount} 组</span>
               <span class="streak-pill">🔥 ${meta.streakDays || 1} 天</span>
             </div>
           </div>
@@ -3634,7 +3425,7 @@
   function getFulltextSentences() {
     const sents = getCourse().sentences || [];
     if (state.ftScope === "ALL") return sents;
-    return sents.filter((s) => (s.group || "").includes(state.ftScope));
+    return sents.filter((s) => scopeOf(s) === state.ftScope);
   }
   function getFtHistory(cid, scope) {
     const key = `${cid}:${scope}`;
@@ -3876,8 +3667,8 @@
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
           <select class="ft-scope-select" id="ftScopeSelect" aria-label="选择范围">
             <option value="ALL" ${state.ftScope === "ALL" ? "selected" : ""}>全课</option>
-            <option value="L29" ${state.ftScope === "L29" ? "selected" : ""}>L29</option>
-            <option value="L30" ${state.ftScope === "L30" ? "selected" : ""}>L30</option>
+            ${[...new Set((c.sentences || []).map(scopeOf).filter(Boolean))].map((scope) =>
+              `<option value="${scope}" ${state.ftScope === scope ? "selected" : ""}>${scope}</option>`).join("")}
           </select>
           <div class="ft-step-label">练习难度<span>${diffName}</span></div>
         </div>
@@ -4254,25 +4045,8 @@
   }
 
   /* =========================================================
-     JSON Validator & Backup Helpers
+     Course Directory & Backup
      ========================================================= */
-  function validateCourseJson(obj) {
-    const errors = [];
-    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return ["根节点必须是 JSON 对象"];
-    if (obj.schemaVersion !== 1) errors.push("schemaVersion 必须为 1");
-    if (!obj.id || typeof obj.id !== "string") errors.push("缺少有效的课程 id");
-    if (!obj.title || typeof obj.title !== "string") errors.push("缺少课程 title");
-    if (!Array.isArray(obj.vocab) || !obj.vocab.length) errors.push("vocab 必须是非空数组");
-    if (!Array.isArray(obj.sentences) || !obj.sentences.length) errors.push("sentences 必须是非空数组");
-    if (!Array.isArray(obj.quiz) || !obj.quiz.length) errors.push("quiz 必须是非空数组");
-    else obj.quiz.forEach((q, i) => {
-      if (!q || !q.id) errors.push(`quiz[${i}] 缺少 id`);
-      const stem = q && (q.q || q.question || q.prompt);
-      if (!stem || !String(stem).trim()) errors.push(`quiz[${i}] 缺少非空题干 q`);
-      if (q && q.type === "mcq" && (typeof q.answer !== "number" || !Array.isArray(q.options))) errors.push(`quiz[${i}] mcq 配置无效`);
-    });
-    return errors;
-  }
   function copyTextSafe(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast("已复制到剪贴板")).catch(() => fallbackCopy(text));
@@ -4285,29 +4059,151 @@
     try { document.execCommand("copy"); showToast("已复制到剪贴板"); } catch (e) { showToast("复制失败，请手动复制"); }
     document.body.removeChild(ta);
   }
+  function showDataError(message) {
+    const box = document.getElementById("importErrorBox");
+    box.textContent = message;
+    box.style.display = message ? "block" : "none";
+  }
   function exportAllBackup() {
-    const dump = { exportedAt: new Date().toISOString(), meta, courses, progress: {} };
-    courses.forEach((c) => { dump.progress[c.id] = getProgress(c.id); });
-    meta.lastBackupAt = Date.now(); saveMeta();
-    copyTextSafe(JSON.stringify(dump, null, 2));
+    showDataError("");
+    try {
+      const dump = learning.backup({ ...meta, lastBackupAt: Date.now() });
+      const url = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `nce-progress-${todayStr()}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      meta.lastBackupAt = dump.meta.lastBackupAt;
+      saveMeta();
+      document.getElementById("backupDot").classList.remove("show");
+      showToast("已发起下载，请在「文件」里确认备份");
+    } catch (error) {
+      showDataError(`无法下载备份：${error.message}`);
+    }
+  }
+  function activateCourse(course, { remember = false } = {}) {
+    state.shadowPlaying = false;
+    if (mediaRecorder) mediaRecorder.onstop = null;
+    for (const recognition of [speechRec, ftSpeechRec]) {
+      if (recognition) recognition.onresult = recognition.onerror = recognition.onend = null;
+    }
+    stopRecording();
+    stopReciteCapture();
+    stopFulltextRec();
+    stopAllAudio();
+    closeDictSheet();
+    for (const url of [state.shadowAudioUrl, state.reciteRecordedUrl]) {
+      if (url) URL.revokeObjectURL(url);
+    }
+    currentCourse = normalizeCourse(course);
+    if (remember) {
+      meta.currentCourseId = course.id;
+      saveMeta();
+    }
+    Object.assign(state, {
+      guidedActive: false, showCelebration: false, vocabFilter: "ALL",
+      shadowIdx: 0, shadowLoopPlayed: 0, shadowFollow: true, shadowAudioUrl: null, shadowRecBoxOpen: false,
+      quizHintById: {}, quizStreak: 0,
+      reciteIdx: 0, reciteHintLevel: 0, reciteFeedback: null, reciteRecordedUrl: null, reciteKbOpen: false,
+      ftScope: "ALL", ftReport: null, ftPeeks: {}, ftTranscript: "", ftStartedAt: 0, ftKbOpen: false,
+      scramblePicked: [], scrambleResult: null
+    });
+    resetQuizSession("ALL", "ALL");
+    updateHeader();
+    updateHeaderHeightVar();
+    updateGuidedBar();
+    switchTab(state.tab);
+    if (bindShadowMediaSession.done) updateShadowMediaSession();
+  }
+  async function loadPreferredCourse({ refresh = false } = {}) {
+    const token = ++courseRequest;
+    const preferred = meta.currentCourseId;
+    if (refresh) await library.refresh();
+    if (token !== courseRequest) return false;
+    const entries = library.list();
+    for (const id of new Set([preferred, entries.find((course) => course.published)?.id])) {
+      if (!id || !entries.some((entry) => entry.id === id)) continue;
+      try {
+        const { course, cached } = await library.open(id);
+        if (token !== courseRequest) return false;
+        activateCourse(course);
+        if (id !== preferred) showToast("上次课程暂不可用，学习记录已保留");
+        else if (cached) showToast("已打开上次保存的课程内容");
+        return true;
+      } catch (_) {
+        if (token !== courseRequest) return false;
+      }
+    }
+    if (currentCourse) {
+      activateCourse(currentCourse);
+      return true;
+    }
+    document.getElementById("view-overview").innerHTML = `<section class="card empty-state">
+      <p>暂时无法加载课程。已保存的进度不会受影响。</p>
+      <button class="secondary-btn" id="btnRetryCatalog" type="button">重新加载课程</button>
+    </section>`;
+    document.getElementById("btnRetryCatalog").addEventListener("click", startCatalog);
+    return false;
+  }
+  async function startCatalog() {
+    const button = document.getElementById("btnCourseSwitch");
+    button.disabled = true;
+    if (!currentCourse) document.getElementById("view-overview").innerHTML = '<div class="card empty-state" role="status">正在加载课程…</div>';
+    try { await loadPreferredCourse({ refresh: true }); } finally { button.disabled = false; }
+  }
+  async function restoreBackup(value) {
+    const { progress } = parseBackup(value);
+    const count = Object.keys(progress).length;
+    if (!window.confirm(`将恢复 ${count} 组课程的练习进度及备份中的错题、收藏和设置。这会替换本机学习记录，确定恢复？`)) return;
+    learning.restore(value, validateCourse);
+    loadMeta();
+    library.reloadLocal();
+    document.getElementById("importJsonInput").value = "";
+    document.getElementById("importModal").classList.remove("open");
+    document.getElementById("courseModal").classList.remove("open");
+    // Drop old in-memory exercise state while the restored course is loading.
+    if (currentCourse) activateCourse(currentCourse);
+    const opened = await loadPreferredCourse();
+    showToast(opened ? "学习记录已恢复" : "学习记录已恢复，联网后可打开课程");
   }
   function renderCourseSwitchModal() {
     const box = document.getElementById("courseListBox");
-    box.innerHTML = courses.map((c) => {
-      const act = c.id === meta.currentCourseId;
-      return `<button class="quiz-opt ${act ? "correct" : ""}" data-switch-cid="${escapeHtml(c.id)}" type="button">
+    const status = document.getElementById("courseStatus");
+    status.textContent = library.fresh ? "正式课程自动更新，点选后加载。" : "暂未同步目录，显示上次可用的课程。";
+    let group = "";
+    box.innerHTML = library.list().map((entry) => {
+      const { id, book, lesson, published, content } = entry;
+      const act = id === getCourse()?.id;
+      const title = published ? `第 ${book} 册` : "自定义课程";
+      const heading = title === group ? "" : `<h3 class="course-book-heading">${title}</h3>`;
+      group = title;
+      const detail = content?.subtitle || content?.title || "点击加载课程";
+      return `${heading}<button class="quiz-opt ${act ? "correct" : ""}" data-switch-cid="${escapeHtml(id)}" type="button">
         <div style="flex:1;min-width:0;text-align:left;">
-          <div style="font-weight:700;font-size:14.5px;">NCE${c.book || 1} L${escapeHtml(c.lesson)} · ${escapeHtml(c.subtitle || c.title)}</div>
-          <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">词表 ${(c.vocab || []).length} · 语法题 ${(c.quiz || []).length} · v${c.dataVersion || 1}</div>
+          <div style="font-weight:700;font-size:14.5px;">NCE${book} L${escapeHtml(lesson)}</div>
+          <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${escapeHtml(detail)}</div>
         </div>
         ${act ? `<span style="font-size:12px;font-weight:700;">当前</span>` : ""}
       </button>`;
     }).join("");
-    box.querySelectorAll("[data-switch-cid]").forEach((b) => b.addEventListener("click", () => {
-      meta.currentCourseId = b.dataset.switchCid; saveMeta();
-      state.vocabFilter = "ALL"; resetQuizSession("ALL", "ALL"); state.shadowIdx = 0; state.reciteIdx = 0; state.reciteFeedback = null;
-      document.getElementById("courseModal").classList.remove("open");
-      updateHeader(); renderActiveView(); showToast("已切换课程");
+    box.querySelectorAll("[data-switch-cid]").forEach((button) => button.addEventListener("click", async () => {
+      const token = ++courseRequest;
+      button.disabled = true;
+      status.textContent = "正在加载课程…";
+      try {
+        const { course, cached } = await library.open(button.dataset.switchCid);
+        if (token !== courseRequest) return;
+        activateCourse(course, { remember: true });
+        document.getElementById("courseModal").classList.remove("open");
+        showToast(cached ? "已打开上次保存的课程内容" : "已切换课程");
+      } catch (_) {
+        if (token === courseRequest) status.textContent = "暂时无法打开这门课，请联网后重试。";
+      } finally {
+        button.disabled = false;
+      }
     }));
   }
 
@@ -4490,43 +4386,59 @@
 
     // Modals
     document.getElementById("btnCourseSwitch").addEventListener("click", () => { renderCourseSwitchModal(); document.getElementById("courseModal").classList.add("open"); });
-    document.getElementById("btnCloseCourse").addEventListener("click", () => document.getElementById("courseModal").classList.remove("open"));
-    document.getElementById("courseModal").addEventListener("click", (e) => { if (e.target.id === "courseModal") e.target.classList.remove("open"); });
-    document.getElementById("btnOpenImport").addEventListener("click", () => { document.getElementById("importErrorBox").style.display = "none"; document.getElementById("importModal").classList.add("open"); });
+    const closeCourseModal = () => {
+      courseRequest++;
+      document.getElementById("courseModal").classList.remove("open");
+    };
+    document.getElementById("btnCloseCourse").addEventListener("click", closeCourseModal);
+    document.getElementById("courseModal").addEventListener("click", (e) => { if (e.target.id === "courseModal") closeCourseModal(); });
+    document.getElementById("btnOpenImport").addEventListener("click", () => {
+      showDataError("");
+      document.getElementById("btnCopyCurrentJson").disabled = !currentCourse;
+      document.getElementById("importModal").classList.add("open");
+    });
     document.getElementById("btnCloseImport").addEventListener("click", () => document.getElementById("importModal").classList.remove("open"));
     document.getElementById("importModal").addEventListener("click", (e) => { if (e.target.id === "importModal") e.target.classList.remove("open"); });
-    document.getElementById("btnCopyCurrentJson").addEventListener("click", () => copyTextSafe(JSON.stringify(getCourse(), null, 2)));
+    document.getElementById("btnCopyCurrentJson").addEventListener("click", () => {
+      if (currentCourse) copyTextSafe(JSON.stringify(currentCourse, null, 2));
+    });
     document.getElementById("btnExportAllBackup").addEventListener("click", exportAllBackup);
-    document.getElementById("btnConfirmImport").addEventListener("click", () => {
-      const errBox = document.getElementById("importErrorBox");
-      const raw = (document.getElementById("importJsonInput").value || "").trim();
-      if (!raw) { errBox.className = "error-list"; errBox.innerHTML = "请先粘贴 JSON 内容。"; errBox.style.display = "block"; return; }
-      let obj;
-      try { obj = JSON.parse(raw); } catch (e) { errBox.className = "error-list"; errBox.innerHTML = `JSON 语法错误：${escapeHtml(e.message)}`; errBox.style.display = "block"; return; }
-      const errs = validateCourseJson(obj);
-      if (errs.length) { errBox.className = "error-list"; errBox.innerHTML = errs.map((m) => `• ${escapeHtml(m)}`).join("<br>"); errBox.style.display = "block"; return; }
-      const normObj = normalizeCourse(obj);
-      const idx = courses.findIndex((c) => c.id === normObj.id);
-      if (idx >= 0) courses[idx] = normObj; else courses.push(normObj);
-      safeSet(STORAGE_COURSES_KEY, JSON.stringify(courses));
-      meta.currentCourseId = normObj.id; saveMeta();
-      state.vocabFilter = "ALL";
-      state.shadowIdx = 0;
-      state.shadowPlaying = false;
-      state.shadowLoopPlayed = 0;
-      stopAllAudio();
-      state.reciteIdx = 0;
-      state.reciteFeedback = null;
-      resetQuizSession("ALL", "ALL");
-      document.getElementById("importJsonInput").value = ""; errBox.style.display = "none";
-      document.getElementById("importModal").classList.remove("open");
-      updateHeader(); updateHeaderHeightVar(); renderActiveView(); showToast(`已导入：NCE${normObj.book || 1} L${normObj.lesson}`);
+    const backupInput = document.getElementById("backupFileInput");
+    const restoreButton = document.getElementById("btnRestoreBackup");
+    restoreButton.addEventListener("click", () => { showDataError(""); backupInput.click(); });
+    backupInput.addEventListener("change", async () => {
+      const file = backupInput.files[0];
+      if (!file) return;
+      backupInput.value = "";
+      restoreButton.disabled = true;
+      try { await restoreBackup(JSON.parse(await file.text())); }
+      catch (error) { showDataError(`无法恢复：${error.name === "QuotaExceededError" ? "设备空间不足，原进度未改变" : error.message}`); }
+      finally { restoreButton.disabled = false; }
+    });
+    document.getElementById("btnConfirmImport").addEventListener("click", async () => {
+      const input = document.getElementById("importJsonInput");
+      showDataError("");
+      try {
+        if (!input.value.trim()) throw new Error("请先粘贴 JSON 内容");
+        const value = JSON.parse(input.value);
+        if (value?.format || value?.progress) {
+          await restoreBackup(value);
+          return;
+        }
+        library.importCustom(value);
+        courseRequest++;
+        activateCourse(value, { remember: true });
+        input.value = "";
+        document.getElementById("importModal").classList.remove("open");
+        showToast("已导入自定义课程");
+      } catch (error) {
+        showDataError(`无法导入：${error.name === "QuotaExceededError" ? "设备空间不足，原数据未改变" : error.message}`);
+      }
     });
   }
 
   function init() {
     loadMeta();
-    loadCoursesWithSync();
     bindGlobalEvents();
     const unlockOnce = () => unlockAudioOnGesture();
     window.addEventListener("touchend", unlockOnce, { passive: true });
@@ -4535,7 +4447,7 @@
     updateHeaderHeightVar();
     window.addEventListener("resize", updateHeaderHeightVar);
     updateGuidedBar();
-    renderOverview();
+    startCatalog();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

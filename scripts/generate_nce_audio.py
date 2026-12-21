@@ -40,34 +40,18 @@ def slugify(text: str) -> str:
     return s.strip("_")[:64] or "item"
 
 
-def load_courses_from_html(html_path: str) -> list:
-    text = Path(html_path).read_text(encoding="utf-8")
-    m = re.search(r"const\s+BUILTIN_COURSES\s*=\s*(\[[\s\S]*?\n\s*\]);", text)
-    if not m:
-        return []
-    js_code = f"const c = {m.group(1)}; console.log(JSON.stringify(c));"
-    try:
-        out = subprocess.check_output(["node", "-e", js_code], text=True)
-        return json.loads(out)
-    except Exception as exc:
-        print(f"[WARN] Could not parse BUILTIN_COURSES from {html_path}: {exc}")
-        return []
-
-
-def collect_courses(json_glob: str, html_candidates: list) -> list:
+def collect_courses(json_glob: str) -> list:
     by_id = {}
-    for hp in html_candidates:
-        if os.path.exists(hp):
-            for course in load_courses_from_html(hp):
-                if isinstance(course, dict) and course.get("id"):
-                    by_id[course["id"]] = course
     for jp in sorted(glob.glob(json_glob)):
+        if Path(jp).name == "catalog.json":
+            continue  # GitHub Pages builds this directory from the source courses.
         try:
             course = json.loads(Path(jp).read_text(encoding="utf-8"))
-            if isinstance(course, dict) and course.get("id"):
-                by_id[course["id"]] = course
-        except Exception as exc:
-            print(f"[WARN] Failed to load {jp}: {exc}")
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"{jp}: {exc}") from exc
+        if not isinstance(course, dict) or course.get("id") != Path(jp).stem:
+            raise ValueError(f"{jp}: course id must match the file name")
+        by_id[course["id"]] = course
     return list(by_id.values())
 
 
@@ -172,7 +156,6 @@ def synth_one(kokoro, text: str, voice: str, lang: str, out_path: Path, force: b
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--html", default="", help="HTML file containing BUILTIN_COURSES")
     parser.add_argument("--courses", default="courses/*.json", help="Glob for course JSON files")
     parser.add_argument("--out", default="audio", help="Output audio directory")
     parser.add_argument("--accent", choices=["us", "uk", "both"], default="both")
@@ -188,10 +171,9 @@ def main() -> None:
         print("Missing kokoro-onnx. Run: pip install kokoro-onnx soundfile", file=sys.stderr)
         sys.exit(1)
 
-    html_candidates = [args.html] if args.html else ["index.html"]
-    courses = collect_courses(args.courses, html_candidates)
+    courses = collect_courses(args.courses)
     if not courses:
-        print("No courses found. Pass --html index.html or place JSON files in courses/*.json.")
+        print("No courses found. Place JSON files in courses/*.json.")
         sys.exit(1)
 
     model_path, voices_path = ensure_model(Path(args.model_dir))

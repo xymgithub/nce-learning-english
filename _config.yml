@@ -1,0 +1,4 @@
+# Branch-based GitHub Pages builds courses/catalog.json with Jekyll.
+exclude:
+  - scripts
+  - tests
