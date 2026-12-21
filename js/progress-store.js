@@ -11,6 +11,9 @@
   const idOK = (id) => typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id) &&
     !Object.prototype.hasOwnProperty.call(Object.prototype, id);
   const number = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+  const validPocket = (v) => record(v) && typeof v.trackId === "string" && /^L[1-9]\d*$/.test(v.trackId) &&
+    typeof v.file === "string" && new RegExp(`^pocket-${v.trackId.toLowerCase()}-[a-f0-9]{20}\\.mp3$`).test(v.file) &&
+    idOK(v.sentenceId) && number(v.time) && typeof v.finished === "boolean";
   const progressFields = ["shadowDone", "recited", "mastered", "quizResults"];
   const metaChecks = {
     currentCourseId: idOK,
@@ -51,6 +54,11 @@
         }
         return [field, values];
       }));
+      if (has(item, "pocket")) {
+        if (!validPocket(item.pocket)) throw new Error(`备份中的口袋听进度无效：${id}`);
+        const { trackId, file, sentenceId, time, finished } = item.pocket;
+        progress[id].pocket = { trackId, file, sentenceId, time, finished };
+      }
     }
     return { meta, progress, legacyCourses: legacy ? value.courses : [] };
   }

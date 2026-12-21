@@ -105,7 +105,8 @@ test("a fresh browser restores settings, reviews and progress even for unopened 
   const meta = { currentCourseId: second.id, accent: "uk", globalErrors: { "word:tree": { key: "word:tree", title: "tree", starred: true } } };
   const unseen = "nce2_l10";
   old.writeMeta(meta);
-  old.writeProgress(unseen, { shadowDone: { s4: true }, quizResults: { q3: { correct: false } } });
+  const pocket = { trackId: "L10", file: "pocket-l10-0123456789abcdef0123.mp3", sentenceId: "s4", time: 12.52, finished: false };
+  old.writeProgress(unseen, { shadowDone: { s4: true }, quizResults: { q3: { correct: false } }, pocket });
   old.writeCourses([first, second]);
   const file = clone(old.backup(old.readMeta()));
   assert.equal(file.format, "nce-learning-progress");
@@ -118,7 +119,12 @@ test("a fresh browser restores settings, reviews and progress even for unopened 
   assert.deepEqual(afterReload.readMeta(), meta);
   assert.equal(afterReload.readProgress(first.id), null);
   assert.deepEqual(afterReload.readProgress(unseen).quizResults, { q3: { correct: false } });
+  assert.deepEqual(afterReload.readProgress(unseen).pocket, pocket);
   assert.deepEqual(clone(afterReload.backup(meta)).progress[unseen].shadowDone, { s4: true });
+  const invalid = clone(file);
+  invalid.progress[unseen].pocket.time = -1;
+  assert.throws(() => afterReload.restore(invalid, validateCourse), /口袋听进度无效/);
+  assert.deepEqual(afterReload.readProgress(unseen).pocket, pocket);
 });
 
 test("old clipboard backup can bring an imported course along; invalid and interrupted restores keep local progress", () => {
@@ -141,5 +147,6 @@ test("old clipboard backup can bring an imported course along; invalid and inter
   store.restore(oldFormat, validateCourse);
   assert.equal(store.readCourses()[0].id, custom.id);
   assert.equal(store.readProgress(custom.id).recited.s1, true);
+  assert.equal(store.readProgress(custom.id).pocket, undefined);
   assert.equal(store.readProgress(first.id), null);
 });

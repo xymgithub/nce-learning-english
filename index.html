@@ -1345,6 +1345,16 @@
     color: var(--accent-dark);
     margin-left: 4px;
   }
+  .pocket-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pocket-entry .primary-btn { flex-shrink: 0; }
+  .pocket-title { margin: 0 0 4px; font-size: 19px; }
+  .pocket-detail { margin: 4px 0; color: var(--ink-2); font-size: 13px; }
+  .pocket-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pocket-track-picker select { margin-left: 8px; padding: 6px; font: inherit; }
+  #pocketSeek { width: 100%; margin: 12px 0 4px; accent-color: var(--accent-dark); }
+  .pocket-position { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .pocket-sentence { min-height: 3em; margin: 14px 0; font-size: 18px; font-weight: 650; }
+  .pocket-review-btn { width: 100%; text-align: left; margin-top: 8px; }
 
 </style>
 </head>
@@ -1380,6 +1390,7 @@
   </div>
 
   <main class="view active" id="view-overview"></main>
+  <main class="view" id="view-pocket"></main>
   <main class="view" id="view-quiz"></main>
   <main class="view" id="view-shadow"></main>
   <main class="view" id="view-recite"></main>
@@ -1517,7 +1528,7 @@
       <div class="modal-title" id="dataModalTitle">学习数据</div>
       <button class="icon-btn-sm" id="btnCloseImport" type="button" aria-label="关闭">✕</button>
     </div>
-    <p class="data-note">下载练习进度、错题、收藏和设置，保存到 iPhone 的「文件」。课程和音频不在备份里。</p>
+    <p class="data-note">下载练习进度、续听位置、错题、收藏和设置，保存到 iPhone 的「文件」。课程和音频不在备份里。</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;">
       <button class="primary-btn" id="btnExportAllBackup" type="button" style="flex:1">下载进度备份</button>
       <button class="secondary-btn" id="btnRestoreBackup" type="button" style="flex:1">从文件恢复</button>
@@ -1551,6 +1562,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="./js/course-library.js"></script>
+<script src="./js/pocket-player.js"></script>
 <script src="./js/progress-store.js"></script>
 <script>
 (function () {
@@ -1670,6 +1682,7 @@
   };
 
   let activeAudioEl = null;
+  let playbackMode = null;
   let audioTimer = null;
   let watchdogTimer = null;
   let loopTimeout = null;
@@ -1779,7 +1792,9 @@
     return progress;
   }
   function saveProgress(progress, id) {
-    try { learning.writeProgress(id || getCourse().id, progress); } catch (error) { reportSaveError(error); }
+    id ||= getCourse().id;
+    const pocket = learning.readProgress(id)?.pocket;
+    try { learning.writeProgress(id, pocket ? { ...progress, pocket } : progress); } catch (error) { reportSaveError(error); }
   }
 
   let toastTimer = null;
@@ -1903,6 +1918,26 @@
     if (!singletonAudio) singletonAudio = bindInlineAudio(new Audio());
     return singletonAudio;
   }
+  const pocket = window.NcePocket.createPlayer({
+    claim: () => {
+      stopAllAudio();
+      setAudioSession("playback");
+      setPlaybackMode("pocket");
+      return getSingletonAudio();
+    },
+    canPlay: () => {
+      if (state.tab !== "pocket") return false;
+      if (!meta.muted) return true;
+      showToast("请先取消静音");
+      return false;
+    },
+    save: (id, position) => {
+      try { learning.writeProgress(id, { ...learning.readProgress(id), pocket: position }); }
+      catch (error) { reportSaveError(error); return false; }
+      return true;
+    },
+    update: updatePocketPlayer
+  });
   function getUnlockAudio() {
     if (!unlockAudioEl) {
       unlockAudioEl = bindInlineAudio(new Audio());
@@ -1911,6 +1946,8 @@
     return unlockAudioEl;
   }
   function stopAllAudio(opts) {
+    pocket.release();
+    if (playbackMode === "pocket") setPlaybackMode(null);
     const keepVocab = !!(opts && opts.preserveVocabUI);
     playToken += 1;
     clearTimeout(audioTimer);
@@ -2509,13 +2546,15 @@
         updateGuidedBar();
       }
     }
+    const previous = state.tab;
     state.tab = tabName;
     state.shadowPopOpen = "";
-    if (tabName !== "shadow") {
+    if (tabName !== "shadow" || previous === "pocket") {
       state.shadowPlaying = false;
       stopRecording();
       stopAllAudio();
     }
+    if (tabName !== "shadow" && playbackMode === "shadow") setPlaybackMode(null);
     if (tabName !== "recite") { stopReciteCapture(); stopFulltextRec(); }
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     const target = document.getElementById(`view-${tabName}`);
@@ -2534,6 +2573,7 @@
   function renderActiveView() {
     try {
       if (state.tab === "overview") renderOverview();
+      else if (state.tab === "pocket") renderPocket();
       else if (state.tab === "quiz") renderQuiz();
       else if (state.tab === "shadow") renderShadow();
       else if (state.tab === "recite") renderRecite();
@@ -2546,6 +2586,109 @@
         const rb = document.getElementById("btnRecoverOverview");
         if (rb) rb.addEventListener("click", () => { state.vocabFilter = "ALL"; resetQuizSession("ALL", "ALL"); renderActiveView(); });
       }
+    }
+  }
+
+  function getPocketTracks() {
+    const c = getCourse();
+    return library.isOfficial(c.id) ? window.NcePocket.tracksFor(c) : [];
+  }
+  function defaultPocketTrack(tracks, saved = learning.readProgress(getCourse().id)?.pocket) {
+    return tracks.find((track) => track.id === saved?.trackId) || tracks[0];
+  }
+  function pocketEntryLabel(track) {
+    const position = window.NcePocket.resumeAt({ id: track.id, ...track.audio[meta.accent] },
+      learning.readProgress(getCourse().id)?.pocket);
+    return position.finished ? "重听课文" : position.time > 0 ? "继续听课文" : "播放课文";
+  }
+  function pocketClock(time) {
+    const sec = Math.floor(time);
+    return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+  }
+  function renderPocket({ trackId, start = false } = {}) {
+    if (pocket.view()?.ownsAudio) stopAllAudio();
+    const c = getCourse();
+    const tracks = getPocketTracks();
+    const saved = learning.readProgress(c.id)?.pocket;
+    const track = tracks.find((item) => item.id === trackId) || defaultPocketTrack(tracks, saved);
+    const el = document.getElementById("view-pocket");
+    const exit = `<div class="pocket-actions">
+      <button class="secondary-btn" id="btnPocketHome" type="button">返回总览</button>
+      <button class="secondary-btn" id="btnPocketShadow" type="button">去逐句精听</button>
+    </div>`;
+    if (track) {
+      const variant = track.audio[meta.accent];
+      const selection = { ...variant, id: track.id, courseId: c.id,
+        url: `./audio/${c.id}/${meta.accent}/${variant.file}`,
+        rate: Math.min(1.5, Math.max(0.6, state.shadowRate)) };
+      const review = window.NcePocket.reviewSentences(c, selection, meta.globalErrors);
+      el.innerHTML = `<section class="card" aria-labelledby="pocketTitle">
+        <h2 class="pocket-title" id="pocketTitle">口袋听 · ${track.id}</h2>
+        <p class="pocket-detail">课文原句 · ${meta.accent === "uk" ? "英音" : "美音"} · ${selection.rate}×（跟随精听）</p>
+        ${tracks.length > 1 ? `<label class="pocket-track-picker">选择课文<select id="pocketTrackPicker">
+          ${tracks.map(({ id }) => `<option ${id === track.id ? "selected" : ""}>${id}</option>`).join("")}
+        </select></label>` : ""}
+        <input id="pocketSeek" type="range" min="0" max="${variant.durationMs / 1000}" step="0.05" value="0" aria-label="课文播放位置">
+        <div class="pocket-position"><span id="pocketSentencePos"></span><span id="pocketTime"></span></div>
+        <p class="pocket-sentence" id="pocketSentence" lang="en"></p>
+        <div class="pocket-actions">
+          <button class="primary-btn" id="btnPocketPlay" type="button"></button>
+          <button class="secondary-btn" id="btnPocketRestart" type="button">回到开头</button>
+        </div>
+        <p class="pocket-detail" id="pocketStatus" role="status">整篇播完即停；离开可续听。</p>
+      </section>
+      <section class="card" id="pocketReview" hidden>
+        <h3 class="pocket-title">背诵错句</h3>
+        ${review.length ? `<p class="pocket-detail">点一句，到精听重听原音。</p>${review.map((s) =>
+          `<button class="secondary-btn pocket-review-btn" data-pocket-review="${escapeHtml(s.id)}" type="button" lang="en">${escapeHtml(s.en)}</button>`
+        ).join("")}` : `<p class="pocket-detail">这篇课文还没有背诵错句记录。</p>`}
+      </section>${exit}`;
+      el.querySelector("#btnPocketPlay").addEventListener("click", () => pocket.view().active ? pocket.pause() : pocket.play());
+      el.querySelector("#btnPocketRestart").addEventListener("click", () => pocket.seek(0));
+      el.querySelector("#pocketSeek").addEventListener("input", (e) => pocket.seek(Number(e.target.value)));
+      el.querySelector("#pocketTrackPicker")?.addEventListener("change", (e) => renderPocket({ trackId: e.target.value }));
+      el.querySelectorAll("[data-pocket-review]").forEach((button) => button.addEventListener("click", () => {
+        const idx = c.sentences.findIndex((s) => s.id === button.dataset.pocketReview);
+        const sentence = c.sentences[idx];
+        switchTab("shadow");
+        selectShadowSentence(idx, false);
+        speakText(sentence.en, meta.accent, null, null, { audioKey: sentence.id });
+      }));
+      pocket.select(selection, saved);
+      if (start) pocket.play();
+    } else {
+      el.innerHTML = `<section class="card"><h2 class="pocket-title">口袋听</h2>
+        <p>这组课暂无整篇音轨，仍可使用逐句精听。</p></section>${exit}`;
+    }
+    el.querySelector("#btnPocketHome").addEventListener("click", () => switchTab("overview"));
+    el.querySelector("#btnPocketShadow").addEventListener("click", () => switchTab("shadow"));
+  }
+  function updatePocketPlayer(view) {
+    if (state.tab !== "pocket" || !view || !document.getElementById("btnPocketPlay")) return;
+    const { track, cue, time, status, active, finished, ownsAudio } = view;
+    if (track.courseId !== getCourse().id) return;
+    const duration = track.durationMs / 1000;
+    const slider = document.getElementById("pocketSeek");
+    slider.value = time;
+    slider.setAttribute("aria-valuetext", `${pocketClock(time)} / ${pocketClock(duration)}`);
+    document.getElementById("pocketTime").textContent = `${pocketClock(time)} / ${pocketClock(duration)}`;
+    document.getElementById("pocketSentencePos").textContent = `第 ${track.cues.indexOf(cue) + 1} / ${track.cues.length} 句`;
+    const sentenceText = document.getElementById("pocketSentence");
+    if (sentenceText.dataset.sid !== cue.sentenceId) {
+      sentenceText.dataset.sid = cue.sentenceId;
+      sentenceText.textContent = getCourse().sentences.find((s) => s.id === cue.sentenceId)?.en || "";
+    }
+    document.getElementById("btnPocketPlay").textContent = active ? "暂停" :
+      finished ? "从头重听" : status === "error" ? "重试播放" : time > 0 ? "继续播放" : "播放课文";
+    const text = status === "error" ? "音轨暂时无法播放，可重试或去逐句精听。" : finished ? "整篇已听完。" :
+      "整篇播完即停；离开可续听。";
+    const statusEl = document.getElementById("pocketStatus");
+    if (statusEl.textContent !== text) statusEl.textContent = text;
+    document.getElementById("pocketReview").hidden = !finished;
+    if (ownsAudio && playbackMode === "pocket") {
+      const session = navigator.mediaSession;
+      try { session.playbackState = active ? "playing" : "paused"; } catch (_) {}
+      try { session.setPositionState({ duration, playbackRate: track.rate, position: time }); } catch (_) {}
     }
   }
 
@@ -2604,12 +2747,19 @@
     if (backupDot) backupDot.classList.toggle("show", daysSinceBackup >= 7);
     const backupHtml = "";
     const totalCoursesCount = library.list().length;
+    const pocketTracks = getPocketTracks();
+    const lastPocket = defaultPocketTrack(pocketTracks);
 
     const lessonTags = Array.from(new Set((c.vocab || []).map((v) => v.lessonTag).filter(Boolean)));
     const vocabList = (c.vocab || []).filter((v) => state.vocabFilter === "ALL" || v.lessonTag === state.vocabFilter);
 
     el.innerHTML = `
       ${backupHtml}
+      ${lastPocket ? `<section class="card pocket-entry" aria-labelledby="pocketEntryTitle">
+        <div><h2 class="pocket-title" id="pocketEntryTitle">口袋听</h2>
+        <p class="pocket-detail">${lastPocket.id} 课文原句 · 整篇播完即停</p></div>
+        <button class="primary-btn" id="btnPocketStart" type="button">${pocketEntryLabel(lastPocket)}</button>
+      </section>` : ""}
       ${celebrateHtml}
       <section class="card hero-card">
         <div class="hero-ring-wrap">
@@ -2740,6 +2890,10 @@
 
     const cBtn = document.getElementById("btnCloseCelebrate");
     if (cBtn) cBtn.addEventListener("click", () => { state.showCelebration = false; renderOverview(); });
+    document.getElementById("btnPocketStart")?.addEventListener("click", () => {
+      switchTab("pocket");
+      pocket.play();
+    });
     document.getElementById("btnQuickSession").addEventListener("click", startGuidedSession);
     el.querySelectorAll(".module-pill").forEach((b) => {
       b.addEventListener("click", () => {
@@ -3197,7 +3351,7 @@
     return (state.shadowIdx + 1) % sents.length;
   }
   function updateShadowMediaSession() {
-    if (!navigator.mediaSession || typeof MediaMetadata !== "function") return;
+    if (playbackMode !== "shadow" || !navigator.mediaSession || typeof MediaMetadata !== "function") return;
     const c = getCourse() || {};
     const curr = (c.sentences || [])[state.shadowIdx];
     try {
@@ -3209,31 +3363,48 @@
       navigator.mediaSession.playbackState = state.shadowPlaying ? "playing" : "paused";
     } catch (e) {}
   }
-  function bindShadowMediaSession() {
-    if (!navigator.mediaSession || bindShadowMediaSession.done) return;
-    bindShadowMediaSession.done = true;
-    const safe = (fn) => { try { fn(); } catch (e) {} };
-    safe(() => navigator.mediaSession.setActionHandler("play", () => {
-      if (state.tab !== "shadow") return;
-      state.shadowPlaying = true;
-      state.shadowFollow = true;
-      playShadowCurrent();
-      syncShadowDock();
-    }));
-    safe(() => navigator.mediaSession.setActionHandler("pause", () => {
-      state.shadowPlaying = false;
-      stopAllAudio();
-      updateShadowMediaSession();
-      syncShadowDock();
-    }));
-    safe(() => navigator.mediaSession.setActionHandler("previoustrack", () => {
-      if (state.tab !== "shadow") return;
-      selectShadowSentence(state.shadowIdx - 1, true);
-    }));
-    safe(() => navigator.mediaSession.setActionHandler("nexttrack", () => {
-      if (state.tab !== "shadow") return;
-      selectShadowSentence(state.shadowIdx + 1, true);
-    }));
+  function setPlaybackMode(mode) {
+    if (playbackMode === mode) return;
+    playbackMode = mode;
+    const session = navigator.mediaSession;
+    if (!session) return;
+    try { session.setPositionState(); } catch (_) {}
+    let actions = {};
+    if (mode === "pocket") {
+      const { track } = pocket.view();
+      try {
+        session.metadata = new MediaMetadata({ title: `${track.id} 课文原句`, artist: getCourse().title, album: "口袋听" });
+      } catch (_) {}
+      actions = {
+        play: pocket.play, pause: pocket.pause, stop: pocket.pause,
+        seekto: ({ seekTime }) => pocket.seek(seekTime),
+        seekbackward: ({ seekOffset = 10 }) => pocket.seek(pocket.view().time - seekOffset),
+        seekforward: ({ seekOffset = 10 }) => pocket.seek(pocket.view().time + seekOffset)
+      };
+    } else if (mode === "shadow") {
+      actions = {
+        play: () => {
+          if (state.tab !== "shadow" || meta.muted) return;
+          state.shadowPlaying = true;
+          state.shadowFollow = true;
+          playShadowCurrent();
+          syncShadowDock();
+        },
+        pause: () => {
+          state.shadowPlaying = false;
+          stopAllAudio();
+          updateShadowMediaSession();
+          syncShadowDock();
+        },
+        previoustrack: () => { if (state.tab === "shadow") selectShadowSentence(state.shadowIdx - 1, true); },
+        nexttrack: () => { if (state.tab === "shadow") selectShadowSentence(state.shadowIdx + 1, true); }
+      };
+    } else {
+      try { session.metadata = null; session.playbackState = "none"; } catch (_) {}
+    }
+    for (const action of ["play", "pause", "stop", "seekto", "seekbackward", "seekforward", "previoustrack", "nexttrack"]) {
+      try { session.setActionHandler(action, actions[action] || null); } catch (_) {}
+    }
   }
   function playShadowKeepAlive() {
     const player = getSingletonAudio();
@@ -3253,7 +3424,7 @@
     const sents = c.sentences || [];
     const curr = sents[state.shadowIdx];
     if (!curr) return;
-    bindShadowMediaSession();
+    setPlaybackMode("shadow");
     const prog = getProgress(c.id);
     prog.shadowDone[curr.id] = true;
     saveProgress(prog, c.id);
@@ -3291,13 +3462,22 @@
     }
     return "";
   }
+  async function getActiveRecordingStream() {
+    const token = playToken;
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (token === playToken) return stream;
+    // Permission may resolve after leaving the view or starting other audio.
+    stream.getTracks().forEach((track) => track.stop());
+    return null;
+  }
   async function startShadowRecording() {
     stopAllAudio();
     stopReciteCapture();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
     try {
       setAudioSession("play-and-record");
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await getActiveRecordingStream();
+      if (!stream) return;
       recStream = stream;
       recChunks = [];
       const mime = pickRecorderMime();
@@ -3941,7 +4121,8 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
       try {
         setAudioSession("play-and-record");
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await getActiveRecordingStream();
+        if (!stream) return;
         recStream = stream; recChunks = [];
         const mime = pickRecorderMime();
         mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
@@ -4068,6 +4249,7 @@
     box.style.display = message ? "block" : "none";
   }
   function exportAllBackup() {
+    if (pocket.view()?.ownsAudio) pocket.checkpoint();
     showDataError("");
     try {
       const dump = learning.backup({ ...meta, lastBackupAt: Date.now() });
@@ -4119,7 +4301,7 @@
     updateHeaderHeightVar();
     updateGuidedBar();
     switchTab(state.tab);
-    if (bindShadowMediaSession.done) updateShadowMediaSession();
+    updateShadowMediaSession();
   }
   async function loadPreferredCourse({ refresh = false } = {}) {
     const token = ++courseRequest;
@@ -4162,6 +4344,7 @@
     const count = Object.keys(progress).length;
     if (!window.confirm(`将恢复 ${count} 组课程的练习进度及备份中的错题、收藏和设置。这会替换本机学习记录，确定恢复？`)) return;
     learning.restore(value, validateCourse);
+    pocket.release({ savePosition: false });
     loadMeta();
     library.reloadLocal();
     document.getElementById("importJsonInput").value = "";
@@ -4228,7 +4411,7 @@
     // Header
     document.getElementById("btnAccentToggle").addEventListener("click", (e) => {
       e.stopPropagation();
-      unlockAudioOnGesture();
+      if (state.tab !== "pocket") unlockAudioOnGesture();
       meta.accent = meta.accent === "uk" ? "us" : "uk";
       saveMeta();
       updateHeader();
@@ -4237,6 +4420,10 @@
         prefetchShadowWindow();
         if (state.shadowPlaying) playShadowCurrent();
       }
+      if (state.tab === "pocket") {
+        const view = pocket.view();
+        renderPocket({ trackId: view?.track.id, start: view?.active });
+      } else if (state.tab === "overview" && getCourse()) renderOverview();
     });
     document.getElementById("btnMuteToggle").addEventListener("click", () => { meta.muted = !meta.muted; if (meta.muted) stopAllAudio(); saveMeta(); updateHeader(); showToast(meta.muted ? "已静音" : "已开启声音"); });
 
@@ -4352,7 +4539,9 @@
       if (!state.shadowAudioUrl) return;
       const curr = (getCourse().sentences || [])[state.shadowIdx];
       if (!curr) return;
-      speakText(curr.en, meta.accent, () => { setTimeout(() => { playMediaUrl(state.shadowAudioUrl, 1); }, 250); }, null, { audioKey: curr.id });
+      speakText(curr.en, meta.accent, () => {
+        loopTimeout = setTimeout(() => { playMediaUrl(state.shadowAudioUrl, 1); }, 250);
+      }, null, { audioKey: curr.id });
     });
 
     // Dictionary Sheet + Closed-Loop Actions
@@ -4443,9 +4632,14 @@
   function init() {
     loadMeta();
     bindGlobalEvents();
-    const unlockOnce = () => unlockAudioOnGesture();
+    const unlockOnce = (event) => {
+      if (state.tab !== "pocket" && !event.target.closest?.("#btnPocketStart")) unlockAudioOnGesture();
+    };
     window.addEventListener("touchend", unlockOnce, { passive: true });
     window.addEventListener("click", unlockOnce);
+    const savePocketPosition = () => { if (pocket.view()?.ownsAudio) pocket.checkpoint(); };
+    window.addEventListener("pagehide", savePocketPosition);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) savePocketPosition(); });
     updateHeader();
     updateHeaderHeightVar();
     window.addEventListener("resize", updateHeaderHeightVar);
