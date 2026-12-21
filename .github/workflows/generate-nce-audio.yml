@@ -1,26 +1,46 @@
-name: Generate NCE Static MP3 Audio
+name: Publish NCE Courses and Audio
 
 on:
   push:
     branches: [main]
     paths:
-      - "courses/nce*.json"
-      - "scripts/generate_nce_audio.py"
+      - "courses/**"
+      - "published/**"
+      - "audio/**"
+      - "index.html"
+      - "js/**"
+      - "scripts/**"
+      - "_config.yml"
       - ".github/workflows/generate-nce-audio.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: nce-course-release
+  cancel-in-progress: false
 
 jobs:
-  build-audio:
+  release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      ready: ${{ steps.promote.outputs.ready }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: main
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Validate source courses
+        run: node --test tests/*.test.js
+
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -28,21 +48,60 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg libsndfile1
 
       - name: Install Kokoro ONNX
-        run: pip install kokoro-onnx soundfile
+        run: pip install kokoro-onnx==0.6.1 soundfile==0.14.0
 
-      - name: Generate missing MP3 files (US and UK)
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/kokoro-models
+          key: kokoro-onnx-model-files-v1.1
+
+      - name: Prepare and verify complete US and UK course releases
         env:
-          KOKORO_MODEL_DIR: /tmp/kokoro-models
-        run: python3 scripts/generate_nce_audio.py --accent both --out audio
+          KOKORO_MODEL_DIR: ${{ runner.temp }}/kokoro-models
+        run: python3 -B scripts/publish_courses.py
 
-      - name: Commit new MP3 files back to repo
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify that the static build serves the complete releases
         run: |
-          if [ -n "$(git status --porcelain audio/)" ]; then
+          NCE_PAGES_DIR=_site node --test tests/*.test.js
+          python3 -B scripts/publish_courses.py --verify --published _site/published --audio _site/audio
+
+      - name: Keep the verified course and its MP3s together on main
+        id: promote
+        run: |
+          built_from="$(git rev-parse HEAD)"
+          git fetch origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$built_from" ]; then
+            echo "main advanced while preparing audio; the next run will publish the newer snapshot."
+            exit 0
+          fi
+          if [ -n "$(git status --porcelain -- published/ audio/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add audio/
-            git commit -m "chore: generate static Kokoro MP3 audio packs"
-            git push
-          else
-            echo "No new MP3 files needed."
+            git add -- published/ audio/
+            git commit -m "chore: publish verified NCE courses and audio"
+            git push origin HEAD:main
           fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.promote.outputs.ready == 'true'
+        with:
+          path: ./_site
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages

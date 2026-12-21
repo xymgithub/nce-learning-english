@@ -1995,7 +1995,10 @@
     if (!audioKey) return "";
     const c = getCourse();
     const base = (c && c.audioBase) ? String(c.audioBase).replace(/\/+$/, "") : `./audio/${c.id}`;
-    return `${base}/${acc}/${audioKey}.mp3`;
+    const released = c?.audioFiles?.[acc]?.[audioKey];
+    const file = typeof released === "string" && /^[A-Za-z0-9_-]+\.mp3$/.test(released)
+      ? released : `${audioKey}.mp3`;
+    return `${base}/${acc}/${file}`;
   }
   function warmStaticAudio(url) {
     if (!url || missingStaticAudio.has(url) || warmedStaticAudio.has(url)) return Promise.resolve(url);

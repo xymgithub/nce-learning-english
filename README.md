@@ -24,14 +24,14 @@ https://xymgithub.github.io/nce-learning-english/
 页面上的英文朗读优先播放仓库里的静态音频：
 
 ```text
-audio/<课程id>/us/<音频键>.mp3
-audio/<课程id>/uk/<音频键>.mp3
+audio/<课程id>/us/<音频键>-<内容指纹>.mp3
+audio/<课程id>/uk/<音频键>-<内容指纹>.mp3
 ```
 
-这些 MP3 由 GitHub Action 使用 Kokoro 生成。不要把有道音频、`edge-tts` 产物或教材原声放进这个公开仓库。
+这些 MP3 由 GitHub Action 使用 Kokoro 生成。已有未带指纹的 MP3 继续可用。不要把有道音频、`edge-tts` 产物或教材原声放进这个公开仓库。
 
 当前已有 `nce1_l29_30` 和 `nce1_l31_32`，都以 `courses/` 里的 JSON 为准。
-GitHub Pages 在构建时自动生成 `courses/catalog.json`，课程列表按册和课号排序，点选后才加载课文。已经导入过这些课也无需重复操作：正式课走站点发布的版本，旧练习进度按原 ID 保留；其他本地自定义课仍可使用。
+GitHub Pages 在构建时根据 `published/` 自动生成 `courses/catalog.json`：只有已经备齐音频的课程才出现。课程列表按册和课号排序，点选后才加载课文。已经导入过这些课也无需重复操作：正式课走站点发布的版本，旧练习进度按原 ID 保留；其他本地自定义课仍可使用。
 
 ---
 
@@ -66,21 +66,11 @@ courses/nce1_l33_34.json
 ```
 
 3. 提交到 `main`。
-4. 打开仓库 **Actions**，等待 **Generate NCE Static MP3 Audio** 变成绿勾。
-5. 确认出现目录：
+4. **Publish NCE Courses and Audio** 会自动校验课文、生成缺失或改过的英美音、确认静态站点所需文件齐全，再更新 GitHub Pages。完成后刷新 iPhone 就能选课，不需要导入 JSON，也不需要手动重跑 Pages。一次可以提交多组课。
 
-```text
-audio/nce1_l33_34/us/
-audio/nce1_l33_34/uk/
-```
+如发布失败，线上目录仍使用上一次完整的课程和音频。去仓库 **Actions → Publish NCE Courses and Audio** 看失败步骤，修正源文件后提交；临时错误可以重跑该工作流。
 
-6. 等 GitHub Pages 更新后在 iPhone 刷新一次，新课会自动出现在目录；不需要再导入 JSON。
-
-音频生成与 Pages 发布目前仍是两条流程：课文可能先上线，音频后到。如果 Actions 已生成 MP3 但线上仍未更新，重新运行 `pages build and deployment`；[使用 `GITHUB_TOKEN` 推送的提交不会自行触发分支式 Pages 构建](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#troubleshooting-publishing-from-a-branch)。
-
-不要把 JSON 放在仓库根目录。不要手工改 MP3 文件名。不要只导入 JSON 却不提交到 `courses/`，否则页面能显示课文，但没有对应静态音频。
-
-如果 Action 失败，先检查仓库 **Settings → Actions → General → Workflow permissions** 是否为 **Read and write permissions**，然后重新运行该 Action。
+只编辑 `courses/` 里的源 JSON。不要手工改 `published/`、MP3 文件名、`audioFiles` 或 `audioRecipe`。手动导入自定义课仍不会触发音频生成。
 
 ---
 
@@ -89,26 +79,22 @@ audio/nce1_l33_34/uk/
 | 路径 | 作用 |
 |---|---|
 | `index.html` | 唯一正在使用的 App |
-| `courses/nce*.json` | 正式课程来源，页面和音频生成共用 |
-| `courses/catalog.json` | Jekyll 模板，构建后生成正式课程 ID 列表，无需手工维护 |
+| `courses/nce*.json` | 唯一手工维护的课程来源 |
+| `published/` | 自动生成的正式课程版本，包含每个实际音频文件的映射 |
+| `courses/catalog.json` | Jekyll 模板，只列出已就绪的正式课程，无需手工维护 |
 | `js/course-library.js` | 课程目录、按需加载、可替换课程缓存和本地自定义课 |
 | `js/progress-store.js` | 本地进度、备份和恢复，与可重新下载的课程数据分开 |
 | `audio/<课程id>/us/` | 美音 MP3 |
 | `audio/<课程id>/uk/` | 英音 MP3 |
-| `scripts/generate_nce_audio.py` | 生成缺失的 MP3，已有文件默认不重做 |
-| `.github/workflows/generate-nce-audio.yml` | 提交课程 JSON 后自动生成音频 |
+| `scripts/generate_nce_audio.py` | Kokoro/FFmpeg 音频渲染工具 |
+| `scripts/publish_courses.py` | 准备可发布的课程快照，重用未修改的音频并验证完整性 |
+| `.github/workflows/generate-nce-audio.yml` | 从校验到 Pages 发布的自动流程 |
 
 维护时不要改这些约定，除非同时改 App、生成脚本和 Action。
 
 修改任何已发布课程，都改 `courses/<id>.json` 并提高 `dataVersion`。句子和题目的 ID 会关联现有进度：已有 ID 不要重排或复用给不同内容。逐课准备新内容仍然只需要改相应的 JSON。
 
-如果某课英文改了，需要重新生成对应 MP3。默认脚本会跳过已存在的文件。这时要运行：
-
-```bash
-python3 scripts/generate_nce_audio.py --accent both --force
-```
-
-或者删掉该课 `audio/<课程id>/` 后再让 Action 重新生成。
+改英文只重做相关片段，两种口音使用新 URL，避免 Safari 继续读旧音频；只改中文或语法题不会重做未变化的音频。旧音频仍留存，保证打开旧版课程或尚未刷新的页面也有文件可用。
 
 本地预览使用 `jekyll serve --baseurl /nce-learning-english`，打开 `http://localhost:4000/nce-learning-english/`；直接双击 HTML 或用普通文件服务器服务源目录，不会渲染课程目录模板。可用 `node --test tests/*.test.js` 检查课程和进度逻辑。
 

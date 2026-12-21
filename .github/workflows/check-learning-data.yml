@@ -22,3 +22,7 @@ jobs:
           destination: ./_site
       - name: Test the built catalog and progress backups
         run: NCE_PAGES_DIR=_site node --test tests/*.test.js
+      - name: Test audio releases and check the published media
+        run: |
+          python3 -B -m unittest discover -s tests -p 'test_*.py'
+          python3 -B scripts/publish_courses.py --verify --published _site/published --audio _site/audio

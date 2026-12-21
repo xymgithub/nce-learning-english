@@ -76,14 +76,18 @@ def grammar_examples(course: dict) -> list[str]:
 
 def collect_items(course: dict) -> list[tuple[str, str]]:
     items: list[tuple[str, str]] = []
-    seen: set[str] = set()
+    seen: dict[str, str] = {}
     sentence_texts: set[str] = set()
 
     def add(key: str, text: str) -> None:
         text = str(text or "").strip()
-        if not key or not text or key in seen:
+        if not key or not text:
             return
-        seen.add(key)
+        if key in seen:
+            if seen[key] != text and not (key.startswith("w_") and seen[key].casefold() == text.casefold()):
+                raise ValueError(f"{course['id']}: different text uses the same audio key {key}")
+            return
+        seen[key] = text
         items.append((key, text))
 
     for sentence in course.get("sentences") or []:

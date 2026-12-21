@@ -120,7 +120,7 @@
         throw new Error("这门课不在课程目录中");
       }
       try {
-        const course = await fetchJson(`./courses/${id}.json`);
+        const course = await fetchJson(`./published/${id}.json`);
         const error = validateCourse(course, id);
         if (error) throw new Error(error);
         cache = [course, ...cache.filter((c) => c.id !== id)].slice(0, 4);

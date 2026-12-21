@@ -6,6 +6,7 @@ const { createLibrary, parseCatalog, scopeOf, validateCourse } = require("../js/
 const { createStore } = require("../js/progress-store");
 
 const dir = join(__dirname, "../courses");
+const publishedDir = join(__dirname, "../published");
 const first = require("../courses/nce1_l29_30.json");
 const second = require("../courses/nce1_l31_32.json");
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -39,11 +40,12 @@ test("published JSON obeys the application contract", () => {
   assert.match(validateCourse(broken, second.id), /答案无效/);
 });
 
-test("Pages builds a catalog that includes every course, rooted correctly under a project URL", { skip: !buildDir }, () => {
+test("Pages lists complete releases but never lists source-only courses", { skip: !buildDir }, () => {
   const catalog = JSON.parse(readFileSync(join(buildDir, "courses/catalog.json"), "utf8"));
-  assert.deepEqual([...parseCatalog(catalog)].sort(), [...sourceIds].sort());
+  const releasedIds = readdirSync(publishedDir).filter((name) => name.endsWith(".json")).map((name) => name.slice(0, -5));
+  assert.deepEqual([...parseCatalog(catalog)].sort(), releasedIds.sort());
   for (const id of catalog.ids) {
-    assert.equal(validateCourse(JSON.parse(readFileSync(join(buildDir, "courses", `${id}.json`), "utf8")), id), "");
+    assert.equal(validateCourse(JSON.parse(readFileSync(join(buildDir, "published", `${id}.json`), "utf8")), id), "");
   }
 });
 
@@ -63,7 +65,7 @@ test("catalog is sorted numerically, loads only selected courses and accepts sin
   assert.deepEqual(library.list().map((entry) => entry.id), ["nce1_l9_10", first.id, second.id, "nce1_l100_101", long.id]);
   assert.deepEqual(seen, ["./courses/catalog.json"]);
   assert.equal((await library.open(long.id)).course, long);
-  assert.deepEqual(seen, ["./courses/catalog.json", "./courses/nce2_l1.json"]);
+  assert.deepEqual(seen, ["./courses/catalog.json", "./published/nce2_l1.json"]);
   assert.equal(scopeOf({ group: "L310 核心句" }), "L310");
   assert.deepEqual([...new Set(second.sentences.map(scopeOf))], ["L31", "L32"]);
 });

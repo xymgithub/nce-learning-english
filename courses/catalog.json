@@ -7,7 +7,7 @@ layout: null
   "ids": [
     {%- assign separator = "" -%}
     {%- for file in course_files -%}
-      {%- assign course_path = "/courses/" | append: file.name -%}
+      {%- assign course_path = "/published/" | append: file.name -%}
       {%- if file.path == course_path -%}
         {{ separator }}{{ file.basename | jsonify }}
         {%- assign separator = ", " -%}
