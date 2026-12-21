@@ -1,0 +1,54 @@
+name: Generate NCE Static MP3 Audio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "courses/*.json"
+      - "scripts/generate_nce_audio.py"
+      - ".github/workflows/generate-nce-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg libsndfile1
+
+      - name: Install Kokoro ONNX
+        run: pip install kokoro-onnx soundfile
+
+      - name: Generate missing MP3 files (US and UK)
+        env:
+          KOKORO_MODEL_DIR: /tmp/kokoro-models
+        run: python3 scripts/generate_nce_audio.py --accent both --out audio
+
+      - name: Commit new MP3 files back to repo
+        run: |
+          if [ -n "$(git status --porcelain audio/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add audio/
+            git commit -m "chore: generate static Kokoro MP3 audio packs"
+            git push
+          else
+            echo "No new MP3 files needed."
+          fi
