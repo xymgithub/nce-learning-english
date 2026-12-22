@@ -177,6 +177,41 @@
     align-items: center;
   }
 
+  /* Guided Session Banner */
+  .guided-bar {
+    position: sticky;
+    top: calc(var(--header-h, 62px) + 6px);
+    z-index: 38;
+    margin: 6px 12px 0;
+    border-radius: 12px;
+    background: rgba(15, 125, 83, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    padding: 5px 10px 5px 12px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(15, 125, 83, 0.2);
+  }
+  .guided-bar.open { display: flex; }
+  .guided-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .guided-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .guided-btn.next {
+    background: #FFFFFF;
+    color: #0F7D53;
+  }
+
   /* Views */
   .view { padding: 14px 16px 24px; display: none; animation: fadeIn 0.2s ease; }
   .view.active { display: block; }
@@ -244,6 +279,118 @@
     font-weight: 600;
     flex-shrink: 0;
   }
+
+  /* Hero Progress Card */
+  .hero-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px;
+  }
+  .hero-ring-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
+  .hero-ring-wrap svg { transform: rotate(-90deg); width: 78px; height: 78px; }
+  .hero-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+  }
+  .hero-pct { font-size: 18px; font-weight: 800; color: var(--ink); }
+  .hero-pct-lbl { font-size: 10px; color: var(--ink-2); margin-top: 2px; }
+  .hero-info { flex: 1; min-width: 0; }
+  .hero-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hero-kicker { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+  .streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: #B45309;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .hero-title { font-size: 17.5px; font-weight: 700; color: var(--ink); margin: 3px 0 6px; line-height: 1.3; }
+  .hero-urgency {
+    font-size: 12px;
+    color: #B45309;
+    background: var(--amber-soft);
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: inline-block;
+    line-height: 1.35;
+  }
+  .hero-urgency.done { color: var(--accent-dark); background: var(--accent-soft); }
+  .hero-workload-bar {
+    height: 6px;
+    background: #E8F0EC;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .hero-workload-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #16A36E, #34D399);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Celebration Card */
+  .celebrate-card {
+    background: linear-gradient(135deg, #E8F7F0 0%, #FFFFFF 100%);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 18px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .celebrate-title { font-size: 18px; font-weight: 800; color: var(--accent-dark); margin: 4px 0; }
+  .celebrate-sub { font-size: 13px; color: var(--ink-2); margin-bottom: 12px; }
+
+  /* 5 Module Pills */
+  .module-pills {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .module-pill {
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.12s ease;
+  }
+  .module-pill:active { transform: scale(0.95); }
+  .module-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .module-name { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .module-sub { font-size: 10.5px; color: var(--ink-2); }
 
   /* Segmented & Filters */
   .segmented {
@@ -1087,6 +1234,17 @@
   }
   .report-score-num { font-size: 32px; font-weight: 800; line-height: 1; }
   .report-score-lbl { font-size: 11px; font-weight: 600; opacity: 0.92; margin-top: 3px; }
+  .report-metrics-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .report-praise { text-align: center; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+  .report-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .report-metric-lbl { font-size: 11.5px; color: var(--ink-2); }
+  .report-metric-val { font-size: 21px; font-weight: 800; color: var(--ink); margin-top: 2px; }
   .rep-word-ok { color: var(--accent-dark); font-weight: 700; }
   .rep-word-miss {
     color: #B45309;
@@ -1097,6 +1255,43 @@
     cursor: pointer;
   }
 
+
+  /* v4.5 Live Daily Task Cards & Audio Diagnostic Popover */
+  .milestone-cue {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 2px 6px;
+  }
+  .milestone-cue b { color: var(--accent-dark); }
+  .module-pill {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 4px 12px;
+  }
+  .module-pill.pending {
+    background: #FFFDF7;
+    box-shadow: 0 3px 14px rgba(217, 119, 6, 0.08);
+  }
+  .module-pill.complete .module-sub { color: var(--accent-dark); font-weight: 700; }
+  .module-pill.pending .module-sub { color: #B45309; font-weight: 700; }
+  .module-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.5px;
+    background: #E8F0EC;
+  }
+  .module-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .module-pill.pending .module-bar-fill { background: #F59E0B; }
 
   .audio-diag-pop {
     position: fixed;
@@ -1140,28 +1335,16 @@
     border-radius: 999px;
   }
   .ft-hist-pill b { color: var(--accent-dark); }
-  .pocket-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .pocket-entry .primary-btn { flex-shrink: 0; }
-  .pocket-title { margin: 0 0 4px; font-size: 19px; }
-  .pocket-detail { margin: 4px 0; color: var(--ink-2); font-size: 13px; }
-  .pocket-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .pocket-track-picker select { margin-left: 8px; padding: 6px; font: inherit; }
-  #pocketSeek { width: 100%; margin: 12px 0 4px; accent-color: var(--accent-dark); }
-  .pocket-position { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
-  .pocket-sentence { min-height: 3em; margin: 14px 0; font-size: 18px; font-weight: 650; }
-  .pocket-review-btn { width: 100%; text-align: left; margin-top: 8px; }
-  .study-stack { display: grid; gap: 12px; }
-  .study-options { display: grid; gap: 8px; margin: 12px 0; }
-  .study-options select { min-width: 0; max-width: 100%; font: inherit; padding: 8px; }
-  .study-options label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; }
-  #view-overview > .study-entry, #view-overview > .pocket-entry { margin-bottom: 12px; }
-  .study-entry button, .pocket-actions button, .pocket-entry button, .pocket-track-picker select, .hard-toggle { min-height: 44px; }
-  .study-entry h2, .study-stack h2 { margin: 0 0 6px; }
-  .study-figure { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; }
-  .study-figure span { font-size: 13px; color: var(--ink-2); }
-  .study-figure b { color: var(--ink); }
-  .hard-toggle[aria-pressed="true"] { background: var(--amber-soft); color: #92400e; }
-  .reader-row .hard-toggle { margin-top: 6px; }
+  .delta-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--accent-dark);
+    margin-left: 4px;
+  }
 
 </style>
 </head>
@@ -1187,10 +1370,16 @@
     </div>
   </header>
 
+  <!-- One-Flow Guided Session Bar -->
+  <div class="guided-bar" id="guidedBar">
+    <span id="guidedLabel">快练 1/3 · 到期错题</span>
+    <div class="guided-actions">
+      <button class="guided-btn" id="btnGuidedExit" type="button">退出</button>
+      <button class="guided-btn next" id="btnGuidedNext" type="button">下一步 →</button>
+    </div>
+  </div>
+
   <main class="view active" id="view-overview"></main>
-  <main class="view" id="view-today"></main>
-  <main class="view" id="view-hard"></main>
-  <main class="view" id="view-pocket"></main>
   <main class="view" id="view-quiz"></main>
   <main class="view" id="view-shadow"></main>
   <main class="view" id="view-recite"></main>
@@ -1303,7 +1492,7 @@
         <div class="dict-word" id="dictWord">word</div>
         <div class="dict-pos" id="dictPos">n.</div>
       </div>
-      <button class="star-btn" id="dictStarBtn" type="button" aria-label="收藏单词" aria-pressed="false">
+      <button class="star-btn" id="dictStarBtn" type="button" aria-label="收藏到错题复习">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
       </button>
     </div>
@@ -1315,7 +1504,7 @@
     <div class="dict-def" id="dictDef">加载中…</div>
     <div class="dict-ctx" id="dictCtx" style="display:none"></div>
     <div class="dict-actions-bar">
-      <button class="secondary-btn" id="dictAddReviewBtn" type="button" style="flex:1">加入复习</button>
+      <button class="secondary-btn" id="dictAddReviewBtn" type="button" style="flex:1">+ 加入 1/3/7天复习</button>
       <button class="primary-btn" id="dictGoQuizBtn" type="button" style="flex:1">去刷对应语法题 →</button>
     </div>
   </div>
@@ -1328,7 +1517,7 @@
       <div class="modal-title" id="dataModalTitle">学习数据</div>
       <button class="icon-btn-sm" id="btnCloseImport" type="button" aria-label="关闭">✕</button>
     </div>
-    <p class="data-note">下载练习进度、今日计划、续听位置、难句、错题、收藏和设置，保存到 iPhone 的「文件」。课程和音频不在备份里。</p>
+    <p class="data-note">下载练习进度、错题、收藏和设置，保存到 iPhone 的「文件」。课程和音频不在备份里。</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;">
       <button class="primary-btn" id="btnExportAllBackup" type="button" style="flex:1">下载进度备份</button>
       <button class="secondary-btn" id="btnRestoreBackup" type="button" style="flex:1">从文件恢复</button>
@@ -1362,9 +1551,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="./js/course-library.js"></script>
-<script src="./js/pocket-player.js"></script>
-<script src="./js/study-flow.js"></script>
-<script src="./js/study-ui.js"></script>
 <script src="./js/progress-store.js"></script>
 <script>
 (function () {
@@ -1372,7 +1558,6 @@
 
   const { DEFAULT_ID, validateCourse, scopeOf, createLibrary } = window.NceCourses;
   const { createStore, parseBackup } = window.NceProgress;
-  const Study = window.NceStudy;
   const storage = {
     get length() { return localStorage.length; },
     key: (i) => localStorage.key(i),
@@ -1401,7 +1586,7 @@
   /* =========================================================
      App State & Persistence
      ========================================================= */
-  const todayStr = () => Study.localDay();
+  const todayStr = () => new Date().toISOString().slice(0, 10);
 
   let currentCourse = null;
   let courseRequest = 0;
@@ -1413,7 +1598,6 @@
     shadowPause: "auto",
     shadowLoopTarget: 1,
     shadowRepeatOne: false,
-    studyMinutes: 45,
     lastBackupAt: Date.now(),
     streakDays: 0,
     lastStudyDate: "",
@@ -1428,9 +1612,10 @@
     overviewSub: "vocab",
     vocabFilter: "ALL",
     vocabHide: "none",
-    planListening: null,
-    studyResult: null,
-    reviewKey: null,
+    // Guided one-flow session
+    guidedActive: false,
+    guidedStep: 0, // 0: errors, 1: quiz, 2: recite
+    showCelebration: false,
     // Shadowing (纯净精听)
     shadowIdx: 0,
     shadowPlaying: false,
@@ -1456,7 +1641,6 @@
     quizAnswersById: {}, // q.id -> { correct, userVal }
     quizMatchSelectedLeft: null,
     quizMatchPairsById: {},
-    quizMatchMistakes: {},
     quizHintById: {}, // q.id -> { leftIdx: rightIdx }
     quizSessionDone: false,
     quizSessionWrongTags: [],
@@ -1470,6 +1654,7 @@
     ftPeeks: {}, // "sId_wordIdx" -> 1 (first letter) | 2 (full)
     ftRecording: false,
     ftTranscript: "",
+    ftStartedAt: 0,
     ftKbOpen: false,
     ftReport: null,
     reciteKbOpen: false,
@@ -1485,7 +1670,6 @@
   };
 
   let activeAudioEl = null;
-  let playbackMode = null;
   let audioTimer = null;
   let watchdogTimer = null;
   let loopTimeout = null;
@@ -1495,6 +1679,7 @@
   let lastAudioStatus = "static"; // 'static' | 'fallback'
   let lastAudioReason = "静态音频就绪";
   let ftSpeechRec = null;
+  let ftInterimText = "";
   let mediaRecorder = null;
   let recChunks = [];
   let recStream = null;
@@ -1529,14 +1714,6 @@
   function saveMeta() {
     try { learning.writeMeta(meta); } catch (error) { reportSaveError(error); }
   }
-  function saveStudyMeta(patch) {
-    try {
-      const next = { ...meta, ...patch };
-      learning.writeMeta(next);
-      meta = next;
-      return true;
-    } catch (error) { reportSaveError(error); return false; }
-  }
 
   function bumpDailyActivity() {
     const t = todayStr();
@@ -1546,9 +1723,8 @@
     }
     meta.todayCount += 1;
     if (meta.lastStudyDate !== t) {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      meta.streakDays = meta.lastStudyDate === Study.localDay(yesterday) ? (meta.streakDays || 0) + 1 : 1;
+      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      meta.streakDays = meta.lastStudyDate === y ? (meta.streakDays || 0) + 1 : 1;
       meta.lastStudyDate = t;
     }
     saveMeta();
@@ -1596,20 +1772,14 @@
   function getProgress(cid) {
     const id = cid || getCourse().id;
     const saved = learning.readProgress(id);
-    const progress = { shadowDone: {}, recited: {}, mastered: {}, quizResults: {}, hardSentences: {}, listened: {} };
+    const progress = { shadowDone: {}, recited: {}, mastered: {}, quizResults: {} };
     for (const key of Object.keys(progress)) {
       if (saved?.[key] && typeof saved[key] === "object" && !Array.isArray(saved[key])) progress[key] = saved[key];
     }
-    if (saved?.pocket) progress.pocket = saved.pocket;
     return progress;
   }
   function saveProgress(progress, id) {
-    id ||= getCourse().id;
-    const latest = learning.readProgress(id);
-    try { learning.writeProgress(id, { ...progress, ...Object.fromEntries(["pocket", "hardSentences", "listened"]
-      .filter((field) => latest?.[field] !== undefined).map((field) => [field, latest[field]])) }); }
-    catch (error) { reportSaveError(error); return false; }
-    return true;
+    try { learning.writeProgress(id || getCourse().id, progress); } catch (error) { reportSaveError(error); }
   }
 
   let toastTimer = null;
@@ -1733,28 +1903,6 @@
     if (!singletonAudio) singletonAudio = bindInlineAudio(new Audio());
     return singletonAudio;
   }
-  const pocket = window.NcePocket.createPlayer({
-    claim: () => {
-      stopAllAudio();
-      setAudioSession("playback");
-      setPlaybackMode("pocket");
-      return getSingletonAudio();
-    },
-    canPlay: () => {
-      if (state.tab !== "pocket") return false;
-      if (!meta.muted) return true;
-      showToast("请先取消静音");
-      return false;
-    },
-    save: (id, position) => {
-      const progress = learning.readProgress(id);
-      const listened = position.finished ? { ...progress?.listened, [position.trackId]: true } : progress?.listened;
-      try { learning.writeProgress(id, { ...progress, ...(listened ? { listened } : {}), pocket: position }); }
-      catch (error) { reportSaveError(error); return false; }
-      return true;
-    },
-    update: updatePocketPlayer
-  });
   function getUnlockAudio() {
     if (!unlockAudioEl) {
       unlockAudioEl = bindInlineAudio(new Audio());
@@ -1763,8 +1911,6 @@
     return unlockAudioEl;
   }
   function stopAllAudio(opts) {
-    pocket.release();
-    if (playbackMode === "pocket") setPlaybackMode(null);
     const keepVocab = !!(opts && opts.preserveVocabUI);
     playToken += 1;
     clearTimeout(audioTimer);
@@ -1845,8 +1991,9 @@
     }
     return "p_" + slugifyAudioKey(clean);
   }
-  function getStaticMp3Url(audioKey, acc, c = getCourse()) {
+  function getStaticMp3Url(audioKey, acc) {
     if (!audioKey) return "";
+    const c = getCourse();
     const base = (c && c.audioBase) ? String(c.audioBase).replace(/\/+$/, "") : `./audio/${c.id}`;
     const released = c?.audioFiles?.[acc]?.[audioKey];
     const file = typeof released === "string" && /^[A-Za-z0-9_-]+\.mp3$/.test(released)
@@ -1914,7 +2061,7 @@
     }
     if (typeof activeWatchdogRearm === "function") activeWatchdogRearm();
   }
-  function playMediaUrl(src, rate, onDone, onBlocked, onComplete) {
+  function playMediaUrl(src, rate, onDone, onBlocked) {
     const myToken = playToken;
     const player = getSingletonAudio();
     activeAudioEl = player;
@@ -2000,10 +2147,7 @@
       setOfflineIndicator(false);
       armWatchdog();
     };
-    player.onended = () => {
-      if (!settled && myToken === playToken && player.ended) onComplete?.();
-      finish();
-    };
+    player.onended = finish;
     player.onerror = () => {
       if (settled || myToken !== playToken) return;
       if (!playerMatchesSrc(player, src)) return;
@@ -2046,7 +2190,7 @@
     const acc = accentOverride || meta.accent || "us";
     const rate = rateOverride ? Math.min(1.5, Math.max(0.5, Number(rateOverride))) : Math.min(1.5, Math.max(0.6, Number(state.shadowRate || 1.0)));
     const audioKey = resolveAudioKey(clean, opts && opts.audioKey);
-    const staticUrl = audioKey ? getStaticMp3Url(audioKey, acc, opts?.course) : "";
+    const staticUrl = audioKey ? getStaticMp3Url(audioKey, acc) : "";
     if (!staticUrl) {
       showToast("这句还没有静态音频");
       if (onDone) onDone();
@@ -2058,7 +2202,7 @@
       return;
     }
     warmStaticAudio(staticUrl).catch(() => {});
-    playMediaUrl(staticUrl, rate, onDone, null, opts?.onComplete);
+    playMediaUrl(staticUrl, rate, onDone);
   }
 
   function speakSequence(texts, accentOverride) {
@@ -2081,43 +2225,35 @@
   /* =========================================================
      Global Error Book & Spaced Repetition (1d / 3d / 7d)
      ========================================================= */
-  function recordErrorItem({ key, kind, title, sub, answer, explain, lessonTag }, c = getCourse()) {
+  const SR_DAYS = [1, 3, 7];
+  function recordErrorItem({ key, kind, title, sub, answer, explain, lessonTag, starred }) {
+    const c = getCourse();
     const ex = meta.globalErrors[key];
     const now = Date.now();
-    return {
-      ...meta.globalErrors,
-      [key]: { ...ex, key, courseId: c.id, lessonTag: lessonTag || c.lesson, kind, title,
-        sub: sub || "", answer: answer || "", explain: explain || "", reviewActive: true,
-        wrongCount: (Number(ex?.wrongCount) || 0) + 1, streak: 0, stage: 0,
-        nextReviewAt: Study.isScheduled(ex) ? Math.min(Number(ex.nextReviewAt) || now, now) : now }
-    };
-  }
-  function saveErrorItem(details, c) {
-    const saved = saveStudyMeta({ globalErrors: recordErrorItem(details, c) });
-    updateErrorBadge();
-    return saved;
-  }
-  function setWordStudy(word, action) {
-    const key = `word:${word}`;
-    const existing = meta.globalErrors[key];
-    const c = getCourse();
-    const entry = lookupWordLocal(word);
-    const definition = entry?.zh || dictState.definition || Study.wordMeaning(existing || {}, c);
-    const item = existing || { key, kind: "word", title: word, courseId: c.id, lessonTag: c.lesson,
-      sub: definition, wrongCount: 0, stage: 0, reviewActive: false };
-    const errors = { ...meta.globalErrors };
-    if (action === "star") {
-      errors[key] = { ...item, starred: !item.starred, sub: definition };
+    if (ex) {
+      ex.wrongCount = (ex.wrongCount || 0) + (starred ? 0 : 1);
+      if (!starred) { ex.streak = 0; ex.stage = 0; }
+      ex.nextReviewAt = now + SR_DAYS[0] * 86400000;
+      if (starred !== undefined) ex.starred = starred;
+      if (sub) ex.sub = sub;
+      if (answer) ex.answer = answer;
+      if (explain) ex.explain = explain;
     } else {
-      const scheduled = Study.isScheduled(item);
-      if (scheduled && Study.wordMeaning(item)) return showToast("已在复习安排里");
-      if (!definition) return showToast("没有可用释义，先收藏，查到释义后再加入复习。");
-      errors[key] = scheduled ? { ...item, sub: definition } :
-        { ...item, sub: definition, reviewActive: true, stage: 0, streak: 0, nextReviewAt: Date.now() };
+      meta.globalErrors[key] = {
+        key, courseId: c.id, lessonTag: lessonTag || c.lesson, kind: kind || "quiz",
+        title, sub: sub || "", answer: answer || "", explain: explain || "",
+        wrongCount: starred ? 0 : 1, streak: 0, stage: 0, nextReviewAt: now, starred: !!starred
+      };
     }
-    if (saveStudyMeta({ globalErrors: errors })) {
-      showToast(action === "star" ? (errors[key]?.starred ? "已收藏" : "已取消收藏") : "已加入待复习");
-    }
+    saveMeta();
+    updateErrorBadge();
+  }
+  function removeErrorStar(key) {
+    const item = meta.globalErrors[key];
+    if (!item) return;
+    if (item.wrongCount === 0) delete meta.globalErrors[key];
+    else item.starred = false;
+    saveMeta();
     updateErrorBadge();
   }
   function getErrorList() {
@@ -2126,7 +2262,7 @@
   function updateErrorBadge() {
     const b = document.getElementById("errTabBadge");
     if (!b) return;
-    const due = getErrorList().filter((e) => Study.isDue(e)).length;
+    const due = getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
     b.style.display = due > 0 ? "flex" : "none";
     b.textContent = due > 99 ? "99+" : String(due);
   }
@@ -2213,18 +2349,15 @@
   }
   function renderDictSheetContent(wordKey) {
     const entry = lookupWordLocal(wordKey);
-    dictState.definition = entry?.zh || "";
     document.getElementById("dictWord").textContent = wordKey;
     const starKey = `word:${wordKey}`;
     const isStarred = !!(meta.globalErrors[starKey] && meta.globalErrors[starKey].starred);
     const starBtn = document.getElementById("dictStarBtn");
     starBtn.classList.toggle("starred", isStarred);
-    starBtn.setAttribute("aria-pressed", String(isStarred));
     starBtn.querySelector("svg").setAttribute("fill", isStarred ? "currentColor" : "none");
 
     const revBtn = document.getElementById("dictAddReviewBtn");
-    revBtn.disabled = Study.isScheduled(meta.globalErrors[starKey]) && !!Study.wordMeaning(meta.globalErrors[starKey]);
-    revBtn.textContent = revBtn.disabled ? "已加入复习" : "加入复习";
+    revBtn.textContent = isStarred ? "✓ 已在 1/3/7天复习" : "+ 加入 1/3/7天复习";
 
     const ctxEl = document.getElementById("dictCtx");
     if (dictState.contextSentence && dictState.contextSentence.toLowerCase().includes(wordKey)) {
@@ -2253,18 +2386,15 @@
       const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(w)}`);
       if (!r.ok) throw new Error();
       const d = await r.json();
-      if (document.getElementById("dictWord").textContent !== w) return;
       const item = d[0];
       const ph = (item.phonetics || []).find((p) => p.text)?.text || "";
       if (ph) { document.getElementById("dictIpaUS").textContent = ph; document.getElementById("dictIpaUK").textContent = ph; }
       const m = item.meanings && item.meanings[0];
       if (m) {
         document.getElementById("dictPos").textContent = m.partOfSpeech || "词条";
-        dictState.definition = m.definitions?.[0]?.definition || "";
-        defEl.textContent = dictState.definition || "暂无释义";
+        defEl.textContent = (m.definitions && m.definitions[0] && m.definitions[0].definition) || "暂无释义";
       }
     } catch (e) {
-      if (document.getElementById("dictWord").textContent !== w) return;
       document.getElementById("dictPos").textContent = "离线词典";
       defEl.textContent = "当前离线或词典暂不可用，可先点击上方美/英音收听发音。";
     }
@@ -2308,7 +2438,7 @@
   }
 
   /* =========================================================
-     Header & Tabs
+     Header, Tabs & One-Flow Guided Session
      ========================================================= */
   function updateHeader() {
     const c = getCourse();
@@ -2318,21 +2448,74 @@
     document.getElementById("btnMuteToggle").classList.toggle("muted", !!meta.muted);
     updateErrorBadge();
   }
+  function getGuidedStepRemaining(step) {
+    const c = getCourse();
+    const prog = getProgress(c.id);
+    if (step === 0) return getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
+    if (step === 1) return Math.max(0, (c.quiz || []).filter((q) => !prog.quizResults[q.id]?.correct).length);
+    return Math.max(0, (c.sentences || []).filter((s) => !prog.recited[s.id]).length);
+  }
+  function updateGuidedBar() {
+    const bar = document.getElementById("guidedBar");
+    if (!state.guidedActive) { bar.classList.remove("open"); return; }
+    const rem = getGuidedStepRemaining(state.guidedStep);
+    const labelMap = [
+      `到期错题 · 剩 ${rem} 项`,
+      `语法巩固 · 剩 ${rem} 题`,
+      `开口背诵 · 剩 ${rem} 句`
+    ];
+    document.getElementById("guidedLabel").textContent = `快练 ${state.guidedStep + 1}/3 · ${labelMap[state.guidedStep] || ""}`;
+    bar.classList.add("open");
+    document.getElementById("btnGuidedNext").textContent = state.guidedStep >= 2 ? "完成快练 ✓" : (rem === 0 ? "下一步 ✓" : "跳过 →");
+  }
+  function startGuidedSession() {
+    state.guidedActive = true;
+    const due = getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
+    if (due > 0) {
+      state.guidedStep = 0;
+      state.errorFilter = "DUE";
+      switchTab("errors");
+    } else {
+      state.guidedStep = 1;
+      resetQuizSession("UNSEEN", "ALL");
+      switchTab("quiz");
+    }
+    updateGuidedBar();
+  }
+  function advanceGuidedStep() {
+    if (state.guidedStep === 0) {
+      state.guidedStep = 1;
+      resetQuizSession("UNSEEN", "ALL");
+      switchTab("quiz");
+    } else if (state.guidedStep === 1) {
+      state.guidedStep = 2;
+      state.reciteMode = "speak";
+      switchTab("recite");
+    } else {
+      state.guidedActive = false;
+      state.showCelebration = true;
+      bumpDailyActivity();
+      playChime("win");
+      switchTab("overview");
+    }
+    updateGuidedBar();
+  }
   function switchTab(tabName) {
     if (!getCourse()) return;
-    if (studyAnchor || studyPending) checkpointStudy();
-    const previous = state.tab;
+    if (state.guidedActive) {
+      const expectedTabs = ["errors", "quiz", "recite"];
+      if (tabName !== expectedTabs[state.guidedStep]) {
+        state.guidedActive = false;
+        updateGuidedBar();
+      }
+    }
     state.tab = tabName;
-    if (tabName !== "pocket") state.planListening = null;
-    if (tabName !== "today") state.studyResult = null;
-    if (tabName !== "errors") state.reviewKey = null;
     state.shadowPopOpen = "";
-    if (tabName !== "shadow" || previous === "pocket") {
+    if (tabName !== "shadow") {
       state.shadowPlaying = false;
       stopRecording();
       stopAllAudio();
     }
-    if (tabName !== "shadow" && playbackMode === "shadow") setPlaybackMode(null);
     if (tabName !== "recite") { stopReciteCapture(); stopFulltextRec(); }
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     const target = document.getElementById(`view-${tabName}`);
@@ -2346,15 +2529,11 @@
       state.shadowFollow = true;
     }
     renderActiveView();
-    syncStudyClock();
     if (tabName !== "shadow") window.scrollTo({ top: 0, behavior: "instant" });
   }
   function renderActiveView() {
     try {
       if (state.tab === "overview") renderOverview();
-      else if (state.tab === "pocket") renderPocket();
-      else if (state.tab === "today") renderToday();
-      else if (state.tab === "hard") renderHardSentences();
       else if (state.tab === "quiz") renderQuiz();
       else if (state.tab === "shadow") renderShadow();
       else if (state.tab === "recite") renderRecite();
@@ -2370,511 +2549,126 @@
     }
   }
 
-  /* Daily plan and review exercises share the same question renderer. */
-  let studyAnchor = 0;
-  let studyCountUntil = 0;
-  let studyIdleAfter = 0;
-  let studyPending = 0;
-  let studyTimer;
-  const getPlan = () => Study.validPlan(meta.daily) ? meta.daily : null;
-  function accrueStudy(now = Date.now()) {
-    if (studyAnchor) studyPending += Math.max(0, Math.min(now, studyCountUntil) - studyAnchor) / 1000;
-    const plan = getPlan();
-    const inSession = state.tab === "today" || (state.tab === "pocket" && state.planListening);
-    studyAnchor = inSession && !document.hidden && !plan?.closed && plan?.courseId === getCourse()?.id && Study.nextTask(plan) &&
-      !state.studyResult && (plan.seconds + studyPending < plan.minutes * 60) ? now : 0;
-    studyCountUntil = state.tab === "pocket" && state.planListening && pocket.view()?.status === "playing" ?
-      Infinity : studyIdleAfter;
-  }
-  function touchStudy() {
-    const now = Date.now();
-    accrueStudy(now);
-    studyIdleAfter = now + 90000;
-    if (studyCountUntil !== Infinity) studyCountUntil = studyIdleAfter;
-  }
-  function checkpointStudy(patch = {}) {
-    accrueStudy();
-    const plan = patch.daily || getPlan();
-    if (!plan) return saveStudyMeta(patch);
-    const elapsed = Math.min(plan.minutes * 60, plan.seconds + studyPending);
-    if (!("daily" in patch) && !Object.keys(patch).length && elapsed === plan.seconds) return true;
-    if (!saveStudyMeta({ ...patch, daily: { ...plan, seconds: elapsed } })) return false;
-    studyPending = 0;
-    return true;
-  }
-  function updateStudyClock() {
-    accrueStudy();
-    const plan = getPlan();
-    if (studyPending >= 10 || (plan && studyPending && plan.seconds + studyPending >= plan.minutes * 60)) checkpointStudy();
-    const clock = document.getElementById("todayClock");
-    if (clock && getPlan()) {
-      const current = getPlan();
-      const remain = Math.max(0, current.minutes * 60 - current.seconds - studyPending);
-      clock.textContent = remain >= 1 ? `剩余 ${pocketClock(Math.ceil(remain))} / ${plan.minutes} 分钟` : "预算已到，本项可以收尾";
-    }
-  }
-  function syncStudyClock() {
-    clearInterval(studyTimer);
-    updateStudyClock();
-    if (studyAnchor) {
-      studyTimer = setInterval(updateStudyClock, 1000);
-    }
-  }
-  async function openToday({ currentOnly = false } = {}) {
-    if (studyAnchor || studyPending) checkpointStudy();
-    const token = ++courseRequest;
-    let c = getCourse();
-    const previous = getPlan();
-    const day = todayStr();
-    if (!currentOnly && previous && (previous.day === day || Study.unfinished(previous)) && c.id !== previous.courseId) {
-      try {
-        const { course } = await library.open(previous.courseId);
-        if (token !== courseRequest) return;
-        activateCourse(course, { remember: true });
-        c = getCourse();
-      } catch (_) {
-        if (token === courseRequest) switchTab("today");
-        return;
-      }
-    }
-    if (!previous || previous.day !== day || currentOnly) {
-      const plan = Study.makePlan({ course: c, progress: getProgress(c.id), reviews: getErrorList(),
-        tracks: getPocketTracks(), minutes: meta.studyMinutes, day, previous: currentOnly ? null : previous });
-      if (!saveStudyMeta({ daily: plan })) return;
-      studyPending = 0;
-    }
-    state.studyResult = null;
-    touchStudy();
-    switchTab("today");
-  }
-  function renderStudyExercise(host, card, key, submit, actions) {
-    window.NceStudyUI.renderExercise(host, card, { submit, actions,
-      shuffle: (length) => getStableOrder(key, length) });
-  }
-  async function loadReviewExercise(host, item, { submit, actions }) {
-    const { node, button } = window.NceStudyUI;
-    if (!item) {
-      host.replaceChildren(node("p", "这项复习已不在清单中，可以跳过。"));
-      return;
-    }
-    let c = getCourse();
-    if (c.id !== item.courseId && (item.kind !== "word" || !Study.reviewCard(item, c))) {
-      host.replaceChildren(node("p", "正在载入原题…"));
-      try { c = (await library.open(item.courseId)).course; }
-      catch (_) {
-        if (host.isConnected) host.replaceChildren(node("p", "暂时无法载入原题，进度未改变。"),
-          button("重试", () => loadReviewExercise(host, item, { submit, actions })));
-        return;
-      }
-    }
-    if (!host.isConnected) return;
-    const card = Study.reviewCard(item, c);
-    if (!card) {
-      if (item.kind === "word") {
-        host.replaceChildren(node("p", "这条旧收藏缺少释义，可以查词后补上，也可顺延或移出复习。"),
-          button("查这个词", () => openDictSheet(item.title, "")),
-          button("重新载入复习", () => loadReviewExercise(host, meta.globalErrors[item.key], { submit, actions })));
-      } else {
-        host.replaceChildren(node("p", "这道题或句子已不在当前课程版本中。可以顺延，或在错题页移出复习。"));
-      }
-      return;
-    }
-    renderStudyExercise(host, card, item.key, (ok, answer) => submit(ok, answer, c, card),
-      (row) => {
-        actions(row);
-        if (card.sentence) row.append(button("听原音", () => speakText(card.sentence.en, null, null, null,
-          { audioKey: card.sentence.id, course: c })));
-      });
-  }
-  function recordPracticeResult(c, card, ok, answer) {
-    if (!card.quizId && !(card.sentence && ok)) return true;
-    const progress = getProgress(c.id);
-    if (card.quizId) progress.quizResults[card.quizId] = { correct: ok,
-      attempts: (Number(progress.quizResults[card.quizId]?.attempts) || 0) + 1, lastVal: answer };
-    else progress.recited[card.sentence.id] = true;
-    return saveProgress(progress, c.id);
-  }
-  function renderToday() {
-    const view = document.getElementById("view-today");
-    const plan = getPlan();
-    const c = getCourse();
-    const home = `<button class="secondary-btn" id="btnTodayHome" type="button">返回总览</button>`;
-    const task = Study.nextTask(plan);
-    const done = plan?.tasks.filter((item) => item.status === "done").length || 0;
-    const deferred = plan?.tasks.filter((item) => item.status !== "done").length || 0;
-    const summary = `<p>已完成 ${done} 项${deferred ? ` · 还剩 ${deferred} 项` : ""}。</p>`;
-    const clock = `<p class="pocket-detail" id="todayClock"></p>`;
-    if (!plan || plan.day !== todayStr() || plan.courseId !== c.id) {
-      view.innerHTML = `<section class="card study-entry"><h2>继续今天</h2>
-        <p>${plan && plan.courseId !== c.id ? "计划仍保存在原课程，可以返回继续。" : "可以开始新一天；还未完成的任务会优先进入计划。"}</p>
-        <div class="pocket-actions"><button class="primary-btn" id="btnTodayResume" type="button">打开计划</button>
-        ${plan && plan.courseId !== c.id ? `<button class="secondary-btn" id="btnTodayNewCourse" type="button">改用当前课</button>` : ""}${home}</div></section>`;
-      view.querySelector("#btnTodayResume").addEventListener("click", () => openToday());
-      view.querySelector("#btnTodayNewCourse")?.addEventListener("click", () => {
-        if (window.confirm("用当前课重建今日计划？原课的练习、错题和听力进度仍会保留。")) openToday({ currentOnly: true });
-      });
-    } else if (!task || plan.closed || plan.seconds + studyPending >= plan.minutes * 60) {
-      const budgetReached = plan.seconds + studyPending >= plan.minutes * 60;
-      view.innerHTML = `<section class="card study-entry"><h2>${!task && !deferred ? "今日计划已完成" :
-        budgetReached ? "今天的时间预算已到" : "今天先到这里"}</h2>${summary}${clock}
-        <p class="pocket-detail">${deferred ? "剩余任务明天优先安排，错题按各自的到期时间回来。" : "可以休息，也可以自由练习，不需要凑满时间。"}</p>
-        <div class="pocket-actions">${task && !budgetReached ? `<button class="primary-btn" id="btnTodayContinue" type="button">继续今天</button>` : ""}${home}</div></section>`;
-      view.querySelector("#btnTodayContinue")?.addEventListener("click", () => {
-        if (checkpointStudy({ daily: { ...getPlan(), closed: false } })) {
-          state.studyResult = null;
-          touchStudy();
-          renderToday();
-          syncStudyClock();
-        }
-      });
-    } else {
-      view.innerHTML = `<div class="study-stack"><section class="card study-entry"><h2>继续今天 · ${escapeHtml(Study.LABELS[task.kind])}</h2>
-        <p class="pocket-detail">第 ${plan.tasks.indexOf(task) + 1} / ${plan.tasks.length} 项 · ${escapeHtml(c.title)}</p>${clock}
-        <div id="todayTask"></div>
-        <div class="pocket-actions"><button class="secondary-btn" id="btnTodayDefer" type="button">这项顺延</button>
-        <button class="secondary-btn" id="btnTodayClose" type="button">今天先到这</button>${home}</div></section></div>`;
-      const taskHost = view.querySelector("#todayTask");
-      renderTodayTask(taskHost, task);
-      view.querySelector("#btnTodayDefer").addEventListener("click", () => {
-        if (completeToday(task, "deferred")) renderToday();
-      });
-      view.querySelector("#btnTodayClose").addEventListener("click", () => {
-        if (checkpointStudy({ daily: { ...getPlan(), closed: true } })) renderToday();
-      });
-    }
-    view.querySelector("#btnTodayHome")?.addEventListener("click", () => switchTab("overview"));
-    updateStudyClock();
-  }
-  function completeToday(task, status, extra = {}) {
-    const plan = getPlan();
-    const next = Study.finishTask(plan, task, status);
-    if (next === plan || !checkpointStudy({ ...extra, daily: next })) return false;
-    state.studyResult = status === "done" ? task.kind : null;
-    document.getElementById("btnTodayDefer")?.setAttribute("disabled", "");
-    updateErrorBadge();
-    return true;
-  }
-  function renderTodayTask(host, task) {
-    const { button, node } = window.NceStudyUI;
-    const c = getCourse();
-    const next = (row) => {
-      row.append(button("下一项", () => { state.studyResult = null; touchStudy(); renderToday(); }, "primary-btn"));
-      if (["recall", "reflect"].includes(task.kind)) {
-        const mark = button("", () => { toggleHardSentence(task.id); updateHardToggle(mark, task.id); });
-        updateHardToggle(mark, task.id);
-        row.append(mark);
-      }
-    };
-    if (task.kind === "review") {
-      loadReviewExercise(host, meta.globalErrors[task.id], {
-        submit: (ok, answer, course, card) => {
-          if (!recordPracticeResult(course, card, ok, answer)) return false;
-          const result = Study.schedule(meta.globalErrors[task.id], ok);
-          const errors = result.item ? { ...meta.globalErrors, [task.id]: result.item } : meta.globalErrors;
-          if (!completeToday(task, "done", { globalErrors: errors })) return false;
-          bumpDailyActivity();
-          return reviewOutcome(result);
-        }, actions: next
-      });
-      return;
-    }
-    if (task.kind === "listen") {
-      const track = getPocketTracks().find((item) => item.id === task.id);
-      if (track) {
-        const ready = getPlan().listenReady === track.id;
-        const play = button(ready ? "打开课文对照" : "开始盲听 / 续听", () => {
-          state.planListening = task;
-          switchTab("pocket");
-          if (!ready) pocket.play();
-        }, "primary-btn");
-        play.id = "btnBeginTodayListen";
-        host.replaceChildren(node("p", ready ? "课文已播完，可以对照原文再继续。" : "先不看原文听一遍，再对照课文。"),
-          play);
-      } else {
-        const sentence = c.sentences.find((s) => s.id === task.id);
-        host.replaceChildren(node("p", "本课暂无整篇音轨。可以听下面一句，或自行朗读后对照。"));
-        if (sentence) {
-          const actions = node("div", "", "pocket-actions");
-          const transcript = node("p", sentence.en);
-          transcript.hidden = true;
-          actions.append(button("听这句原音", () => speakText(sentence.en, null, null, null, { audioKey: sentence.id })),
-            button("对照原句", () => { transcript.hidden = false; }));
-          host.append(actions, transcript, button("对照完，继续", () => {
-            if (completeToday(task, "done")) { state.studyResult = null; renderToday(); }
-          }, "primary-btn"));
-        }
-      }
-      return;
-    }
-    const quiz = task.kind === "quiz" ? c.quiz.find((q) => q.id === task.id) : null;
-    const sentence = task.kind !== "quiz" ? c.sentences.find((s) => s.id === task.id) : null;
-    const card = quiz ? Study.quizCard(quiz) : Study.sentenceCard(sentence);
-    if (!card) { host.replaceChildren(node("p", "课程已修订，本项可顺延，不会改动旧进度。")); return; }
-    renderStudyExercise(host, card, task.id, (ok, answer) => {
-      if (!recordPracticeResult(c, quiz ? { ...card, quizId: quiz.id } : card, ok, answer)) return false;
-      const errors = ok ? meta.globalErrors : recordErrorItem(quiz ?
-        { key: `quiz:${c.id}:${quiz.id}`, kind: "quiz", title: quiz.q, lessonTag: quiz.tag } :
-        { key: `recite:${c.id}:${sentence.id}`, kind: "recite", title: sentence.zh, answer: sentence.en, lessonTag: sentence.group });
-      if (!completeToday(task, "done", { globalErrors: errors })) return false;
-      bumpDailyActivity();
-      return ok ? "本次练习已记录。" : "已加入待复习，之后不用手动找。";
-    }, next);
-  }
-
-  function getPocketTracks() {
-    const c = getCourse();
-    return library.isOfficial(c.id) ? window.NcePocket.tracksFor(c) : [];
-  }
-  function toggleHardSentence(id) {
-    const c = getCourse();
-    if (!c.sentences.some((s) => s.id === id)) return;
-    const progress = learning.readProgress(c.id) || {};
-    const marks = { ...progress.hardSentences };
-    if (marks[id]) delete marks[id];
-    else marks[id] = true;
-    try { learning.writeProgress(c.id, { ...progress, hardSentences: marks }); }
-    catch (error) { reportSaveError(error); }
-  }
-  function updateHardToggle(button, id, label = "标为难句") {
-    const active = !!learning.readProgress(getCourse().id)?.hardSentences?.[id];
-    button.classList.add("hard-toggle");
-    button.textContent = active ? "取消难句标记" : label;
-    button.setAttribute("aria-pressed", String(active));
-  }
-  function markButton(sentence, marks) {
-    const active = !!marks[sentence.id];
-    return `<button type="button" class="chip-soft hard-toggle" data-hard-sentence="${escapeHtml(sentence.id)}"
-      aria-pressed="${active}">${active ? "取消难句标记" : "标为难句"}</button>`;
-  }
-  function openSentence(sentence, mode) {
-    const index = getCourse().sentences.findIndex((s) => s.id === sentence.id);
-    if (index < 0) return;
-    if (mode === "recite") {
-      state.reciteMode = "speak";
-      state.reciteIdx = index;
-      state.reciteHintLevel = 0;
-      state.reciteFeedback = null;
-      switchTab("recite");
-      return;
-    }
-    switchTab("shadow");
-    selectShadowSentence(index, false);
-    speakText(sentence.en, null, null, null, { audioKey: sentence.id, onComplete: () => markShadowComplete(sentence.id) });
-  }
-  function renderHardSentences() {
-    const c = getCourse();
-    const { hardSentences: marks } = getProgress(c.id);
-    const view = document.getElementById("view-hard");
-    const sentences = c.sentences.filter((s) => marks[s.id]);
-    view.innerHTML = `<div class="study-stack"><section class="card study-entry"><h2>我的难句</h2>
-      <p class="pocket-detail">只显示本课自己标记的句子，可重听、背诵或取消标记。</p>
-      ${sentences.length ? "" : `<p>还没有难句。听到卡住的句子，可在口袋听或逐句精听里标记。</p>`}
-      <div class="pocket-actions"><button class="secondary-btn" id="btnHardHome" type="button">返回总览</button>
-      <button class="secondary-btn" id="btnHardShadow" type="button">去逐句精听</button></div></section>
-      ${sentences.map((s) => `<section class="card"><p lang="en"><b>${escapeHtml(s.en)}</b></p><p>${escapeHtml(s.zh)}</p>
-        <div class="pocket-actions">
-        <button class="primary-btn" data-hard-listen="${escapeHtml(s.id)}" type="button">重听这句</button>
-        <button class="secondary-btn" data-hard-practice="${escapeHtml(s.id)}" type="button">背这句</button>
-        ${markButton(s, marks)}</div></section>`).join("")}</div>`;
-    view.querySelector("#btnHardHome").addEventListener("click", () => switchTab("overview"));
-    view.querySelector("#btnHardShadow").addEventListener("click", () => switchTab("shadow"));
-    view.querySelectorAll("[data-hard-sentence]").forEach((b) => b.addEventListener("click", () => {
-      toggleHardSentence(b.dataset.hardSentence);
-      renderHardSentences();
-    }));
-    for (const [mode, attr] of [["shadow", "data-hard-listen"], ["recite", "data-hard-practice"]]) {
-      view.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener("click", () =>
-        openSentence(sentences.find((s) => s.id === b.getAttribute(attr)), mode)));
-    }
-  }
-  function defaultPocketTrack(tracks, saved = learning.readProgress(getCourse().id)?.pocket) {
-    return tracks.find((track) => track.id === saved?.trackId) || tracks[0];
-  }
-  function pocketEntryLabel(track) {
-    const position = window.NcePocket.resumeAt({ id: track.id, ...track.audio[meta.accent] },
-      learning.readProgress(getCourse().id)?.pocket);
-    return position.finished ? "重听课文" : position.time > 0 ? "继续听课文" : "播放课文";
-  }
-  function pocketClock(time) {
-    const sec = Math.floor(time);
-    return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
-  }
-  function renderPocket({ trackId, start = false } = {}) {
-    if (pocket.view()?.ownsAudio) stopAllAudio();
-    const c = getCourse();
-    const tracks = getPocketTracks();
-    const saved = learning.readProgress(c.id)?.pocket;
-    const planned = state.planListening;
-    const track = tracks.find((item) => item.id === (planned?.id || trackId)) || defaultPocketTrack(tracks, saved);
-    const ready = planned && getPlan()?.listenReady === track?.id;
-    const el = document.getElementById("view-pocket");
-    const exit = `<div class="pocket-actions">
-      <button class="secondary-btn" id="btnPocketHome" type="button">${planned ? "返回今日计划" : "返回总览"}</button>
-      <button class="secondary-btn" id="btnPocketShadow" type="button">去逐句精听</button>
-    </div>`;
-    if (track) {
-      const variant = track.audio[meta.accent];
-      const selection = { ...variant, id: track.id, courseId: c.id,
-        url: `./audio/${c.id}/${meta.accent}/${variant.file}`,
-        rate: Math.min(1.5, Math.max(0.6, state.shadowRate)) };
-      el.innerHTML = `<section class="card" aria-labelledby="pocketTitle">
-        <h2 class="pocket-title" id="pocketTitle">口袋听 · ${track.id}</h2>
-        <p class="pocket-detail">课文原句 · ${meta.accent === "uk" ? "英音" : "美音"} · ${selection.rate}×（跟随精听）</p>
-        ${!planned && tracks.length > 1 ? `<label class="pocket-track-picker">选择课文<select id="pocketTrackPicker">
-          ${tracks.map(({ id }) => `<option ${id === track.id ? "selected" : ""}>${id}</option>`).join("")}
-        </select></label>` : ""}
-        <input id="pocketSeek" type="range" min="0" max="${variant.durationMs / 1000}" step="0.05" value="0" aria-label="课文播放位置">
-        <div class="pocket-position"><span id="pocketSentencePos"></span><span id="pocketTime"></span></div>
-        <p class="pocket-sentence" id="pocketSentence" lang="en" ${planned && !ready ? "hidden" : ""}></p>
-        <div class="pocket-actions">
-          <button class="primary-btn" id="btnPocketPlay" type="button"></button>
-          <button class="secondary-btn" id="btnPocketRestart" type="button">回到开头</button>
-          <button class="secondary-btn hard-toggle" id="btnPocketMark" type="button">标为难句</button>
-        </div>
-        <p class="pocket-detail" id="pocketStatus" role="status">整篇播完即停；离开可续听。</p>
-      </section>
-      ${planned ? `<section class="card"><details id="planTranscript" ${ready ? "open" : ""}><summary>课文对照</summary>
-        <ol>${selection.cues.map((cue) => c.sentences.find((s) => s.id === cue.sentenceId)).map((s) =>
-          `<li><span lang="en">${escapeHtml(s.en)}</span><p class="pocket-detail">${escapeHtml(s.zh)}</p></li>`).join("")}</ol>
-        </details><div class="pocket-actions"><button class="primary-btn" id="btnDailyListened" type="button" ${ready ? "" : "disabled"}>
-          对照完成，继续计划</button></div></section>` : ""}
-      <section class="card" id="pocketReview" hidden></section>${exit}`;
-      el.querySelector("#btnPocketPlay").addEventListener("click", () => pocket.view().active ? pocket.pause() : pocket.play());
-      el.querySelector("#btnPocketRestart").addEventListener("click", () => pocket.seek(0));
-      el.querySelector("#btnPocketMark").addEventListener("click", () => {
-        const id = pocket.view().cue.sentenceId;
-        toggleHardSentence(id);
-        updateHardToggle(el.querySelector("#btnPocketMark"), id);
-        renderPocketReview(c, selection);
-      });
-      el.querySelector("#pocketSeek").addEventListener("input", (e) => pocket.seek(Number(e.target.value)));
-      el.querySelector("#pocketTrackPicker")?.addEventListener("change", (e) => renderPocket({ trackId: e.target.value }));
-      el.querySelector("#planTranscript")?.addEventListener("toggle", (event) => {
-        el.querySelector("#pocketSentence").hidden = !event.currentTarget.open;
-      });
-      el.querySelector("#btnDailyListened")?.addEventListener("click", () => {
-        if (getPlan()?.listenReady === track.id && completeToday(planned, "done")) {
-          state.studyResult = null;
-          switchTab("today");
-        }
-      });
-      pocket.select(selection, planned && !ready && saved?.finished ? null : saved);
-      renderPocketReview(c, selection);
-      if (start) pocket.play();
-    } else {
-      el.innerHTML = `<section class="card"><h2 class="pocket-title">口袋听</h2>
-        <p>这组课暂无整篇音轨，仍可使用逐句精听。</p></section>${exit}`;
-    }
-    el.querySelector("#btnPocketHome").addEventListener("click", () => switchTab(planned ? "today" : "overview"));
-    el.querySelector("#btnPocketShadow").addEventListener("click", () => switchTab("shadow"));
-  }
-  function renderPocketReview(course, track) {
-    const panel = document.getElementById("pocketReview");
-    const marks = getProgress(course.id).hardSentences;
-    const errors = new Set(window.NcePocket.reviewSentences(course, track, meta.globalErrors).map((s) => s.id));
-    const sentences = track.cues.map((cue) => course.sentences.find((s) => s.id === cue.sentenceId))
-      .filter((s) => marks[s.id] || errors.has(s.id));
-    panel.innerHTML = `<h3 class="pocket-title">难句与背诵错句</h3>
-      ${sentences.length ? sentences.map((s) =>
-        `<button class="secondary-btn pocket-review-btn" data-pocket-review="${escapeHtml(s.id)}" type="button">
-        <span lang="en">${escapeHtml(s.en)}</span> · ${marks[s.id] ? "我标记的难句" : "背诵错句"}</button>`).join("") :
-        `<p class="pocket-detail">这篇还没有难句标记或背诵错句记录。</p>`}`;
-    panel.querySelectorAll("[data-pocket-review]").forEach((b) => b.addEventListener("click", () =>
-      openSentence(sentences.find((s) => s.id === b.dataset.pocketReview), "shadow")));
-  }
-  function updatePocketPlayer(view) {
-    if (state.tab !== "pocket" || !view || !document.getElementById("btnPocketPlay")) return;
-    const { track, cue, time, status, active, finished, ownsAudio } = view;
-    if (track.courseId !== getCourse().id) return;
-    const duration = track.durationMs / 1000;
-    const slider = document.getElementById("pocketSeek");
-    slider.value = time;
-    slider.setAttribute("aria-valuetext", `${pocketClock(time)} / ${pocketClock(duration)}`);
-    document.getElementById("pocketTime").textContent = `${pocketClock(time)} / ${pocketClock(duration)}`;
-    document.getElementById("pocketSentencePos").textContent = `第 ${track.cues.indexOf(cue) + 1} / ${track.cues.length} 句`;
-    const sentenceText = document.getElementById("pocketSentence");
-    if (sentenceText.dataset.sid !== cue.sentenceId) {
-      sentenceText.dataset.sid = cue.sentenceId;
-      sentenceText.textContent = getCourse().sentences.find((s) => s.id === cue.sentenceId)?.en || "";
-      updateHardToggle(document.getElementById("btnPocketMark"), cue.sentenceId);
-    }
-    document.getElementById("btnPocketPlay").textContent = active ? "暂停" :
-      finished ? "从头重听" : status === "error" ? "重试播放" : time > 0 ? "继续播放" : "播放课文";
-    const text = status === "error" ? "音轨暂时无法播放，可重试或去逐句精听。" : finished ? "整篇已听完。" :
-      "整篇播完即停；离开可续听。";
-    const statusEl = document.getElementById("pocketStatus");
-    if (statusEl.textContent !== text) statusEl.textContent = text;
-    document.getElementById("pocketReview").hidden = !finished;
-    const plan = getPlan();
-    if (finished && ownsAudio && state.planListening && state.planListening === Study.nextTask(plan) && plan.listenReady !== track.id) {
-      touchStudy();
-      if (checkpointStudy({ daily: { ...plan, listenReady: track.id } })) {
-        document.getElementById("planTranscript").open = true;
-        document.getElementById("btnDailyListened").disabled = false;
-      }
-    }
-    if (ownsAudio && playbackMode === "pocket") {
-      const session = navigator.mediaSession;
-      try { session.playbackState = active ? "playing" : "paused"; } catch (_) {}
-      try { session.setPositionState({ duration, playbackRate: track.rate, position: time }); } catch (_) {}
-    }
-  }
-
   /* =========================================================
      View 1: Overview (总览)
      ========================================================= */
+  function calcStats(c, prog) {
+    const totalSent = (c.sentences || []).length || 1;
+    const totalQuiz = (c.quiz || []).length || 1;
+    const recitedCount = (c.sentences || []).filter((s) => prog.recited?.[s.id]).length;
+    const shadowCount = (c.sentences || []).filter((s) => prog.shadowDone?.[s.id]).length;
+    const quizCorrect = (c.quiz || []).filter((q) => prog.quizResults?.[q.id]?.correct).length;
+    const quizDone = (c.quiz || []).filter((q) => prog.quizResults?.[q.id]).length;
+    const pct = Math.min(100, Math.round(((recitedCount / totalSent) * 0.4 + (shadowCount / totalSent) * 0.25 + (quizCorrect / totalQuiz) * 0.35) * 100));
+    return { totalSent, totalQuiz, recitedCount, shadowCount, quizCorrect, quizDone, pct };
+  }
+
   function renderOverview() {
     const c = getCourse();
     const prog = getProgress(c.id);
+    const stats = calcStats(c, prog);
     const el = document.getElementById("view-overview");
-    const plan = getPlan();
-    const alreadyPlanned = plan?.day === todayStr();
-    const task = alreadyPlanned && Study.nextTask(plan);
-    const due = getErrorList().filter((e) => Study.isDue(e)).length;
-    const marked = c.sentences.filter((s) => prog.hardSentences[s.id]).length;
-    const recited = c.sentences.filter((s) => prog.recited[s.id]).length;
-    const practiced = c.quiz.filter((q) => prog.quizResults[q.id]).length;
+    const circ = 2 * Math.PI * 32;
+    const offset = circ - (stats.pct / 100) * circ;
+
+    const pendingQuiz = Math.max(0, stats.totalQuiz - stats.quizCorrect);
+    const pendingSent = Math.max(0, stats.totalSent - stats.recitedCount);
+    const dueErr = getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
+    const estMins = Math.max(5, Math.round(pendingQuiz * 0.9 + pendingSent * 1.1 + dueErr * 0.6));
+    const totalTasks = stats.totalQuiz + stats.totalSent;
+    const doneTasks = stats.quizCorrect + stats.recitedCount;
+    const workloadPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+    const hasPending = pendingQuiz > 0 || pendingSent > 0 || dueErr > 0;
+
+    const weakTag = (() => {
+      const counts = {};
+      (c.quiz || []).forEach((q) => {
+        const r = prog.quizResults[q.id];
+        if (r && !r.correct && q.tag) counts[q.tag] = (counts[q.tag] || 0) + 1;
+      });
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      return top ? top[0] : "";
+    })();
+
+    const celebrateHtml = (state.showCelebration || !hasPending) ? `
+      <div class="celebrate-card">
+        <div style="font-size:30px;">🎉</div>
+        <div class="celebrate-title">今日快练已完成！</div>
+        <div class="celebrate-sub">已连续学习 <b>${meta.streakDays || 1}</b> 天 · 今日完成 <b>${meta.todayCount || 1}</b> 次练习${weakTag ? ` · 明天可重点巩固「${escapeHtml(weakTag)}」` : ""}</div>
+        <button class="secondary-btn" id="btnCloseCelebrate" type="button">收起</button>
+      </div>
+    ` : "";
+
     const daysSinceBackup = Math.floor((Date.now() - (meta.lastBackupAt || Date.now())) / 86400000);
     const backupDot = document.getElementById("backupDot");
     if (backupDot) backupDot.classList.toggle("show", daysSinceBackup >= 7);
-    const pocketTracks = getPocketTracks();
-    const listened = pocketTracks.filter((track) => prog.listened[track.id] ||
-      (prog.pocket?.trackId === track.id && prog.pocket.finished)).length;
-    const lastPocket = defaultPocketTrack(pocketTracks);
+    const backupHtml = "";
+    const totalCoursesCount = library.list().length;
 
     const lessonTags = Array.from(new Set((c.vocab || []).map((v) => v.lessonTag).filter(Boolean)));
     const vocabList = (c.vocab || []).filter((v) => state.vocabFilter === "ALL" || v.lessonTag === state.vocabFilter);
 
     el.innerHTML = `
-      <section class="card study-entry">
-        <h2 class="pocket-title">继续今天</h2>
-        <p class="pocket-detail">${plan?.closed && task ? "今天已暂停，可以继续，也可留到明天。" :
-          task && plan.seconds >= plan.minutes * 60 ? "今天的时间预算已到，未完成项明天优先安排。" :
-          task ? `下一项：${escapeHtml(Study.LABELS[task.kind])} · ${plan.minutes} 分钟预算` :
-          alreadyPlanned ? "今天的安排已结束，可以休息或自由练习。" :
-            "从到期复习、课文盲听和练习开始。时间少也能学，没做完留到明天。"}</p>
-        <div class="pocket-actions">
-          ${alreadyPlanned ? "" : `<label class="pocket-track-picker">时间预算<select id="todayBudget">
-            ${Study.MINUTES.map((minutes) => `<option value="${minutes}" ${meta.studyMinutes === minutes ? "selected" : ""}>${minutes} 分钟</option>`).join("")}
-          </select></label>`}
-          <button class="primary-btn" id="btnStartToday" type="button">${alreadyPlanned ? "打开今日计划" : "开始今天"}</button>
+      ${backupHtml}
+      ${celebrateHtml}
+      <section class="card hero-card">
+        <div class="hero-ring-wrap">
+          <svg viewBox="0 0 78 78">
+            <circle cx="39" cy="39" r="32" fill="none" stroke="#E8F0EC" stroke-width="7"></circle>
+            <circle cx="39" cy="39" r="32" fill="none" stroke="#16A36E" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+          </svg>
+          <div class="hero-ring-text">
+            <span class="hero-pct">${stats.pct}%</span>
+            <span class="hero-pct-lbl">掌握度</span>
+          </div>
+        </div>
+        <div class="hero-info">
+          <div class="hero-top-row">
+            <span class="hero-kicker">新概念第 ${c.book || 1} 册 · 第 ${escapeHtml(c.lesson)} 课</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <span class="lesson-mastery-mini">目录 ${totalCoursesCount} 组</span>
+              <span class="streak-pill">🔥 ${meta.streakDays || 1} 天</span>
+            </div>
+          </div>
+          <div class="hero-title">${escapeHtml(c.subtitle || c.title)}</div>
+          <div class="hero-urgency ${hasPending ? "" : "done"}">
+            ${hasPending ? `待攻克：${pendingQuiz} 题语法 · ${pendingSent} 句未掌握 · ${dueErr} 项到期复习 · 预计约 ${estMins} 分钟` : "全部核心任务已完成，保持好状态！"}
+          </div>
+          <div class="hero-workload-bar"><div class="hero-workload-fill" style="width:${workloadPct}%"></div></div>
+          <button class="primary-btn" id="btnQuickSession" type="button">⚡ 开始今日快练</button>
         </div>
       </section>
-      ${lastPocket ? `<section class="card pocket-entry" aria-labelledby="pocketEntryTitle">
-        <div><h2 class="pocket-title" id="pocketEntryTitle">口袋听</h2>
-        <p class="pocket-detail">${lastPocket.id} 课文原句 · 整篇播完即停</p></div>
-        <button class="primary-btn" id="btnPocketStart" type="button">${pocketEntryLabel(lastPocket)}</button>
-      </section>` : ""}
-      <section class="card study-entry">
-        <h2 class="pocket-title">学习记录</h2>
-        <div class="study-figure">
-          <span>${pocketTracks.length ? `整篇已播完 <b>${listened}/${pocketTracks.length}</b>` :
-            `已有精听记录 <b>${c.sentences.filter((s) => prog.shadowDone[s.id]).length}/${c.sentences.length}</b>`}</span>
-          <span>已练习 <b>${practiced}</b> 道语法题、<b>${recited}</b> 句</span>
-          <span>所有课待复习 <b>${due}</b> 项</span>
-        </div>
-        <button class="secondary-btn" id="btnOpenHard" type="button">我的难句${marked ? ` · ${marked}` : ""}</button>
-      </section>
+
+      ${(() => {
+        const vocabTotal = (c.vocab || []).length || 1;
+        const vocabStarred = (c.vocab || []).filter((v) => meta.globalErrors[`word:${v.word.toLowerCase()}`]?.starred).length;
+        const shadowPending = Math.max(0, stats.totalSent - stats.shadowCount);
+        const taskItems = [
+          { jump: "vocab", bg: "var(--accent-soft)", fg: "var(--accent-dark)", icon: "Aa", name: "词表", sub: `${vocabTotal}词`, pct: 100, done: true },
+          { jump: "quiz", bg: "var(--violet-soft)", fg: "var(--violet)", icon: "✎", name: "语法题", sub: pendingQuiz > 0 ? `剩 ${pendingQuiz} 题` : "✓ 已清零", pct: Math.round((stats.quizCorrect / stats.totalQuiz) * 100), done: pendingQuiz === 0 },
+          { jump: "shadow", bg: "var(--sky-soft)", fg: "var(--sky)", icon: "♪", name: "精听", sub: shadowPending > 0 ? `剩 ${shadowPending} 句` : "✓ 已听完", pct: Math.round((stats.shadowCount / stats.totalSent) * 100), done: shadowPending === 0 },
+          { jump: "recite", bg: "var(--rose-soft)", fg: "var(--rose)", icon: "●", name: "背诵", sub: pendingSent > 0 ? `已背 ${stats.recitedCount}/${stats.totalSent}` : "✓ 已掌握", pct: Math.round((stats.recitedCount / stats.totalSent) * 100), done: pendingSent === 0 },
+          { jump: "errors", bg: "var(--amber-soft)", fg: "#B45309", icon: "↻", name: "错题", sub: dueErr > 0 ? `复习 ${dueErr} 项` : "✓ 已清零", pct: dueErr === 0 ? 100 : 25, done: dueErr === 0 }
+        ];
+        const doneTasksCount = taskItems.filter((t) => t.done).length;
+        return `
+          <div class="milestone-cue">
+            <span>今日学习任务</span>
+            <span>已完成 <b>${doneTasksCount}/5</b> 项</span>
+          </div>
+          <div class="module-pills" style="margin-top:0;">
+            ${taskItems.map((t) => `
+              <button class="module-pill ${t.done ? "complete" : "pending"}" data-jump="${t.jump}" type="button">
+                <span class="module-icon" style="background:${t.bg};color:${t.fg}">${t.icon}</span>
+                <span class="module-name">${t.name}</span>
+                <span class="module-sub">${t.sub}</span>
+                <span class="module-bar"><span class="module-bar-fill" style="width:${t.pct}%"></span></span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      })()}
 
       <div class="vocab-sticky-bar">
         <div class="toolbar-row">
@@ -2944,14 +2738,17 @@
       `}
     `;
 
-    document.getElementById("btnStartToday").addEventListener("click", () => openToday());
-    document.getElementById("todayBudget")?.addEventListener("change", (e) => {
-      if (!saveStudyMeta({ studyMinutes: Number(e.target.value) })) e.target.value = meta.studyMinutes;
-    });
-    document.getElementById("btnOpenHard").addEventListener("click", () => switchTab("hard"));
-    document.getElementById("btnPocketStart")?.addEventListener("click", () => {
-      switchTab("pocket");
-      pocket.play();
+    const cBtn = document.getElementById("btnCloseCelebrate");
+    if (cBtn) cBtn.addEventListener("click", () => { state.showCelebration = false; renderOverview(); });
+    document.getElementById("btnQuickSession").addEventListener("click", startGuidedSession);
+    el.querySelectorAll(".module-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        const j = b.dataset.jump;
+        if (j === "vocab") { state.overviewSub = "vocab"; renderOverview(); }
+        else if (j === "scramble") { state.reciteMode = "scramble"; switchTab("recite"); }
+        else if (j === "recite") { state.reciteMode = "speak"; switchTab("recite"); }
+        else switchTab(j);
+      });
     });
     el.querySelectorAll(".seg-btn[data-osub]").forEach((b) => b.addEventListener("click", () => { state.overviewSub = b.dataset.osub; renderOverview(); }));
     const hz = document.getElementById("btnHideZh");
@@ -2995,7 +2792,6 @@
     // Clear transient answers for the new session snapshot
     state.quizAnswersById = {};
     state.quizMatchPairsById = {};
-    state.quizMatchMistakes = {};
   }
   function getActiveQuizList() {
     const c = getCourse();
@@ -3053,12 +2849,14 @@
           </div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
             ${uniqueWeak.length ? `<button class="primary-btn" id="btnRetryWrongQuiz" type="button">重刷错题</button>` : ""}
-            <button class="secondary-btn" id="btnRestartQuiz" type="button">再练一遍</button>
+            ${state.guidedActive ? `<button class="primary-btn" id="btnQuizGuidedNext" type="button">继续快练下一步 →</button>` : `<button class="secondary-btn" id="btnRestartQuiz" type="button">再练一遍</button>`}
           </div>
         </div>`;
       bindQuizFilters(el);
       const rw = document.getElementById("btnRetryWrongQuiz");
       if (rw) rw.addEventListener("click", () => { resetQuizSession("WRONG", "ALL"); renderQuiz(); });
+      const qgn = document.getElementById("btnQuizGuidedNext");
+      if (qgn) qgn.addEventListener("click", advanceGuidedStep);
       const rs = document.getElementById("btnRestartQuiz");
       if (rs) rs.addEventListener("click", () => { resetQuizSession(state.quizFilter, state.quizTag); renderQuiz(); });
       return;
@@ -3129,8 +2927,7 @@
         ${qAnswerState ? `
           <div class="quiz-explain ${qAnswerState.correct ? "good" : "bad"}">
             <div style="font-weight:700;margin-bottom:4px;">${qAnswerState.correct ? "✓ 回答正确" : "✕ 为什么这么用？"}</div>
-            ${!qAnswerState.correct && item.type === "match" ? `<div>正确配对：${escapeHtml(item.pairs.map((pair) => pair.join(" → ")).join("；"))}</div>` :
-              !qAnswerState.correct && item.answer !== undefined ? `<div style="margin-bottom:4px;">参考答案：<b>${escapeHtml(item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : item.answer))}</b></div>` : ""}
+            ${!qAnswerState.correct && item.answer !== undefined && item.type !== "match" ? `<div style="margin-bottom:4px;">参考答案：<b>${escapeHtml(item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : item.answer))}</b></div>` : ""}
             <div>${escapeHtml(item.explain || "")}</div>
           </div>
         ` : ""}
@@ -3187,15 +2984,12 @@
           state.quizMatchPairsById[item.id][state.quizMatchSelectedLeft] = ri;
           state.quizMatchSelectedLeft = null;
           playChime("ok");
-          if (Object.keys(state.quizMatchPairsById[item.id]).length === (item.pairs || []).length) {
-            finishQuizItem(item, !state.quizMatchMistakes[item.id], "matched");
-          }
+          if (Object.keys(state.quizMatchPairsById[item.id]).length === (item.pairs || []).length) finishQuizItem(item, true, "matched");
           else renderQuiz();
         } else {
           b.classList.add("wrong-flash");
           playChime("bad");
           state.quizStreak = 0;
-          state.quizMatchMistakes[item.id] = true;
           setTimeout(() => b.classList.remove("wrong-flash"), 360);
         }
       }));
@@ -3206,6 +3000,7 @@
       state.quizMatchSelectedLeft = null;
       renderQuiz();
     });
+    if (state.guidedActive && state.guidedStep === 1) updateGuidedBar();
     const nextBtn = document.getElementById("btnNextQuiz") || document.getElementById("btnSkipQuiz");
     if (nextBtn) nextBtn.addEventListener("click", () => {
       state.quizMatchSelectedLeft = null;
@@ -3228,7 +3023,7 @@
       if (item.tag) state.quizSessionWrongTags.push(item.tag);
       playChime("bad");
       const ansStr = item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : (item.type === "match" ? "配对题" : item.answer));
-      saveErrorItem({ key: `quiz:${c.id}:${item.id}`, kind: "quiz", lessonTag: item.tag || c.lesson, title: item.q || item.question || "", sub: `考点：${item.tag || "语法"}`, answer: String(ansStr || ""), explain: item.explain || "" });
+      recordErrorItem({ key: `quiz:${c.id}:${item.id}`, kind: "quiz", lessonTag: item.tag || c.lesson, title: item.q || item.question || "", sub: `考点：${item.tag || "语法"}`, answer: String(ansStr || ""), explain: item.explain || "" });
     }
     renderQuiz();
   }
@@ -3368,7 +3163,6 @@
           <div class="reader-body">
             ${showEn ? `<div class="reader-en ${state.shadowProsody ? "prosody-on" : ""}">${state.shadowProsody ? renderProsodyMarked(s, true) : renderTappableEnglish(s.en, true)}</div>` : ""}
             ${showZh ? `<div class="reader-zh">${escapeHtml(s.zh)}</div>` : ""}
-            ${markButton(s, prog.hardSentences)}
           </div>
         </div>
       `;
@@ -3383,12 +3177,6 @@
       row.addEventListener("click", (e) => {
         if (shadowTouchMoved) { shadowTouchMoved = false; return; }
         e.stopPropagation();
-        const mark = e.target.closest("[data-hard-sentence]");
-        if (mark) {
-          toggleHardSentence(mark.dataset.hardSentence);
-          updateHardToggle(mark, mark.dataset.hardSentence);
-          return;
-        }
         selectShadowSentence(Number(row.dataset.ridx), true);
         const tap = e.target.closest(".w-tap");
         if (tap && tap.dataset.word) openDictSheet(tap.dataset.word, tap.dataset.ctx || "");
@@ -3409,7 +3197,7 @@
     return (state.shadowIdx + 1) % sents.length;
   }
   function updateShadowMediaSession() {
-    if (playbackMode !== "shadow" || !navigator.mediaSession || typeof MediaMetadata !== "function") return;
+    if (!navigator.mediaSession || typeof MediaMetadata !== "function") return;
     const c = getCourse() || {};
     const curr = (c.sentences || [])[state.shadowIdx];
     try {
@@ -3421,48 +3209,31 @@
       navigator.mediaSession.playbackState = state.shadowPlaying ? "playing" : "paused";
     } catch (e) {}
   }
-  function setPlaybackMode(mode) {
-    if (playbackMode === mode) return;
-    playbackMode = mode;
-    const session = navigator.mediaSession;
-    if (!session) return;
-    try { session.setPositionState(); } catch (_) {}
-    let actions = {};
-    if (mode === "pocket") {
-      const { track } = pocket.view();
-      try {
-        session.metadata = new MediaMetadata({ title: `${track.id} 课文原句`, artist: getCourse().title, album: "口袋听" });
-      } catch (_) {}
-      actions = {
-        play: pocket.play, pause: pocket.pause, stop: pocket.pause,
-        seekto: ({ seekTime }) => pocket.seek(seekTime),
-        seekbackward: ({ seekOffset = 10 }) => pocket.seek(pocket.view().time - seekOffset),
-        seekforward: ({ seekOffset = 10 }) => pocket.seek(pocket.view().time + seekOffset)
-      };
-    } else if (mode === "shadow") {
-      actions = {
-        play: () => {
-          if (state.tab !== "shadow" || meta.muted) return;
-          state.shadowPlaying = true;
-          state.shadowFollow = true;
-          playShadowCurrent();
-          syncShadowDock();
-        },
-        pause: () => {
-          state.shadowPlaying = false;
-          stopAllAudio();
-          updateShadowMediaSession();
-          syncShadowDock();
-        },
-        previoustrack: () => { if (state.tab === "shadow") selectShadowSentence(state.shadowIdx - 1, true); },
-        nexttrack: () => { if (state.tab === "shadow") selectShadowSentence(state.shadowIdx + 1, true); }
-      };
-    } else {
-      try { session.metadata = null; session.playbackState = "none"; } catch (_) {}
-    }
-    for (const action of ["play", "pause", "stop", "seekto", "seekbackward", "seekforward", "previoustrack", "nexttrack"]) {
-      try { session.setActionHandler(action, actions[action] || null); } catch (_) {}
-    }
+  function bindShadowMediaSession() {
+    if (!navigator.mediaSession || bindShadowMediaSession.done) return;
+    bindShadowMediaSession.done = true;
+    const safe = (fn) => { try { fn(); } catch (e) {} };
+    safe(() => navigator.mediaSession.setActionHandler("play", () => {
+      if (state.tab !== "shadow") return;
+      state.shadowPlaying = true;
+      state.shadowFollow = true;
+      playShadowCurrent();
+      syncShadowDock();
+    }));
+    safe(() => navigator.mediaSession.setActionHandler("pause", () => {
+      state.shadowPlaying = false;
+      stopAllAudio();
+      updateShadowMediaSession();
+      syncShadowDock();
+    }));
+    safe(() => navigator.mediaSession.setActionHandler("previoustrack", () => {
+      if (state.tab !== "shadow") return;
+      selectShadowSentence(state.shadowIdx - 1, true);
+    }));
+    safe(() => navigator.mediaSession.setActionHandler("nexttrack", () => {
+      if (state.tab !== "shadow") return;
+      selectShadowSentence(state.shadowIdx + 1, true);
+    }));
   }
   function playShadowKeepAlive() {
     const player = getSingletonAudio();
@@ -3477,21 +3248,15 @@
       if (played && typeof played.catch === "function") played.catch(() => {});
     } catch (e) {}
   }
-  function markShadowComplete(id) {
-    const c = getCourse();
-    const progress = getProgress(c.id);
-    if (progress.shadowDone[id]) return;
-    progress.shadowDone[id] = true;
-    if (!saveProgress(progress, c.id)) return;
-    const idx = c.sentences.findIndex((s) => s.id === id);
-    document.querySelector(`[data-ridx="${idx}"] .reader-dot`)?.classList.add("done");
-  }
   function playShadowCurrent() {
     const c = getCourse();
     const sents = c.sentences || [];
     const curr = sents[state.shadowIdx];
     if (!curr) return;
-    setPlaybackMode("shadow");
+    bindShadowMediaSession();
+    const prog = getProgress(c.id);
+    prog.shadowDone[curr.id] = true;
+    saveProgress(prog, c.id);
     syncShadowCursor({ follow: state.shadowFollow });
     updateShadowMediaSession();
     const expectedIdx = state.shadowIdx;
@@ -3515,7 +3280,7 @@
         syncShadowCursor({ follow: state.shadowFollow });
         playShadowCurrent();
       }, computePauseMs(curr));
-    }, null, { audioKey: curr.id, onComplete: () => markShadowComplete(curr.id) });
+    }, null, { audioKey: curr.id });
   }
 
   /* Recorder helpers (strictly separated from SpeechRecognition) */
@@ -3526,22 +3291,13 @@
     }
     return "";
   }
-  async function getActiveRecordingStream() {
-    const token = playToken;
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    if (token === playToken) return stream;
-    // Permission may resolve after leaving the view or starting other audio.
-    stream.getTracks().forEach((track) => track.stop());
-    return null;
-  }
   async function startShadowRecording() {
     stopAllAudio();
     stopReciteCapture();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
     try {
       setAudioSession("play-and-record");
-      const stream = await getActiveRecordingStream();
-      if (!stream) return;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       recStream = stream;
       recChunks = [];
       const mime = pickRecorderMime();
@@ -3601,16 +3357,11 @@
     return String(s || "").toLowerCase().replace(/’/g, "'").replace(/\bbedroom's\b/g, "bedroom is").replace(/\bdon't\b/g, "do not").replace(/\bmrs\./g, "mrs").replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
   }
   function scoreRecite(target, spoken) {
-    const tW = expandContractions(target).split(" ").filter(Boolean);
-    const input = expandContractions(spoken).split(" ").filter(Boolean);
-    let cursor = 0;
+    const tW = normalizeText(target).split(" ").filter(Boolean);
+    const sSet = new Set(normalizeText(spoken).split(" ").filter(Boolean));
     let hit = 0;
-    const tokens = tW.map((w) => {
-      const position = input.indexOf(w, cursor);
-      if (position >= 0) { cursor = position + 1; hit += 1; }
-      return { word: w, ok: position >= 0 };
-    });
-    const score = tW.length ? Math.round((hit / Math.max(tW.length, input.length)) * 100) : 0;
+    const tokens = tW.map((w) => { const ok = sSet.has(w); if (ok) hit += 1; return { word: w, ok }; });
+    const score = tW.length ? Math.round((hit / tW.length) * 100) : 0;
     return { score, status: score >= 80 ? "pass" : (score >= 60 ? "close" : "retry"), tokens, transcript: spoken };
   }
   function firstLetterHint(en) {
@@ -3680,7 +3431,7 @@
     return sents.filter((s) => scopeOf(s) === state.ftScope);
   }
   function getFtHistory(cid, scope) {
-    const key = `${cid}:${scope}:word-coverage`;
+    const key = `${cid}:${scope}`;
     if (!meta.fulltextHistory) meta.fulltextHistory = {};
     return meta.fulltextHistory[key] || { attempts: 0, best: 0, last: 0, lastAt: 0 };
   }
@@ -3692,8 +3443,8 @@
     const h = ((sentIdx + 1) * 31 + (wordIdx + 1) * 17) % 10;
     return h < Math.round(ratio * 10);
   }
-  // Compare recognized/entered words in order; this is a text estimate, not pronunciation feedback.
-  function computeFulltextReport(sents, transcript) {
+  // Sequential pointer matcher so words from later sentences never falsely match earlier blanks
+  function computeFulltextReport(sents, transcript, durationSec) {
     const spokenTokens = expandContractions(transcript).split(" ").filter(Boolean);
     let cursor = 0;
     let totalWords = 0;
@@ -3729,14 +3480,26 @@
       return { sent: s, tokens: tokenResults };
     });
 
-    return { coverage: totalWords ? Math.round(hitWords / totalWords * 100) : 0,
-      missingWords: totalWords - hitWords, perSentence };
+    const completeness = totalWords ? Math.round((hitWords / totalWords) * 100) : 0;
+    const accuracy = spokenTokens.length ? Math.min(100, Math.round((hitWords / Math.max(hitWords, Math.min(totalWords, spokenTokens.length))) * 100)) : 0;
+    const safeSec = Math.max(4, Number(durationSec || 12));
+    const wpm = Math.round((spokenTokens.length / safeSec) * 60);
+    let fluency = 78;
+    if (wpm >= 95 && wpm <= 145) fluency = 94;
+    else if (wpm >= 70 && wpm < 95) fluency = Math.round(76 + ((wpm - 70) / 25) * 18);
+    else if (wpm > 145) fluency = Math.max(82, 94 - Math.round((wpm - 145) / 10));
+    else fluency = Math.max(completeness >= 50 ? 68 : 50, Math.round(52 + (wpm / 70) * 24));
+
+    const overall = Math.min(100, Math.round(accuracy * 0.45 + completeness * 0.40 + fluency * 0.15));
+    const praise = overall >= 88
+      ? "太稳了，日常交流完全够用！"
+      : (overall >= 72 ? "已经很棒，再顺一下标黄的词就更地道了。" : "很不错的开头，多顺两遍就能脱口而出！");
+
+    return { overall, accuracy, completeness, fluency, praise, wpm, perSentence, transcript };
   }
   function stopFulltextRec() {
-    const recognition = ftSpeechRec;
-    ftSpeechRec = null;
+    try { if (ftSpeechRec) { ftSpeechRec.stop(); ftSpeechRec = null; } } catch (e) {}
     state.ftRecording = false;
-    try { recognition?.stop(); } catch (_) {}
   }
   function startFulltextRec() {
     stopAllAudio();
@@ -3751,48 +3514,38 @@
     try {
       setAudioSession("play-and-record");
       state.ftTranscript = "";
-      state.ftKbOpen = false;
-      const recognition = ftSpeechRec = new SR();
-      recognition.lang = meta.accent === "uk" ? "en-GB" : "en-US";
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      let completed = "";
-      let segment = "";
-      const fallback = (message) => {
-        stopFulltextRec();
-        setAudioSession("playback");
-        state.ftKbOpen = true;
-        showToast(message);
-        renderRecite();
-      };
-      recognition.onresult = (ev) => {
-        if (ftSpeechRec !== recognition) return;
-        segment = Array.from(ev.results, (result) => result[0]?.transcript || "").join(" ").trim();
-        state.ftTranscript = `${completed} ${segment}`.trim();
+      ftInterimText = "";
+      state.ftStartedAt = Date.now();
+      ftSpeechRec = new SR();
+      ftSpeechRec.lang = meta.accent === "uk" ? "en-GB" : "en-US";
+      ftSpeechRec.continuous = true;
+      ftSpeechRec.interimResults = true;
+      ftSpeechRec.onresult = (ev) => {
+        let finalStr = "";
+        let interimStr = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          const txt = ev.results[i][0]?.transcript || "";
+          if (ev.results[i].isFinal) finalStr += " " + txt;
+          else interimStr += " " + txt;
+        }
+        state.ftTranscript = (finalStr + " " + interimStr).trim();
+        ftInterimText = interimStr.trim();
         const chip = document.getElementById("ftLiveTranscript");
         if (chip) chip.innerHTML = `<b>实时识别：</b>${escapeHtml(state.ftTranscript || "请开始朗读课文…")}`;
       };
-      recognition.onerror = (event) => {
-        if (ftSpeechRec !== recognition) return;
-        fallback(["not-allowed", "service-not-allowed", "audio-capture"].includes(event.error) ?
-          "无法使用麦克风，可以改用文字输入。" : "识别已中断，已有文字仍可编辑并对照。");
+      ftSpeechRec.onerror = () => {
+        if (state.ftRecording) showToast("识别短暂波动，可继续朗读或点结束打分");
       };
-      recognition.onend = () => {
-        if (ftSpeechRec !== recognition) return;
-        if (!segment) { fallback("识别已结束，可以补写后对照。"); return; }
-        completed = state.ftTranscript;
-        segment = "";
-        try { recognition.start(); }
-        catch (_) { fallback("识别已结束，可以补写后对照。"); }
+      ftSpeechRec.onend = () => {
+        if (state.ftRecording) { try { ftSpeechRec.start(); } catch (e) {} }
       };
-      recognition.start();
+      ftSpeechRec.start();
       state.ftRecording = true;
       renderRecite();
     } catch (e) {
-      stopFulltextRec();
-      setAudioSession("playback");
+      state.ftRecording = false;
       state.ftKbOpen = true;
-      showToast("无法开启语音识别，可使用文字输入进行对照");
+      showToast("无法开启语音识别，可使用文字输入完成打分");
       renderRecite();
     }
   }
@@ -3807,21 +3560,25 @@
       renderRecite();
       return;
     }
-    const report = computeFulltextReport(sents, text);
-    report.manual = manualText !== undefined;
+    const dur = state.ftStartedAt ? (Date.now() - state.ftStartedAt) / 1000 : 18;
+    const report = computeFulltextReport(sents, text, dur);
     if (!meta.fulltextHistory) meta.fulltextHistory = {};
-    const hKey = `${c.id}:${state.ftScope}:word-coverage`;
-    const prev = getFtHistory(c.id, state.ftScope);
+    const hKey = `${c.id}:${state.ftScope}`;
+    const prev = meta.fulltextHistory[hKey] || { attempts: 0, best: 0, last: 0, lastAt: 0 };
+    const delta = prev.attempts > 0 ? report.overall - prev.best : 0;
     const nextHist = {
       attempts: prev.attempts + 1,
-      best: Math.max(prev.best, report.coverage),
-      last: report.coverage,
+      best: Math.max(prev.best, report.overall),
+      last: report.overall,
       lastAt: Date.now()
     };
     meta.fulltextHistory[hKey] = nextHist;
     report.attempts = nextHist.attempts;
+    report.best = nextHist.best;
+    report.delta = delta;
     bumpDailyActivity();
-    playChime("ok");
+    if (report.overall >= 72) playChime("win");
+    else playChime("ok");
     state.ftReport = report;
     state.ftKbOpen = false;
     renderRecite();
@@ -3844,17 +3601,26 @@
 
     if (state.ftReport) {
       const r = state.ftReport;
-      const marks = getProgress(c.id).hardSentences;
       el.innerHTML = `${topSeg}
         <div class="report-hero">
           <div>
             <div style="font-size:12px;opacity:0.92;font-weight:600;">NCE${c.book || 1} L${escapeHtml(c.lesson)} · ${state.ftScope === "ALL" ? "全课" : state.ftScope} · ${escapeHtml(diffName)}</div>
-            <div style="font-size:24px;font-weight:800;margin-top:2px;">${r.manual ? "输入文本对照" : "识别文本对照"}</div>
-            <div style="font-size:12px;opacity:0.92;margin-top:4px;">本次对照 · 第 ${r.attempts} 次练习</div>
+            <div style="font-size:24px;font-weight:800;margin-top:2px;">背诵结果</div>
+            <div style="font-size:12px;opacity:0.92;margin-top:4px;">本次 ${r.overall} 分 · 最高 ${r.best} 分 · 第 ${r.attempts} 次练习 ${r.delta > 0 ? `<span class="delta-badge">+${r.delta}</span>` : ""}</div>
           </div>
           <div class="report-score-badge">
-            <div class="report-score-num">${r.coverage}%</div>
-            <div class="report-score-lbl">原文覆盖</div>
+            <div class="report-score-num">${r.overall}</div>
+            <div class="report-score-lbl">总得分</div>
+          </div>
+        </div>
+
+        <div class="report-metrics-card">
+          <div class="report-praise">${escapeHtml(r.praise)}</div>
+          <div class="report-grid">
+            <div><div class="report-metric-lbl">流畅度</div><div class="report-metric-val">${r.fluency}</div></div>
+            <div><div class="report-metric-lbl">准确度</div><div class="report-metric-val">${r.accuracy}</div></div>
+            <div><div class="report-metric-lbl">完整度</div><div class="report-metric-val">${r.completeness}</div></div>
+            <div><div class="report-metric-lbl">练习次数</div><div class="report-metric-val">${r.attempts}</div></div>
           </div>
         </div>
 
@@ -3863,7 +3629,7 @@
             <span style="font-size:15px;font-weight:700;">详细报告</span>
             <button class="chip-soft active" id="btnFtModelPlay" type="button">▶ 示范朗读</button>
           </div>
-          <p class="pocket-detail">未匹配 ${r.missingWords} 个词。标黄代表文本未匹配，不是发音或流利度评分。</p>
+          <div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;">点任意标黄词可查词典并加入 1/3/7 天复习</div>
           ${r.perSentence.map((ps) => `
             <div class="ft-sent">
               <div class="ft-en">
@@ -3872,30 +3638,23 @@
                   : `<span class="rep-word-miss w-tap" data-word="${escapeHtml(tk.lookup)}" data-ctx="${escapeHtml(ps.sent.en)}">${escapeHtml(tk.text)}</span>`
                 ).join(" ")}
               </div>
-              ${state.ftShowZh ? `<div class="ft-zh">${escapeHtml(ps.sent.zh)}</div>` : ""}
-              ${markButton(ps.sent, marks)}
+              <div class="ft-zh">${escapeHtml(ps.sent.zh)}</div>
             </div>
           `).join("")}
         </div>
 
         <div class="ft-action-bar">
           <div class="ft-action-inner">
-            <button class="secondary-btn" id="btnFtRetry" type="button" style="flex:1;height:48px;">${r.manual ? "重新输入" : "再读一遍"}</button>
-            ${state.ftDiff < 4 ? `<button class="ft-big-cta" id="btnFtChallengeUp" type="button" style="flex:1.25;">更高挑战 →</button>` : ""}
+            <button class="secondary-btn" id="btnFtRetry" type="button" style="flex:1;height:48px;">再读一遍</button>
+            <button class="ft-big-cta" id="btnFtChallengeUp" type="button" style="flex:1.25;">更高挑战 →</button>
           </div>
         </div>`;
 
       bindReciteModeSwitch(el);
       document.getElementById("btnFtToggleZh").addEventListener("click", () => { state.ftShowZh = !state.ftShowZh; renderRecite(); });
       document.getElementById("btnFtModelPlay").addEventListener("click", () => speakSequence(sents.map((s) => s.en)));
-      el.querySelectorAll("[data-hard-sentence]").forEach((b) => b.addEventListener("click", () => {
-        toggleHardSentence(b.dataset.hardSentence);
-        updateHardToggle(b, b.dataset.hardSentence);
-      }));
-      document.getElementById("btnFtRetry").addEventListener("click", () => {
-        state.ftReport = null; state.ftPeeks = {}; state.ftKbOpen = r.manual; state.ftTranscript = ""; renderRecite();
-      });
-      document.getElementById("btnFtChallengeUp")?.addEventListener("click", () => {
+      document.getElementById("btnFtRetry").addEventListener("click", () => { state.ftReport = null; state.ftPeeks = {}; renderRecite(); });
+      document.getElementById("btnFtChallengeUp").addEventListener("click", () => {
         state.ftDiff = Math.min(4, state.ftDiff + 1);
         state.ftReport = null;
         state.ftPeeks = {};
@@ -3919,7 +3678,7 @@
         <button class="ft-step-btn" id="btnFtDiffPlus" type="button" ${state.ftDiff >= 4 ? "disabled" : ""} aria-label="提高难度">+</button>
       </div>
 
-      ${hist.attempts > 0 ? `<div style="text-align:center;margin:-4px 0 8px;"><span class="ft-hist-pill">已对照 <b>${hist.attempts}</b> 次 · 最高原文覆盖 <b>${hist.best}%</b></span></div>` : ""}
+      ${hist.attempts > 0 ? `<div style="text-align:center;margin:-4px 0 8px;"><span class="ft-hist-pill">已背 <b>${hist.attempts}</b> 次 · 最高 <b>${hist.best}</b> 分</span></div>` : ""}
 
       ${state.ftRecording ? `<div class="ft-live-chip" id="ftLiveTranscript"><b>实时识别：</b>${escapeHtml(state.ftTranscript || "请开始朗读课文…")}</div>` : ""}
       ${state.ftKbOpen ? `
@@ -3927,7 +3686,7 @@
           <textarea class="json-textarea" id="ftKbArea" style="min-height:84px;" placeholder="粘贴或输入你背诵的英文全文…">${escapeHtml(state.ftTranscript || "")}</textarea>
           <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
             <button class="secondary-btn" id="btnFtKbCancel" type="button">收起</button>
-            <button class="primary-btn" id="btnFtKbSubmit" type="button">和原文对照</button>
+            <button class="primary-btn" id="btnFtKbSubmit" type="button">提交打分</button>
           </div>
         </div>
       ` : ""}
@@ -3962,7 +3721,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="9" x2="6.01" y2="9"></line><line x1="10" y1="9" x2="10.01" y2="9"></line><line x1="14" y1="9" x2="14.01" y2="9"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
           </button>
           <button class="ft-big-cta ${state.ftRecording ? "recording" : ""}" id="btnFtStartStop" type="button">
-            ${state.ftRecording ? "■ 结束并对照" : "● 开始背诵"}
+            ${state.ftRecording ? "■ 结束并打分" : "● 开始背诵"}
           </button>
         </div>
       </div>`;
@@ -4170,7 +3929,7 @@
       bumpDailyActivity();
     } else if (res.status === "retry") {
       playChime("bad");
-      saveErrorItem({ key: `recite:${getCourse().id}:${curr.id}`, kind: "recite", lessonTag: curr.group || "背诵", title: curr.zh, sub: `你的回答：${spoken}`, answer: curr.en, explain: "已自动加入错题本复习。" });
+      recordErrorItem({ key: `recite:${getCourse().id}:${curr.id}`, kind: "recite", lessonTag: curr.group || "背诵", title: curr.zh, sub: `你的回答：${spoken}`, answer: curr.en, explain: "已自动加入错题本复习。" });
     }
     renderRecite();
   }
@@ -4182,8 +3941,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
       try {
         setAudioSession("play-and-record");
-        const stream = await getActiveRecordingStream();
-        if (!stream) return;
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         recStream = stream; recChunks = [];
         const mime = pickRecorderMime();
         mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
@@ -4225,43 +3983,17 @@
   /* =========================================================
      View 5: Global Error Book (错题)
      ========================================================= */
-  function reviewOutcome(result) {
-    if (result.kind === "early") return "提前练习不改变原复习日期。";
-    if (result.kind === "complete") return "已通过间隔复查，从待复习中移除。";
-    if (result.kind === "retry") return "明天再复习这项。";
-    return `${result.days} 天后回来复查。`;
-  }
   function renderErrors() {
     const el = document.getElementById("view-errors");
-    if (state.reviewKey && meta.globalErrors[state.reviewKey]) {
-      const key = state.reviewKey;
-      const item = meta.globalErrors[key];
-      el.innerHTML = `<section class="card study-entry"><h2>${Study.isDue(item) ? "到期复习" : "提前练习"}</h2>
-        <p class="pocket-detail">先回想或重做，再看参考答案。</p><div id="reviewExercise"></div>
-        <div class="pocket-actions"><button class="secondary-btn" id="btnReviewBack" type="button">返回复习清单</button></div></section>`;
-      const back = () => { state.reviewKey = null; renderErrors(); };
-      el.querySelector("#btnReviewBack").addEventListener("click", back);
-      loadReviewExercise(el.querySelector("#reviewExercise"), item, {
-        submit: (ok, answer, course, card) => {
-          if (!recordPracticeResult(course, card, ok, answer)) return false;
-          const result = Study.schedule(meta.globalErrors[key], ok);
-          if (result.kind !== "early" && !saveStudyMeta({ globalErrors: { ...meta.globalErrors, [key]: result.item } })) return false;
-          updateErrorBadge();
-          bumpDailyActivity();
-          return reviewOutcome(result);
-        },
-        actions: (row) => row.append(window.NceStudyUI.button("继续复习", back, "primary-btn"))
-      });
-      return;
-    }
-    const all = getErrorList().filter((e) => Study.isScheduled(e) || e.starred);
-    const statusList = all.filter((e) => state.errorFilter === "DUE" ? Study.isDue(e) : state.errorFilter === "STAR" ? !!e.starred : true);
+    const all = getErrorList();
+    const now = Date.now();
+    const statusList = all.filter((e) => state.errorFilter === "DUE" ? (e.nextReviewAt || 0) <= now : (state.errorFilter === "STAR" ? !!e.starred : true));
     const list = statusList.filter((e) => {
       if (state.errorSourceFilter === "ALL") return true;
       if (state.errorSourceFilter === "quiz") return e.kind !== "word" && e.kind !== "recite";
       return e.kind === state.errorSourceFilter;
     });
-    const dueCount = all.filter((e) => Study.isDue(e)).length;
+    const dueCount = all.filter((e) => (e.nextReviewAt || 0) <= now).length;
     const starCount = all.filter((e) => e.starred).length;
     const quizSrcCount = statusList.filter((e) => e.kind !== "word" && e.kind !== "recite").length;
     const wordSrcCount = statusList.filter((e) => e.kind === "word").length;
@@ -4281,54 +4013,38 @@
           <button class="filter-pill ${state.errorSourceFilter === "recite" ? "soft-active" : ""}" data-esf="recite" type="button">口语 (${reciteSrcCount})</button>
         </div>
       </div>
-      ${list.length === 0 ? `<div class="card empty-state" style="margin-top:10px;"><div class="empty-icon">🌿</div><div>${all.length === 0 ? "暂无复习项目或收藏。练习错题会自动加入，单词也可手动加入。" : "当前筛选下没有项目。已安排的内容会在到期时回来。"}</div></div>` :
+      ${list.length === 0 ? `<div class="card empty-state" style="margin-top:10px;"><div class="empty-icon">🌿</div><div>${all.length === 0 ? "目前还没有错题或星标生词，练习时会自动收集到这里。" : "当前筛选下暂无待复习项。"}</div></div>` :
         list.map((e) => {
-          const scheduled = Study.isScheduled(e);
-          const due = Study.isDue(e);
-          const date = scheduled && !due ? new Date(Number(e.nextReviewAt)).toLocaleDateString("zh-CN") : "";
+          const isDue = (e.nextReviewAt || 0) <= now;
           const kindLabel = e.kind === "word" ? "生词" : (e.kind === "recite" ? "背诵" : "语法题");
           return `<div class="err-item">
             <div class="err-top">
-              <div style="display:flex;gap:6px;"><span class="err-type-tag ${e.starred ? "star" : ""}">${kindLabel}</span>
-              <span class="err-type-tag ${due ? "due" : ""}">${due ? "待复习" : scheduled ? `${escapeHtml(date)} 复查` : "仅收藏"}</span></div>
+              <div style="display:flex;gap:6px;"><span class="err-type-tag ${e.starred ? "star" : ""}">${kindLabel}</span>${isDue ? `<span class="err-type-tag due">待复习</span>` : `<span class="err-type-tag">连对 ${e.streak || 0}/2</span>`}</div>
               <span style="font-size:11.5px;color:var(--ink-3);">${escapeHtml(e.lessonTag || "")}</span>
             </div>
-            <div class="err-main">${escapeHtml(e.title)}</div>
+            <div class="err-main">${e.kind === "word" ? renderTappableEnglish(e.title, true) : escapeHtml(e.title)}</div>
+            ${e.answer ? `<div class="err-sub">答案：<b>${escapeHtml(e.answer)}</b></div>` : ""}
+            ${e.sub ? `<div class="err-sub">${escapeHtml(e.sub)}</div>` : ""}
+            ${e.explain ? `<div class="err-sub" style="margin-top:3px;color:var(--ink-3);">${escapeHtml(e.explain)}</div>` : ""}
             <div class="err-actions">
-              ${scheduled ? `<button class="primary-btn" data-review-open="${escapeHtml(e.key)}" type="button">${due ? "开始复习" : "提前练习"}</button>
-                <button class="secondary-btn" data-review-remove="${escapeHtml(e.key)}" type="button">移出复习</button>` :
-                `<button class="secondary-btn" data-review-add="${escapeHtml(e.key)}" type="button">加入复习</button>`}
-              ${e.starred ? `<button class="secondary-btn" data-review-unstar="${escapeHtml(e.key)}" type="button">取消收藏</button>` : ""}
+              <button class="chip-soft" data-eok="${escapeHtml(e.key)}" type="button">✓ 我会了（连对2次毕业）</button>
+              <button class="chip-soft" data-edel="${escapeHtml(e.key)}" type="button" style="color:var(--rose);">移除</button>
             </div>
           </div>`;
         }).join("")}`;
 
     el.querySelectorAll("[data-ef]").forEach((b) => b.addEventListener("click", () => { state.errorFilter = b.dataset.ef; renderErrors(); }));
     el.querySelectorAll("[data-esf]").forEach((b) => b.addEventListener("click", () => { state.errorSourceFilter = b.dataset.esf; renderErrors(); }));
-    el.querySelectorAll("[data-review-open]").forEach((b) => b.addEventListener("click", () => {
-      state.reviewKey = b.dataset.reviewOpen;
-      renderErrors();
-      window.scrollTo({ top: 0 });
+    el.querySelectorAll("[data-eok]").forEach((b) => b.addEventListener("click", () => {
+      const item = meta.globalErrors[b.dataset.eok];
+      if (!item) return;
+      item.streak = (item.streak || 0) + 1;
+      bumpDailyActivity();
+      if (item.streak >= 2) { delete meta.globalErrors[b.dataset.eok]; showToast("已掌握并移出错题本！"); }
+      else { item.stage = Math.min(SR_DAYS.length - 1, (item.stage || 0) + 1); item.nextReviewAt = Date.now() + SR_DAYS[item.stage] * 86400000; showToast(`已标记会了，${SR_DAYS[item.stage]} 天后复查`); }
+      saveMeta(); updateErrorBadge(); renderErrors();
     }));
-    for (const [selector, update] of Object.entries({
-      "data-review-add": (item) => ({ ...item, reviewActive: true, stage: 0, streak: 0, nextReviewAt: Date.now() }),
-      "data-review-remove": (item) => ({ ...item, reviewActive: false }),
-      "data-review-unstar": (item) => ({ ...item, starred: false })
-    })) {
-      el.querySelectorAll(`[${selector}]`).forEach((b) => b.addEventListener("click", () => {
-        const key = b.getAttribute(selector);
-        const item = meta.globalErrors[key];
-        if (!item) return;
-        if (selector === "data-review-add" && item.kind === "word" && !Study.wordMeaning(item)) {
-          openDictSheet(item.title, "");
-          return;
-        }
-        if (saveStudyMeta({ globalErrors: { ...meta.globalErrors, [key]: update(item) } })) {
-          updateErrorBadge();
-          renderErrors();
-        }
-      }));
-    }
+    el.querySelectorAll("[data-edel]").forEach((b) => b.addEventListener("click", () => { delete meta.globalErrors[b.dataset.edel]; saveMeta(); updateErrorBadge(); renderErrors(); }));
   }
 
   /* =========================================================
@@ -4352,8 +4068,6 @@
     box.style.display = message ? "block" : "none";
   }
   function exportAllBackup() {
-    if (pocket.view()?.ownsAudio) pocket.checkpoint();
-    if (!checkpointStudy()) return;
     showDataError("");
     try {
       const dump = learning.backup({ ...meta, lastBackupAt: Date.now() });
@@ -4393,18 +4107,19 @@
       saveMeta();
     }
     Object.assign(state, {
-      planListening: null, studyResult: null, reviewKey: null, vocabFilter: "ALL",
+      guidedActive: false, showCelebration: false, vocabFilter: "ALL",
       shadowIdx: 0, shadowLoopPlayed: 0, shadowFollow: true, shadowAudioUrl: null, shadowRecBoxOpen: false,
       quizHintById: {}, quizStreak: 0,
       reciteIdx: 0, reciteHintLevel: 0, reciteFeedback: null, reciteRecordedUrl: null, reciteKbOpen: false,
-      ftScope: "ALL", ftReport: null, ftPeeks: {}, ftTranscript: "", ftKbOpen: false,
+      ftScope: "ALL", ftReport: null, ftPeeks: {}, ftTranscript: "", ftStartedAt: 0, ftKbOpen: false,
       scramblePicked: [], scrambleResult: null
     });
     resetQuizSession("ALL", "ALL");
     updateHeader();
     updateHeaderHeightVar();
+    updateGuidedBar();
     switchTab(state.tab);
-    updateShadowMediaSession();
+    if (bindShadowMediaSession.done) updateShadowMediaSession();
   }
   async function loadPreferredCourse({ refresh = false } = {}) {
     const token = ++courseRequest;
@@ -4447,8 +4162,6 @@
     const count = Object.keys(progress).length;
     if (!window.confirm(`将恢复 ${count} 组课程的练习进度及备份中的错题、收藏和设置。这会替换本机学习记录，确定恢复？`)) return;
     learning.restore(value, validateCourse);
-    studyAnchor = studyPending = 0;
-    pocket.release({ savePosition: false });
     loadMeta();
     library.reloadLocal();
     document.getElementById("importJsonInput").value = "";
@@ -4508,10 +4221,14 @@
       if (state.shadowPopOpen && !e.target.closest(".shadow-dock")) { state.shadowPopOpen = ""; syncShadowDock(); }
     });
 
+    // Guided Bar
+    document.getElementById("btnGuidedExit").addEventListener("click", () => { state.guidedActive = false; updateGuidedBar(); });
+    document.getElementById("btnGuidedNext").addEventListener("click", advanceGuidedStep);
+
     // Header
     document.getElementById("btnAccentToggle").addEventListener("click", (e) => {
       e.stopPropagation();
-      if (state.tab !== "pocket") unlockAudioOnGesture();
+      unlockAudioOnGesture();
       meta.accent = meta.accent === "uk" ? "us" : "uk";
       saveMeta();
       updateHeader();
@@ -4520,10 +4237,6 @@
         prefetchShadowWindow();
         if (state.shadowPlaying) playShadowCurrent();
       }
-      if (state.tab === "pocket") {
-        const view = pocket.view();
-        renderPocket({ trackId: view?.track.id, start: view?.active });
-      } else if (state.tab === "overview" && getCourse()) renderOverview();
     });
     document.getElementById("btnMuteToggle").addEventListener("click", () => { meta.muted = !meta.muted; if (meta.muted) stopAllAudio(); saveMeta(); updateHeader(); showToast(meta.muted ? "已静音" : "已开启声音"); });
 
@@ -4639,9 +4352,7 @@
       if (!state.shadowAudioUrl) return;
       const curr = (getCourse().sentences || [])[state.shadowIdx];
       if (!curr) return;
-      speakText(curr.en, meta.accent, () => {
-        loopTimeout = setTimeout(() => { playMediaUrl(state.shadowAudioUrl, 1); }, 250);
-      }, null, { audioKey: curr.id });
+      speakText(curr.en, meta.accent, () => { setTimeout(() => { playMediaUrl(state.shadowAudioUrl, 1); }, 250); }, null, { audioKey: curr.id });
     });
 
     // Dictionary Sheet + Closed-Loop Actions
@@ -4654,13 +4365,19 @@
       const word = dictState.showingBase ? dictState.baseWord : dictState.activeWord;
       speakText(word, "uk", null, null, { audioKey: "w_" + slugifyAudioKey(word) });
     });
-    const changeWordStudy = (action) => {
+    const toggleDictStar = () => {
       const w = dictState.showingBase ? dictState.baseWord : dictState.activeWord;
-      setWordStudy(w, action);
+      const key = `word:${w}`;
+      if (meta.globalErrors[key]?.starred) { removeErrorStar(key); showToast("已取消复习星标"); }
+      else {
+        const entry = lookupWordLocal(w);
+        recordErrorItem({ key, kind: "word", lessonTag: getCourse().lesson, title: w, sub: entry ? `${entry.pos || ""} ${entry.zh || ""}`.trim() : "来自点词查词收藏", starred: true });
+        showToast("已加入 1/3/7 天复习");
+      }
       renderDictSheetContent(w);
     };
-    document.getElementById("dictStarBtn").addEventListener("click", () => changeWordStudy("star"));
-    document.getElementById("dictAddReviewBtn").addEventListener("click", () => changeWordStudy("schedule"));
+    document.getElementById("dictStarBtn").addEventListener("click", toggleDictStar);
+    document.getElementById("dictAddReviewBtn").addEventListener("click", toggleDictStar);
     document.getElementById("dictGoQuizBtn").addEventListener("click", () => {
       const w = dictState.showingBase ? dictState.baseWord : dictState.activeWord;
       const tag = findRelatedQuizTag(w);
@@ -4726,27 +4443,13 @@
   function init() {
     loadMeta();
     bindGlobalEvents();
-    const unlockOnce = (event) => {
-      if (state.tab !== "pocket" && !event.target.closest?.("#btnPocketStart, #btnBeginTodayListen")) unlockAudioOnGesture();
-    };
+    const unlockOnce = () => unlockAudioOnGesture();
     window.addEventListener("touchend", unlockOnce, { passive: true });
     window.addEventListener("click", unlockOnce);
-    const saveSession = () => {
-      if (pocket.view()?.ownsAudio) pocket.checkpoint();
-      checkpointStudy();
-    };
-    window.addEventListener("pagehide", saveSession);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) saveSession();
-      else touchStudy();
-      syncStudyClock();
-    });
-    window.addEventListener("pageshow", syncStudyClock);
-    document.addEventListener("pointerdown", touchStudy, { passive: true });
-    document.addEventListener("keydown", touchStudy);
     updateHeader();
     updateHeaderHeightVar();
     window.addEventListener("resize", updateHeaderHeightVar);
+    updateGuidedBar();
     startCatalog();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
