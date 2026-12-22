@@ -1,0 +1,1831 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l35_36",
+  "book": 1,
+  "lesson": "35-36",
+  "title": "NCE1 L35-36",
+  "subtitle": "村庄描写、Where 问句与方位介词",
+  "vocab": [
+    {
+      "word": "photograph",
+      "ipa": "/ˈfəʊtəɡrɑːf/",
+      "pos": "n.",
+      "zh": "照片",
+      "lessonTag": "L35",
+      "example": "This is a photograph of our village."
+    },
+    {
+      "word": "village",
+      "ipa": "/ˈvɪlɪdʒ/",
+      "pos": "n.",
+      "zh": "村庄",
+      "lessonTag": "L35",
+      "example": "Our village is in a valley."
+    },
+    {
+      "word": "valley",
+      "ipa": "/ˈvæli/",
+      "pos": "n.",
+      "zh": "山谷",
+      "lessonTag": "L35",
+      "example": "Our village is in a valley."
+    },
+    {
+      "word": "between",
+      "ipa": "/bɪˈtwiːn/",
+      "pos": "prep.",
+      "zh": "在……之间",
+      "lessonTag": "L35",
+      "example": "It is between two hills."
+    },
+    {
+      "word": "hill",
+      "ipa": "/hɪl/",
+      "pos": "n.",
+      "zh": "小山",
+      "lessonTag": "L35",
+      "example": "It is between two hills."
+    },
+    {
+      "word": "another",
+      "ipa": "/əˈnʌðə/",
+      "pos": "det.",
+      "zh": "另一个",
+      "lessonTag": "L35",
+      "example": "Here is another photograph of the village."
+    },
+    {
+      "word": "wife",
+      "ipa": "/waɪf/",
+      "pos": "n.",
+      "zh": "妻子",
+      "lessonTag": "L35",
+      "example": "My wife and I are walking along the banks of the river."
+    },
+    {
+      "word": "along",
+      "ipa": "/əˈlɒŋ/",
+      "pos": "prep.",
+      "zh": "沿着",
+      "lessonTag": "L35",
+      "example": "My wife and I are walking along the banks of the river."
+    },
+    {
+      "word": "bank",
+      "ipa": "/bæŋk/",
+      "pos": "n.",
+      "zh": "河岸",
+      "lessonTag": "L35",
+      "example": "My wife and I are walking along the banks of the river."
+    },
+    {
+      "word": "water",
+      "ipa": "/ˈwɔːtə/",
+      "pos": "n.",
+      "zh": "水",
+      "lessonTag": "L35",
+      "example": "There is a boy in the water."
+    },
+    {
+      "word": "swim",
+      "ipa": "/swɪm/",
+      "pos": "v.",
+      "zh": "游泳",
+      "lessonTag": "L35",
+      "example": "He is swimming across the river."
+    },
+    {
+      "word": "building",
+      "ipa": "/ˈbɪldɪŋ/",
+      "pos": "n.",
+      "zh": "大楼，建筑物",
+      "lessonTag": "L35",
+      "example": "This is the school building."
+    },
+    {
+      "word": "park",
+      "ipa": "/pɑːk/",
+      "pos": "n.",
+      "zh": "公园",
+      "lessonTag": "L35",
+      "example": "It is beside a park."
+    },
+    {
+      "word": "into",
+      "ipa": "/ˈɪntə/",
+      "pos": "prep.",
+      "zh": "进入",
+      "lessonTag": "L35",
+      "example": "Some of them are going into the park."
+    },
+    {
+      "word": "beside",
+      "ipa": "/bɪˈsaɪd/",
+      "pos": "prep.",
+      "zh": "在……旁边",
+      "lessonTag": "L36",
+      "example": "He's sitting beside his mother."
+    },
+    {
+      "word": "off",
+      "ipa": "/ɒf/",
+      "pos": "prep.",
+      "zh": "离开",
+      "lessonTag": "L36",
+      "example": "They're jumping off the branch."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "现在进行时与地点",
+      "formula": "主语 + am/is/are + V-ing + 地点介词短语\nWhere is/are + 主语 + V-ing?",
+      "note": "描述正在发生的动作，并说明动作发生的地点。单数用 is，复数用 are。对地点提问用 Where。",
+      "examples": [
+        "He is swimming across the river.",
+        "Where is the boy swimming?",
+        "They're going into the park."
+      ]
+    },
+    {
+      "title": "方位与方向介词",
+      "formula": "in / on / between / beside / along / across / into / out of / off / over / under / near",
+      "note": "in 表示在里面；on a river 表示靠近河边；between 表示两者之间；beside 表示旁边；along 表示沿着；across 表示横过；into 表示进入；out of 表示从里面出来；off 表示离开表面。",
+      "examples": [
+        "It is between two hills.",
+        "It is beside a park.",
+        "Some children are coming out of the building.",
+        "They're jumping off the branch."
+      ]
+    },
+    {
+      "title": "动词加 -ing 的双写",
+      "formula": "重读闭音节双写尾字母: swim -> swimming, sit -> sitting, run -> running, put -> putting",
+      "note": "单音节动词如果是一个元音字母加一个辅音字母结尾，变成现在分词时要双写尾辅音字母，再加 -ing。",
+      "examples": [
+        "He is swimming across the river.",
+        "She is sitting on the grass.",
+        "The cat is running along the wall.",
+        "He is putting on his coat."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L35 课文原句",
+      "en": "This is a photograph of our village.",
+      "zh": "这是我们村庄的一张照片。",
+      "marked": "<strong>This</strong> <span class=\"weak\">is a</span> <strong>photograph</strong> <span class=\"weak\">of our</span> <strong>village</strong>.",
+      "chunks": [
+        "This is",
+        "a photograph",
+        "of our village."
+      ],
+      "distractors": [
+        "picture",
+        "town"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L35 课文原句",
+      "en": "Our village is in a valley.",
+      "zh": "我们的村庄坐落在一个山谷之中。",
+      "marked": "<span class=\"weak\">Our</span> <strong>village</strong> <span class=\"weak\">is</span> <strong>in</strong> <span class=\"weak\">a</span> <strong>valley</strong>.",
+      "chunks": [
+        "Our village",
+        "is in",
+        "a valley."
+      ],
+      "distractors": [
+        "on",
+        "hill"
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L35 课文原句",
+      "en": "It is between two hills.",
+      "zh": "它位于两座小山之间。",
+      "marked": "<strong>It</strong> <span class=\"weak\">is</span> <strong>between</strong> <span class=\"weak\">two</span> <strong>hills</strong>.",
+      "chunks": [
+        "It is",
+        "between",
+        "two hills."
+      ],
+      "distractors": [
+        "beside",
+        "rivers"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L35 课文原句",
+      "en": "The village is on a river.",
+      "zh": "它靠近一条小河。",
+      "marked": "<span class=\"weak\">The</span> <strong>village</strong> <span class=\"weak\">is</span> <strong>on</strong> <span class=\"weak\">a</span> <strong>river</strong>.",
+      "chunks": [
+        "The village",
+        "is on",
+        "a river."
+      ],
+      "distractors": [
+        "under",
+        "lake"
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L35 课文原句",
+      "en": "Here is another photograph of the village.",
+      "zh": "这是我们村庄的另一张照片。",
+      "marked": "<strong>Here</strong> <span class=\"weak\">is</span> <strong>another</strong> <strong>photograph</strong> <span class=\"weak\">of the</span> <strong>village</strong>.",
+      "chunks": [
+        "Here is",
+        "another photograph",
+        "of the village."
+      ],
+      "distractors": [
+        "other",
+        "park"
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L35 课文原句",
+      "en": "My wife and I are walking along the banks of the river.",
+      "zh": "我和妻子正沿河岸走着。",
+      "marked": "<span class=\"weak\">My</span> <strong>wife</strong> <span class=\"weak\">and</span> <strong>I</strong> <span class=\"weak\">are</span> <strong>walking</strong> <strong>along</strong> <span class=\"weak\">the</span> <strong>banks</strong> <span class=\"weak\">of the</span> <strong>river</strong>.",
+      "chunks": [
+        "My wife and I",
+        "are walking",
+        "along the banks",
+        "of the river."
+      ],
+      "distractors": [
+        "across",
+        "sitting"
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L35 课文原句",
+      "en": "We are on the left.",
+      "zh": "我们在河的左侧。",
+      "marked": "<strong>We</strong> <span class=\"weak\">are</span> <strong>on</strong> <span class=\"weak\">the</span> <strong>left</strong>.",
+      "chunks": [
+        "We are",
+        "on the left."
+      ],
+      "distractors": [
+        "right",
+        "in"
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L35 课文原句",
+      "en": "There is a boy in the water.",
+      "zh": "河里面有个男孩。",
+      "marked": "<span class=\"weak\">There is a</span> <strong>boy</strong> <strong>in</strong> <span class=\"weak\">the</span> <strong>water</strong>.",
+      "chunks": [
+        "There is",
+        "a boy",
+        "in the water."
+      ],
+      "distractors": [
+        "are",
+        "boat"
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L35 课文原句",
+      "en": "He is swimming across the river.",
+      "zh": "他正横渡小河。",
+      "marked": "<strong>He</strong> <span class=\"weak\">is</span> <strong>swimming</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
+      "chunks": [
+        "He is swimming",
+        "across the river."
+      ],
+      "distractors": [
+        "along",
+        "walking"
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L35 课文原句",
+      "en": "Here is another photograph.",
+      "zh": "这是另一张照片。",
+      "marked": "<strong>Here</strong> <span class=\"weak\">is</span> <strong>another</strong> <strong>photograph</strong>.",
+      "chunks": [
+        "Here is",
+        "another photograph."
+      ],
+      "distractors": [
+        "other",
+        "picture"
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L35 课文原句",
+      "en": "This is the school building.",
+      "zh": "这是学校大楼。",
+      "marked": "<strong>This</strong> <span class=\"weak\">is the</span> <strong>school</strong> <strong>building</strong>.",
+      "chunks": [
+        "This is",
+        "the school building."
+      ],
+      "distractors": [
+        "park",
+        "shop"
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L35 课文原句",
+      "en": "It is beside a park.",
+      "zh": "它位于公园的旁边。",
+      "marked": "<strong>It</strong> <span class=\"weak\">is</span> <strong>beside</strong> <span class=\"weak\">a</span> <strong>park</strong>.",
+      "chunks": [
+        "It is",
+        "beside",
+        "a park."
+      ],
+      "distractors": [
+        "into",
+        "river"
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L35 课文原句",
+      "en": "The park is on the right.",
+      "zh": "公园在右面。",
+      "marked": "<span class=\"weak\">The</span> <strong>park</strong> <span class=\"weak\">is</span> <strong>on</strong> <span class=\"weak\">the</span> <strong>right</strong>.",
+      "chunks": [
+        "The park",
+        "is on the right."
+      ],
+      "distractors": [
+        "left",
+        "in"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L35 课文原句",
+      "en": "Some children are coming out of the building.",
+      "zh": "一些孩子正从楼里出来。",
+      "marked": "<span class=\"weak\">Some</span> <strong>children</strong> <span class=\"weak\">are</span> <strong>coming</strong> <strong>out of</strong> <span class=\"weak\">the</span> <strong>building</strong>.",
+      "chunks": [
+        "Some children",
+        "are coming",
+        "out of the building."
+      ],
+      "distractors": [
+        "into",
+        "going"
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L35 课文原句",
+      "en": "Some of them are going into the park.",
+      "zh": "他们中有几个正走进公园。",
+      "marked": "<span class=\"weak\">Some of</span> <strong>them</strong> <span class=\"weak\">are</span> <strong>going</strong> <strong>into</strong> <span class=\"weak\">the</span> <strong>park</strong>.",
+      "chunks": [
+        "Some of them",
+        "are going",
+        "into the park."
+      ],
+      "distractors": [
+        "out of",
+        "coming"
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L35 课文原句",
+      "en": "Are the children coming out of the park or going into it?",
+      "zh": "孩子们是正从公园里出来还是正在往里走？",
+      "marked": "<span class=\"weak\">Are the</span> <strong>children</strong> <strong>coming</strong> <strong>out of</strong> <span class=\"weak\">the</span> <strong>park</strong> <span class=\"weak\">or</span> <strong>going</strong> <strong>into</strong> <span class=\"weak\">it?</span>",
+      "chunks": [
+        "Are the children",
+        "coming out of the park",
+        "or going into it?"
+      ],
+      "distractors": [
+        "building",
+        "sitting"
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L36 地点操练",
+      "en": "Where is the boy swimming?",
+      "zh": "那个男孩在哪里游泳？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is the</span> <strong>boy</strong> <strong>swimming?</strong>",
+      "chunks": [
+        "Where is",
+        "the boy swimming?"
+      ],
+      "distractors": [
+        "are",
+        "walking"
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L36 地点操练",
+      "en": "He's swimming across the river.",
+      "zh": "他正在横渡小河。",
+      "marked": "<strong>He's</strong> <strong>swimming</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
+      "chunks": [
+        "He's swimming",
+        "across the river."
+      ],
+      "distractors": [
+        "along",
+        "walking"
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L36 地点操练",
+      "en": "Where are the children going?",
+      "zh": "孩子们要去哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">are the</span> <strong>children</strong> <strong>going?</strong>",
+      "chunks": [
+        "Where are",
+        "the children going?"
+      ],
+      "distractors": [
+        "is",
+        "coming"
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L36 地点操练",
+      "en": "They're going into the park.",
+      "zh": "他们正走进公园。",
+      "marked": "<strong>They're</strong> <strong>going</strong> <strong>into</strong> <span class=\"weak\">the</span> <strong>park</strong>.",
+      "chunks": [
+        "They're going",
+        "into the park."
+      ],
+      "distractors": [
+        "out of",
+        "coming"
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L36 地点操练",
+      "en": "Where is the man going?",
+      "zh": "那个男人要去哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is the</span> <strong>man</strong> <strong>going?</strong>",
+      "chunks": [
+        "Where is",
+        "the man going?"
+      ],
+      "distractors": [
+        "are",
+        "coming"
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L36 地点操练",
+      "en": "He's going into the shop.",
+      "zh": "他正走进商店。",
+      "marked": "<strong>He's</strong> <strong>going</strong> <strong>into</strong> <span class=\"weak\">the</span> <strong>shop</strong>.",
+      "chunks": [
+        "He's going",
+        "into the shop."
+      ],
+      "distractors": [
+        "out of",
+        "park"
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L36 地点操练",
+      "en": "Where is the woman going?",
+      "zh": "那个女人要去哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is the</span> <strong>woman</strong> <strong>going?</strong>",
+      "chunks": [
+        "Where is",
+        "the woman going?"
+      ],
+      "distractors": [
+        "are",
+        "coming"
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L36 地点操练",
+      "en": "She's going out of the shop.",
+      "zh": "她正从商店里出来。",
+      "marked": "<strong>She's</strong> <strong>going</strong> <strong>out of</strong> <span class=\"weak\">the</span> <strong>shop</strong>.",
+      "chunks": [
+        "She's going",
+        "out of the shop."
+      ],
+      "distractors": [
+        "into",
+        "park"
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L36 地点操练",
+      "en": "Where is he sitting?",
+      "zh": "他坐在哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is he</span> <strong>sitting?</strong>",
+      "chunks": [
+        "Where is",
+        "he sitting?"
+      ],
+      "distractors": [
+        "are",
+        "standing"
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L36 地点操练",
+      "en": "He's sitting beside his mother.",
+      "zh": "他正坐在母亲旁边。",
+      "marked": "<strong>He's</strong> <strong>sitting</strong> <strong>beside</strong> <span class=\"weak\">his</span> <strong>mother</strong>.",
+      "chunks": [
+        "He's sitting",
+        "beside his mother."
+      ],
+      "distractors": [
+        "between",
+        "father"
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L36 地点操练",
+      "en": "Where are they walking?",
+      "zh": "他们走在哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">are they</span> <strong>walking?</strong>",
+      "chunks": [
+        "Where are",
+        "they walking?"
+      ],
+      "distractors": [
+        "is",
+        "running"
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L36 地点操练",
+      "en": "They're walking across the street.",
+      "zh": "他们正横过马路。",
+      "marked": "<strong>They're</strong> <strong>walking</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>street</strong>.",
+      "chunks": [
+        "They're walking",
+        "across the street."
+      ],
+      "distractors": [
+        "along",
+        "river"
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L36 地点操练",
+      "en": "Where are the cats running?",
+      "zh": "那些猫在哪里跑？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">are the</span> <strong>cats</strong> <strong>running?</strong>",
+      "chunks": [
+        "Where are",
+        "the cats running?"
+      ],
+      "distractors": [
+        "is",
+        "walking"
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L36 地点操练",
+      "en": "They're running along the wall.",
+      "zh": "它们正沿着墙跑。",
+      "marked": "<strong>They're</strong> <strong>running</strong> <strong>along</strong> <span class=\"weak\">the</span> <strong>wall</strong>.",
+      "chunks": [
+        "They're running",
+        "along the wall."
+      ],
+      "distractors": [
+        "across",
+        "street"
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L36 地点操练",
+      "en": "Where are the children jumping?",
+      "zh": "孩子们在哪里跳？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">are the</span> <strong>children</strong> <strong>jumping?</strong>",
+      "chunks": [
+        "Where are",
+        "the children jumping?"
+      ],
+      "distractors": [
+        "is",
+        "sitting"
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L36 地点操练",
+      "en": "They're jumping off the branch.",
+      "zh": "他们正从树枝上跳下来。",
+      "marked": "<strong>They're</strong> <strong>jumping</strong> <strong>off</strong> <span class=\"weak\">the</span> <strong>branch</strong>.",
+      "chunks": [
+        "They're jumping",
+        "off the branch."
+      ],
+      "distractors": [
+        "on",
+        "wall"
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L36 地点操练",
+      "en": "Where is the man standing?",
+      "zh": "那个男人站在哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is the</span> <strong>man</strong> <strong>standing?</strong>",
+      "chunks": [
+        "Where is",
+        "the man standing?"
+      ],
+      "distractors": [
+        "are",
+        "sitting"
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L36 地点操练",
+      "en": "He is standing between two policemen.",
+      "zh": "他正站在两个警察之间。",
+      "marked": "<strong>He</strong> <span class=\"weak\">is</span> <strong>standing</strong> <strong>between</strong> <span class=\"weak\">two</span> <strong>policemen</strong>.",
+      "chunks": [
+        "He is standing",
+        "between two policemen."
+      ],
+      "distractors": [
+        "beside",
+        "sitting"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L36 地点操练",
+      "en": "Where is she sitting?",
+      "zh": "她坐在哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is she</span> <strong>sitting?</strong>",
+      "chunks": [
+        "Where is",
+        "she sitting?"
+      ],
+      "distractors": [
+        "are",
+        "standing"
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L36 地点操练",
+      "en": "She is sitting near the tree.",
+      "zh": "她正坐在树附近。",
+      "marked": "<strong>She</strong> <span class=\"weak\">is</span> <strong>sitting</strong> <strong>near</strong> <span class=\"weak\">the</span> <strong>tree</strong>.",
+      "chunks": [
+        "She is sitting",
+        "near the tree."
+      ],
+      "distractors": [
+        "under",
+        "wall"
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L36 地点操练",
+      "en": "Where is it flying?",
+      "zh": "它在哪里飞？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is it</span> <strong>flying?</strong>",
+      "chunks": [
+        "Where is",
+        "it flying?"
+      ],
+      "distractors": [
+        "are",
+        "walking"
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L36 地点操练",
+      "en": "It is flying under the bridge.",
+      "zh": "它正从桥下飞过。",
+      "marked": "<strong>It</strong> <span class=\"weak\">is</span> <strong>flying</strong> <strong>under</strong> <span class=\"weak\">the</span> <strong>bridge</strong>.",
+      "chunks": [
+        "It is flying",
+        "under the bridge."
+      ],
+      "distractors": [
+        "over",
+        "walking"
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L36 地点操练",
+      "en": "Where is the aeroplane flying?",
+      "zh": "飞机在哪里飞？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">is the</span> <strong>aeroplane</strong> <strong>flying?</strong>",
+      "chunks": [
+        "Where is",
+        "the aeroplane flying?"
+      ],
+      "distractors": [
+        "are",
+        "going"
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L36 地点操练",
+      "en": "It is flying over the bridge.",
+      "zh": "它正从桥上飞过。",
+      "marked": "<strong>It</strong> <span class=\"weak\">is</span> <strong>flying</strong> <strong>over</strong> <span class=\"weak\">the</span> <strong>bridge</strong>.",
+      "chunks": [
+        "It is flying",
+        "over the bridge."
+      ],
+      "distractors": [
+        "under",
+        "walking"
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L36 地点操练",
+      "en": "Where are they sitting?",
+      "zh": "他们坐在哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">are they</span> <strong>sitting?</strong>",
+      "chunks": [
+        "Where are",
+        "they sitting?"
+      ],
+      "distractors": [
+        "is",
+        "standing"
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L36 地点操练",
+      "en": "They are sitting on the grass.",
+      "zh": "他们正坐在草地上。",
+      "marked": "<strong>They</strong> <span class=\"weak\">are</span> <strong>sitting</strong> <strong>on</strong> <span class=\"weak\">the</span> <strong>grass</strong>.",
+      "chunks": [
+        "They are sitting",
+        "on the grass."
+      ],
+      "distractors": [
+        "under",
+        "tree"
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L36 地点操练",
+      "en": "Where are the man and the woman reading?",
+      "zh": "那个男人和那个女人在哪里读书？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">are the</span> <strong>man</strong> <span class=\"weak\">and the</span> <strong>woman</strong> <strong>reading?</strong>",
+      "chunks": [
+        "Where are",
+        "the man and the woman",
+        "reading?"
+      ],
+      "distractors": [
+        "is",
+        "walking"
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L36 地点操练",
+      "en": "They are reading in the living room.",
+      "zh": "他们正坐在客厅里读书。",
+      "marked": "<strong>They</strong> <span class=\"weak\">are</span> <strong>reading</strong> <strong>in</strong> <span class=\"weak\">the</span> <strong>living</strong> <strong>room</strong>.",
+      "chunks": [
+        "They are reading",
+        "in the living room."
+      ],
+      "distractors": [
+        "on",
+        "park"
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L36 地点操练",
+      "en": "She is sitting on the grass.",
+      "zh": "她正坐在草地上。",
+      "marked": "<strong>She</strong> <span class=\"weak\">is</span> <strong>sitting</strong> <strong>on</strong> <span class=\"weak\">the</span> <strong>grass</strong>.",
+      "chunks": [
+        "She is sitting",
+        "on the grass."
+      ],
+      "distractors": [
+        "under",
+        "tree"
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L36 地点操练",
+      "en": "The cat is running along the wall.",
+      "zh": "那只猫正沿着墙跑。",
+      "marked": "<span class=\"weak\">The</span> <strong>cat</strong> <span class=\"weak\">is</span> <strong>running</strong> <strong>along</strong> <span class=\"weak\">the</span> <strong>wall</strong>.",
+      "chunks": [
+        "The cat",
+        "is running",
+        "along the wall."
+      ],
+      "distractors": [
+        "across",
+        "street"
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L36 地点操练",
+      "en": "He is putting on his coat.",
+      "zh": "他正在穿外套。",
+      "marked": "<strong>He</strong> <span class=\"weak\">is</span> <strong>putting</strong> <strong>on</strong> <span class=\"weak\">his</span> <strong>coat</strong>.",
+      "chunks": [
+        "He is putting on",
+        "his coat."
+      ],
+      "distractors": [
+        "off",
+        "hat"
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "across": {
+      "base": "across",
+      "us": "/əˈkrɔːs/",
+      "uk": "/əˈkrɒs/",
+      "pos": "prep.",
+      "zh": "横过，穿过"
+    },
+    "aeroplane": {
+      "base": "aeroplane",
+      "us": "/ˈerəpleɪn/",
+      "uk": "/ˈeərəpleɪn/",
+      "pos": "n.",
+      "zh": "飞机"
+    },
+    "along": {
+      "base": "along",
+      "us": "/əˈlɔːŋ/",
+      "uk": "/əˈlɒŋ/",
+      "pos": "prep.",
+      "zh": "沿着"
+    },
+    "and": {
+      "base": "and",
+      "us": "/ænd/",
+      "uk": "/ænd/",
+      "pos": "conj.",
+      "zh": "和"
+    },
+    "another": {
+      "base": "another",
+      "us": "/əˈnʌðər/",
+      "uk": "/əˈnʌðə/",
+      "pos": "det.",
+      "zh": "另一个"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "bank": {
+      "base": "bank",
+      "us": "/bæŋk/",
+      "uk": "/bæŋk/",
+      "pos": "n.",
+      "zh": "河岸"
+    },
+    "banks": {
+      "base": "bank",
+      "us": "/bæŋks/",
+      "uk": "/bæŋks/",
+      "pos": "n.",
+      "zh": "河岸（复数）"
+    },
+    "beside": {
+      "base": "beside",
+      "us": "/bɪˈsaɪd/",
+      "uk": "/bɪˈsaɪd/",
+      "pos": "prep.",
+      "zh": "在……旁边"
+    },
+    "between": {
+      "base": "between",
+      "us": "/bɪˈtwiːn/",
+      "uk": "/bɪˈtwiːn/",
+      "pos": "prep.",
+      "zh": "在……之间"
+    },
+    "boy": {
+      "base": "boy",
+      "us": "/bɔɪ/",
+      "uk": "/bɔɪ/",
+      "pos": "n.",
+      "zh": "男孩"
+    },
+    "branch": {
+      "base": "branch",
+      "us": "/bræntʃ/",
+      "uk": "/brɑːntʃ/",
+      "pos": "n.",
+      "zh": "树枝"
+    },
+    "bridge": {
+      "base": "bridge",
+      "us": "/brɪdʒ/",
+      "uk": "/brɪdʒ/",
+      "pos": "n.",
+      "zh": "桥"
+    },
+    "building": {
+      "base": "building",
+      "us": "/ˈbɪldɪŋ/",
+      "uk": "/ˈbɪldɪŋ/",
+      "pos": "n.",
+      "zh": "大楼，建筑物"
+    },
+    "cat": {
+      "base": "cat",
+      "us": "/kæt/",
+      "uk": "/kæt/",
+      "pos": "n.",
+      "zh": "猫"
+    },
+    "cats": {
+      "base": "cat",
+      "us": "/kæts/",
+      "uk": "/kæts/",
+      "pos": "n.",
+      "zh": "猫（复数）"
+    },
+    "child": {
+      "base": "child",
+      "us": "/tʃaɪld/",
+      "uk": "/tʃaɪld/",
+      "pos": "n.",
+      "zh": "孩子"
+    },
+    "children": {
+      "base": "child",
+      "us": "/ˈtʃɪldrən/",
+      "uk": "/ˈtʃɪldrən/",
+      "pos": "n.",
+      "zh": "孩子们"
+    },
+    "coat": {
+      "base": "coat",
+      "us": "/koʊt/",
+      "uk": "/kəʊt/",
+      "pos": "n.",
+      "zh": "外套"
+    },
+    "come": {
+      "base": "come",
+      "us": "/kʌm/",
+      "uk": "/kʌm/",
+      "pos": "v.",
+      "zh": "来"
+    },
+    "coming": {
+      "base": "come",
+      "us": "/ˈkʌmɪŋ/",
+      "uk": "/ˈkʌmɪŋ/",
+      "pos": "v.",
+      "zh": "来（现在分词）"
+    },
+    "fly": {
+      "base": "fly",
+      "us": "/flaɪ/",
+      "uk": "/flaɪ/",
+      "pos": "v.",
+      "zh": "飞"
+    },
+    "flying": {
+      "base": "fly",
+      "us": "/ˈflaɪɪŋ/",
+      "uk": "/ˈflaɪɪŋ/",
+      "pos": "v.",
+      "zh": "飞（现在分词）"
+    },
+    "go": {
+      "base": "go",
+      "us": "/ɡoʊ/",
+      "uk": "/ɡəʊ/",
+      "pos": "v.",
+      "zh": "去"
+    },
+    "going": {
+      "base": "go",
+      "us": "/ˈɡoʊɪŋ/",
+      "uk": "/ˈɡəʊɪŋ/",
+      "pos": "v.",
+      "zh": "去（现在分词）"
+    },
+    "grass": {
+      "base": "grass",
+      "us": "/ɡræs/",
+      "uk": "/ɡrɑːs/",
+      "pos": "n.",
+      "zh": "草，草地"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "he's": {
+      "base": "he",
+      "us": "/hiːz/",
+      "uk": "/hiːz/",
+      "pos": "pron.",
+      "zh": "他（he is）"
+    },
+    "here": {
+      "base": "here",
+      "us": "/hɪr/",
+      "uk": "/hɪə/",
+      "pos": "adv.",
+      "zh": "这里"
+    },
+    "hill": {
+      "base": "hill",
+      "us": "/hɪl/",
+      "uk": "/hɪl/",
+      "pos": "n.",
+      "zh": "小山"
+    },
+    "hills": {
+      "base": "hill",
+      "us": "/hɪlz/",
+      "uk": "/hɪlz/",
+      "pos": "n.",
+      "zh": "小山（复数）"
+    },
+    "his": {
+      "base": "his",
+      "us": "/hɪz/",
+      "uk": "/hɪz/",
+      "pos": "pron.",
+      "zh": "他的"
+    },
+    "i": {
+      "base": "i",
+      "us": "/aɪ/",
+      "uk": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "prep.",
+      "zh": "在……里"
+    },
+    "into": {
+      "base": "into",
+      "us": "/ˈɪntuː/",
+      "uk": "/ˈɪntə/",
+      "pos": "prep.",
+      "zh": "进入"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "jump": {
+      "base": "jump",
+      "us": "/dʒʌmp/",
+      "uk": "/dʒʌmp/",
+      "pos": "v.",
+      "zh": "跳"
+    },
+    "jumping": {
+      "base": "jump",
+      "us": "/ˈdʒʌmpɪŋ/",
+      "uk": "/ˈdʒʌmpɪŋ/",
+      "pos": "v.",
+      "zh": "跳（现在分词）"
+    },
+    "left": {
+      "base": "left",
+      "us": "/left/",
+      "uk": "/left/",
+      "pos": "n.",
+      "zh": "左边"
+    },
+    "living": {
+      "base": "living",
+      "us": "/ˈlɪvɪŋ/",
+      "uk": "/ˈlɪvɪŋ/",
+      "pos": "adj.",
+      "zh": "居住的（living room 客厅）"
+    },
+    "man": {
+      "base": "man",
+      "us": "/mæn/",
+      "uk": "/mæn/",
+      "pos": "n.",
+      "zh": "男人"
+    },
+    "mother": {
+      "base": "mother",
+      "us": "/ˈmʌðər/",
+      "uk": "/ˈmʌðə/",
+      "pos": "n.",
+      "zh": "母亲"
+    },
+    "my": {
+      "base": "my",
+      "us": "/maɪ/",
+      "uk": "/maɪ/",
+      "pos": "pron.",
+      "zh": "我的"
+    },
+    "near": {
+      "base": "near",
+      "us": "/nɪr/",
+      "uk": "/nɪə/",
+      "pos": "prep.",
+      "zh": "在……附近"
+    },
+    "of": {
+      "base": "of",
+      "us": "/əv/",
+      "uk": "/əv/",
+      "pos": "prep.",
+      "zh": "……的"
+    },
+    "off": {
+      "base": "off",
+      "us": "/ɔːf/",
+      "uk": "/ɒf/",
+      "pos": "prep.",
+      "zh": "离开"
+    },
+    "on": {
+      "base": "on",
+      "us": "/ɑːn/",
+      "uk": "/ɒn/",
+      "pos": "prep.",
+      "zh": "在……上；靠近"
+    },
+    "or": {
+      "base": "or",
+      "us": "/ɔːr/",
+      "uk": "/ɔː/",
+      "pos": "conj.",
+      "zh": "或者"
+    },
+    "our": {
+      "base": "our",
+      "us": "/aʊr/",
+      "uk": "/aʊə/",
+      "pos": "pron.",
+      "zh": "我们的"
+    },
+    "out": {
+      "base": "out",
+      "us": "/aʊt/",
+      "uk": "/aʊt/",
+      "pos": "adv.",
+      "zh": "向外"
+    },
+    "over": {
+      "base": "over",
+      "us": "/ˈoʊvər/",
+      "uk": "/ˈəʊvə/",
+      "pos": "prep.",
+      "zh": "跨越，在……之上"
+    },
+    "park": {
+      "base": "park",
+      "us": "/pɑːrk/",
+      "uk": "/pɑːk/",
+      "pos": "n.",
+      "zh": "公园"
+    },
+    "photograph": {
+      "base": "photograph",
+      "us": "/ˈfoʊtəɡræf/",
+      "uk": "/ˈfəʊtəɡrɑːf/",
+      "pos": "n.",
+      "zh": "照片"
+    },
+    "policeman": {
+      "base": "policeman",
+      "us": "/pəˈliːsmən/",
+      "uk": "/pəˈliːsmən/",
+      "pos": "n.",
+      "zh": "警察"
+    },
+    "policemen": {
+      "base": "policeman",
+      "us": "/pəˈliːsmən/",
+      "uk": "/pəˈliːsmən/",
+      "pos": "n.",
+      "zh": "警察（复数）"
+    },
+    "put": {
+      "base": "put",
+      "us": "/pʊt/",
+      "uk": "/pʊt/",
+      "pos": "v.",
+      "zh": "放，放置"
+    },
+    "putting": {
+      "base": "put",
+      "us": "/ˈpʊtɪŋ/",
+      "uk": "/ˈpʊtɪŋ/",
+      "pos": "v.",
+      "zh": "放；穿上（现在分词，双写 t）"
+    },
+    "read": {
+      "base": "read",
+      "us": "/riːd/",
+      "uk": "/riːd/",
+      "pos": "v.",
+      "zh": "读"
+    },
+    "reading": {
+      "base": "read",
+      "us": "/ˈriːdɪŋ/",
+      "uk": "/ˈriːdɪŋ/",
+      "pos": "v.",
+      "zh": "读（现在分词）"
+    },
+    "right": {
+      "base": "right",
+      "us": "/raɪt/",
+      "uk": "/raɪt/",
+      "pos": "n.",
+      "zh": "右边"
+    },
+    "river": {
+      "base": "river",
+      "us": "/ˈrɪvər/",
+      "uk": "/ˈrɪvə/",
+      "pos": "n.",
+      "zh": "河"
+    },
+    "room": {
+      "base": "room",
+      "us": "/ruːm/",
+      "uk": "/ruːm/",
+      "pos": "n.",
+      "zh": "房间"
+    },
+    "run": {
+      "base": "run",
+      "us": "/rʌn/",
+      "uk": "/rʌn/",
+      "pos": "v.",
+      "zh": "跑"
+    },
+    "running": {
+      "base": "run",
+      "us": "/ˈrʌnɪŋ/",
+      "uk": "/ˈrʌnɪŋ/",
+      "pos": "v.",
+      "zh": "跑（现在分词，双写 n）"
+    },
+    "school": {
+      "base": "school",
+      "us": "/skuːl/",
+      "uk": "/skuːl/",
+      "pos": "n.",
+      "zh": "学校"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "she's": {
+      "base": "she",
+      "us": "/ʃiːz/",
+      "uk": "/ʃiːz/",
+      "pos": "pron.",
+      "zh": "她（she is）"
+    },
+    "shop": {
+      "base": "shop",
+      "us": "/ʃɑːp/",
+      "uk": "/ʃɒp/",
+      "pos": "n.",
+      "zh": "商店"
+    },
+    "sit": {
+      "base": "sit",
+      "us": "/sɪt/",
+      "uk": "/sɪt/",
+      "pos": "v.",
+      "zh": "坐"
+    },
+    "sitting": {
+      "base": "sit",
+      "us": "/ˈsɪtɪŋ/",
+      "uk": "/ˈsɪtɪŋ/",
+      "pos": "v.",
+      "zh": "坐（现在分词，双写 t）"
+    },
+    "some": {
+      "base": "some",
+      "us": "/sʌm/",
+      "uk": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些"
+    },
+    "stand": {
+      "base": "stand",
+      "us": "/stænd/",
+      "uk": "/stænd/",
+      "pos": "v.",
+      "zh": "站"
+    },
+    "standing": {
+      "base": "stand",
+      "us": "/ˈstændɪŋ/",
+      "uk": "/ˈstændɪŋ/",
+      "pos": "v.",
+      "zh": "站（现在分词）"
+    },
+    "street": {
+      "base": "street",
+      "us": "/striːt/",
+      "uk": "/striːt/",
+      "pos": "n.",
+      "zh": "街道"
+    },
+    "swim": {
+      "base": "swim",
+      "us": "/swɪm/",
+      "uk": "/swɪm/",
+      "pos": "v.",
+      "zh": "游泳"
+    },
+    "swimming": {
+      "base": "swim",
+      "us": "/ˈswɪmɪŋ/",
+      "uk": "/ˈswɪmɪŋ/",
+      "pos": "v.",
+      "zh": "游泳（现在分词，双写 m）"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那"
+    },
+    "them": {
+      "base": "them",
+      "us": "/ðem/",
+      "uk": "/ðem/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "there": {
+      "base": "there",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "adv.",
+      "zh": "在那里（there is 表示有）"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "they're": {
+      "base": "they",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们（they are）"
+    },
+    "this": {
+      "base": "this",
+      "us": "/ðɪs/",
+      "uk": "/ðɪs/",
+      "pos": "pron.",
+      "zh": "这"
+    },
+    "tree": {
+      "base": "tree",
+      "us": "/triː/",
+      "uk": "/triː/",
+      "pos": "n.",
+      "zh": "树"
+    },
+    "two": {
+      "base": "two",
+      "us": "/tuː/",
+      "uk": "/tuː/",
+      "pos": "num.",
+      "zh": "二"
+    },
+    "under": {
+      "base": "under",
+      "us": "/ˈʌndər/",
+      "uk": "/ˈʌndə/",
+      "pos": "prep.",
+      "zh": "在……之下"
+    },
+    "valley": {
+      "base": "valley",
+      "us": "/ˈvæli/",
+      "uk": "/ˈvæli/",
+      "pos": "n.",
+      "zh": "山谷"
+    },
+    "village": {
+      "base": "village",
+      "us": "/ˈvɪlɪdʒ/",
+      "uk": "/ˈvɪlɪdʒ/",
+      "pos": "n.",
+      "zh": "村庄"
+    },
+    "walk": {
+      "base": "walk",
+      "us": "/wɔːk/",
+      "uk": "/wɔːk/",
+      "pos": "v.",
+      "zh": "走路，步行"
+    },
+    "walking": {
+      "base": "walk",
+      "us": "/ˈwɔːkɪŋ/",
+      "uk": "/ˈwɔːkɪŋ/",
+      "pos": "v.",
+      "zh": "步行（现在分词）"
+    },
+    "wall": {
+      "base": "wall",
+      "us": "/wɔːl/",
+      "uk": "/wɔːl/",
+      "pos": "n.",
+      "zh": "墙"
+    },
+    "water": {
+      "base": "water",
+      "us": "/ˈwɔːtər/",
+      "uk": "/ˈwɔːtə/",
+      "pos": "n.",
+      "zh": "水"
+    },
+    "we": {
+      "base": "we",
+      "us": "/wiː/",
+      "uk": "/wiː/",
+      "pos": "pron.",
+      "zh": "我们"
+    },
+    "where": {
+      "base": "where",
+      "us": "/wer/",
+      "uk": "/weə/",
+      "pos": "adv.",
+      "zh": "在哪里"
+    },
+    "wife": {
+      "base": "wife",
+      "us": "/waɪf/",
+      "uk": "/waɪf/",
+      "pos": "n.",
+      "zh": "妻子"
+    },
+    "woman": {
+      "base": "woman",
+      "us": "/ˈwʊmən/",
+      "uk": "/ˈwʊmən/",
+      "pos": "n.",
+      "zh": "女人"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "现在进行时",
+      "q": "Our village _____ in a valley.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "answer": 1,
+      "explain": "主语 Our village 是单数，be 动词用 is。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "动词-ing变化",
+      "q": "He is _____ across the river.",
+      "options": [
+        "swiming",
+        "swimming",
+        "swim",
+        "swims"
+      ],
+      "answer": 1,
+      "explain": "swim 是重读闭音节，双写 m 再加 -ing，变成 swimming。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "方位介词",
+      "q": "The village is _____ a river.",
+      "options": [
+        "under",
+        "on",
+        "into",
+        "off"
+      ],
+      "answer": 1,
+      "explain": "课文里 The village is on a river，这里 on 表示靠近河边。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "方位介词",
+      "q": "It is _____ two hills.",
+      "options": [
+        "beside",
+        "between",
+        "along",
+        "into"
+      ],
+      "answer": 1,
+      "explain": "两者之间用 between。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "方位介词",
+      "q": "My wife and I are walking _____ the banks of the river.",
+      "options": [
+        "across",
+        "along",
+        "into",
+        "off"
+      ],
+      "answer": 1,
+      "explain": "沿着河岸走用 along。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "Where 问句",
+      "q": "Where _____ the boy swimming?",
+      "options": [
+        "are",
+        "is",
+        "do",
+        "does"
+      ],
+      "answer": 1,
+      "explain": "主语 the boy 是单数，用 Where is。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "Where 问句",
+      "q": "Where _____ the children going?",
+      "options": [
+        "is",
+        "are",
+        "do",
+        "does"
+      ],
+      "answer": 1,
+      "explain": "主语 the children 是复数，用 Where are。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "He is _____ (游泳) across the river.",
+      "answer": [
+        "swimming"
+      ],
+      "explain": "swim 双写 m 再加 -ing。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "She is _____ (坐) on the grass.",
+      "answer": [
+        "sitting"
+      ],
+      "explain": "sit 双写 t 再加 -ing。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "动词-ing变化",
+      "q": "The cat is _____ (跑) along the wall.",
+      "answer": [
+        "running"
+      ],
+      "explain": "run 双写 n 再加 -ing。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "方位介词",
+      "q": "They're jumping _____ (离开) the branch.",
+      "answer": [
+        "off"
+      ],
+      "explain": "从树枝上跳下来用 jump off。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "方位介词",
+      "q": "It is _____ (在……旁边) a park.",
+      "answer": [
+        "beside"
+      ],
+      "explain": "在公园旁边用 beside。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "Where 问句",
+      "q": "对划线部分提问：\nHe is swimming across the river.（划线：across the river）",
+      "answer": [
+        "Where is he swimming?"
+      ],
+      "explain": "对地点提问，用 Where is + 主语 + V-ing?"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "Where 问句",
+      "q": "改为 Where 问句：\nThey are going into the park.",
+      "answer": [
+        "Where are they going?"
+      ],
+      "explain": "复数主语用 Where are they going?"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "现在进行时",
+      "q": "用现在进行时改写：\nThe boy swims across the river.",
+      "answer": [
+        "The boy is swimming across the river.",
+        "He's swimming across the river."
+      ],
+      "explain": "现在进行时用 is swimming，swim 要双写 m。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "方位与介词",
+      "q": "将动作与地点连线：",
+      "pairs": [
+        [
+          "going",
+          "into the shop"
+        ],
+        [
+          "sitting",
+          "beside his mother"
+        ],
+        [
+          "jumping",
+          "off the branch"
+        ],
+        [
+          "running",
+          "along the wall"
+        ]
+      ],
+      "explain": "going into the shop；sitting beside his mother；jumping off the branch；running along the wall。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "方位与介词",
+      "q": "将介词短语与正确中文含义配对：",
+      "pairs": [
+        [
+          "between two hills",
+          "在两座小山之间"
+        ],
+        [
+          "along the banks",
+          "沿着河岸"
+        ],
+        [
+          "across the river",
+          "横过小河"
+        ],
+        [
+          "beside a park",
+          "在公园旁边"
+        ]
+      ],
+      "explain": "between 两者之间；along 沿着；across 横过；beside 在旁边。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "动词-ing变化",
+      "q": "将动词原形与正确的现在分词配对：",
+      "pairs": [
+        [
+          "swim",
+          "swimming"
+        ],
+        [
+          "sit",
+          "sitting"
+        ],
+        [
+          "run",
+          "running"
+        ],
+        [
+          "put",
+          "putting"
+        ]
+      ],
+      "explain": "这四个动词都要双写尾辅音字母再加 -ing。"
+    }
+  ]
+}
