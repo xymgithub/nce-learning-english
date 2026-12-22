@@ -141,7 +141,7 @@
       custom = next;
     }
 
-    return { refresh, list, isOfficial, open, importCustom, reloadLocal, get fresh() { return fresh; } };
+    return { refresh, list, open, importCustom, reloadLocal, get fresh() { return fresh; } };
   }
 
   const api = { DEFAULT_ID, courseInfo, safeId, validateCourse, parseCatalog, scopeOf, createLibrary };
