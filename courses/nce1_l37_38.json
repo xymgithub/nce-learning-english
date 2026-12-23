@@ -1,0 +1,1776 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l37_38",
+  "book": 1,
+  "lesson": "37-38",
+  "title": "NCE1 L37-38",
+  "subtitle": "做书架、be going to 打算与现在进行时对比",
+  "vocab": [
+    {
+      "word": "work",
+      "ipa": "/wɜːk/",
+      "pos": "v.",
+      "zh": "工作",
+      "lessonTag": "L37",
+      "example": "You're working hard, George."
+    },
+    {
+      "word": "hard",
+      "ipa": "/hɑːd/",
+      "pos": "adv.",
+      "zh": "努力地",
+      "lessonTag": "L37",
+      "example": "You're working hard, George."
+    },
+    {
+      "word": "make",
+      "ipa": "/meɪk/",
+      "pos": "v.",
+      "zh": "做，制造",
+      "lessonTag": "L37",
+      "example": "I'm making a bookcase."
+    },
+    {
+      "word": "bookcase",
+      "ipa": "/ˈbʊkkeɪs/",
+      "pos": "n.",
+      "zh": "书橱，书架",
+      "lessonTag": "L37",
+      "example": "I'm making a bookcase."
+    },
+    {
+      "word": "hammer",
+      "ipa": "/ˈhæmə/",
+      "pos": "n.",
+      "zh": "锤子",
+      "lessonTag": "L37",
+      "example": "Give me that hammer please, Dan."
+    },
+    {
+      "word": "paint",
+      "ipa": "/peɪnt/",
+      "pos": "v.",
+      "zh": "上漆，涂",
+      "lessonTag": "L37",
+      "example": "I'm going to paint it."
+    },
+    {
+      "word": "pink",
+      "ipa": "/pɪŋk/",
+      "pos": "n.",
+      "zh": "粉红色",
+      "lessonTag": "L37",
+      "example": "I'm going to paint it pink."
+    },
+    {
+      "word": "favourite",
+      "ipa": "/ˈfeɪvərɪt/",
+      "pos": "adj.",
+      "zh": "最喜欢的",
+      "lessonTag": "L37",
+      "example": "Pink's her favourite colour."
+    },
+    {
+      "word": "homework",
+      "ipa": "/ˈhəʊmwɜːk/",
+      "pos": "n.",
+      "zh": "作业",
+      "lessonTag": "L38",
+      "example": "I'm going to do my homework."
+    },
+    {
+      "word": "listen",
+      "ipa": "/ˈlɪsn/",
+      "pos": "v.",
+      "zh": "听",
+      "lessonTag": "L38",
+      "example": "I'm going to listen to the stereo."
+    },
+    {
+      "word": "dish",
+      "ipa": "/dɪʃ/",
+      "pos": "n.",
+      "zh": "盘子，碟子",
+      "lessonTag": "L38",
+      "example": "I'm going to wash the dishes."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "be going to 表示打算",
+      "formula": "主语 + am/is/are + going to + 动词原形\nWhat are you going to do?",
+      "note": "be going to 表示打算或准备做某事。be 动词随主语变化：I am，he/she/it is，you/we/they are。going to 后面接动词原形。",
+      "examples": [
+        "I'm going to paint it.",
+        "What are you going to do now, George?",
+        "We're going to do our homework."
+      ]
+    },
+    {
+      "title": "现在进行时与 be going to",
+      "formula": "正在做: am/is/are + V-ing\n打算做: am/is/are + going to + 动词原形",
+      "note": "现在进行时描述此刻正在发生的动作；be going to 描述接下来打算做的事。同一动作可以先说打算，再说正在做。",
+      "examples": [
+        "I'm going to shave.",
+        "Now I'm shaving.",
+        "I'm going to wash the dishes.",
+        "Now I'm washing the dishes."
+      ]
+    },
+    {
+      "title": "paint it pink 与 one 的替代",
+      "formula": "paint + 宾语 + 颜色\none / the big one",
+      "note": "paint it pink 里 pink 补充说明宾语 it 漆成的颜色。Which hammer? 之后常用 one 代替 hammer，例如 This one? The big one.",
+      "examples": [
+        "I'm going to paint it pink.",
+        "This one?",
+        "The big one."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L37 课文原句",
+      "en": "You're working hard, George.",
+      "zh": "你干得真辛苦，乔治。",
+      "marked": "<strong>You're</strong> <strong>working</strong> <strong>hard</strong>, <strong>George</strong>.",
+      "chunks": [
+        "You're working",
+        "hard,",
+        "George."
+      ],
+      "distractors": [
+        "making",
+        "Dan."
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L37 课文原句",
+      "en": "What are you doing?",
+      "zh": "你在干什么呢？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>doing?</strong>",
+      "chunks": [
+        "What are",
+        "you doing?"
+      ],
+      "distractors": [
+        "is",
+        "making?"
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L37 课文原句",
+      "en": "I'm making a bookcase.",
+      "zh": "我正在做书架。",
+      "marked": "<strong>I'm</strong> <strong>making</strong> <span class=\"weak\">a</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "I'm making",
+        "a bookcase."
+      ],
+      "distractors": [
+        "painting",
+        "hammer."
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L37 课文原句",
+      "en": "Give me that hammer please, Dan.",
+      "zh": "请把那把锤子拿给我，丹。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">me</span> <strong>that</strong> <strong>hammer</strong> <span class=\"weak\">please</span>, <strong>Dan</strong>.",
+      "chunks": [
+        "Give me",
+        "that hammer",
+        "please,",
+        "Dan."
+      ],
+      "distractors": [
+        "this",
+        "George."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L37 课文原句",
+      "en": "Which hammer?",
+      "zh": "哪一把？",
+      "marked": "<strong>Which</strong> <strong>hammer?</strong>",
+      "chunks": [
+        "Which",
+        "hammer?"
+      ],
+      "distractors": [
+        "What",
+        "bookcase?"
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L37 课文原句",
+      "en": "This one?",
+      "zh": "是这把吗？",
+      "marked": "<strong>This</strong> <strong>one?</strong>",
+      "chunks": [
+        "This",
+        "one?"
+      ],
+      "distractors": [
+        "That",
+        "hammer"
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L37 课文原句",
+      "en": "No, not that one.",
+      "zh": "不，不是那把。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">not</span> <strong>that</strong> <strong>one</strong>.",
+      "chunks": [
+        "No,",
+        "not that one."
+      ],
+      "distractors": [
+        "Yes,",
+        "this one."
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L37 课文原句",
+      "en": "The big one.",
+      "zh": "是那把大的。",
+      "marked": "<span class=\"weak\">The</span> <strong>big</strong> <strong>one</strong>.",
+      "chunks": [
+        "The big",
+        "one."
+      ],
+      "distractors": [
+        "small",
+        "hammer"
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L37 课文原句",
+      "en": "Here you are.",
+      "zh": "给你。",
+      "marked": "<strong>Here</strong> <span class=\"weak\">you</span> <strong>are</strong>.",
+      "chunks": [
+        "Here",
+        "you are."
+      ],
+      "distractors": [
+        "There",
+        "I am."
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L37 课文原句",
+      "en": "Thanks, Dan.",
+      "zh": "谢谢，丹。",
+      "marked": "<strong>Thanks</strong>, <strong>Dan</strong>.",
+      "chunks": [
+        "Thanks,",
+        "Dan."
+      ],
+      "distractors": [
+        "Please,",
+        "George."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L37 课文原句",
+      "en": "What are you going to do now, George?",
+      "zh": "你现在打算干什么，乔治？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <strong>now</strong>, <strong>George?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "now,",
+        "George?"
+      ],
+      "distractors": [
+        "doing",
+        "Dan?"
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L37 课文原句",
+      "en": "I'm going to paint it.",
+      "zh": "我打算把它漆一下。",
+      "marked": "<strong>I'm going to</strong> <strong>paint</strong> <span class=\"weak\">it</span>.",
+      "chunks": [
+        "I'm going to",
+        "paint it."
+      ],
+      "distractors": [
+        "making",
+        "wash it."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L37 课文原句",
+      "en": "What colour are you going to paint it?",
+      "zh": "你打算把它漆成什么颜色？",
+      "marked": "<strong>What colour</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>paint</strong> <span class=\"weak\">it?</span>",
+      "chunks": [
+        "What colour",
+        "are you going to",
+        "paint it?"
+      ],
+      "distractors": [
+        "Which hammer",
+        "make it?"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L37 课文原句",
+      "en": "I'm going to paint it pink.",
+      "zh": "我打算把它漆成粉红色。",
+      "marked": "<strong>I'm going to</strong> <strong>paint</strong> <span class=\"weak\">it</span> <strong>pink</strong>.",
+      "chunks": [
+        "I'm going to",
+        "paint it pink."
+      ],
+      "distractors": [
+        "making",
+        "red."
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L37 课文原句",
+      "en": "Pink!",
+      "zh": "粉红色！",
+      "marked": "<strong>Pink!</strong>",
+      "chunks": [
+        "Pink!"
+      ],
+      "distractors": [
+        "Red!",
+        "Blue!"
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L37 课文原句",
+      "en": "This bookcase isn't for me.",
+      "zh": "这个书架不是为我做的。",
+      "marked": "<strong>This</strong> <strong>bookcase</strong> <strong>isn't</strong> <span class=\"weak\">for</span> <strong>me</strong>.",
+      "chunks": [
+        "This bookcase",
+        "isn't for me."
+      ],
+      "distractors": [
+        "is",
+        "you."
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L37 课文原句",
+      "en": "It's for my daughter, Susan.",
+      "zh": "是为我的女儿苏珊做的。",
+      "marked": "<strong>It's</strong> <span class=\"weak\">for my</span> <strong>daughter</strong>, <strong>Susan</strong>.",
+      "chunks": [
+        "It's for",
+        "my daughter,",
+        "Susan."
+      ],
+      "distractors": [
+        "isn't",
+        "George."
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L37 课文原句",
+      "en": "Pink's her favourite colour.",
+      "zh": "粉红色是她最喜欢的颜色。",
+      "marked": "<strong>Pink's</strong> <span class=\"weak\">her</span> <strong>favourite</strong> <strong>colour</strong>.",
+      "chunks": [
+        "Pink's",
+        "her favourite colour."
+      ],
+      "distractors": [
+        "Red's",
+        "hammer."
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L38 动作操练",
+      "en": "What are you going to do?",
+      "zh": "你打算做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do?"
+      ],
+      "distractors": [
+        "doing",
+        "is"
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L38 动作操练",
+      "en": "I'm going to shave.",
+      "zh": "我打算刮脸。",
+      "marked": "<strong>I'm going to</strong> <strong>shave</strong>.",
+      "chunks": [
+        "I'm going to",
+        "shave."
+      ],
+      "distractors": [
+        "shaving",
+        "paint."
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L38 动作操练",
+      "en": "What are you doing now?",
+      "zh": "你现在正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>doing</strong> <strong>now?</strong>",
+      "chunks": [
+        "What are you",
+        "doing now?"
+      ],
+      "distractors": [
+        "going",
+        "then?"
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L38 动作操练",
+      "en": "Now I'm shaving.",
+      "zh": "现在我正在刮脸。",
+      "marked": "<strong>Now</strong> <strong>I'm</strong> <strong>shaving</strong>.",
+      "chunks": [
+        "Now",
+        "I'm shaving."
+      ],
+      "distractors": [
+        "Then",
+        "going to shave."
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L38 动作操练",
+      "en": "I'm shaving.",
+      "zh": "我正在刮脸。",
+      "marked": "<strong>I'm</strong> <strong>shaving</strong>.",
+      "chunks": [
+        "I'm",
+        "shaving."
+      ],
+      "distractors": [
+        "going",
+        "painting."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L38 动作操练",
+      "en": "I'm going to wait for a bus.",
+      "zh": "我打算等公共汽车。",
+      "marked": "<strong>I'm going to</strong> <strong>wait</strong> <span class=\"weak\">for a</span> <strong>bus</strong>.",
+      "chunks": [
+        "I'm going to",
+        "wait for a bus."
+      ],
+      "distractors": [
+        "waiting",
+        "train."
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L38 动作操练",
+      "en": "Now I'm waiting for a bus.",
+      "zh": "现在我正在等公共汽车。",
+      "marked": "<strong>Now</strong> <strong>I'm</strong> <strong>waiting</strong> <span class=\"weak\">for a</span> <strong>bus</strong>.",
+      "chunks": [
+        "Now",
+        "I'm waiting",
+        "for a bus."
+      ],
+      "distractors": [
+        "Then",
+        "going to wait"
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L38 动作操练",
+      "en": "I'm waiting for a bus.",
+      "zh": "我正在等公共汽车。",
+      "marked": "<strong>I'm</strong> <strong>waiting</strong> <span class=\"weak\">for a</span> <strong>bus</strong>.",
+      "chunks": [
+        "I'm waiting",
+        "for a bus."
+      ],
+      "distractors": [
+        "going to wait",
+        "train."
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L38 动作操练",
+      "en": "What are you both going to do?",
+      "zh": "你们俩打算做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>both</strong> <strong>going to</strong> <strong>do?</strong>",
+      "chunks": [
+        "What are you both",
+        "going to do?"
+      ],
+      "distractors": [
+        "doing",
+        "is"
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L38 动作操练",
+      "en": "We're going to do our homework.",
+      "zh": "我们打算做家庭作业。",
+      "marked": "<strong>We're going to</strong> <strong>do</strong> <span class=\"weak\">our</span> <strong>homework</strong>.",
+      "chunks": [
+        "We're going to",
+        "do our homework."
+      ],
+      "distractors": [
+        "doing",
+        "dishes."
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L38 动作操练",
+      "en": "What are you both doing now?",
+      "zh": "你们俩现在正在做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>both</strong> <strong>doing</strong> <strong>now?</strong>",
+      "chunks": [
+        "What are you both",
+        "doing now?"
+      ],
+      "distractors": [
+        "going",
+        "then?"
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L38 动作操练",
+      "en": "Now we're doing our homework.",
+      "zh": "现在我们正在做家庭作业。",
+      "marked": "<strong>Now</strong> <strong>we're</strong> <strong>doing</strong> <span class=\"weak\">our</span> <strong>homework</strong>.",
+      "chunks": [
+        "Now",
+        "we're doing",
+        "our homework."
+      ],
+      "distractors": [
+        "Then",
+        "going to do"
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L38 动作操练",
+      "en": "I'm going to paint this bookcase.",
+      "zh": "我打算给这个书架上漆。",
+      "marked": "<strong>I'm going to</strong> <strong>paint</strong> <span class=\"weak\">this</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "I'm going to",
+        "paint this bookcase."
+      ],
+      "distractors": [
+        "painting",
+        "hammer."
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L38 动作操练",
+      "en": "Now I'm painting this bookcase.",
+      "zh": "现在我正在给这个书架上漆。",
+      "marked": "<strong>Now</strong> <strong>I'm</strong> <strong>painting</strong> <span class=\"weak\">this</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "Now",
+        "I'm painting",
+        "this bookcase."
+      ],
+      "distractors": [
+        "Then",
+        "going to paint"
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L38 动作操练",
+      "en": "I'm painting this bookcase.",
+      "zh": "我正在给这个书架上漆。",
+      "marked": "<strong>I'm</strong> <strong>painting</strong> <span class=\"weak\">this</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "I'm painting",
+        "this bookcase."
+      ],
+      "distractors": [
+        "going to paint",
+        "hammer."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L38 动作操练",
+      "en": "We're going to listen to the stereo.",
+      "zh": "我们打算听立体声音响。",
+      "marked": "<strong>We're going to</strong> <strong>listen</strong> <span class=\"weak\">to the</span> <strong>stereo</strong>.",
+      "chunks": [
+        "We're going to",
+        "listen to the stereo."
+      ],
+      "distractors": [
+        "listening",
+        "radio."
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L38 动作操练",
+      "en": "Now we're listening to the stereo.",
+      "zh": "现在我们正在听立体声音响。",
+      "marked": "<strong>Now</strong> <strong>we're</strong> <strong>listening</strong> <span class=\"weak\">to the</span> <strong>stereo</strong>.",
+      "chunks": [
+        "Now",
+        "we're listening",
+        "to the stereo."
+      ],
+      "distractors": [
+        "Then",
+        "going to listen"
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L38 动作操练",
+      "en": "I'm going to wash the dishes.",
+      "zh": "我打算洗盘子。",
+      "marked": "<strong>I'm going to</strong> <strong>wash</strong> <span class=\"weak\">the</span> <strong>dishes</strong>.",
+      "chunks": [
+        "I'm going to",
+        "wash the dishes."
+      ],
+      "distractors": [
+        "washing",
+        "homework."
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L38 动作操练",
+      "en": "Now I'm washing the dishes.",
+      "zh": "现在我正在洗盘子。",
+      "marked": "<strong>Now</strong> <strong>I'm</strong> <strong>washing</strong> <span class=\"weak\">the</span> <strong>dishes</strong>.",
+      "chunks": [
+        "Now",
+        "I'm washing",
+        "the dishes."
+      ],
+      "distractors": [
+        "Then",
+        "going to wash"
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L38 动作操练",
+      "en": "I'm washing the dishes.",
+      "zh": "我正在洗盘子。",
+      "marked": "<strong>I'm</strong> <strong>washing</strong> <span class=\"weak\">the</span> <strong>dishes</strong>.",
+      "chunks": [
+        "I'm washing",
+        "the dishes."
+      ],
+      "distractors": [
+        "going to wash",
+        "homework."
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L38 动作操练",
+      "en": "I'm going to do my homework.",
+      "zh": "我打算做家庭作业。",
+      "marked": "<strong>I'm going to</strong> <strong>do</strong> <span class=\"weak\">my</span> <strong>homework</strong>.",
+      "chunks": [
+        "I'm going to",
+        "do my homework."
+      ],
+      "distractors": [
+        "doing",
+        "dishes."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L38 动作操练",
+      "en": "I'm doing my homework.",
+      "zh": "我正在做家庭作业。",
+      "marked": "<strong>I'm</strong> <strong>doing</strong> <span class=\"weak\">my</span> <strong>homework</strong>.",
+      "chunks": [
+        "I'm doing",
+        "my homework."
+      ],
+      "distractors": [
+        "going to do",
+        "dishes."
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L38 动作操练",
+      "en": "I'm going to listen to the stereo.",
+      "zh": "我打算听立体声音响。",
+      "marked": "<strong>I'm going to</strong> <strong>listen</strong> <span class=\"weak\">to the</span> <strong>stereo</strong>.",
+      "chunks": [
+        "I'm going to",
+        "listen to the stereo."
+      ],
+      "distractors": [
+        "listening",
+        "radio."
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L38 动作操练",
+      "en": "I'm listening to the stereo.",
+      "zh": "我正在听立体声音响。",
+      "marked": "<strong>I'm</strong> <strong>listening</strong> <span class=\"weak\">to the</span> <strong>stereo</strong>.",
+      "chunks": [
+        "I'm listening",
+        "to the stereo."
+      ],
+      "distractors": [
+        "going to listen",
+        "radio."
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L38 动作操练",
+      "en": "We are reading.",
+      "zh": "我们正在读书。",
+      "marked": "<strong>We</strong> <span class=\"weak\">are</span> <strong>reading</strong>.",
+      "chunks": [
+        "We are",
+        "reading."
+      ],
+      "distractors": [
+        "is",
+        "painting."
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L38 动作操练",
+      "en": "They are doing their homework.",
+      "zh": "他们正在做家庭作业。",
+      "marked": "<strong>They</strong> <span class=\"weak\">are</span> <strong>doing</strong> <span class=\"weak\">their</span> <strong>homework</strong>.",
+      "chunks": [
+        "They are doing",
+        "their homework."
+      ],
+      "distractors": [
+        "is",
+        "dishes."
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L38 动作操练",
+      "en": "He is working hard.",
+      "zh": "他正在努力干活。",
+      "marked": "<strong>He</strong> <span class=\"weak\">is</span> <strong>working</strong> <strong>hard</strong>.",
+      "chunks": [
+        "He is",
+        "working hard."
+      ],
+      "distractors": [
+        "are",
+        "painting."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L38 动作操练",
+      "en": "I am washing the dishes.",
+      "zh": "我正在洗盘子。",
+      "marked": "<strong>I</strong> <span class=\"weak\">am</span> <strong>washing</strong> <span class=\"weak\">the</span> <strong>dishes</strong>.",
+      "chunks": [
+        "I am washing",
+        "the dishes."
+      ],
+      "distractors": [
+        "is",
+        "homework."
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L38 动作操练",
+      "en": "She's going to wait.",
+      "zh": "她打算等。",
+      "marked": "<strong>She's going to</strong> <strong>wait</strong>.",
+      "chunks": [
+        "She's going to",
+        "wait."
+      ],
+      "distractors": [
+        "waiting",
+        "shave."
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L38 动作操练",
+      "en": "They're going to read.",
+      "zh": "他们打算读书。",
+      "marked": "<strong>They're going to</strong> <strong>read</strong>.",
+      "chunks": [
+        "They're going to",
+        "read."
+      ],
+      "distractors": [
+        "reading",
+        "shave."
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L38 动作操练",
+      "en": "He's going to shave.",
+      "zh": "他打算刮脸。",
+      "marked": "<strong>He's going to</strong> <strong>shave</strong>.",
+      "chunks": [
+        "He's going to",
+        "shave."
+      ],
+      "distractors": [
+        "shaving",
+        "paint."
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L38 动作操练",
+      "en": "You're going to work hard.",
+      "zh": "你打算努力干活。",
+      "marked": "<strong>You're going to</strong> <strong>work</strong> <strong>hard</strong>.",
+      "chunks": [
+        "You're going to",
+        "work hard."
+      ],
+      "distractors": [
+        "working",
+        "paint."
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L38 动作操练",
+      "en": "It's going to be hot.",
+      "zh": "天气将会很热。",
+      "marked": "<strong>It's going to</strong> <strong>be</strong> <strong>hot</strong>.",
+      "chunks": [
+        "It's going to",
+        "be hot."
+      ],
+      "distractors": [
+        "is",
+        "cold."
+      ]
+    },
+    {
+      "id": "s52",
+      "group": "L38 动作操练",
+      "en": "No, he isn't, but he's going to paint the bookcase.",
+      "zh": "不，他没有，但他打算给书架上漆。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">he</span> <strong>isn't</strong>, <span class=\"weak\">but</span> <strong>he's going to</strong> <strong>paint</strong> <span class=\"weak\">the</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "No, he isn't,",
+        "but he's going to",
+        "paint the bookcase."
+      ],
+      "distractors": [
+        "Yes, he is,",
+        "washing the dishes."
+      ]
+    },
+    {
+      "id": "s53",
+      "group": "L38 动作操练",
+      "en": "No, she isn't, but she's going to wash the dishes.",
+      "zh": "不，她没有，但她打算洗盘子。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">she</span> <strong>isn't</strong>, <span class=\"weak\">but</span> <strong>she's going to</strong> <strong>wash</strong> <span class=\"weak\">the</span> <strong>dishes</strong>.",
+      "chunks": [
+        "No, she isn't,",
+        "but she's going to",
+        "wash the dishes."
+      ],
+      "distractors": [
+        "Yes, she is,",
+        "paint the bookcase."
+      ]
+    },
+    {
+      "id": "s54",
+      "group": "L38 动作操练",
+      "en": "No, they aren't, but they're going to do their homework.",
+      "zh": "不，他们没有，但他们打算做家庭作业。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">they</span> <strong>aren't</strong>, <span class=\"weak\">but</span> <strong>they're going to</strong> <strong>do</strong> <span class=\"weak\">their</span> <strong>homework</strong>.",
+      "chunks": [
+        "No, they aren't,",
+        "but they're going to",
+        "do their homework."
+      ],
+      "distractors": [
+        "Yes, they are,",
+        "wash the dishes."
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "am": {
+      "base": "be",
+      "us": "/æm/",
+      "uk": "/æm/",
+      "pos": "v.",
+      "zh": "是（I am）"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "aren't": {
+      "base": "be",
+      "us": "/ɑːrnt/",
+      "uk": "/ɑːnt/",
+      "pos": "v.",
+      "zh": "不是（are not）"
+    },
+    "be": {
+      "base": "be",
+      "us": "/biː/",
+      "uk": "/biː/",
+      "pos": "v.",
+      "zh": "是"
+    },
+    "big": {
+      "base": "big",
+      "us": "/bɪɡ/",
+      "uk": "/bɪɡ/",
+      "pos": "adj.",
+      "zh": "大的"
+    },
+    "bookcase": {
+      "base": "bookcase",
+      "us": "/ˈbʊkkeɪs/",
+      "uk": "/ˈbʊkkeɪs/",
+      "pos": "n.",
+      "zh": "书橱，书架"
+    },
+    "both": {
+      "base": "both",
+      "us": "/boʊθ/",
+      "uk": "/bəʊθ/",
+      "pos": "det.",
+      "zh": "两者，俩"
+    },
+    "bus": {
+      "base": "bus",
+      "us": "/bʌs/",
+      "uk": "/bʌs/",
+      "pos": "n.",
+      "zh": "公共汽车"
+    },
+    "but": {
+      "base": "but",
+      "us": "/bʌt/",
+      "uk": "/bʌt/",
+      "pos": "conj.",
+      "zh": "但是"
+    },
+    "colour": {
+      "base": "colour",
+      "us": "/ˈkʌlər/",
+      "uk": "/ˈkʌlə/",
+      "pos": "n.",
+      "zh": "颜色"
+    },
+    "dan": {
+      "base": "dan",
+      "us": "/dæn/",
+      "uk": "/dæn/",
+      "pos": "n.",
+      "zh": "丹（人名）"
+    },
+    "daughter": {
+      "base": "daughter",
+      "us": "/ˈdɔːtər/",
+      "uk": "/ˈdɔːtə/",
+      "pos": "n.",
+      "zh": "女儿"
+    },
+    "dish": {
+      "base": "dish",
+      "us": "/dɪʃ/",
+      "uk": "/dɪʃ/",
+      "pos": "n.",
+      "zh": "盘子，碟子"
+    },
+    "dishes": {
+      "base": "dish",
+      "us": "/ˈdɪʃɪz/",
+      "uk": "/ˈdɪʃɪz/",
+      "pos": "n.",
+      "zh": "盘子，碗碟"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "做"
+    },
+    "doing": {
+      "base": "do",
+      "us": "/ˈduːɪŋ/",
+      "uk": "/ˈduːɪŋ/",
+      "pos": "v.",
+      "zh": "做（现在分词）"
+    },
+    "favourite": {
+      "base": "favourite",
+      "us": "/ˈfeɪvərɪt/",
+      "uk": "/ˈfeɪvərɪt/",
+      "pos": "adj.",
+      "zh": "最喜欢的"
+    },
+    "for": {
+      "base": "for",
+      "us": "/fɔːr/",
+      "uk": "/fɔː/",
+      "pos": "prep.",
+      "zh": "为了；等候（wait for）"
+    },
+    "george": {
+      "base": "george",
+      "us": "/dʒɔːrdʒ/",
+      "uk": "/dʒɔːdʒ/",
+      "pos": "n.",
+      "zh": "乔治（人名）"
+    },
+    "give": {
+      "base": "give",
+      "us": "/ɡɪv/",
+      "uk": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "给"
+    },
+    "going": {
+      "base": "go",
+      "us": "/ˈɡoʊɪŋ/",
+      "uk": "/ˈɡəʊɪŋ/",
+      "pos": "v.",
+      "zh": "打算（be going to）"
+    },
+    "hammer": {
+      "base": "hammer",
+      "us": "/ˈhæmər/",
+      "uk": "/ˈhæmə/",
+      "pos": "n.",
+      "zh": "锤子"
+    },
+    "hard": {
+      "base": "hard",
+      "us": "/hɑːrd/",
+      "uk": "/hɑːd/",
+      "pos": "adv.",
+      "zh": "努力地"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "he's": {
+      "base": "he",
+      "us": "/hiːz/",
+      "uk": "/hiːz/",
+      "pos": "pron.",
+      "zh": "他（he is）"
+    },
+    "her": {
+      "base": "her",
+      "us": "/hɜːr/",
+      "uk": "/hɜː/",
+      "pos": "pron.",
+      "zh": "她的"
+    },
+    "here": {
+      "base": "here",
+      "us": "/hɪr/",
+      "uk": "/hɪə/",
+      "pos": "adv.",
+      "zh": "这里"
+    },
+    "homework": {
+      "base": "homework",
+      "us": "/ˈhoʊmwɜːrk/",
+      "uk": "/ˈhəʊmwɜːk/",
+      "pos": "n.",
+      "zh": "作业"
+    },
+    "hot": {
+      "base": "hot",
+      "us": "/hɑːt/",
+      "uk": "/hɒt/",
+      "pos": "adj.",
+      "zh": "热的"
+    },
+    "i": {
+      "base": "i",
+      "us": "/aɪ/",
+      "uk": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我"
+    },
+    "i'm": {
+      "base": "i",
+      "us": "/aɪm/",
+      "uk": "/aɪm/",
+      "pos": "pron.",
+      "zh": "我（I am）"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（第三人称单数）"
+    },
+    "isn't": {
+      "base": "be",
+      "us": "/ˈɪznt/",
+      "uk": "/ˈɪznt/",
+      "pos": "v.",
+      "zh": "不是（is not）"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "it's": {
+      "base": "it",
+      "us": "/ɪts/",
+      "uk": "/ɪts/",
+      "pos": "pron.",
+      "zh": "它是（it is）"
+    },
+    "listen": {
+      "base": "listen",
+      "us": "/ˈlɪsn/",
+      "uk": "/ˈlɪsn/",
+      "pos": "v.",
+      "zh": "听"
+    },
+    "listening": {
+      "base": "listen",
+      "us": "/ˈlɪsnɪŋ/",
+      "uk": "/ˈlɪsnɪŋ/",
+      "pos": "v.",
+      "zh": "听（现在分词）"
+    },
+    "make": {
+      "base": "make",
+      "us": "/meɪk/",
+      "uk": "/meɪk/",
+      "pos": "v.",
+      "zh": "做，制造"
+    },
+    "making": {
+      "base": "make",
+      "us": "/ˈmeɪkɪŋ/",
+      "uk": "/ˈmeɪkɪŋ/",
+      "pos": "v.",
+      "zh": "做（现在分词）"
+    },
+    "me": {
+      "base": "i",
+      "us": "/miː/",
+      "uk": "/miː/",
+      "pos": "pron.",
+      "zh": "我（宾格）"
+    },
+    "my": {
+      "base": "my",
+      "us": "/maɪ/",
+      "uk": "/maɪ/",
+      "pos": "pron.",
+      "zh": "我的"
+    },
+    "no": {
+      "base": "no",
+      "us": "/noʊ/",
+      "uk": "/nəʊ/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "not": {
+      "base": "not",
+      "us": "/nɑːt/",
+      "uk": "/nɒt/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "now": {
+      "base": "now",
+      "us": "/naʊ/",
+      "uk": "/naʊ/",
+      "pos": "adv.",
+      "zh": "现在"
+    },
+    "one": {
+      "base": "one",
+      "us": "/wʌn/",
+      "uk": "/wʌn/",
+      "pos": "pron.",
+      "zh": "一个（代替前面的名词）"
+    },
+    "our": {
+      "base": "our",
+      "us": "/aʊr/",
+      "uk": "/aʊə/",
+      "pos": "pron.",
+      "zh": "我们的"
+    },
+    "paint": {
+      "base": "paint",
+      "us": "/peɪnt/",
+      "uk": "/peɪnt/",
+      "pos": "v.",
+      "zh": "上漆，涂"
+    },
+    "painting": {
+      "base": "paint",
+      "us": "/ˈpeɪntɪŋ/",
+      "uk": "/ˈpeɪntɪŋ/",
+      "pos": "v.",
+      "zh": "上漆（现在分词）"
+    },
+    "pink": {
+      "base": "pink",
+      "us": "/pɪŋk/",
+      "uk": "/pɪŋk/",
+      "pos": "n.",
+      "zh": "粉红色"
+    },
+    "pink's": {
+      "base": "pink",
+      "us": "/pɪŋks/",
+      "uk": "/pɪŋks/",
+      "pos": "n.",
+      "zh": "粉红色是（pink is）"
+    },
+    "please": {
+      "base": "please",
+      "us": "/pliːz/",
+      "uk": "/pliːz/",
+      "pos": "adv.",
+      "zh": "请（使祈使句更礼貌）"
+    },
+    "read": {
+      "base": "read",
+      "us": "/riːd/",
+      "uk": "/riːd/",
+      "pos": "v.",
+      "zh": "读，阅读"
+    },
+    "reading": {
+      "base": "read",
+      "us": "/ˈriːdɪŋ/",
+      "uk": "/ˈriːdɪŋ/",
+      "pos": "v.",
+      "zh": "阅读（现在分词）"
+    },
+    "shave": {
+      "base": "shave",
+      "us": "/ʃeɪv/",
+      "uk": "/ʃeɪv/",
+      "pos": "v.",
+      "zh": "刮脸"
+    },
+    "shaving": {
+      "base": "shave",
+      "us": "/ˈʃeɪvɪŋ/",
+      "uk": "/ˈʃeɪvɪŋ/",
+      "pos": "v.",
+      "zh": "刮脸（现在分词）"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "she's": {
+      "base": "she",
+      "us": "/ʃiːz/",
+      "uk": "/ʃiːz/",
+      "pos": "pron.",
+      "zh": "她（she is）"
+    },
+    "stereo": {
+      "base": "stereo",
+      "us": "/ˈsterioʊ/",
+      "uk": "/ˈsteriəʊ/",
+      "pos": "n.",
+      "zh": "立体声音响"
+    },
+    "susan": {
+      "base": "susan",
+      "us": "/ˈsuːzn/",
+      "uk": "/ˈsuːzn/",
+      "pos": "n.",
+      "zh": "苏珊（人名）"
+    },
+    "thanks": {
+      "base": "thanks",
+      "us": "/θæŋks/",
+      "uk": "/θæŋks/",
+      "pos": "n.",
+      "zh": "谢谢"
+    },
+    "that": {
+      "base": "that",
+      "us": "/ðæt/",
+      "uk": "/ðæt/",
+      "pos": "pron.",
+      "zh": "那，那个"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（特指双方已知的人或物）"
+    },
+    "their": {
+      "base": "their",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们的"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "they're": {
+      "base": "they",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们（they are）"
+    },
+    "this": {
+      "base": "this",
+      "us": "/ðɪs/",
+      "uk": "/ðɪs/",
+      "pos": "pron.",
+      "zh": "这，这个"
+    },
+    "to": {
+      "base": "to",
+      "us": "/tə/",
+      "uk": "/tə/",
+      "pos": "prep.",
+      "zh": "向，到（going to / listen to）"
+    },
+    "wait": {
+      "base": "wait",
+      "us": "/weɪt/",
+      "uk": "/weɪt/",
+      "pos": "v.",
+      "zh": "等"
+    },
+    "waiting": {
+      "base": "wait",
+      "us": "/ˈweɪtɪŋ/",
+      "uk": "/ˈweɪtɪŋ/",
+      "pos": "v.",
+      "zh": "等（现在分词）"
+    },
+    "wash": {
+      "base": "wash",
+      "us": "/wɑːʃ/",
+      "uk": "/wɒʃ/",
+      "pos": "v.",
+      "zh": "洗"
+    },
+    "washing": {
+      "base": "wash",
+      "us": "/ˈwɑːʃɪŋ/",
+      "uk": "/ˈwɒʃɪŋ/",
+      "pos": "v.",
+      "zh": "洗（现在分词）"
+    },
+    "we": {
+      "base": "we",
+      "us": "/wiː/",
+      "uk": "/wiː/",
+      "pos": "pron.",
+      "zh": "我们"
+    },
+    "we're": {
+      "base": "we",
+      "us": "/wɪr/",
+      "uk": "/wɪə/",
+      "pos": "pron.",
+      "zh": "我们（we are）"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wɑːt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么"
+    },
+    "which": {
+      "base": "which",
+      "us": "/wɪtʃ/",
+      "uk": "/wɪtʃ/",
+      "pos": "pron.",
+      "zh": "哪一个"
+    },
+    "work": {
+      "base": "work",
+      "us": "/wɜːrk/",
+      "uk": "/wɜːk/",
+      "pos": "v.",
+      "zh": "工作"
+    },
+    "working": {
+      "base": "work",
+      "us": "/ˈwɜːrkɪŋ/",
+      "uk": "/ˈwɜːkɪŋ/",
+      "pos": "v.",
+      "zh": "工作（现在分词）"
+    },
+    "you": {
+      "base": "you",
+      "us": "/juː/",
+      "uk": "/juː/",
+      "pos": "pron.",
+      "zh": "你，你们"
+    },
+    "you're": {
+      "base": "you",
+      "us": "/jʊr/",
+      "uk": "/jɔː/",
+      "pos": "pron.",
+      "zh": "你（you are）"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "be going to",
+      "q": "I'm _____ to paint it.",
+      "options": [
+        "go",
+        "going",
+        "goes",
+        "went"
+      ],
+      "answer": 1,
+      "explain": "be going to 里要用 going，不能用 go 或 goes。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "现在进行时",
+      "q": "I'm _____ a bookcase.",
+      "options": [
+        "make",
+        "makes",
+        "making",
+        "going"
+      ],
+      "answer": 2,
+      "explain": "正在做书架用现在进行时 making。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "课文细节",
+      "q": "Susan's favourite colour is _____.",
+      "options": [
+        "pink",
+        "red",
+        "blue",
+        "green"
+      ],
+      "answer": 0,
+      "explain": "课文说 Pink's her favourite colour."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "课文词汇",
+      "q": "Give me that _____ please, Dan.",
+      "options": [
+        "bookcase",
+        "hammer",
+        "dish",
+        "stereo"
+      ],
+      "answer": 1,
+      "explain": "乔治向丹要的是锤子 hammer。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "be going to",
+      "q": "What _____ you going to do?",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": 2,
+      "explain": "主语 you 用 are going to。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "be going to",
+      "q": "We _____ going to do our homework.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": 2,
+      "explain": "主语 we 用 are going to。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "介词搭配",
+      "q": "I'm going to wait _____ a bus.",
+      "options": [
+        "to",
+        "for",
+        "at",
+        "of"
+      ],
+      "answer": 1,
+      "explain": "等候用 wait for。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "现在进行时",
+      "q": "I'm _____ (做) a bookcase.",
+      "answer": [
+        "making"
+      ],
+      "explain": "make 去 e 加 -ing，变成 making。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "be going to",
+      "q": "I'm going to _____ (上漆) it.",
+      "answer": [
+        "paint"
+      ],
+      "explain": "going to 后面接动词原形 paint。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "be going to",
+      "q": "I'm going to _____ (刮脸).",
+      "answer": [
+        "shave"
+      ],
+      "explain": "going to 后面接动词原形 shave。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "现在进行时",
+      "q": "Now I'm _____ (洗) the dishes.",
+      "answer": [
+        "washing"
+      ],
+      "explain": "正在洗盘子用 washing。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "介词搭配",
+      "q": "We're going to listen _____ the stereo.",
+      "answer": [
+        "to"
+      ],
+      "explain": "听某物用 listen to。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "be going to",
+      "q": "用 be going to 改写：\nI paint the bookcase.",
+      "answer": [
+        "I'm going to paint the bookcase.",
+        "I am going to paint the bookcase."
+      ],
+      "explain": "打算做某事用 I'm going to / I am going to 加动词原形。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "特殊疑问句",
+      "q": "对划线部分提问：\nI'm going to paint it pink.（划线：pink）",
+      "answer": [
+        "What colour are you going to paint it?"
+      ],
+      "explain": "对颜色提问用 What colour are you going to paint it?"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "缩略形式",
+      "q": "用缩略形式改写：\nThey are going to read.",
+      "answer": [
+        "They're going to read."
+      ],
+      "explain": "They are 缩写成 They're。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "动作搭配",
+      "q": "将动作与中文配对：",
+      "pairs": [
+        [
+          "going to shave",
+          "打算刮脸"
+        ],
+        [
+          "waiting for a bus",
+          "正在等公共汽车"
+        ],
+        [
+          "wash the dishes",
+          "洗盘子"
+        ],
+        [
+          "do my homework",
+          "做作业"
+        ]
+      ],
+      "explain": "shave 刮脸；wait for a bus 等公共汽车；wash the dishes 洗盘子；do homework 做作业。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "课文短语",
+      "q": "将短语与正确中文含义配对：",
+      "pairs": [
+        [
+          "paint it pink",
+          "把它漆成粉红色"
+        ],
+        [
+          "working hard",
+          "干得很努力"
+        ],
+        [
+          "favourite colour",
+          "最喜欢的颜色"
+        ],
+        [
+          "listen to the stereo",
+          "听立体声音响"
+        ]
+      ],
+      "explain": "paint it pink 漆成粉红色；work hard 努力干；favourite colour 最喜欢的颜色；listen to the stereo 听立体声音响。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "课文人物",
+      "q": "将人物或物品与课文内容配对：",
+      "pairs": [
+        [
+          "George",
+          "making a bookcase"
+        ],
+        [
+          "Susan",
+          "favourite colour is pink"
+        ],
+        [
+          "Dan",
+          "gives the hammer"
+        ],
+        [
+          "the bookcase",
+          "for Susan"
+        ]
+      ],
+      "explain": "George 在做书架；Susan 最喜欢粉红色；Dan 把锤子递给 George；书架是给 Susan 做的。"
+    }
+  ]
+}
