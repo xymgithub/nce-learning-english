@@ -1,0 +1,1981 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l39_40",
+  "book": 1,
+  "lesson": "39-40",
+  "title": "NCE1 L39-40",
+  "subtitle": "否定祈使句、花瓶摆放与双宾语、动副短语",
+  "vocab": [
+    {
+      "word": "vase",
+      "ipa": "/vɑːz/",
+      "pos": "n.",
+      "zh": "花瓶",
+      "lessonTag": "L39",
+      "example": "It's a lovely vase."
+    },
+    {
+      "word": "drop",
+      "ipa": "/drɒp/",
+      "pos": "v.",
+      "zh": "掉下，摔下",
+      "lessonTag": "L39",
+      "example": "Don't drop it!"
+    },
+    {
+      "word": "careful",
+      "ipa": "/ˈkeəfl/",
+      "pos": "adj.",
+      "zh": "小心的，仔细的",
+      "lessonTag": "L39",
+      "example": "Be careful!"
+    },
+    {
+      "word": "front",
+      "ipa": "/frʌnt/",
+      "pos": "n.",
+      "zh": "前面",
+      "lessonTag": "L39",
+      "example": "I'm going to put it here, in front of the window."
+    },
+    {
+      "word": "in front of",
+      "ipa": "/ɪn frʌnt ɒv/",
+      "pos": "phr.",
+      "zh": "在……前面",
+      "lessonTag": "L39",
+      "example": "I'm going to put it here, in front of the window."
+    },
+    {
+      "word": "flower",
+      "ipa": "/ˈflaʊə/",
+      "pos": "n.",
+      "zh": "花",
+      "lessonTag": "L39",
+      "example": "Those flowers are lovely, too."
+    },
+    {
+      "word": "shelf",
+      "ipa": "/ʃelf/",
+      "pos": "n.",
+      "zh": "架子",
+      "lessonTag": "L39",
+      "example": "Put it here, on this shelf."
+    },
+    {
+      "word": "lovely",
+      "ipa": "/ˈlʌvli/",
+      "pos": "adj.",
+      "zh": "漂亮的，可爱的",
+      "lessonTag": "L39",
+      "example": "It's a lovely vase."
+    },
+    {
+      "word": "show",
+      "ipa": "/ʃəʊ/",
+      "pos": "v.",
+      "zh": "给……看",
+      "lessonTag": "L40",
+      "example": "I'm going to show it to my father."
+    },
+    {
+      "word": "send",
+      "ipa": "/send/",
+      "pos": "v.",
+      "zh": "送给，寄",
+      "lessonTag": "L40",
+      "example": "I'm going to send it to my grandfather."
+    },
+    {
+      "word": "take",
+      "ipa": "/teɪk/",
+      "pos": "v.",
+      "zh": "带给",
+      "lessonTag": "L40",
+      "example": "I'm going to take it to my grandmother."
+    },
+    {
+      "word": "give",
+      "ipa": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "给",
+      "lessonTag": "L40",
+      "example": "I'm going to give it to my daughter."
+    },
+    {
+      "word": "put on",
+      "ipa": "/pʊt ɒn/",
+      "pos": "phr.",
+      "zh": "穿上",
+      "lessonTag": "L40",
+      "example": "I'm going to put on my coat."
+    },
+    {
+      "word": "take off",
+      "ipa": "/teɪk ɒf/",
+      "pos": "phr.",
+      "zh": "脱掉",
+      "lessonTag": "L40",
+      "example": "I'm going to take off my shirt."
+    },
+    {
+      "word": "turn on",
+      "ipa": "/tɜːn ɒn/",
+      "pos": "phr.",
+      "zh": "打开",
+      "lessonTag": "L40",
+      "example": "I'm going to turn on the television."
+    },
+    {
+      "word": "turn off",
+      "ipa": "/tɜːn ɒf/",
+      "pos": "phr.",
+      "zh": "关掉",
+      "lessonTag": "L40",
+      "example": "I'm going to turn off the stereo."
+    },
+    {
+      "word": "shirt",
+      "ipa": "/ʃɜːt/",
+      "pos": "n.",
+      "zh": "衬衫",
+      "lessonTag": "L40",
+      "example": "I'm going to take off my shirt."
+    },
+    {
+      "word": "television",
+      "ipa": "/ˈtelɪvɪʒn/",
+      "pos": "n.",
+      "zh": "电视",
+      "lessonTag": "L40",
+      "example": "I'm going to turn on the television."
+    },
+    {
+      "word": "dress",
+      "ipa": "/dres/",
+      "pos": "n.",
+      "zh": "连衣裙",
+      "lessonTag": "L40",
+      "example": "What are you going to do with that dress?"
+    },
+    {
+      "word": "newspaper",
+      "ipa": "/ˈnjuːzpeɪpə/",
+      "pos": "n.",
+      "zh": "报纸",
+      "lessonTag": "L40",
+      "example": "What are you going to do with that newspaper?"
+    }
+  ],
+  "grammar": [
+    {
+      "title": "否定祈使句 Don't",
+      "formula": "Don't + 动词原形\nBe careful!",
+      "note": "祈使句用动词原形开头。否定形式是 Don't 加动词原形，表示不要做某事。Be careful! 也是祈使句，提醒对方小心。",
+      "examples": [
+        "Don't do that.",
+        "Don't drop it!",
+        "Don't put it there, Sam.",
+        "Be careful!"
+      ]
+    },
+    {
+      "title": "be going to 与 do with",
+      "formula": "What are you going to do?\nWhat are you going to do with that/those ...?\nI'm going to + 动词原形",
+      "note": "be going to 表示打算做某事。What are you going to do with ...? 询问准备如何处理某物。回答时 going to 后面接动词原形。",
+      "examples": [
+        "What are you going to do with that vase, Penny?",
+        "I'm going to put it on this table, Sam.",
+        "What are you going to do?",
+        "I'm going to take off my shirt."
+      ]
+    },
+    {
+      "title": "双宾语与动副短语中的代词",
+      "formula": "Give me that vase. = Give that vase to me.\nPut on your coat. = Put your coat on. = Put it on.",
+      "note": "give、show、send、take 可接双宾语：先人后物，或先物后人以 to 连接。宾语是代词 it/them 时，通常说 Give it to me，不说 Give me it。put on、take off、turn on、turn off 后面如果是名词，名词可放中间或后面；如果是代词，代词必须放在动词和小品词中间。",
+      "examples": [
+        "Give it to me.",
+        "Give that vase to me.",
+        "I'm going to put it on.",
+        "I'm going to take it off."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L39 课文原句",
+      "en": "What are you going to do with that vase, Penny?",
+      "zh": "你打算把那只花瓶怎么办，彭妮？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with that</span> <strong>vase</strong>, <strong>Penny?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with that vase,",
+        "Penny?"
+      ],
+      "distractors": [
+        "doing",
+        "Sam?"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L39 课文原句",
+      "en": "I'm going to put it on this table, Sam.",
+      "zh": "我打算把它放在这张桌子上，萨姆。",
+      "marked": "<strong>I'm going to</strong> <strong>put</strong> <span class=\"weak\">it on this</span> <strong>table</strong>, <strong>Sam</strong>.",
+      "chunks": [
+        "I'm going to",
+        "put it",
+        "on this table,",
+        "Sam."
+      ],
+      "distractors": [
+        "drop it",
+        "Penny."
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L39 课文原句",
+      "en": "Don't do that.",
+      "zh": "不要那样做。",
+      "marked": "<strong>Don't</strong> <strong>do</strong> <strong>that</strong>.",
+      "chunks": [
+        "Don't",
+        "do that."
+      ],
+      "distractors": [
+        "Do",
+        "this."
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L39 课文原句",
+      "en": "Give it to me.",
+      "zh": "把它给我。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">it to</span> <strong>me</strong>.",
+      "chunks": [
+        "Give it",
+        "to me."
+      ],
+      "distractors": [
+        "Show it",
+        "to her."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L39 课文原句",
+      "en": "What are you going to do with it?",
+      "zh": "你打算把它怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with it?</span>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with it?"
+      ],
+      "distractors": [
+        "doing",
+        "with that?"
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L39 课文原句",
+      "en": "I'm going to put it here, in front of the window.",
+      "zh": "我打算把它放在这儿，放在窗前。",
+      "marked": "<strong>I'm going to</strong> <strong>put</strong> <span class=\"weak\">it</span> <strong>here</strong>, <span class=\"weak\">in</span> <strong>front</strong> <span class=\"weak\">of the</span> <strong>window</strong>.",
+      "chunks": [
+        "I'm going to",
+        "put it here,",
+        "in front of",
+        "the window."
+      ],
+      "distractors": [
+        "there,",
+        "the shelf."
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L39 课文原句",
+      "en": "Be careful!",
+      "zh": "小心！",
+      "marked": "<strong>Be</strong> <strong>careful!</strong>",
+      "chunks": [
+        "Be",
+        "careful!"
+      ],
+      "distractors": [
+        "Do",
+        "lovely!"
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L39 课文原句",
+      "en": "Don't drop it!",
+      "zh": "别把它摔了！",
+      "marked": "<strong>Don't</strong> <strong>drop</strong> <span class=\"weak\">it!</span>",
+      "chunks": [
+        "Don't",
+        "drop it!"
+      ],
+      "distractors": [
+        "Put",
+        "give it!"
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L39 课文原句",
+      "en": "Don't put it there, Sam.",
+      "zh": "别放在那儿，萨姆。",
+      "marked": "<strong>Don't</strong> <strong>put</strong> <span class=\"weak\">it</span> <strong>there</strong>, <strong>Sam</strong>.",
+      "chunks": [
+        "Don't put",
+        "it there,",
+        "Sam."
+      ],
+      "distractors": [
+        "here,",
+        "Penny."
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L39 课文原句",
+      "en": "Put it here, on this shelf.",
+      "zh": "放在这儿，这个架子上。",
+      "marked": "<strong>Put</strong> <span class=\"weak\">it</span> <strong>here</strong>, <span class=\"weak\">on this</span> <strong>shelf</strong>.",
+      "chunks": [
+        "Put it here,",
+        "on this shelf."
+      ],
+      "distractors": [
+        "there,",
+        "table."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L39 课文原句",
+      "en": "There we are!",
+      "zh": "好了！",
+      "marked": "<strong>There</strong> <span class=\"weak\">we</span> <strong>are!</strong>",
+      "chunks": [
+        "There",
+        "we are!"
+      ],
+      "distractors": [
+        "Here",
+        "you are!"
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L39 课文原句",
+      "en": "It's a lovely vase.",
+      "zh": "这是一只漂亮的花瓶。",
+      "marked": "<strong>It's</strong> <span class=\"weak\">a</span> <strong>lovely</strong> <strong>vase</strong>.",
+      "chunks": [
+        "It's a",
+        "lovely vase."
+      ],
+      "distractors": [
+        "shelf.",
+        "table."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L39 课文原句",
+      "en": "Those flowers are lovely, too.",
+      "zh": "那些花也很漂亮。",
+      "marked": "<strong>Those</strong> <strong>flowers</strong> <span class=\"weak\">are</span> <strong>lovely</strong>, <strong>too</strong>.",
+      "chunks": [
+        "Those flowers",
+        "are lovely,",
+        "too."
+      ],
+      "distractors": [
+        "These",
+        "careful,"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L40 动作操练",
+      "en": "What are you going to do?",
+      "zh": "你打算做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do?"
+      ],
+      "distractors": [
+        "doing",
+        "is"
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L40 动作操练",
+      "en": "I'm going to take off my shirt.",
+      "zh": "我打算脱掉衬衫。",
+      "marked": "<strong>I'm going to</strong> <strong>take off</strong> <span class=\"weak\">my</span> <strong>shirt</strong>.",
+      "chunks": [
+        "I'm going to",
+        "take off",
+        "my shirt."
+      ],
+      "distractors": [
+        "put on",
+        "coat."
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L40 动作操练",
+      "en": "I'm going to take it off.",
+      "zh": "我打算把它脱掉。",
+      "marked": "<strong>I'm going to</strong> <strong>take</strong> <span class=\"weak\">it</span> <strong>off</strong>.",
+      "chunks": [
+        "I'm going to",
+        "take it off."
+      ],
+      "distractors": [
+        "put it on.",
+        "take off it."
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L40 动作操练",
+      "en": "I'm going to turn on the television.",
+      "zh": "我打算打开电视。",
+      "marked": "<strong>I'm going to</strong> <strong>turn on</strong> <span class=\"weak\">the</span> <strong>television</strong>.",
+      "chunks": [
+        "I'm going to",
+        "turn on",
+        "the television."
+      ],
+      "distractors": [
+        "turn off",
+        "stereo."
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L40 动作操练",
+      "en": "I'm going to turn it on.",
+      "zh": "我打算把它打开。",
+      "marked": "<strong>I'm going to</strong> <strong>turn</strong> <span class=\"weak\">it</span> <strong>on</strong>.",
+      "chunks": [
+        "I'm going to",
+        "turn it on."
+      ],
+      "distractors": [
+        "turn it off.",
+        "turn on it."
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L40 动作操练",
+      "en": "I'm going to turn off the stereo.",
+      "zh": "我打算关掉立体声音响。",
+      "marked": "<strong>I'm going to</strong> <strong>turn off</strong> <span class=\"weak\">the</span> <strong>stereo</strong>.",
+      "chunks": [
+        "I'm going to",
+        "turn off",
+        "the stereo."
+      ],
+      "distractors": [
+        "turn on",
+        "television."
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L40 动作操练",
+      "en": "I'm going to turn it off.",
+      "zh": "我打算把它关掉。",
+      "marked": "<strong>I'm going to</strong> <strong>turn</strong> <span class=\"weak\">it</span> <strong>off</strong>.",
+      "chunks": [
+        "I'm going to",
+        "turn it off."
+      ],
+      "distractors": [
+        "turn it on.",
+        "turn off it."
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L40 动作操练",
+      "en": "I'm going to put on my coat.",
+      "zh": "我打算穿上外套。",
+      "marked": "<strong>I'm going to</strong> <strong>put on</strong> <span class=\"weak\">my</span> <strong>coat</strong>.",
+      "chunks": [
+        "I'm going to",
+        "put on",
+        "my coat."
+      ],
+      "distractors": [
+        "take off",
+        "shirt."
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L40 动作操练",
+      "en": "I'm going to put it on.",
+      "zh": "我打算把它穿上。",
+      "marked": "<strong>I'm going to</strong> <strong>put</strong> <span class=\"weak\">it</span> <strong>on</strong>.",
+      "chunks": [
+        "I'm going to",
+        "put it on."
+      ],
+      "distractors": [
+        "take it off.",
+        "put on it."
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L40 动作操练",
+      "en": "I'm going to put my coat on.",
+      "zh": "我打算把外套穿上。",
+      "marked": "<strong>I'm going to</strong> <strong>put</strong> <span class=\"weak\">my</span> <strong>coat</strong> <strong>on</strong>.",
+      "chunks": [
+        "I'm going to",
+        "put my coat on."
+      ],
+      "distractors": [
+        "take my coat off.",
+        "put on it."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L40 动作操练",
+      "en": "What are you going to do with that dress?",
+      "zh": "你打算把那件连衣裙怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with that</span> <strong>dress?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with that dress?"
+      ],
+      "distractors": [
+        "doing",
+        "with this shirt?"
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L40 动作操练",
+      "en": "I'm going to give it to my daughter.",
+      "zh": "我打算把它给我女儿。",
+      "marked": "<strong>I'm going to</strong> <strong>give</strong> <span class=\"weak\">it to my</span> <strong>daughter</strong>.",
+      "chunks": [
+        "I'm going to",
+        "give it",
+        "to my daughter."
+      ],
+      "distractors": [
+        "show it",
+        "to my father."
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L40 动作操练",
+      "en": "What are you going to do with that vase?",
+      "zh": "你打算把那只花瓶怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with that</span> <strong>vase?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with that vase?"
+      ],
+      "distractors": [
+        "doing",
+        "with this table?"
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L40 动作操练",
+      "en": "I'm going to take it to my grandmother.",
+      "zh": "我打算把它带给我祖母。",
+      "marked": "<strong>I'm going to</strong> <strong>take</strong> <span class=\"weak\">it to my</span> <strong>grandmother</strong>.",
+      "chunks": [
+        "I'm going to",
+        "take it",
+        "to my grandmother."
+      ],
+      "distractors": [
+        "send it",
+        "to my sister."
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L40 动作操练",
+      "en": "What are you going to do with that newspaper?",
+      "zh": "你打算把那份报纸怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with that</span> <strong>newspaper?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with that newspaper?"
+      ],
+      "distractors": [
+        "doing",
+        "with this letter?"
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L40 动作操练",
+      "en": "I'm going to show it to my father.",
+      "zh": "我打算把它给我父亲看。",
+      "marked": "<strong>I'm going to</strong> <strong>show</strong> <span class=\"weak\">it to my</span> <strong>father</strong>.",
+      "chunks": [
+        "I'm going to",
+        "show it",
+        "to my father."
+      ],
+      "distractors": [
+        "give it",
+        "to my daughter."
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L40 动作操练",
+      "en": "What are you going to do with these ice creams?",
+      "zh": "你打算把这些冰激凌怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with these</span> <strong>ice creams?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with these ice creams?"
+      ],
+      "distractors": [
+        "doing",
+        "with those books?"
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L40 动作操练",
+      "en": "I'm going to give them to the children.",
+      "zh": "我打算把它们给孩子们。",
+      "marked": "<strong>I'm going to</strong> <strong>give</strong> <span class=\"weak\">them to the</span> <strong>children</strong>.",
+      "chunks": [
+        "I'm going to",
+        "give them",
+        "to the children."
+      ],
+      "distractors": [
+        "send them",
+        "to my sister."
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L40 动作操练",
+      "en": "What are you going to do with this letter?",
+      "zh": "你打算把这封信怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with this</span> <strong>letter?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with this letter?"
+      ],
+      "distractors": [
+        "doing",
+        "with that newspaper?"
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L40 动作操练",
+      "en": "I'm going to send it to my grandfather.",
+      "zh": "我打算把它寄给我祖父。",
+      "marked": "<strong>I'm going to</strong> <strong>send</strong> <span class=\"weak\">it to my</span> <strong>grandfather</strong>.",
+      "chunks": [
+        "I'm going to",
+        "send it",
+        "to my grandfather."
+      ],
+      "distractors": [
+        "take it",
+        "to my grandmother."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L40 动作操练",
+      "en": "What are you going to do with these books?",
+      "zh": "你打算把这些书怎么办？",
+      "marked": "<strong>What</strong> <span class=\"weak\">are you</span> <strong>going to</strong> <strong>do</strong> <span class=\"weak\">with these</span> <strong>books?</strong>",
+      "chunks": [
+        "What are you",
+        "going to do",
+        "with these books?"
+      ],
+      "distractors": [
+        "doing",
+        "with these ice creams?"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L40 动作操练",
+      "en": "I'm going to send them to my sister.",
+      "zh": "我打算把它们寄给我妹妹。",
+      "marked": "<strong>I'm going to</strong> <strong>send</strong> <span class=\"weak\">them to my</span> <strong>sister</strong>.",
+      "chunks": [
+        "I'm going to",
+        "send them",
+        "to my sister."
+      ],
+      "distractors": [
+        "give them",
+        "to the children."
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L40 双宾语改写",
+      "en": "Give me that vase.",
+      "zh": "把那只花瓶给我。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">me that</span> <strong>vase</strong>.",
+      "chunks": [
+        "Give me",
+        "that vase."
+      ],
+      "distractors": [
+        "Show me",
+        "this shelf."
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L40 双宾语改写",
+      "en": "Give that vase to me.",
+      "zh": "把那只花瓶给我。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">that</span> <strong>vase</strong> <span class=\"weak\">to</span> <strong>me</strong>.",
+      "chunks": [
+        "Give that vase",
+        "to me."
+      ],
+      "distractors": [
+        "Show that vase",
+        "to her."
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L40 双宾语改写",
+      "en": "Send George that letter.",
+      "zh": "把那封信寄给乔治。",
+      "marked": "<strong>Send</strong> <strong>George</strong> <span class=\"weak\">that</span> <strong>letter</strong>.",
+      "chunks": [
+        "Send George",
+        "that letter."
+      ],
+      "distractors": [
+        "Take George",
+        "those flowers."
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L40 双宾语改写",
+      "en": "Send that letter to George.",
+      "zh": "把那封信寄给乔治。",
+      "marked": "<strong>Send</strong> <span class=\"weak\">that</span> <strong>letter</strong> <span class=\"weak\">to</span> <strong>George</strong>.",
+      "chunks": [
+        "Send that letter",
+        "to George."
+      ],
+      "distractors": [
+        "Show that letter",
+        "to me."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L40 双宾语改写",
+      "en": "Take her those flowers.",
+      "zh": "把那些花带给她。",
+      "marked": "<strong>Take</strong> <span class=\"weak\">her those</span> <strong>flowers</strong>.",
+      "chunks": [
+        "Take her",
+        "those flowers."
+      ],
+      "distractors": [
+        "Give her",
+        "these books."
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L40 双宾语改写",
+      "en": "Take those flowers to her.",
+      "zh": "把那些花带给她。",
+      "marked": "<strong>Take</strong> <span class=\"weak\">those</span> <strong>flowers</strong> <span class=\"weak\">to</span> <strong>her</strong>.",
+      "chunks": [
+        "Take those flowers",
+        "to her."
+      ],
+      "distractors": [
+        "Send those flowers",
+        "to me."
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L40 双宾语改写",
+      "en": "Show me that picture.",
+      "zh": "把那幅画给我看。",
+      "marked": "<strong>Show</strong> <span class=\"weak\">me that</span> <strong>picture</strong>.",
+      "chunks": [
+        "Show me",
+        "that picture."
+      ],
+      "distractors": [
+        "Give me",
+        "that vase."
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L40 双宾语改写",
+      "en": "Show that picture to me.",
+      "zh": "把那幅画给我看。",
+      "marked": "<strong>Show</strong> <span class=\"weak\">that</span> <strong>picture</strong> <span class=\"weak\">to</span> <strong>me</strong>.",
+      "chunks": [
+        "Show that picture",
+        "to me."
+      ],
+      "distractors": [
+        "Send that picture",
+        "to her."
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L40 双宾语改写",
+      "en": "Give Mrs. Jones these books.",
+      "zh": "把这些书给琼斯夫人。",
+      "marked": "<strong>Give</strong> <strong>Mrs. Jones</strong> <span class=\"weak\">these</span> <strong>books</strong>.",
+      "chunks": [
+        "Give Mrs. Jones",
+        "these books."
+      ],
+      "distractors": [
+        "Send Mrs. Jones",
+        "those flowers."
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L40 双宾语改写",
+      "en": "Give these books to Mrs. Jones.",
+      "zh": "把这些书给琼斯夫人。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">these</span> <strong>books</strong> <span class=\"weak\">to</span> <strong>Mrs. Jones</strong>.",
+      "chunks": [
+        "Give these books",
+        "to Mrs. Jones."
+      ],
+      "distractors": [
+        "Show these books",
+        "to me."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L40 双宾语改写",
+      "en": "Give the children these ice creams.",
+      "zh": "把这些冰激凌给孩子们。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">the</span> <strong>children</strong> <span class=\"weak\">these</span> <strong>ice creams</strong>.",
+      "chunks": [
+        "Give the children",
+        "these ice creams."
+      ],
+      "distractors": [
+        "Send the children",
+        "these books."
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L40 双宾语改写",
+      "en": "Give these ice creams to the children.",
+      "zh": "把这些冰激凌给孩子们。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">these</span> <strong>ice creams</strong> <span class=\"weak\">to the</span> <strong>children</strong>.",
+      "chunks": [
+        "Give these ice creams",
+        "to the children."
+      ],
+      "distractors": [
+        "Take these ice creams",
+        "to her."
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L40 动副短语",
+      "en": "Put on your coat!",
+      "zh": "穿上你的外套！",
+      "marked": "<strong>Put on</strong> <span class=\"weak\">your</span> <strong>coat!</strong>",
+      "chunks": [
+        "Put on",
+        "your coat!"
+      ],
+      "distractors": [
+        "Take off",
+        "your shirt!"
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L40 动副短语",
+      "en": "Put on your shoes!",
+      "zh": "穿上你的鞋！",
+      "marked": "<strong>Put on</strong> <span class=\"weak\">your</span> <strong>shoes!</strong>",
+      "chunks": [
+        "Put on",
+        "your shoes!"
+      ],
+      "distractors": [
+        "Take off",
+        "your hat!"
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L40 动副短语",
+      "en": "I'm going to put them on.",
+      "zh": "我打算把它们穿上。",
+      "marked": "<strong>I'm going to</strong> <strong>put</strong> <span class=\"weak\">them</span> <strong>on</strong>.",
+      "chunks": [
+        "I'm going to",
+        "put them on."
+      ],
+      "distractors": [
+        "take them off.",
+        "put on them."
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L40 动副短语",
+      "en": "Put on your hat!",
+      "zh": "戴上你的帽子！",
+      "marked": "<strong>Put on</strong> <span class=\"weak\">your</span> <strong>hat!</strong>",
+      "chunks": [
+        "Put on",
+        "your hat!"
+      ],
+      "distractors": [
+        "Take off",
+        "your coat!"
+      ]
+    },
+    {
+      "id": "s52",
+      "group": "L40 动副短语",
+      "en": "Take off your shoes!",
+      "zh": "脱掉你的鞋！",
+      "marked": "<strong>Take off</strong> <span class=\"weak\">your</span> <strong>shoes!</strong>",
+      "chunks": [
+        "Take off",
+        "your shoes!"
+      ],
+      "distractors": [
+        "Put on",
+        "your hat!"
+      ]
+    },
+    {
+      "id": "s53",
+      "group": "L40 动副短语",
+      "en": "I'm going to take them off.",
+      "zh": "我打算把它们脱掉。",
+      "marked": "<strong>I'm going to</strong> <strong>take</strong> <span class=\"weak\">them</span> <strong>off</strong>.",
+      "chunks": [
+        "I'm going to",
+        "take them off."
+      ],
+      "distractors": [
+        "put them on.",
+        "take off them."
+      ]
+    },
+    {
+      "id": "s54",
+      "group": "L40 动副短语",
+      "en": "Turn on the taps!",
+      "zh": "打开那些水龙头！",
+      "marked": "<strong>Turn on</strong> <span class=\"weak\">the</span> <strong>taps!</strong>",
+      "chunks": [
+        "Turn on",
+        "the taps!"
+      ],
+      "distractors": [
+        "Turn off",
+        "the lights!"
+      ]
+    },
+    {
+      "id": "s55",
+      "group": "L40 动副短语",
+      "en": "Turn off the light!",
+      "zh": "关掉那盏灯！",
+      "marked": "<strong>Turn off</strong> <span class=\"weak\">the</span> <strong>light!</strong>",
+      "chunks": [
+        "Turn off",
+        "the light!"
+      ],
+      "distractors": [
+        "Turn on",
+        "the stereo!"
+      ]
+    },
+    {
+      "id": "s56",
+      "group": "L40 动副短语",
+      "en": "Put on your suit!",
+      "zh": "穿上你的套装！",
+      "marked": "<strong>Put on</strong> <span class=\"weak\">your</span> <strong>suit!</strong>",
+      "chunks": [
+        "Put on",
+        "your suit!"
+      ],
+      "distractors": [
+        "Take off",
+        "your coat!"
+      ]
+    },
+    {
+      "id": "s57",
+      "group": "L40 动副短语",
+      "en": "Take off your hat!",
+      "zh": "摘下你的帽子！",
+      "marked": "<strong>Take off</strong> <span class=\"weak\">your</span> <strong>hat!</strong>",
+      "chunks": [
+        "Take off",
+        "your hat!"
+      ],
+      "distractors": [
+        "Put on",
+        "your shoes!"
+      ]
+    },
+    {
+      "id": "s58",
+      "group": "L40 动副短语",
+      "en": "Turn on the lights!",
+      "zh": "打开那些灯！",
+      "marked": "<strong>Turn on</strong> <span class=\"weak\">the</span> <strong>lights!</strong>",
+      "chunks": [
+        "Turn on",
+        "the lights!"
+      ],
+      "distractors": [
+        "Turn off",
+        "the taps!"
+      ]
+    },
+    {
+      "id": "s59",
+      "group": "L40 动副短语",
+      "en": "Turn off the television!",
+      "zh": "关掉电视！",
+      "marked": "<strong>Turn off</strong> <span class=\"weak\">the</span> <strong>television!</strong>",
+      "chunks": [
+        "Turn off",
+        "the television!"
+      ],
+      "distractors": [
+        "Turn on",
+        "the stereo!"
+      ]
+    },
+    {
+      "id": "s60",
+      "group": "L40 动副短语",
+      "en": "Turn off the lights!",
+      "zh": "关掉那些灯！",
+      "marked": "<strong>Turn off</strong> <span class=\"weak\">the</span> <strong>lights!</strong>",
+      "chunks": [
+        "Turn off",
+        "the lights!"
+      ],
+      "distractors": [
+        "Turn on",
+        "the television!"
+      ]
+    },
+    {
+      "id": "s61",
+      "group": "L40 动副短语",
+      "en": "Turn on the stereo!",
+      "zh": "打开立体声音响！",
+      "marked": "<strong>Turn on</strong> <span class=\"weak\">the</span> <strong>stereo!</strong>",
+      "chunks": [
+        "Turn on",
+        "the stereo!"
+      ],
+      "distractors": [
+        "Turn off",
+        "the light!"
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "be": {
+      "base": "be",
+      "us": "/biː/",
+      "uk": "/biː/",
+      "pos": "v.",
+      "zh": "是；Be careful 小心"
+    },
+    "book": {
+      "base": "book",
+      "us": "/bʊk/",
+      "uk": "/bʊk/",
+      "pos": "n.",
+      "zh": "书"
+    },
+    "books": {
+      "base": "book",
+      "us": "/bʊks/",
+      "uk": "/bʊks/",
+      "pos": "n.",
+      "zh": "书（复数）"
+    },
+    "careful": {
+      "base": "careful",
+      "us": "/ˈkerfl/",
+      "uk": "/ˈkeəfl/",
+      "pos": "adj.",
+      "zh": "小心的，仔细的"
+    },
+    "child": {
+      "base": "child",
+      "us": "/tʃaɪld/",
+      "uk": "/tʃaɪld/",
+      "pos": "n.",
+      "zh": "孩子"
+    },
+    "children": {
+      "base": "child",
+      "us": "/ˈtʃɪldrən/",
+      "uk": "/ˈtʃɪldrən/",
+      "pos": "n.",
+      "zh": "孩子们"
+    },
+    "coat": {
+      "base": "coat",
+      "us": "/koʊt/",
+      "uk": "/kəʊt/",
+      "pos": "n.",
+      "zh": "外套"
+    },
+    "cream": {
+      "base": "cream",
+      "us": "/kriːm/",
+      "uk": "/kriːm/",
+      "pos": "n.",
+      "zh": "奶油"
+    },
+    "creams": {
+      "base": "cream",
+      "us": "/kriːmz/",
+      "uk": "/kriːmz/",
+      "pos": "n.",
+      "zh": "奶油；ice creams 冰激凌"
+    },
+    "daughter": {
+      "base": "daughter",
+      "us": "/ˈdɔːtər/",
+      "uk": "/ˈdɔːtə/",
+      "pos": "n.",
+      "zh": "女儿"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "做；do with 处理"
+    },
+    "don't": {
+      "base": "do",
+      "us": "/doʊnt/",
+      "uk": "/dəʊnt/",
+      "pos": "v.",
+      "zh": "不要（do not）"
+    },
+    "dress": {
+      "base": "dress",
+      "us": "/dres/",
+      "uk": "/dres/",
+      "pos": "n.",
+      "zh": "连衣裙"
+    },
+    "drop": {
+      "base": "drop",
+      "us": "/drɑːp/",
+      "uk": "/drɒp/",
+      "pos": "v.",
+      "zh": "掉下，摔下"
+    },
+    "father": {
+      "base": "father",
+      "us": "/ˈfɑːðər/",
+      "uk": "/ˈfɑːðə/",
+      "pos": "n.",
+      "zh": "父亲"
+    },
+    "flower": {
+      "base": "flower",
+      "us": "/ˈflaʊər/",
+      "uk": "/ˈflaʊə/",
+      "pos": "n.",
+      "zh": "花"
+    },
+    "flowers": {
+      "base": "flower",
+      "us": "/ˈflaʊərz/",
+      "uk": "/ˈflaʊəz/",
+      "pos": "n.",
+      "zh": "花（复数）"
+    },
+    "front": {
+      "base": "front",
+      "us": "/frʌnt/",
+      "uk": "/frʌnt/",
+      "pos": "n.",
+      "zh": "前面"
+    },
+    "george": {
+      "base": "george",
+      "us": "/dʒɔːrdʒ/",
+      "uk": "/dʒɔːdʒ/",
+      "pos": "n.",
+      "zh": "乔治（人名）"
+    },
+    "give": {
+      "base": "give",
+      "us": "/ɡɪv/",
+      "uk": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "给"
+    },
+    "go": {
+      "base": "go",
+      "us": "/ɡoʊ/",
+      "uk": "/ɡəʊ/",
+      "pos": "v.",
+      "zh": "去"
+    },
+    "going": {
+      "base": "go",
+      "us": "/ˈɡoʊɪŋ/",
+      "uk": "/ˈɡəʊɪŋ/",
+      "pos": "v.",
+      "zh": "去（现在分词；be going to 打算）"
+    },
+    "grandfather": {
+      "base": "grandfather",
+      "us": "/ˈɡrænfɑːðər/",
+      "uk": "/ˈɡrænfɑːðə/",
+      "pos": "n.",
+      "zh": "祖父，外祖父"
+    },
+    "grandmother": {
+      "base": "grandmother",
+      "us": "/ˈɡrænmʌðər/",
+      "uk": "/ˈɡrænmʌðə/",
+      "pos": "n.",
+      "zh": "祖母，外祖母"
+    },
+    "hat": {
+      "base": "hat",
+      "us": "/hæt/",
+      "uk": "/hæt/",
+      "pos": "n.",
+      "zh": "帽子"
+    },
+    "her": {
+      "base": "her",
+      "us": "/hɜːr/",
+      "uk": "/hɜː/",
+      "pos": "pron.",
+      "zh": "她；她的"
+    },
+    "here": {
+      "base": "here",
+      "us": "/hɪr/",
+      "uk": "/hɪə/",
+      "pos": "adv.",
+      "zh": "这里"
+    },
+    "i": {
+      "base": "i",
+      "us": "/aɪ/",
+      "uk": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我"
+    },
+    "i'm": {
+      "base": "i",
+      "us": "/aɪm/",
+      "uk": "/aɪm/",
+      "pos": "pron.",
+      "zh": "我（I am）"
+    },
+    "ice": {
+      "base": "ice",
+      "us": "/aɪs/",
+      "uk": "/aɪs/",
+      "pos": "n.",
+      "zh": "冰；ice cream 冰激凌"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "prep.",
+      "zh": "在……里；in front of 在……前面"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "it's": {
+      "base": "it",
+      "us": "/ɪts/",
+      "uk": "/ɪts/",
+      "pos": "pron.",
+      "zh": "它是（it is）"
+    },
+    "jones": {
+      "base": "jones",
+      "us": "/dʒoʊnz/",
+      "uk": "/dʒəʊnz/",
+      "pos": "n.",
+      "zh": "琼斯（人名）"
+    },
+    "letter": {
+      "base": "letter",
+      "us": "/ˈletər/",
+      "uk": "/ˈletə/",
+      "pos": "n.",
+      "zh": "信"
+    },
+    "light": {
+      "base": "light",
+      "us": "/laɪt/",
+      "uk": "/laɪt/",
+      "pos": "n.",
+      "zh": "灯"
+    },
+    "lights": {
+      "base": "light",
+      "us": "/laɪts/",
+      "uk": "/laɪts/",
+      "pos": "n.",
+      "zh": "灯（复数）"
+    },
+    "lovely": {
+      "base": "lovely",
+      "us": "/ˈlʌvli/",
+      "uk": "/ˈlʌvli/",
+      "pos": "adj.",
+      "zh": "漂亮的，可爱的"
+    },
+    "me": {
+      "base": "me",
+      "us": "/miː/",
+      "uk": "/miː/",
+      "pos": "pron.",
+      "zh": "我（宾格）"
+    },
+    "mrs": {
+      "base": "mrs",
+      "us": "/ˈmɪsɪz/",
+      "uk": "/ˈmɪsɪz/",
+      "pos": "n.",
+      "zh": "夫人，太太"
+    },
+    "my": {
+      "base": "my",
+      "us": "/maɪ/",
+      "uk": "/maɪ/",
+      "pos": "pron.",
+      "zh": "我的"
+    },
+    "newspaper": {
+      "base": "newspaper",
+      "us": "/ˈnuːzpeɪpər/",
+      "uk": "/ˈnjuːzpeɪpə/",
+      "pos": "n.",
+      "zh": "报纸"
+    },
+    "of": {
+      "base": "of",
+      "us": "/əv/",
+      "uk": "/əv/",
+      "pos": "prep.",
+      "zh": "……的；in front of 在……前面"
+    },
+    "off": {
+      "base": "off",
+      "us": "/ɔːf/",
+      "uk": "/ɒf/",
+      "pos": "adv.",
+      "zh": "离开；take off 脱掉，turn off 关掉"
+    },
+    "on": {
+      "base": "on",
+      "us": "/ɑːn/",
+      "uk": "/ɒn/",
+      "pos": "prep./adv.",
+      "zh": "在……上；put on 穿上，turn on 打开"
+    },
+    "penny": {
+      "base": "penny",
+      "us": "/ˈpeni/",
+      "uk": "/ˈpeni/",
+      "pos": "n.",
+      "zh": "彭妮（人名）"
+    },
+    "picture": {
+      "base": "picture",
+      "us": "/ˈpɪktʃər/",
+      "uk": "/ˈpɪktʃə/",
+      "pos": "n.",
+      "zh": "图画，照片"
+    },
+    "put": {
+      "base": "put",
+      "us": "/pʊt/",
+      "uk": "/pʊt/",
+      "pos": "v.",
+      "zh": "放；put on 穿上"
+    },
+    "sam": {
+      "base": "sam",
+      "us": "/sæm/",
+      "uk": "/sæm/",
+      "pos": "n.",
+      "zh": "萨姆（人名）"
+    },
+    "send": {
+      "base": "send",
+      "us": "/send/",
+      "uk": "/send/",
+      "pos": "v.",
+      "zh": "送给，寄"
+    },
+    "shelf": {
+      "base": "shelf",
+      "us": "/ʃelf/",
+      "uk": "/ʃelf/",
+      "pos": "n.",
+      "zh": "架子"
+    },
+    "shirt": {
+      "base": "shirt",
+      "us": "/ʃɜːrt/",
+      "uk": "/ʃɜːt/",
+      "pos": "n.",
+      "zh": "衬衫"
+    },
+    "shoe": {
+      "base": "shoe",
+      "us": "/ʃuː/",
+      "uk": "/ʃuː/",
+      "pos": "n.",
+      "zh": "鞋"
+    },
+    "shoes": {
+      "base": "shoe",
+      "us": "/ʃuːz/",
+      "uk": "/ʃuːz/",
+      "pos": "n.",
+      "zh": "鞋子（复数）"
+    },
+    "show": {
+      "base": "show",
+      "us": "/ʃoʊ/",
+      "uk": "/ʃəʊ/",
+      "pos": "v.",
+      "zh": "给……看"
+    },
+    "sister": {
+      "base": "sister",
+      "us": "/ˈsɪstər/",
+      "uk": "/ˈsɪstə/",
+      "pos": "n.",
+      "zh": "姐妹"
+    },
+    "stereo": {
+      "base": "stereo",
+      "us": "/ˈsterioʊ/",
+      "uk": "/ˈsteriəʊ/",
+      "pos": "n.",
+      "zh": "立体声音响"
+    },
+    "suit": {
+      "base": "suit",
+      "us": "/suːt/",
+      "uk": "/suːt/",
+      "pos": "n.",
+      "zh": "套装"
+    },
+    "table": {
+      "base": "table",
+      "us": "/ˈteɪbl/",
+      "uk": "/ˈteɪbl/",
+      "pos": "n.",
+      "zh": "桌子"
+    },
+    "take": {
+      "base": "take",
+      "us": "/teɪk/",
+      "uk": "/teɪk/",
+      "pos": "v.",
+      "zh": "带给；take off 脱掉"
+    },
+    "tap": {
+      "base": "tap",
+      "us": "/tæp/",
+      "uk": "/tæp/",
+      "pos": "n.",
+      "zh": "水龙头"
+    },
+    "taps": {
+      "base": "tap",
+      "us": "/tæps/",
+      "uk": "/tæps/",
+      "pos": "n.",
+      "zh": "水龙头（复数）"
+    },
+    "television": {
+      "base": "television",
+      "us": "/ˈtelɪvɪʒn/",
+      "uk": "/ˈtelɪvɪʒn/",
+      "pos": "n.",
+      "zh": "电视"
+    },
+    "that": {
+      "base": "that",
+      "us": "/ðæt/",
+      "uk": "/ðæt/",
+      "pos": "pron.",
+      "zh": "那，那个"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（定冠词）"
+    },
+    "them": {
+      "base": "them",
+      "us": "/ðem/",
+      "uk": "/ðem/",
+      "pos": "pron.",
+      "zh": "它们，他们（宾格）"
+    },
+    "there": {
+      "base": "there",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "adv.",
+      "zh": "那里"
+    },
+    "these": {
+      "base": "these",
+      "us": "/ðiːz/",
+      "uk": "/ðiːz/",
+      "pos": "pron.",
+      "zh": "这些"
+    },
+    "this": {
+      "base": "this",
+      "us": "/ðɪs/",
+      "uk": "/ðɪs/",
+      "pos": "pron.",
+      "zh": "这，这个"
+    },
+    "those": {
+      "base": "those",
+      "us": "/ðoʊz/",
+      "uk": "/ðəʊz/",
+      "pos": "pron.",
+      "zh": "那些"
+    },
+    "to": {
+      "base": "to",
+      "us": "/tə/",
+      "uk": "/tə/",
+      "pos": "prep.",
+      "zh": "向，给"
+    },
+    "too": {
+      "base": "too",
+      "us": "/tuː/",
+      "uk": "/tuː/",
+      "pos": "adv.",
+      "zh": "也"
+    },
+    "turn": {
+      "base": "turn",
+      "us": "/tɜːrn/",
+      "uk": "/tɜːn/",
+      "pos": "v.",
+      "zh": "转动；turn on/off 打开/关掉"
+    },
+    "vase": {
+      "base": "vase",
+      "us": "/veɪs/",
+      "uk": "/vɑːz/",
+      "pos": "n.",
+      "zh": "花瓶"
+    },
+    "we": {
+      "base": "we",
+      "us": "/wiː/",
+      "uk": "/wiː/",
+      "pos": "pron.",
+      "zh": "我们"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wɑːt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么"
+    },
+    "window": {
+      "base": "window",
+      "us": "/ˈwɪndoʊ/",
+      "uk": "/ˈwɪndəʊ/",
+      "pos": "n.",
+      "zh": "窗户"
+    },
+    "with": {
+      "base": "with",
+      "us": "/wɪð/",
+      "uk": "/wɪð/",
+      "pos": "prep.",
+      "zh": "和……一起；do with 处理"
+    },
+    "you": {
+      "base": "you",
+      "us": "/juː/",
+      "uk": "/juː/",
+      "pos": "pron.",
+      "zh": "你，你们"
+    },
+    "your": {
+      "base": "your",
+      "us": "/jʊr/",
+      "uk": "/jɔː/",
+      "pos": "pron.",
+      "zh": "你的，你们的"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "否定祈使句",
+      "q": "Don't _____ it!",
+      "options": [
+        "drop",
+        "drops",
+        "dropping",
+        "dropped"
+      ],
+      "answer": 0,
+      "explain": "Don't 后面接动词原形 drop。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "课文细节",
+      "q": "Sam puts the vase _____ in the end.",
+      "options": [
+        "on this table",
+        "in front of the window",
+        "on this shelf",
+        "on the floor"
+      ],
+      "answer": 2,
+      "explain": "最后彭妮说 Put it here, on this shelf. 花瓶放在架子上。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "介词搭配",
+      "q": "I'm going to put it _____ this table.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "of"
+      ],
+      "answer": 1,
+      "explain": "把东西放在桌子上用 put ... on。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "双宾语",
+      "q": "Give it _____ me.",
+      "options": [
+        "for",
+        "at",
+        "to",
+        "of"
+      ],
+      "answer": 2,
+      "explain": "宾语是代词 it 时，用 Give it to me。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "do with",
+      "q": "What are you going to do _____ that vase?",
+      "options": [
+        "with",
+        "for",
+        "of",
+        "at"
+      ],
+      "answer": 0,
+      "explain": "询问如何处理某物用 do with。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "动副短语",
+      "q": "I'm going to take _____ off.",
+      "options": [
+        "it",
+        "its",
+        "them",
+        "off"
+      ],
+      "answer": 0,
+      "explain": "宾语是代词时，必须放在 take 和 off 中间：take it off。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "方位短语",
+      "q": "I'm going to put it here, _____ the window.",
+      "options": [
+        "in front of",
+        "in the front of",
+        "in front",
+        "front of"
+      ],
+      "answer": 0,
+      "explain": "在窗户前面用 in front of the window。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "否定祈使句",
+      "q": "Don't _____ (摔) it!",
+      "answer": [
+        "drop"
+      ],
+      "explain": "Don't 后面用动词原形 drop。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "be going to",
+      "q": "I'm going to _____ (穿上) my coat.",
+      "answer": [
+        "put on"
+      ],
+      "explain": "going to 后面接动词原形 put on。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "双宾语",
+      "q": "Give that vase _____ me.",
+      "answer": [
+        "to"
+      ],
+      "explain": "先物后人时，中间加 to。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "双宾语",
+      "q": "I'm going to show it _____ my father.",
+      "answer": [
+        "to"
+      ],
+      "explain": "show it to my father 表示把它给父亲看。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "动副短语",
+      "q": "Put on your shoes! I'm going to put _____ on.",
+      "answer": [
+        "them"
+      ],
+      "explain": "shoes 是复数，代词用 them，并且放在 put 和 on 中间。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "否定祈使句",
+      "q": "改为否定祈使句：\nDrop it.",
+      "answer": [
+        "Don't drop it.",
+        "Don't drop it!"
+      ],
+      "explain": "否定祈使句用 Don't 加动词原形。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "双宾语",
+      "q": "改写句子：\nGive me that vase.",
+      "answer": [
+        "Give that vase to me."
+      ],
+      "explain": "Give me that vase 可以改成 Give that vase to me。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "动副短语",
+      "q": "用代词改写：\nPut on your coat!",
+      "answer": [
+        "Put it on!",
+        "Put it on."
+      ],
+      "explain": "coat 是单数，代词用 it，放在 put 和 on 中间。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "课文词汇",
+      "q": "将单词与中文配对：",
+      "pairs": [
+        [
+          "vase",
+          "花瓶"
+        ],
+        [
+          "drop",
+          "掉下"
+        ],
+        [
+          "careful",
+          "小心的"
+        ],
+        [
+          "shelf",
+          "架子"
+        ]
+      ],
+      "explain": "vase 花瓶；drop 掉下；careful 小心的；shelf 架子。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "动副短语",
+      "q": "将短语与正确中文含义配对：",
+      "pairs": [
+        [
+          "put on",
+          "穿上"
+        ],
+        [
+          "take off",
+          "脱掉"
+        ],
+        [
+          "turn on",
+          "打开"
+        ],
+        [
+          "turn off",
+          "关掉"
+        ]
+      ],
+      "explain": "put on 穿上；take off 脱掉；turn on 打开；turn off 关掉。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "课文人物",
+      "q": "将人物或物品与课文内容配对：",
+      "pairs": [
+        [
+          "Penny",
+          "wants to put the vase on the table"
+        ],
+        [
+          "Sam",
+          "puts the vase on the shelf"
+        ],
+        [
+          "the vase",
+          "is lovely"
+        ],
+        [
+          "the flowers",
+          "are lovely, too"
+        ]
+      ],
+      "explain": "彭妮想把花瓶放在桌上；萨姆最后把花瓶放在架子上；花瓶和花都很漂亮。"
+    }
+  ]
+}
