@@ -1,0 +1,1971 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l41_42",
+  "book": 1,
+  "lesson": "41-42",
+  "title": "NCE1 L41-42",
+  "subtitle": "不可数名词数量短语、Is there 与 some/any",
+  "vocab": [
+    {
+      "word": "cheese",
+      "ipa": "/tʃiːz/",
+      "pos": "n.",
+      "zh": "乳酪，干酪",
+      "lessonTag": "L41",
+      "example": "A piece of cheese."
+    },
+    {
+      "word": "bread",
+      "ipa": "/bred/",
+      "pos": "n.",
+      "zh": "面包",
+      "lessonTag": "L41",
+      "example": "A loaf of bread."
+    },
+    {
+      "word": "soap",
+      "ipa": "/səʊp/",
+      "pos": "n.",
+      "zh": "肥皂",
+      "lessonTag": "L41",
+      "example": "A bar of soap."
+    },
+    {
+      "word": "chocolate",
+      "ipa": "/ˈtʃɒklət/",
+      "pos": "n.",
+      "zh": "巧克力",
+      "lessonTag": "L41",
+      "example": "A bar of chocolate."
+    },
+    {
+      "word": "sugar",
+      "ipa": "/ˈʃʊɡə/",
+      "pos": "n.",
+      "zh": "糖",
+      "lessonTag": "L41",
+      "example": "A pound of sugar."
+    },
+    {
+      "word": "coffee",
+      "ipa": "/ˈkɒfi/",
+      "pos": "n.",
+      "zh": "咖啡",
+      "lessonTag": "L41",
+      "example": "Half a pound of coffee."
+    },
+    {
+      "word": "tea",
+      "ipa": "/tiː/",
+      "pos": "n.",
+      "zh": "茶",
+      "lessonTag": "L41",
+      "example": "A quarter of a pound of tea."
+    },
+    {
+      "word": "tobacco",
+      "ipa": "/təˈbækəʊ/",
+      "pos": "n.",
+      "zh": "烟草，烟丝",
+      "lessonTag": "L41",
+      "example": "And a tin of tobacco."
+    },
+    {
+      "word": "heavy",
+      "ipa": "/ˈhevi/",
+      "pos": "adj.",
+      "zh": "重的",
+      "lessonTag": "L41",
+      "example": "Is that bag heavy, Penny?"
+    },
+    {
+      "word": "loaf",
+      "ipa": "/ləʊf/",
+      "pos": "n.",
+      "zh": "一条面包",
+      "lessonTag": "L41",
+      "example": "A loaf of bread."
+    },
+    {
+      "word": "tin",
+      "ipa": "/tɪn/",
+      "pos": "n.",
+      "zh": "罐头，听",
+      "lessonTag": "L41",
+      "example": "And a tin of tobacco."
+    },
+    {
+      "word": "certainly",
+      "ipa": "/ˈsɜːtnli/",
+      "pos": "adv.",
+      "zh": "当然",
+      "lessonTag": "L41",
+      "example": "Well, it's certainly not for me!"
+    },
+    {
+      "word": "bird",
+      "ipa": "/bɜːd/",
+      "pos": "n.",
+      "zh": "鸟",
+      "lessonTag": "L42",
+      "example": "Is there a bird here?"
+    },
+    {
+      "word": "any",
+      "ipa": "/ˈeni/",
+      "pos": "det.",
+      "zh": "一些，任何",
+      "lessonTag": "L42",
+      "example": "Is there any milk here?"
+    },
+    {
+      "word": "some",
+      "ipa": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些",
+      "lessonTag": "L42",
+      "example": "There's some on the table."
+    },
+    {
+      "word": "passport",
+      "ipa": "/ˈpɑːspɔːt/",
+      "pos": "n.",
+      "zh": "护照",
+      "lessonTag": "L42",
+      "example": "Is there a passport here?"
+    },
+    {
+      "word": "spoon",
+      "ipa": "/spuːn/",
+      "pos": "n.",
+      "zh": "匙，勺子",
+      "lessonTag": "L42",
+      "example": "Is there a spoon here?"
+    },
+    {
+      "word": "wardrobe",
+      "ipa": "/ˈwɔːdrəʊb/",
+      "pos": "n.",
+      "zh": "衣柜",
+      "lessonTag": "L42",
+      "example": "There's one in the wardrobe."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "不可数名词与数量短语",
+      "formula": "a piece of / a loaf of / a bar of / a bottle of / a pound of / a tin of + 不可数名词",
+      "note": "cheese、bread、soap、chocolate、milk、sugar、coffee、tea、tobacco 都是不可数名词，前面不能直接加 a，也没有复数。表示数量时要用 a piece of、a loaf of、a bar of、a bottle of、a pound of、half a pound of、a quarter of a pound of、a tin of 这类短语。",
+      "examples": [
+        "A piece of cheese.",
+        "A loaf of bread.",
+        "A bottle of milk.",
+        "Half a pound of coffee.",
+        "A quarter of a pound of tea."
+      ]
+    },
+    {
+      "title": "there be 的单复数",
+      "formula": "There is + 单数或不可数名词\nThere are + 复数名词",
+      "note": "there be 后面接单数名词或不可数名词时用 is；接复数名词时用 are。如果后面有几个并列名词，动词通常和第一个名词一致。",
+      "examples": [
+        "There is a hammer on the bookcase.",
+        "There is some tea in the cup.",
+        "There are three bottles of milk on the table.",
+        "There is a pen, two books and a knife on the desk."
+      ]
+    },
+    {
+      "title": "Is there a / Is there any 与 some、any、one",
+      "formula": "Is there a + 可数名词单数?\nIs there any + 不可数名词?\nYes, there is. There's one / some ...",
+      "note": "问可数名词单数用 Is there a ...? 问不可数名词用 Is there any ...? 肯定回答里，可数名词单数常用 one 代替，不可数名词常用 some。some 多用于肯定句，any 多用于疑问句和否定句。",
+      "examples": [
+        "Is there a passport here?",
+        "Yes, there is.",
+        "There's one on the table.",
+        "Is there any milk here?",
+        "There's some on the table.",
+        "There isn't any milk in the bottle."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L41 课文原句",
+      "en": "Is that bag heavy, Penny?",
+      "zh": "那个提包重吗，彭妮？",
+      "marked": "<span class=\"weak\">Is that</span> <strong>bag</strong> <strong>heavy</strong>, <strong>Penny?</strong>",
+      "chunks": [
+        "Is that bag",
+        "heavy,",
+        "Penny?"
+      ],
+      "distractors": [
+        "light,",
+        "Sam?"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L41 课文原句",
+      "en": "Not very.",
+      "zh": "不太重。",
+      "marked": "<strong>Not</strong> <strong>very</strong>.",
+      "chunks": [
+        "Not",
+        "very."
+      ],
+      "distractors": [
+        "Yes,",
+        "heavy."
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L41 课文原句",
+      "en": "Here!",
+      "zh": "放在这儿！",
+      "marked": "<strong>Here!</strong>",
+      "chunks": [
+        "Here!"
+      ],
+      "distractors": [
+        "There!",
+        "Now!"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L41 课文原句",
+      "en": "Put it on this chair.",
+      "zh": "把它放在这把椅子上。",
+      "marked": "<strong>Put</strong> <span class=\"weak\">it on this</span> <strong>chair</strong>.",
+      "chunks": [
+        "Put it",
+        "on this chair."
+      ],
+      "distractors": [
+        "Drop it",
+        "on this table."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L41 课文原句",
+      "en": "What's in it?",
+      "zh": "里面是什么？",
+      "marked": "<strong>What's</strong> <span class=\"weak\">in it?</span>",
+      "chunks": [
+        "What's",
+        "in it?"
+      ],
+      "distractors": [
+        "Where's",
+        "on it?"
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L41 课文原句",
+      "en": "A piece of cheese.",
+      "zh": "一块乳酪。",
+      "marked": "<span class=\"weak\">A</span> <strong>piece</strong> <span class=\"weak\">of</span> <strong>cheese</strong>.",
+      "chunks": [
+        "A piece",
+        "of cheese."
+      ],
+      "distractors": [
+        "A loaf",
+        "of bread."
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L41 课文原句",
+      "en": "A loaf of bread.",
+      "zh": "一条面包。",
+      "marked": "<span class=\"weak\">A</span> <strong>loaf</strong> <span class=\"weak\">of</span> <strong>bread</strong>.",
+      "chunks": [
+        "A loaf",
+        "of bread."
+      ],
+      "distractors": [
+        "A bar",
+        "of soap."
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L41 课文原句",
+      "en": "A bar of soap.",
+      "zh": "一块肥皂。",
+      "marked": "<span class=\"weak\">A</span> <strong>bar</strong> <span class=\"weak\">of</span> <strong>soap</strong>.",
+      "chunks": [
+        "A bar",
+        "of soap."
+      ],
+      "distractors": [
+        "A piece",
+        "of cheese."
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L41 课文原句",
+      "en": "A bar of chocolate.",
+      "zh": "一块巧克力。",
+      "marked": "<span class=\"weak\">A</span> <strong>bar</strong> <span class=\"weak\">of</span> <strong>chocolate</strong>.",
+      "chunks": [
+        "A bar",
+        "of chocolate."
+      ],
+      "distractors": [
+        "A bottle",
+        "of milk."
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L41 课文原句",
+      "en": "A bottle of milk.",
+      "zh": "一瓶牛奶。",
+      "marked": "<span class=\"weak\">A</span> <strong>bottle</strong> <span class=\"weak\">of</span> <strong>milk</strong>.",
+      "chunks": [
+        "A bottle",
+        "of milk."
+      ],
+      "distractors": [
+        "A pound",
+        "of sugar."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L41 课文原句",
+      "en": "A pound of sugar.",
+      "zh": "一磅糖。",
+      "marked": "<span class=\"weak\">A</span> <strong>pound</strong> <span class=\"weak\">of</span> <strong>sugar</strong>.",
+      "chunks": [
+        "A pound",
+        "of sugar."
+      ],
+      "distractors": [
+        "A tin",
+        "of tobacco."
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L41 课文原句",
+      "en": "Half a pound of coffee.",
+      "zh": "半磅咖啡。",
+      "marked": "<strong>Half</strong> <span class=\"weak\">a</span> <strong>pound</strong> <span class=\"weak\">of</span> <strong>coffee</strong>.",
+      "chunks": [
+        "Half a pound",
+        "of coffee."
+      ],
+      "distractors": [
+        "A pound",
+        "of tea."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L41 课文原句",
+      "en": "A quarter of a pound of tea.",
+      "zh": "四分之一磅茶叶。",
+      "marked": "<span class=\"weak\">A</span> <strong>quarter</strong> <span class=\"weak\">of a</span> <strong>pound</strong> <span class=\"weak\">of</span> <strong>tea</strong>.",
+      "chunks": [
+        "A quarter of",
+        "a pound of tea."
+      ],
+      "distractors": [
+        "Half a pound",
+        "of coffee."
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L41 课文原句",
+      "en": "And a tin of tobacco.",
+      "zh": "还有一听烟丝。",
+      "marked": "<span class=\"weak\">And a</span> <strong>tin</strong> <span class=\"weak\">of</span> <strong>tobacco</strong>.",
+      "chunks": [
+        "And a tin",
+        "of tobacco."
+      ],
+      "distractors": [
+        "And a loaf",
+        "of bread."
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L41 课文原句",
+      "en": "Is that tin of tobacco for me?",
+      "zh": "那听烟丝是给我的吗？",
+      "marked": "<span class=\"weak\">Is that</span> <strong>tin</strong> <span class=\"weak\">of</span> <strong>tobacco</strong> <span class=\"weak\">for</span> <strong>me?</strong>",
+      "chunks": [
+        "Is that tin",
+        "of tobacco",
+        "for me?"
+      ],
+      "distractors": [
+        "for Penny?",
+        "of cheese"
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L41 课文原句",
+      "en": "Well, it's certainly not for me!",
+      "zh": "噢，当然不是给我的！",
+      "marked": "<strong>Well</strong>, <span class=\"weak\">it's</span> <strong>certainly</strong> <strong>not</strong> <span class=\"weak\">for</span> <strong>me!</strong>",
+      "chunks": [
+        "Well, it's",
+        "certainly not",
+        "for me!"
+      ],
+      "distractors": [
+        "for Sam!",
+        "very"
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L41 语法例句",
+      "en": "There is a hammer on the bookcase.",
+      "zh": "书橱上有一把锤子。",
+      "marked": "<span class=\"weak\">There is a</span> <strong>hammer</strong> <span class=\"weak\">on the</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "There is a hammer",
+        "on the bookcase."
+      ],
+      "distractors": [
+        "There are",
+        "on the table."
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L41 语法例句",
+      "en": "There is some tea in the cup.",
+      "zh": "杯子里有一些茶。",
+      "marked": "<span class=\"weak\">There is some</span> <strong>tea</strong> <span class=\"weak\">in the</span> <strong>cup</strong>.",
+      "chunks": [
+        "There is some tea",
+        "in the cup."
+      ],
+      "distractors": [
+        "any tea",
+        "on the cup."
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L41 语法例句",
+      "en": "There are three bottles of milk on the table.",
+      "zh": "桌上有三瓶牛奶。",
+      "marked": "<span class=\"weak\">There are</span> <strong>three bottles</strong> <span class=\"weak\">of</span> <strong>milk</strong> <span class=\"weak\">on the</span> <strong>table</strong>.",
+      "chunks": [
+        "There are three bottles",
+        "of milk",
+        "on the table."
+      ],
+      "distractors": [
+        "There is",
+        "of tea"
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L41 语法例句",
+      "en": "There is a pen, two books and a knife on the desk.",
+      "zh": "书桌上有一支钢笔、两本书和一把小刀。",
+      "marked": "<span class=\"weak\">There is a</span> <strong>pen</strong>, <strong>two books</strong> <span class=\"weak\">and a</span> <strong>knife</strong> <span class=\"weak\">on the</span> <strong>desk</strong>.",
+      "chunks": [
+        "There is a pen,",
+        "two books and a knife",
+        "on the desk."
+      ],
+      "distractors": [
+        "There are a pen,",
+        "on the table."
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L42 句型操练",
+      "en": "There's a photograph on the desk.",
+      "zh": "书桌上有一张照片。",
+      "marked": "<strong>There's</strong> <span class=\"weak\">a</span> <strong>photograph</strong> <span class=\"weak\">on the</span> <strong>desk</strong>.",
+      "chunks": [
+        "There's a photograph",
+        "on the desk."
+      ],
+      "distractors": [
+        "There's some",
+        "on the table."
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L42 句型操练",
+      "en": "Is there any milk in the bottle?",
+      "zh": "瓶子里有牛奶吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>milk</strong> <span class=\"weak\">in the</span> <strong>bottle?</strong>",
+      "chunks": [
+        "Is there any milk",
+        "in the bottle?"
+      ],
+      "distractors": [
+        "Is there a milk",
+        "on the bottle?"
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L42 句型操练",
+      "en": "There isn't any milk in the bottle.",
+      "zh": "瓶子里没有牛奶。",
+      "marked": "<span class=\"weak\">There</span> <strong>isn't any</strong> <strong>milk</strong> <span class=\"weak\">in the</span> <strong>bottle</strong>.",
+      "chunks": [
+        "There isn't any milk",
+        "in the bottle."
+      ],
+      "distractors": [
+        "There is some milk",
+        "on the table."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L42 句型操练",
+      "en": "There's some milk in that cup.",
+      "zh": "那个杯子里有一些牛奶。",
+      "marked": "<strong>There's some</strong> <strong>milk</strong> <span class=\"weak\">in that</span> <strong>cup</strong>.",
+      "chunks": [
+        "There's some milk",
+        "in that cup."
+      ],
+      "distractors": [
+        "There's any milk",
+        "in the bottle."
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L42 句型操练",
+      "en": "Is there any bread in the kitchen?",
+      "zh": "厨房里有面包吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>bread</strong> <span class=\"weak\">in the</span> <strong>kitchen?</strong>",
+      "chunks": [
+        "Is there any bread",
+        "in the kitchen?"
+      ],
+      "distractors": [
+        "Is there a bread",
+        "on the table?"
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L42 句型操练",
+      "en": "There's a loaf on the table.",
+      "zh": "桌上有一条面包。",
+      "marked": "<strong>There's</strong> <span class=\"weak\">a</span> <strong>loaf</strong> <span class=\"weak\">on the</span> <strong>table</strong>.",
+      "chunks": [
+        "There's a loaf",
+        "on the table."
+      ],
+      "distractors": [
+        "There's some",
+        "in the kitchen."
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L42 句型操练",
+      "en": "There's some coffee on the table, too.",
+      "zh": "桌上也有一些咖啡。",
+      "marked": "<strong>There's some</strong> <strong>coffee</strong> <span class=\"weak\">on the</span> <strong>table</strong>, <strong>too</strong>.",
+      "chunks": [
+        "There's some coffee",
+        "on the table,",
+        "too."
+      ],
+      "distractors": [
+        "There's any coffee",
+        "too?"
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L42 句型操练",
+      "en": "There isn't any chocolate on the table.",
+      "zh": "桌上没有巧克力。",
+      "marked": "<span class=\"weak\">There</span> <strong>isn't any</strong> <strong>chocolate</strong> <span class=\"weak\">on the</span> <strong>table</strong>.",
+      "chunks": [
+        "There isn't any chocolate",
+        "on the table."
+      ],
+      "distractors": [
+        "There's some chocolate",
+        "in the tin."
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L42 句型操练",
+      "en": "There's a spoon on that dish.",
+      "zh": "那只碟子上有一把匙。",
+      "marked": "<strong>There's</strong> <span class=\"weak\">a</span> <strong>spoon</strong> <span class=\"weak\">on that</span> <strong>dish</strong>.",
+      "chunks": [
+        "There's a spoon",
+        "on that dish."
+      ],
+      "distractors": [
+        "There's some",
+        "on the plate."
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L42 句型操练",
+      "en": "Is there any soap on the dressing table?",
+      "zh": "梳妆台上有肥皂吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>soap</strong> <span class=\"weak\">on the</span> <strong>dressing table?</strong>",
+      "chunks": [
+        "Is there any soap",
+        "on the dressing table?"
+      ],
+      "distractors": [
+        "Is there a soap",
+        "in the bottle?"
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L42 问答操练",
+      "en": "Is there a passport here?",
+      "zh": "这里有护照吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>passport</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a passport",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any passport",
+        "there?"
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L42 问答操练",
+      "en": "Yes, there is.",
+      "zh": "是的，有。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">there</span> <strong>is</strong>.",
+      "chunks": [
+        "Yes,",
+        "there is."
+      ],
+      "distractors": [
+        "No,",
+        "there are."
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L42 问答操练",
+      "en": "There's one on the table.",
+      "zh": "桌上有一个。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">on the</span> <strong>table</strong>.",
+      "chunks": [
+        "There's one",
+        "on the table."
+      ],
+      "distractors": [
+        "There's some",
+        "on the plate."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L42 问答操练",
+      "en": "Is there any milk here?",
+      "zh": "这里有牛奶吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>milk</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there any milk",
+        "here?"
+      ],
+      "distractors": [
+        "Is there a milk",
+        "there?"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L42 问答操练",
+      "en": "There's some on the table.",
+      "zh": "桌上有一些。",
+      "marked": "<strong>There's some</strong> <span class=\"weak\">on the</span> <strong>table</strong>.",
+      "chunks": [
+        "There's some",
+        "on the table."
+      ],
+      "distractors": [
+        "There's one",
+        "in the tin."
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L42 问答操练",
+      "en": "Is there a spoon here?",
+      "zh": "这里有匙吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>spoon</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a spoon",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any spoon",
+        "there?"
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L42 问答操练",
+      "en": "There's one on the plate.",
+      "zh": "盘子上有一个。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">on the</span> <strong>plate</strong>.",
+      "chunks": [
+        "There's one",
+        "on the plate."
+      ],
+      "distractors": [
+        "There's some",
+        "on the chair."
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L42 问答操练",
+      "en": "Is there a tie here?",
+      "zh": "这里有领带吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>tie</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a tie",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any tie",
+        "there?"
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L42 问答操练",
+      "en": "There's one on the chair.",
+      "zh": "椅子上有一个。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">on the</span> <strong>chair</strong>.",
+      "chunks": [
+        "There's one",
+        "on the chair."
+      ],
+      "distractors": [
+        "There's some",
+        "on the table."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L42 问答操练",
+      "en": "Is there any bread here?",
+      "zh": "这里有面包吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>bread</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there any bread",
+        "here?"
+      ],
+      "distractors": [
+        "Is there a bread",
+        "there?"
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L42 问答操练",
+      "en": "Is there a hammer here?",
+      "zh": "这里有锤子吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>hammer</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a hammer",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any hammer",
+        "there?"
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L42 问答操练",
+      "en": "There's one on the bookcase.",
+      "zh": "书橱上有一个。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">on the</span> <strong>bookcase</strong>.",
+      "chunks": [
+        "There's one",
+        "on the bookcase."
+      ],
+      "distractors": [
+        "There's some",
+        "on the stereo."
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L42 问答操练",
+      "en": "Is there any tea here?",
+      "zh": "这里有茶吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>tea</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there any tea",
+        "here?"
+      ],
+      "distractors": [
+        "Is there a tea",
+        "there?"
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L42 问答操练",
+      "en": "Is there a vase here?",
+      "zh": "这里有花瓶吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>vase</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a vase",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any vase",
+        "there?"
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L42 问答操练",
+      "en": "There's one on the stereo.",
+      "zh": "立体声音响上有一个。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">on the</span> <strong>stereo</strong>.",
+      "chunks": [
+        "There's one",
+        "on the stereo."
+      ],
+      "distractors": [
+        "There's some",
+        "in the wardrobe."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L42 问答操练",
+      "en": "Is there a suit here?",
+      "zh": "这里有套装吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>suit</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a suit",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any suit",
+        "there?"
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L42 问答操练",
+      "en": "There's one in the wardrobe.",
+      "zh": "衣柜里有一套。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">in the</span> <strong>wardrobe</strong>.",
+      "chunks": [
+        "There's one",
+        "in the wardrobe."
+      ],
+      "distractors": [
+        "There's some",
+        "on the stereo."
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L42 问答操练",
+      "en": "Is there any tobacco here?",
+      "zh": "这里有烟丝吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>tobacco</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there any tobacco",
+        "here?"
+      ],
+      "distractors": [
+        "Is there a tobacco",
+        "there?"
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L42 问答操练",
+      "en": "There's some in the tin.",
+      "zh": "听里有一些。",
+      "marked": "<strong>There's some</strong> <span class=\"weak\">in the</span> <strong>tin</strong>.",
+      "chunks": [
+        "There's some",
+        "in the tin."
+      ],
+      "distractors": [
+        "There's one",
+        "on the desk."
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L42 问答操练",
+      "en": "Is there any chocolate here?",
+      "zh": "这里有巧克力吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>chocolate</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there any chocolate",
+        "here?"
+      ],
+      "distractors": [
+        "Is there a chocolate",
+        "there?"
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L42 问答操练",
+      "en": "There's some on the desk.",
+      "zh": "书桌上有一些。",
+      "marked": "<strong>There's some</strong> <span class=\"weak\">on the</span> <strong>desk</strong>.",
+      "chunks": [
+        "There's some",
+        "on the desk."
+      ],
+      "distractors": [
+        "There's one",
+        "on the plate."
+      ]
+    },
+    {
+      "id": "s52",
+      "group": "L42 问答操练",
+      "en": "Is there any cheese here?",
+      "zh": "这里有乳酪吗？",
+      "marked": "<span class=\"weak\">Is there any</span> <strong>cheese</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there any cheese",
+        "here?"
+      ],
+      "distractors": [
+        "Is there a cheese",
+        "there?"
+      ]
+    },
+    {
+      "id": "s53",
+      "group": "L42 问答操练",
+      "en": "There's some on the plate.",
+      "zh": "盘子上有一些。",
+      "marked": "<strong>There's some</strong> <span class=\"weak\">on the</span> <strong>plate</strong>.",
+      "chunks": [
+        "There's some",
+        "on the plate."
+      ],
+      "distractors": [
+        "There's one",
+        "on the desk."
+      ]
+    },
+    {
+      "id": "s54",
+      "group": "L42 复数与否定",
+      "en": "Are there any spoons here?",
+      "zh": "这里有匙吗？",
+      "marked": "<span class=\"weak\">Are there any</span> <strong>spoons</strong> <strong>here?</strong>",
+      "chunks": [
+        "Are there any spoons",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any spoons",
+        "there?"
+      ]
+    },
+    {
+      "id": "s55",
+      "group": "L42 复数与否定",
+      "en": "Yes, there are.",
+      "zh": "是的，有。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">there</span> <strong>are</strong>.",
+      "chunks": [
+        "Yes,",
+        "there are."
+      ],
+      "distractors": [
+        "No,",
+        "there is."
+      ]
+    },
+    {
+      "id": "s56",
+      "group": "L42 复数与否定",
+      "en": "There are some on the plate.",
+      "zh": "盘子上有一些。",
+      "marked": "<span class=\"weak\">There are</span> <strong>some</strong> <span class=\"weak\">on the</span> <strong>plate</strong>.",
+      "chunks": [
+        "There are some",
+        "on the plate."
+      ],
+      "distractors": [
+        "There is one",
+        "on the desk."
+      ]
+    },
+    {
+      "id": "s57",
+      "group": "L42 复数与否定",
+      "en": "Are there any newspapers on the table?",
+      "zh": "桌上有报纸吗？",
+      "marked": "<span class=\"weak\">Are there any</span> <strong>newspapers</strong> <span class=\"weak\">on the</span> <strong>table?</strong>",
+      "chunks": [
+        "Are there any newspapers",
+        "on the table?"
+      ],
+      "distractors": [
+        "Is there any newspapers",
+        "on the desk?"
+      ]
+    },
+    {
+      "id": "s58",
+      "group": "L42 复数与否定",
+      "en": "No, there aren't.",
+      "zh": "不，没有。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">there</span> <strong>aren't</strong>.",
+      "chunks": [
+        "No,",
+        "there aren't."
+      ],
+      "distractors": [
+        "Yes,",
+        "there isn't."
+      ]
+    },
+    {
+      "id": "s59",
+      "group": "L42 复数与否定",
+      "en": "There aren't any newspapers on the table.",
+      "zh": "桌上没有报纸。",
+      "marked": "<span class=\"weak\">There</span> <strong>aren't any</strong> <strong>newspapers</strong> <span class=\"weak\">on the</span> <strong>table</strong>.",
+      "chunks": [
+        "There aren't any newspapers",
+        "on the table."
+      ],
+      "distractors": [
+        "There are some newspapers",
+        "on the desk."
+      ]
+    },
+    {
+      "id": "s60",
+      "group": "L42 复数与否定",
+      "en": "Is there a bird here?",
+      "zh": "这里有鸟吗？",
+      "marked": "<span class=\"weak\">Is there a</span> <strong>bird</strong> <strong>here?</strong>",
+      "chunks": [
+        "Is there a bird",
+        "here?"
+      ],
+      "distractors": [
+        "Is there any bird",
+        "there?"
+      ]
+    },
+    {
+      "id": "s61",
+      "group": "L42 复数与否定",
+      "en": "There's one in the tree.",
+      "zh": "树上有一只。",
+      "marked": "<strong>There's one</strong> <span class=\"weak\">in the</span> <strong>tree</strong>.",
+      "chunks": [
+        "There's one",
+        "in the tree."
+      ],
+      "distractors": [
+        "There's some",
+        "on the table."
+      ]
+    },
+    {
+      "id": "s62",
+      "group": "L42 复数与否定",
+      "en": "No, there isn't.",
+      "zh": "不，没有。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">there</span> <strong>isn't</strong>.",
+      "chunks": [
+        "No,",
+        "there isn't."
+      ],
+      "distractors": [
+        "Yes,",
+        "there aren't."
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "and": {
+      "base": "and",
+      "us": "/ənd/",
+      "uk": "/ənd/",
+      "pos": "conj.",
+      "zh": "和，并且"
+    },
+    "any": {
+      "base": "any",
+      "us": "/ˈeni/",
+      "uk": "/ˈeni/",
+      "pos": "det.",
+      "zh": "一些，任何"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "aren't": {
+      "base": "be",
+      "us": "/ɑːrnt/",
+      "uk": "/ɑːnt/",
+      "pos": "v.",
+      "zh": "不是（are not）"
+    },
+    "bag": {
+      "base": "bag",
+      "us": "/bæɡ/",
+      "uk": "/bæɡ/",
+      "pos": "n.",
+      "zh": "提包，袋子"
+    },
+    "bar": {
+      "base": "bar",
+      "us": "/bɑːr/",
+      "uk": "/bɑː/",
+      "pos": "n.",
+      "zh": "条，块"
+    },
+    "bird": {
+      "base": "bird",
+      "us": "/bɜːrd/",
+      "uk": "/bɜːd/",
+      "pos": "n.",
+      "zh": "鸟"
+    },
+    "book": {
+      "base": "book",
+      "us": "/bʊk/",
+      "uk": "/bʊk/",
+      "pos": "n.",
+      "zh": "书"
+    },
+    "bookcase": {
+      "base": "bookcase",
+      "us": "/ˈbʊkkeɪs/",
+      "uk": "/ˈbʊkkeɪs/",
+      "pos": "n.",
+      "zh": "书橱，书架"
+    },
+    "books": {
+      "base": "book",
+      "us": "/bʊks/",
+      "uk": "/bʊks/",
+      "pos": "n.",
+      "zh": "书（复数）"
+    },
+    "bottle": {
+      "base": "bottle",
+      "us": "/ˈbɑːtl/",
+      "uk": "/ˈbɒtl/",
+      "pos": "n.",
+      "zh": "瓶子"
+    },
+    "bottles": {
+      "base": "bottle",
+      "us": "/ˈbɑːtlz/",
+      "uk": "/ˈbɒtlz/",
+      "pos": "n.",
+      "zh": "瓶子（复数）"
+    },
+    "bread": {
+      "base": "bread",
+      "us": "/bred/",
+      "uk": "/bred/",
+      "pos": "n.",
+      "zh": "面包"
+    },
+    "certain": {
+      "base": "certain",
+      "us": "/ˈsɜːrtn/",
+      "uk": "/ˈsɜːtn/",
+      "pos": "adj.",
+      "zh": "确定的"
+    },
+    "certainly": {
+      "base": "certain",
+      "us": "/ˈsɜːrtnli/",
+      "uk": "/ˈsɜːtnli/",
+      "pos": "adv.",
+      "zh": "当然"
+    },
+    "chair": {
+      "base": "chair",
+      "us": "/tʃer/",
+      "uk": "/tʃeə/",
+      "pos": "n.",
+      "zh": "椅子"
+    },
+    "cheese": {
+      "base": "cheese",
+      "us": "/tʃiːz/",
+      "uk": "/tʃiːz/",
+      "pos": "n.",
+      "zh": "乳酪，干酪"
+    },
+    "chocolate": {
+      "base": "chocolate",
+      "us": "/ˈtʃɑːklət/",
+      "uk": "/ˈtʃɒklət/",
+      "pos": "n.",
+      "zh": "巧克力"
+    },
+    "coffee": {
+      "base": "coffee",
+      "us": "/ˈkɔːfi/",
+      "uk": "/ˈkɒfi/",
+      "pos": "n.",
+      "zh": "咖啡"
+    },
+    "cup": {
+      "base": "cup",
+      "us": "/kʌp/",
+      "uk": "/kʌp/",
+      "pos": "n.",
+      "zh": "杯子"
+    },
+    "desk": {
+      "base": "desk",
+      "us": "/desk/",
+      "uk": "/desk/",
+      "pos": "n.",
+      "zh": "书桌"
+    },
+    "dish": {
+      "base": "dish",
+      "us": "/dɪʃ/",
+      "uk": "/dɪʃ/",
+      "pos": "n.",
+      "zh": "盘子，碟子"
+    },
+    "dressing": {
+      "base": "dress",
+      "us": "/ˈdresɪŋ/",
+      "uk": "/ˈdresɪŋ/",
+      "pos": "n.",
+      "zh": "梳妆；dressing table 梳妆台"
+    },
+    "for": {
+      "base": "for",
+      "us": "/fər/",
+      "uk": "/fə/",
+      "pos": "prep.",
+      "zh": "为了，给"
+    },
+    "half": {
+      "base": "half",
+      "us": "/hæf/",
+      "uk": "/hɑːf/",
+      "pos": "n.",
+      "zh": "一半"
+    },
+    "hammer": {
+      "base": "hammer",
+      "us": "/ˈhæmər/",
+      "uk": "/ˈhæmə/",
+      "pos": "n.",
+      "zh": "锤子"
+    },
+    "heavy": {
+      "base": "heavy",
+      "us": "/ˈhevi/",
+      "uk": "/ˈhevi/",
+      "pos": "adj.",
+      "zh": "重的"
+    },
+    "here": {
+      "base": "here",
+      "us": "/hɪr/",
+      "uk": "/hɪə/",
+      "pos": "adv.",
+      "zh": "这里"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "prep.",
+      "zh": "在……里"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（第三人称单数）"
+    },
+    "isn't": {
+      "base": "be",
+      "us": "/ˈɪznt/",
+      "uk": "/ˈɪznt/",
+      "pos": "v.",
+      "zh": "不是（is not）"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "it's": {
+      "base": "it",
+      "us": "/ɪts/",
+      "uk": "/ɪts/",
+      "pos": "pron.",
+      "zh": "它是（it is）"
+    },
+    "kitchen": {
+      "base": "kitchen",
+      "us": "/ˈkɪtʃɪn/",
+      "uk": "/ˈkɪtʃɪn/",
+      "pos": "n.",
+      "zh": "厨房"
+    },
+    "knife": {
+      "base": "knife",
+      "us": "/naɪf/",
+      "uk": "/naɪf/",
+      "pos": "n.",
+      "zh": "小刀"
+    },
+    "loaf": {
+      "base": "loaf",
+      "us": "/loʊf/",
+      "uk": "/ləʊf/",
+      "pos": "n.",
+      "zh": "一条面包"
+    },
+    "me": {
+      "base": "me",
+      "us": "/miː/",
+      "uk": "/miː/",
+      "pos": "pron.",
+      "zh": "我（宾格）"
+    },
+    "milk": {
+      "base": "milk",
+      "us": "/mɪlk/",
+      "uk": "/mɪlk/",
+      "pos": "n.",
+      "zh": "牛奶"
+    },
+    "newspaper": {
+      "base": "newspaper",
+      "us": "/ˈnuːzpeɪpər/",
+      "uk": "/ˈnjuːzpeɪpə/",
+      "pos": "n.",
+      "zh": "报纸"
+    },
+    "newspapers": {
+      "base": "newspaper",
+      "us": "/ˈnuːzpeɪpərz/",
+      "uk": "/ˈnjuːzpeɪpəz/",
+      "pos": "n.",
+      "zh": "报纸（复数）"
+    },
+    "no": {
+      "base": "no",
+      "us": "/noʊ/",
+      "uk": "/nəʊ/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "not": {
+      "base": "not",
+      "us": "/nɑːt/",
+      "uk": "/nɒt/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "of": {
+      "base": "of",
+      "us": "/əv/",
+      "uk": "/əv/",
+      "pos": "prep.",
+      "zh": "……的"
+    },
+    "on": {
+      "base": "on",
+      "us": "/ɑːn/",
+      "uk": "/ɒn/",
+      "pos": "prep.",
+      "zh": "在……上"
+    },
+    "one": {
+      "base": "one",
+      "us": "/wʌn/",
+      "uk": "/wʌn/",
+      "pos": "pron.",
+      "zh": "一个（代替可数名词单数）"
+    },
+    "passport": {
+      "base": "passport",
+      "us": "/ˈpæspɔːrt/",
+      "uk": "/ˈpɑːspɔːt/",
+      "pos": "n.",
+      "zh": "护照"
+    },
+    "pen": {
+      "base": "pen",
+      "us": "/pen/",
+      "uk": "/pen/",
+      "pos": "n.",
+      "zh": "钢笔"
+    },
+    "penny": {
+      "base": "penny",
+      "us": "/ˈpeni/",
+      "uk": "/ˈpeni/",
+      "pos": "n.",
+      "zh": "彭妮（人名）"
+    },
+    "photograph": {
+      "base": "photograph",
+      "us": "/ˈfoʊtəɡræf/",
+      "uk": "/ˈfəʊtəɡrɑːf/",
+      "pos": "n.",
+      "zh": "照片"
+    },
+    "piece": {
+      "base": "piece",
+      "us": "/piːs/",
+      "uk": "/piːs/",
+      "pos": "n.",
+      "zh": "块，片"
+    },
+    "plate": {
+      "base": "plate",
+      "us": "/pleɪt/",
+      "uk": "/pleɪt/",
+      "pos": "n.",
+      "zh": "盘子"
+    },
+    "pound": {
+      "base": "pound",
+      "us": "/paʊnd/",
+      "uk": "/paʊnd/",
+      "pos": "n.",
+      "zh": "磅"
+    },
+    "put": {
+      "base": "put",
+      "us": "/pʊt/",
+      "uk": "/pʊt/",
+      "pos": "v.",
+      "zh": "放"
+    },
+    "quarter": {
+      "base": "quarter",
+      "us": "/ˈkwɔːrtər/",
+      "uk": "/ˈkwɔːtə/",
+      "pos": "n.",
+      "zh": "四分之一"
+    },
+    "soap": {
+      "base": "soap",
+      "us": "/soʊp/",
+      "uk": "/səʊp/",
+      "pos": "n.",
+      "zh": "肥皂"
+    },
+    "some": {
+      "base": "some",
+      "us": "/sʌm/",
+      "uk": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些"
+    },
+    "spoon": {
+      "base": "spoon",
+      "us": "/spuːn/",
+      "uk": "/spuːn/",
+      "pos": "n.",
+      "zh": "匙，勺子"
+    },
+    "spoons": {
+      "base": "spoon",
+      "us": "/spuːnz/",
+      "uk": "/spuːnz/",
+      "pos": "n.",
+      "zh": "匙（复数）"
+    },
+    "stereo": {
+      "base": "stereo",
+      "us": "/ˈsterioʊ/",
+      "uk": "/ˈsteriəʊ/",
+      "pos": "n.",
+      "zh": "立体声音响"
+    },
+    "sugar": {
+      "base": "sugar",
+      "us": "/ˈʃʊɡər/",
+      "uk": "/ˈʃʊɡə/",
+      "pos": "n.",
+      "zh": "糖"
+    },
+    "suit": {
+      "base": "suit",
+      "us": "/suːt/",
+      "uk": "/suːt/",
+      "pos": "n.",
+      "zh": "套装"
+    },
+    "table": {
+      "base": "table",
+      "us": "/ˈteɪbl/",
+      "uk": "/ˈteɪbl/",
+      "pos": "n.",
+      "zh": "桌子"
+    },
+    "tea": {
+      "base": "tea",
+      "us": "/tiː/",
+      "uk": "/tiː/",
+      "pos": "n.",
+      "zh": "茶"
+    },
+    "that": {
+      "base": "that",
+      "us": "/ðæt/",
+      "uk": "/ðæt/",
+      "pos": "pron.",
+      "zh": "那，那个"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（定冠词）"
+    },
+    "there": {
+      "base": "there",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "adv.",
+      "zh": "那里；there is 有"
+    },
+    "there's": {
+      "base": "there",
+      "us": "/ðerz/",
+      "uk": "/ðeəz/",
+      "pos": "v.",
+      "zh": "有（there is）"
+    },
+    "this": {
+      "base": "this",
+      "us": "/ðɪs/",
+      "uk": "/ðɪs/",
+      "pos": "pron.",
+      "zh": "这，这个"
+    },
+    "three": {
+      "base": "three",
+      "us": "/θriː/",
+      "uk": "/θriː/",
+      "pos": "num.",
+      "zh": "三"
+    },
+    "tie": {
+      "base": "tie",
+      "us": "/taɪ/",
+      "uk": "/taɪ/",
+      "pos": "n.",
+      "zh": "领带"
+    },
+    "tin": {
+      "base": "tin",
+      "us": "/tɪn/",
+      "uk": "/tɪn/",
+      "pos": "n.",
+      "zh": "罐头，听"
+    },
+    "tobacco": {
+      "base": "tobacco",
+      "us": "/təˈbækoʊ/",
+      "uk": "/təˈbækəʊ/",
+      "pos": "n.",
+      "zh": "烟草，烟丝"
+    },
+    "too": {
+      "base": "too",
+      "us": "/tuː/",
+      "uk": "/tuː/",
+      "pos": "adv.",
+      "zh": "也"
+    },
+    "tree": {
+      "base": "tree",
+      "us": "/triː/",
+      "uk": "/triː/",
+      "pos": "n.",
+      "zh": "树"
+    },
+    "two": {
+      "base": "two",
+      "us": "/tuː/",
+      "uk": "/tuː/",
+      "pos": "num.",
+      "zh": "二"
+    },
+    "vase": {
+      "base": "vase",
+      "us": "/veɪs/",
+      "uk": "/vɑːz/",
+      "pos": "n.",
+      "zh": "花瓶"
+    },
+    "very": {
+      "base": "very",
+      "us": "/ˈveri/",
+      "uk": "/ˈveri/",
+      "pos": "adv.",
+      "zh": "很，非常"
+    },
+    "wardrobe": {
+      "base": "wardrobe",
+      "us": "/ˈwɔːrdroʊb/",
+      "uk": "/ˈwɔːdrəʊb/",
+      "pos": "n.",
+      "zh": "衣柜"
+    },
+    "well": {
+      "base": "well",
+      "us": "/wel/",
+      "uk": "/wel/",
+      "pos": "int.",
+      "zh": "噢，嗯"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wɑːt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么"
+    },
+    "what's": {
+      "base": "what",
+      "us": "/wɑːts/",
+      "uk": "/wɒts/",
+      "pos": "pron.",
+      "zh": "什么是（what is）"
+    },
+    "yes": {
+      "base": "yes",
+      "us": "/jes/",
+      "uk": "/jes/",
+      "pos": "adv.",
+      "zh": "是的"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "some 与 any",
+      "q": "Is there _____ milk here?",
+      "options": [
+        "a",
+        "some",
+        "any",
+        "one"
+      ],
+      "answer": 2,
+      "explain": "不可数名词的疑问句用 any。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "可数名词",
+      "q": "Is there _____ passport here?",
+      "options": [
+        "any",
+        "some",
+        "a",
+        "an"
+      ],
+      "answer": 2,
+      "explain": "passport 是可数名词单数，疑问句用 Is there a passport。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "there be",
+      "q": "There _____ three bottles of milk on the table.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "answer": 1,
+      "explain": "bottles 是复数，用 There are。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "数量短语",
+      "q": "A _____ of bread.",
+      "options": [
+        "bar",
+        "bottle",
+        "loaf",
+        "tin"
+      ],
+      "answer": 2,
+      "explain": "一条面包用 a loaf of bread。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "one 与 some",
+      "q": "Is there any tea here? Yes, there is. There's _____ on the table.",
+      "options": [
+        "one",
+        "a",
+        "some",
+        "any"
+      ],
+      "answer": 2,
+      "explain": "tea 是不可数名词，肯定回答用 some。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "课文细节",
+      "q": "The tin of tobacco is _____.",
+      "options": [
+        "for Penny",
+        "not for Penny",
+        "on the chair",
+        "in the kitchen"
+      ],
+      "answer": 1,
+      "explain": "彭妮说 Well, it's certainly not for me!"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "Is there",
+      "q": "Is there a vase here? Yes, there is. There's one _____ the stereo.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "of"
+      ],
+      "answer": 1,
+      "explain": "花瓶在立体声音响上面，用 on the stereo。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "any",
+      "q": "Is there _____ (一些) bread in the kitchen?",
+      "answer": [
+        "any"
+      ],
+      "explain": "不可数名词的疑问句用 any。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "some",
+      "q": "There's _____ (一些) coffee on the table, too.",
+      "answer": [
+        "some"
+      ],
+      "explain": "肯定句里不可数名词用 some。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "数量短语",
+      "q": "A _____ (条) of bread.",
+      "answer": [
+        "loaf"
+      ],
+      "explain": "一条面包是 a loaf of bread。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "one",
+      "q": "Is there a spoon here? Yes, there is. There's _____ on the plate.",
+      "answer": [
+        "one"
+      ],
+      "explain": "可数名词单数用 one 代替 spoon。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "there be",
+      "q": "There _____ (是) some tea in the cup.",
+      "answer": [
+        "is"
+      ],
+      "explain": "tea 是不可数名词，用 There is。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "Is there",
+      "q": "改为一般疑问句：\nThere's a passport on the table.",
+      "answer": [
+        "Is there a passport on the table?",
+        "Is there a passport here?"
+      ],
+      "explain": "there be 的一般疑问句把 is 提到 there 前面。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "some 与 any",
+      "q": "改为否定句：\nThere's some milk in the bottle.",
+      "answer": [
+        "There isn't any milk in the bottle.",
+        "There is not any milk in the bottle."
+      ],
+      "explain": "否定句把 some 改成 any，并在 is 后面加 not。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "one 与 some",
+      "q": "用 one 或 some 回答：\nIs there any cheese here?\n(on the plate)",
+      "answer": [
+        "Yes, there is. There's some on the plate.",
+        "There's some on the plate."
+      ],
+      "explain": "cheese 是不可数名词，回答用 some。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "课文词汇",
+      "q": "将单词与中文配对：",
+      "pairs": [
+        [
+          "cheese",
+          "乳酪"
+        ],
+        [
+          "bread",
+          "面包"
+        ],
+        [
+          "soap",
+          "肥皂"
+        ],
+        [
+          "tobacco",
+          "烟丝"
+        ]
+      ],
+      "explain": "cheese 乳酪；bread 面包；soap 肥皂；tobacco 烟丝。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "数量短语",
+      "q": "将数量短语与物品配对：",
+      "pairs": [
+        [
+          "a loaf of",
+          "bread"
+        ],
+        [
+          "a bar of",
+          "chocolate"
+        ],
+        [
+          "a bottle of",
+          "milk"
+        ],
+        [
+          "a tin of",
+          "tobacco"
+        ]
+      ],
+      "explain": "a loaf of bread；a bar of chocolate；a bottle of milk；a tin of tobacco。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "问答操练",
+      "q": "将物品与位置配对：",
+      "pairs": [
+        [
+          "passport",
+          "on the table"
+        ],
+        [
+          "spoon",
+          "on the plate"
+        ],
+        [
+          "suit",
+          "in the wardrobe"
+        ],
+        [
+          "tobacco",
+          "in the tin"
+        ]
+      ],
+      "explain": "护照在桌上；匙在盘子上；套装在衣柜里；烟丝在听里。"
+    }
+  ]
+}
