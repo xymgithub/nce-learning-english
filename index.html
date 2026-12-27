@@ -655,7 +655,7 @@
      ========================================================= */
   #view-shadow.active {
     display: block;
-    padding: 10px 16px calc(var(--tab-h) + var(--safe-b) + 128px);
+    padding: 10px 16px calc(var(--tab-h) + var(--safe-b) + 52vh);
   }
   .reader-clean-head {
     display: flex;
@@ -723,6 +723,8 @@
     border-radius: 16px;
     cursor: pointer;
     transition: background 0.18s ease, box-shadow 0.18s ease;
+    scroll-margin-top: calc(var(--header-h, 62px) + 12px);
+    scroll-margin-bottom: calc(var(--tab-h) + var(--safe-b) + 96px);
   }
   .reader-row:hover { background: rgba(255, 255, 255, 0.55); }
   .reader-row.active {
@@ -3099,17 +3101,39 @@
   }
   let shadowProgrammaticScroll = false;
   let shadowTouchMoved = false;
+  let shadowScrollLockTimer = 0;
+  function shadowSafeBand() {
+    const header = document.querySelector(".top-header");
+    const dock = document.getElementById("shadowDockWrap");
+    const tabs = document.querySelector(".bottom-tabs");
+    const top = (header ? header.getBoundingClientRect().bottom : 62) + 8;
+    const dockOpen = !!(dock && dock.classList.contains("open"));
+    const dockTop = dockOpen ? dock.getBoundingClientRect().top : window.innerHeight;
+    const tabTop = tabs ? tabs.getBoundingClientRect().top : window.innerHeight;
+    return { top, bottom: Math.min(dockTop, tabTop) - 8 };
+  }
   function isActiveShadowRowVisible() {
     const active = document.querySelector("#view-shadow .reader-row.active");
     if (!active) return true;
     const rect = active.getBoundingClientRect();
-    return rect.bottom > 90 && rect.top < (window.innerHeight - 150);
+    const band = shadowSafeBand();
+    if (rect.height > band.bottom - band.top) return rect.top >= band.top - 2 && rect.top < band.bottom;
+    return rect.top >= band.top - 2 && rect.bottom <= band.bottom + 2;
   }
   function updateShadowFollowBtn() {
     const btn = document.getElementById("btnShadowFollow");
     if (!btn) return;
     const show = state.tab === "shadow" && !state.shadowFollow && !isActiveShadowRowVisible();
     btn.classList.toggle("show", show);
+  }
+  function holdShadowProgrammaticScroll(ms) {
+    shadowProgrammaticScroll = true;
+    clearTimeout(shadowScrollLockTimer);
+    shadowScrollLockTimer = setTimeout(() => {
+      shadowProgrammaticScroll = false;
+      if (state.tab === "shadow" && state.shadowFollow && !isActiveShadowRowVisible()) scrollActiveReaderRow();
+      else updateShadowFollowBtn();
+    }, ms || 220);
   }
   function syncShadowCursor(opts) {
     const follow = !opts || opts.follow !== false;
@@ -3123,11 +3147,26 @@
   function scrollActiveReaderRow() {
     requestAnimationFrame(() => {
       const active = document.querySelector("#view-shadow .reader-row.active");
-      if (active && typeof active.scrollIntoView === "function") {
-        shadowProgrammaticScroll = true;
-        active.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => { shadowProgrammaticScroll = false; updateShadowFollowBtn(); }, 800);
+      if (!active) return;
+      const rect = active.getBoundingClientRect();
+      const band = shadowSafeBand();
+      const bandHeight = Math.max(0, band.bottom - band.top);
+      let delta = 0;
+      if (rect.height >= bandHeight) {
+        delta = rect.top - band.top;
+      } else {
+        const targetTop = band.top + (bandHeight - rect.height) / 2;
+        delta = rect.top - targetTop;
+        const minDelta = rect.bottom - band.bottom;
+        const maxDelta = rect.top - band.top;
+        delta = Math.min(maxDelta, Math.max(minDelta, delta));
       }
+      if (Math.abs(delta) < 1) {
+        updateShadowFollowBtn();
+        return;
+      }
+      holdShadowProgrammaticScroll(900);
+      window.scrollBy({ top: delta, behavior: "smooth" });
     });
   }
   function selectShadowSentence(idx, playNow) {
@@ -4329,15 +4368,33 @@
       updateShadowFollowBtn();
     };
     window.addEventListener("scrollend", () => {
-      if (shadowProgrammaticScroll) {
-        shadowProgrammaticScroll = false;
-        updateShadowFollowBtn();
-      }
+      if (!shadowProgrammaticScroll) return;
+      shadowProgrammaticScroll = false;
+      clearTimeout(shadowScrollLockTimer);
+      if (state.tab === "shadow" && state.shadowFollow && !isActiveShadowRowVisible()) scrollActiveReaderRow();
+      else updateShadowFollowBtn();
     });
-    window.addEventListener("scroll", markShadowBrowse, { passive: true });
+    window.addEventListener("scroll", () => {
+      if (state.tab !== "shadow") return;
+      if (shadowProgrammaticScroll) {
+        holdShadowProgrammaticScroll(220);
+        return;
+      }
+      if (state.shadowFollow && !isActiveShadowRowVisible()) {
+        scrollActiveReaderRow();
+        return;
+      }
+      updateShadowFollowBtn();
+    }, { passive: true });
+    window.addEventListener("wheel", markShadowBrowse, { passive: true });
     const shadowView = document.getElementById("view-shadow");
     shadowView.addEventListener("touchstart", () => { shadowTouchMoved = false; }, { passive: true });
     shadowView.addEventListener("touchmove", () => { shadowTouchMoved = true; markShadowBrowse(); }, { passive: true });
+    const keepShadowRowVisible = () => {
+      if (state.tab === "shadow" && state.shadowFollow) scrollActiveReaderRow();
+    };
+    window.addEventListener("resize", keepShadowRowVisible);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", keepShadowRowVisible);
 
     // Popover: More
     document.getElementById("btnPopProsody").addEventListener("click", (e) => { e.stopPropagation(); state.shadowProsody = !state.shadowProsody; renderShadow(); });
