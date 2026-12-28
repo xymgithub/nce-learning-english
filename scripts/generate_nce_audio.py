@@ -2,8 +2,11 @@
 """
 Generate static MP3 packs for the NCE practice player.
 
-Audio is synthesized with Kokoro-82M (Apache-2.0) through kokoro-onnx (MIT).
-This script does not call edge-tts, Youdao, or textbook recordings.
+Default audio is synthesized with Kokoro-82M (Apache-2.0) through
+kokoro-onnx (MIT). Courses whose source JSON sets "audioEngine": "edge"
+use Microsoft Edge neural voices (via edge-tts) at a slower teaching
+rate instead, falling back to Kokoro per clip if Edge synthesis fails.
+This script does not call Youdao or textbook recordings.
 
 Output layout expected by index.html:
   ./audio/<course_id>/<us|uk>/<sentence_id>.mp3
@@ -29,6 +32,14 @@ from pathlib import Path
 VOICES = {
     "us": {"voice": "af_heart", "lang": "en-us"},
     "uk": {"voice": "bf_emma", "lang": "en-gb"},
+}
+
+# Microsoft Edge neural voices for courses with "audioEngine": "edge".
+# Rate is slowed at synthesis time so liaison is naturally reduced and
+# question intonation survives, unlike playback-rate stretching.
+EDGE_VOICES = {
+    "us": {"voice": "en-US-AriaNeural", "lang": "en-us", "rate": "-15%"},
+    "uk": {"voice": "en-GB-SoniaNeural", "lang": "en-gb", "rate": "-15%"},
 }
 
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx"
@@ -156,6 +167,39 @@ def synth_one(kokoro, text: str, voice: str, lang: str, out_path: Path, force: b
         )
         out_path.write_bytes(mp3_path.read_bytes())
     return True
+
+
+def synth_edge(text: str, accent: str, out_path: Path, force: bool, attempts: int = 3) -> bool:
+    """Synthesize one clip with a Microsoft Edge neural voice.
+
+    Raises the last error after `attempts` tries so the caller can fall
+    back to Kokoro for this clip.
+    """
+    if out_path.exists() and out_path.stat().st_size > 256 and not force:
+        return False
+    import asyncio
+    import time
+
+    import edge_tts
+
+    info = EDGE_VOICES[accent]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                mp3_path = Path(tmp) / "clip.mp3"
+                communicate = edge_tts.Communicate(text, info["voice"], rate=info["rate"])
+                asyncio.run(communicate.save(str(mp3_path)))
+                if mp3_path.stat().st_size <= 256:
+                    raise RuntimeError("Edge TTS returned an empty clip")
+                out_path.write_bytes(mp3_path.read_bytes())
+            return True
+        except Exception as exc:  # network, endpoint change, rate limit...
+            last_error = exc
+            if attempt + 1 < attempts:
+                time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Edge TTS failed for {text!r}: {last_error}") from last_error
 
 
 def main() -> None:

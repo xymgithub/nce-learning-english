@@ -64,6 +64,31 @@ class PublishTests(unittest.TestCase):
         self.publish()
         self.assertEqual(len(self.generated), 6)  # Reuse the US file already completed.
 
+    def test_edge_engine_regenerates_only_that_course(self):
+        other = {
+            "id": "nce2_l2",
+            "dataVersion": 1,
+            "sentences": [{"id": "s1", "en": "All ready.", "zh": "都准备好了。"}],
+            "vocab": [{"word": "ready"}],
+        }
+        release([self.course, other], self.released, self.audio, self.synth)
+        self.assertEqual(len(self.generated), 8)
+        before = verify(self.released, self.audio)
+
+        self.course["audioEngine"] = "edge"
+        self.course["dataVersion"] = 2
+        release([self.course, other], self.released, self.audio, self.synth)
+        after = verify(self.released, self.audio)
+        # Only the edge course regenerated (2 items x 2 accents).
+        self.assertEqual(len(self.generated), 12)
+        self.assertEqual(after["nce2_l2"]["audioFiles"], before["nce2_l2"]["audioFiles"])
+        self.assertNotEqual(after["nce2_l1"]["audioFiles"], before["nce2_l1"]["audioFiles"])
+        self.assertIn("edge", after["nce2_l1"]["audioRecipe"])
+
+        # Republishing unchanged edge course reuses its audio.
+        release([self.course, other], self.released, self.audio, self.synth)
+        self.assertEqual(len(self.generated), 12)
+
     def test_release_verification_detects_a_missing_mp3(self):
         published = self.publish()
         (self.audio / self.course["id"] / "uk" / published["audioFiles"]["uk"]["s1"]).unlink()

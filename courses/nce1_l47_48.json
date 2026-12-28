@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 2,
+  "dataVersion": 3,
+  "audioEngine": "edge",
   "id": "nce1_l47_48",
   "book": 1,
   "lesson": "47-48",

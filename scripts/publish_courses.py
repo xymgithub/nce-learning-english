@@ -8,10 +8,19 @@ import os
 import re
 from pathlib import Path
 
-from generate_nce_audio import VOICES, collect_courses, collect_items, ensure_model, synth_one
+from generate_nce_audio import EDGE_VOICES, VOICES, collect_courses, collect_items, ensure_model, synth_edge, synth_one
 
 # Change when the model, voices, synthesis dependencies or encoding recipe changes.
 RECIPE = "kokoro-model-v1.1-kokoro-onnx0.6.1-mp3q4-v1"
+EDGE_RECIPE = "edge-tts-aria-sonia-rate-15-v1"
+
+
+def course_engine(course):
+    return "edge" if course.get("audioEngine") == "edge" else "kokoro"
+
+
+def course_recipe(course):
+    return EDGE_RECIPE if course_engine(course) == "edge" else RECIPE
 ID = re.compile(r"nce[1-9]\d*_l[1-9]\d*(?:_[1-9]\d*)?")
 KEY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 
@@ -67,11 +76,14 @@ def release(sources, released, audio, synthesize, *, bootstrap=False):
         if not ID.fullmatch(cid):
             raise ValueError(f"Invalid course id: {cid}")
         previous = old.get(cid, {})
-        same_recipe = previous.get("audioRecipe") == RECIPE
+        engine = course_engine(course)
+        recipe = course_recipe(course)
+        same_recipe = previous.get("audioRecipe") == recipe
         prior_items = audio_items(previous) if same_recipe else {}
         items = audio_items(course)
         audio_files = {}
         for accent, voice in VOICES.items():
+            voice_info = EDGE_VOICES[accent] if engine == "edge" else voice
             links = {}
             for key, text in items.items():
                 default_name = f"{key}.mp3"
@@ -84,18 +96,21 @@ def release(sources, released, audio, synthesize, *, bootstrap=False):
                 elif prior_items.get(key) == text and valid_audio_name(key, former_name) and mp3_exists(folder / former_name):
                     name = former_name
                 else:
+                    parts = [recipe, voice_info["voice"], voice_info["lang"], text]
+                    if engine == "edge":
+                        parts.append(voice_info["rate"])
                     fingerprint = hashlib.sha256(
-                        json.dumps([RECIPE, voice["voice"], voice["lang"], text], ensure_ascii=False).encode("utf-8")
+                        json.dumps(parts, ensure_ascii=False).encode("utf-8")
                     ).hexdigest()[:20]
                     name = f"{key}-{fingerprint}.mp3"
                     if not mp3_exists(folder / name):
-                        synthesize(text, voice, folder / name)
+                        synthesize(text, {**voice_info, "accent": accent, "engine": engine}, folder / name)
                     if not mp3_exists(folder / name):
                         raise ValueError(f"Audio generation did not produce: {folder / name}")
                 if name != default_name:
                     links[key] = name
             audio_files[accent] = links
-        results[cid] = {**course, "audioRecipe": RECIPE, "audioFiles": audio_files}
+        results[cid] = {**course, "audioRecipe": recipe, "audioFiles": audio_files}
 
     # Do not replace any previous course JSON until every new MP3 is present.
     released.mkdir(parents=True, exist_ok=True)
@@ -121,16 +136,26 @@ def main():
         verify(args.published, args.audio)
         return
     kokoro = None
+    edge_failures = 0
 
     def synthesize(text, voice, path):
-        nonlocal kokoro
+        nonlocal kokoro, edge_failures
+        if voice.get("engine") == "edge" and edge_failures < 5:
+            try:
+                synth_edge(text, voice["accent"], path, force=True)
+                print(f"Generated {path} (edge)")
+                return
+            except Exception as exc:
+                edge_failures += 1
+                print(f"Edge TTS failed ({edge_failures}), falling back to Kokoro: {exc}")
         if kokoro is None:
             from kokoro_onnx import Kokoro
 
             model, voices = ensure_model(Path(os.environ.get("KOKORO_MODEL_DIR", ".cache/kokoro")))
             kokoro = Kokoro(str(model), str(voices))
-        synth_one(kokoro, text, voice["voice"], voice["lang"], path, force=True)
-        print(f"Generated {path}")
+        fallback = VOICES[voice["accent"]]
+        synth_one(kokoro, text, fallback["voice"], fallback["lang"], path, force=True)
+        print(f"Generated {path} (kokoro)")
 
     release(
         collect_courses(str(args.sources / "*.json")),

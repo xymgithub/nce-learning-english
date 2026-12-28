@@ -86,13 +86,15 @@ courses/nce1_l33_34.json
 | `js/progress-store.js` | 本地进度、备份和恢复，与可重新下载的课程数据分开 |
 | `audio/<课程id>/us/` | 美音 MP3 |
 | `audio/<课程id>/uk/` | 英音 MP3 |
-| `scripts/generate_nce_audio.py` | Kokoro/FFmpeg 音频渲染工具 |
+| `scripts/generate_nce_audio.py` | Kokoro/Edge 神经语音音频渲染工具 |
 | `scripts/publish_courses.py` | 准备可发布的课程快照，重用未修改的音频并验证完整性 |
 | `.github/workflows/generate-nce-audio.yml` | 从校验到 Pages 发布的自动流程 |
 
 维护时不要改这些约定，除非同时改 App、生成脚本和 Action。
 
 修改任何已发布课程，都改 `courses/<id>.json` 并提高 `dataVersion`。句子和题目的 ID 会关联现有进度：已有 ID 不要重排或复用给不同内容。逐课准备新内容仍然只需要改相应的 JSON。
+
+课程源 JSON 可选字段 `"audioEngine": "edge"`：该课改用微软 Edge 神经语音（美音 Aria、英音 Sonia，生成时放慢 15%）生成英美音，生成失败的片段自动退回 Kokoro；不写该字段的课继续用 Kokoro。切换引擎只重做该课音频，其他课不受影响。L45-48 起的新课默认使用 `"edge"`。
 
 改英文只重做相关片段，两种口音使用新 URL，避免 Safari 继续读旧音频；只改中文或语法题不会重做未变化的音频。旧音频仍留存，保证打开旧版课程或尚未刷新的页面也有文件可用。
 
