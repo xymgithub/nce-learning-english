@@ -1,0 +1,1796 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "id": "nce1_l45_46",
+  "book": 1,
+  "lesson": "45-46",
+  "title": "NCE1 L45-46",
+  "subtitle": "can 表示能力与请求，以及 boss's 所有格",
+  "vocab": [
+    {
+      "word": "can",
+      "ipa": "/kæn/",
+      "pos": "v.",
+      "zh": "能够，能，会",
+      "lessonTag": "L45",
+      "example": "Can she type this letter for me?"
+    },
+    {
+      "word": "boss",
+      "ipa": "/bɒs/",
+      "pos": "n.",
+      "zh": "老板，上司",
+      "lessonTag": "L45",
+      "example": "Can you type this letter for the boss please, Pamela?"
+    },
+    {
+      "word": "minute",
+      "ipa": "/ˈmɪnɪt/",
+      "pos": "n.",
+      "zh": "分钟；一会儿",
+      "lessonTag": "L45",
+      "example": "Can you come here a minute please, Bob?"
+    },
+    {
+      "word": "ask",
+      "ipa": "/ɑːsk/",
+      "pos": "v.",
+      "zh": "请求，要求；问",
+      "lessonTag": "L45",
+      "example": "Ask her please."
+    },
+    {
+      "word": "handwriting",
+      "ipa": "/ˈhændˌraɪtɪŋ/",
+      "pos": "n.",
+      "zh": "书写，字迹",
+      "lessonTag": "L45",
+      "example": "The boss's handwriting is terrible!"
+    },
+    {
+      "word": "terrible",
+      "ipa": "/ˈterəbəl/",
+      "pos": "adj.",
+      "zh": "糟糕的，可怕的",
+      "lessonTag": "L45",
+      "example": "The boss's handwriting is terrible!"
+    },
+    {
+      "word": "type",
+      "ipa": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字",
+      "lessonTag": "L45",
+      "example": "I can't type this letter."
+    },
+    {
+      "word": "letter",
+      "ipa": "/ˈletə/",
+      "pos": "n.",
+      "zh": "信",
+      "lessonTag": "L45",
+      "example": "Can she type this letter for me?"
+    },
+    {
+      "word": "office",
+      "ipa": "/ˈɒfɪs/",
+      "pos": "n.",
+      "zh": "办公室",
+      "lessonTag": "L45",
+      "example": "She's in her office, sir."
+    },
+    {
+      "word": "next door",
+      "ipa": "/nekst dɔː/",
+      "pos": "phr.",
+      "zh": "在隔壁",
+      "lessonTag": "L45",
+      "example": "She's next door."
+    },
+    {
+      "word": "lift",
+      "ipa": "/lɪft/",
+      "pos": "v.",
+      "zh": "拿起，搬起，举起",
+      "lessonTag": "L46",
+      "example": "Can you lift that chair?"
+    },
+    {
+      "word": "cake",
+      "ipa": "/keɪk/",
+      "pos": "n.",
+      "zh": "饼，蛋糕",
+      "lessonTag": "L46",
+      "example": "I can make cakes, but I can't make biscuits."
+    },
+    {
+      "word": "biscuit",
+      "ipa": "/ˈbɪskɪt/",
+      "pos": "n.",
+      "zh": "饼干",
+      "lessonTag": "L46",
+      "example": "Can you make biscuits?"
+    },
+    {
+      "word": "aeroplane",
+      "ipa": "/ˈeərəpleɪn/",
+      "pos": "n.",
+      "zh": "飞机",
+      "lessonTag": "L46",
+      "example": "I can see that aeroplane, but I can't see a bird."
+    },
+    {
+      "word": "bookcase",
+      "ipa": "/ˈbʊkkeɪs/",
+      "pos": "n.",
+      "zh": "书橱，书架",
+      "lessonTag": "L46",
+      "example": "I can paint this bookcase, but I can't paint this room."
+    },
+    {
+      "word": "magazine",
+      "ipa": "/ˌmæɡəˈziːn/",
+      "pos": "n.",
+      "zh": "杂志",
+      "lessonTag": "L46",
+      "example": "Can he read that magazine?"
+    },
+    {
+      "word": "shelf",
+      "ipa": "/ʃelf/",
+      "pos": "n.",
+      "zh": "架子",
+      "lessonTag": "L46",
+      "example": "I can put the vase on the table, but I can't put it on the shelf."
+    },
+    {
+      "word": "vase",
+      "ipa": "/vɑːz/",
+      "pos": "n.",
+      "zh": "花瓶",
+      "lessonTag": "L46",
+      "example": "I can put the vase on the table, but I can't put it on the shelf."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "can 表示能力与请求",
+      "formula": "Can + 主语 + 动词原形?\nYes, 主语 + can. / No, 主语 + can't.",
+      "note": "can 后面接动词原形，没有人称变化：I can、she can、they can 都用 can。用 Can you ... please? 提请求很客气。a minute 在这里是「一会儿」，不是精确的一分钟。",
+      "examples": [
+        "Can you come here a minute please, Bob?",
+        "Can she type this letter for me?",
+        "Yes, of course I can."
+      ]
+    },
+    {
+      "title": "can't 与 but 对比",
+      "formula": "主语 + can + 动词原形, but + 主语 + can't + 动词原形.",
+      "note": "can't 是 cannot 的缩写。先说能做的，再用 but 转到不能做的，是本课操练的核心句型；注意 can / can't 后面都是动词原形，不能加 -s 或 -ing。",
+      "examples": [
+        "I can't type this letter.",
+        "I can lift that chair, but I can't lift this table.",
+        "I can make cakes, but I can't make biscuits."
+      ]
+    },
+    {
+      "title": "for + 人 与名词所有格 's",
+      "formula": "type this letter for me / for the boss\nthe boss's letter / the boss's handwriting",
+      "note": "for + 人表示「替某人做」。名词所有格在名词后加 's：the boss's handwriting 是「老板的字迹」；boss 本身以 s 结尾，所有格仍然加 's，读作 /ˈbɒsɪz/，多一个音节。Ask her 里的 her 是宾格「她」，her office 里的 her 是「她的」。",
+      "examples": [
+        "Can she type this letter for me?",
+        "Ask her please.",
+        "The boss's handwriting is terrible!"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L45 课文原句",
+      "en": "Can you come here a minute please, Bob?",
+      "zh": "鲍勃，请你过来一下好吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">you</span> <strong>come</strong> <strong>here</strong> <span class=\"weak\">a</span> <strong>minute</strong> <span class=\"weak\">please,</span> <strong>Bob?</strong>",
+      "chunks": [
+        "Can you",
+        "come here a",
+        "minute please, Bob?"
+      ],
+      "distractors": [
+        "Can you go there",
+        "Pamela?"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L45 课文原句",
+      "en": "Yes, sir?",
+      "zh": "好的，先生？",
+      "marked": "<strong>Yes</strong>, <strong>sir?</strong>",
+      "chunks": [
+        "Yes,",
+        "sir?"
+      ],
+      "distractors": [
+        "No, sir.",
+        "Yes, Bob?"
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L45 课文原句",
+      "en": "Where's Pamela?",
+      "zh": "帕梅拉在哪儿？",
+      "marked": "<strong>Where's</strong> <strong>Pamela?</strong>",
+      "chunks": [
+        "Where's",
+        "Pamela?"
+      ],
+      "distractors": [
+        "Where's Bob?",
+        "Who's Pamela?"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L45 课文原句",
+      "en": "She's next door.",
+      "zh": "她在隔壁。",
+      "marked": "<strong>She's</strong> <strong>next</strong> <strong>door</strong>.",
+      "chunks": [
+        "She's",
+        "next door."
+      ],
+      "distractors": [
+        "She's in here.",
+        "He's next door."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L45 课文原句",
+      "en": "She's in her office, sir.",
+      "zh": "她在她的办公室里，先生。",
+      "marked": "<strong>She's</strong> <span class=\"weak\">in her</span> <strong>office</strong>, <strong>sir</strong>.",
+      "chunks": [
+        "She's in",
+        "her office, sir."
+      ],
+      "distractors": [
+        "She's in my office,",
+        "Bob."
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L45 课文原句",
+      "en": "Can she type this letter for me?",
+      "zh": "她能替我打这封信吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">she</span> <strong>type</strong> <span class=\"weak\">this</span> <strong>letter</strong> <span class=\"weak\">for</span> <strong>me?</strong>",
+      "chunks": [
+        "Can she",
+        "type this letter",
+        "for me?"
+      ],
+      "distractors": [
+        "Can he read this letter",
+        "for her?"
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L45 课文原句",
+      "en": "Ask her please.",
+      "zh": "请问问她。",
+      "marked": "<strong>Ask</strong> <span class=\"weak\">her</span> <strong>please</strong>.",
+      "chunks": [
+        "Ask",
+        "her please."
+      ],
+      "distractors": [
+        "Ask him please.",
+        "Tell her please."
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L45 课文原句",
+      "en": "Yes, sir.",
+      "zh": "好的，先生。",
+      "marked": "<strong>Yes</strong>, <strong>sir</strong>.",
+      "chunks": [
+        "Yes,",
+        "sir."
+      ],
+      "distractors": [
+        "No, sir.",
+        "Yes, Pamela."
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L45 课文原句",
+      "en": "Can you type this letter for the boss please, Pamela?",
+      "zh": "帕梅拉，请你替老板打这封信好吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">you</span> <strong>type</strong> <span class=\"weak\">this</span> <strong>letter</strong> <span class=\"weak\">for the</span> <strong>boss</strong> <span class=\"weak\">please,</span> <strong>Pamela?</strong>",
+      "chunks": [
+        "Can you type",
+        "this letter for",
+        "the boss please, Pamela?"
+      ],
+      "distractors": [
+        "Can you read this letter",
+        "for me please, Bob?"
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L45 课文原句",
+      "en": "Yes, of course I can.",
+      "zh": "当然可以。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">of</span> <strong>course</strong> <span class=\"weak\">I</span> <strong>can</strong>.",
+      "chunks": [
+        "Yes, of",
+        "course I can."
+      ],
+      "distractors": [
+        "No, of course I can't.",
+        "Yes, of course she can."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L45 课文原句",
+      "en": "Here you are.",
+      "zh": "给你。",
+      "marked": "<strong>Here</strong> <span class=\"weak\">you</span> <strong>are</strong>.",
+      "chunks": [
+        "Here",
+        "you are."
+      ],
+      "distractors": [
+        "There you are.",
+        "Here I am."
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L45 课文原句",
+      "en": "Thank you, Bob.",
+      "zh": "谢谢你，鲍勃。",
+      "marked": "<strong>Thank</strong> <span class=\"weak\">you,</span> <strong>Bob</strong>.",
+      "chunks": [
+        "Thank you,",
+        "Bob."
+      ],
+      "distractors": [
+        "Thank you, Pamela.",
+        "Thank you, sir."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L45 课文原句",
+      "en": "Bob!",
+      "zh": "鲍勃！",
+      "marked": "<strong>Bob!</strong>",
+      "chunks": [
+        "Bob!"
+      ],
+      "distractors": [
+        "Pamela!",
+        "Sir!"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L45 课文原句",
+      "en": "Yes? What's the matter?",
+      "zh": "什么事？怎么了？",
+      "marked": "<strong>Yes?</strong> <strong>What's</strong> <span class=\"weak\">the</span> <strong>matter?</strong>",
+      "chunks": [
+        "Yes?",
+        "What's the matter?"
+      ],
+      "distractors": [
+        "Yes? What's the letter?",
+        "No? What's the matter?"
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L45 课文原句",
+      "en": "I can't type this letter.",
+      "zh": "我打不了这封信。",
+      "marked": "<span class=\"weak\">I</span> <strong>can't</strong> <strong>type</strong> <span class=\"weak\">this</span> <strong>letter</strong>.",
+      "chunks": [
+        "I can't",
+        "type this letter."
+      ],
+      "distractors": [
+        "I can type this letter.",
+        "She can't read this letter."
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L45 课文原句",
+      "en": "I can't read it!",
+      "zh": "我看不懂它！",
+      "marked": "<span class=\"weak\">I</span> <strong>can't</strong> <strong>read</strong> <strong>it!</strong>",
+      "chunks": [
+        "I can't",
+        "read it!"
+      ],
+      "distractors": [
+        "I can read it!",
+        "I can't type it!"
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L45 课文原句",
+      "en": "The boss's handwriting is terrible!",
+      "zh": "老板的字迹太糟糕了！",
+      "marked": "<span class=\"weak\">The</span> <strong>boss's</strong> <strong>handwriting</strong> <span class=\"weak\">is</span> <strong>terrible!</strong>",
+      "chunks": [
+        "The boss's",
+        "handwriting is terrible!"
+      ],
+      "distractors": [
+        "The boss's letter is terrible!",
+        "Pamela's handwriting is terrible!"
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L46 can 问答操练",
+      "en": "Can you lift this table?",
+      "zh": "你能搬起这张桌子吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">you</span> <strong>lift</strong> <span class=\"weak\">this</span> <strong>table?</strong>",
+      "chunks": [
+        "Can you",
+        "lift this table?"
+      ],
+      "distractors": [
+        "Can you lift that chair?",
+        "Can he lift this table?"
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L46 can 问答操练",
+      "en": "No, I can't lift it.",
+      "zh": "不能，我搬不起它。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">I</span> <strong>can't</strong> <strong>lift</strong> <strong>it</strong>.",
+      "chunks": [
+        "No, I",
+        "can't lift it."
+      ],
+      "distractors": [
+        "Yes, I can lift it.",
+        "No, he can't lift it."
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L46 can 问答操练",
+      "en": "Can you lift that chair?",
+      "zh": "你能搬起那把椅子吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">you</span> <strong>lift</strong> <span class=\"weak\">that</span> <strong>chair?</strong>",
+      "chunks": [
+        "Can you",
+        "lift that chair?"
+      ],
+      "distractors": [
+        "Can you lift this table?",
+        "Can she lift that chair?"
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L46 can 问答操练",
+      "en": "Yes, I can lift it.",
+      "zh": "能，我能搬起它。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>can</strong> <strong>lift</strong> <strong>it</strong>.",
+      "chunks": [
+        "Yes, I",
+        "can lift it."
+      ],
+      "distractors": [
+        "No, I can't lift it.",
+        "Yes, she can lift it."
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L46 can 问答操练",
+      "en": "Can she type this letter?",
+      "zh": "她能打这封信吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">she</span> <strong>type</strong> <span class=\"weak\">this</span> <strong>letter?</strong>",
+      "chunks": [
+        "Can she",
+        "type this letter?"
+      ],
+      "distractors": [
+        "Can she read this letter?",
+        "Can he type this letter?"
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L46 can 问答操练",
+      "en": "Yes, she can type it.",
+      "zh": "能，她能打它。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">she</span> <strong>can</strong> <strong>type</strong> <strong>it</strong>.",
+      "chunks": [
+        "Yes, she",
+        "can type it."
+      ],
+      "distractors": [
+        "No, she can't type it.",
+        "Yes, he can type it."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L46 can 问答操练",
+      "en": "Can he read that magazine?",
+      "zh": "他能读那本杂志吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">he</span> <strong>read</strong> <span class=\"weak\">that</span> <strong>magazine?</strong>",
+      "chunks": [
+        "Can he",
+        "read that magazine?"
+      ],
+      "distractors": [
+        "Can he read this book?",
+        "Can she read that magazine?"
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L46 can 问答操练",
+      "en": "No, he can't read it.",
+      "zh": "不能，他读不了它。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">he</span> <strong>can't</strong> <strong>read</strong> <strong>it</strong>.",
+      "chunks": [
+        "No, he",
+        "can't read it."
+      ],
+      "distractors": [
+        "Yes, he can read it.",
+        "No, she can't read it."
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L46 can 问答操练",
+      "en": "Can you make biscuits?",
+      "zh": "你会做饼干吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">you</span> <strong>make</strong> <strong>biscuits?</strong>",
+      "chunks": [
+        "Can you",
+        "make biscuits?"
+      ],
+      "distractors": [
+        "Can you make cakes?",
+        "Can she make biscuits?"
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L46 can 问答操练",
+      "en": "No, I can't make biscuits.",
+      "zh": "不会，我不会做饼干。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">I</span> <strong>can't</strong> <strong>make</strong> <strong>biscuits</strong>.",
+      "chunks": [
+        "No, I",
+        "can't make biscuits."
+      ],
+      "distractors": [
+        "Yes, I can make biscuits.",
+        "No, she can't make biscuits."
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L46 can 问答操练",
+      "en": "Can they make cakes?",
+      "zh": "他们会做蛋糕吗？",
+      "marked": "<strong>Can</strong> <span class=\"weak\">they</span> <strong>make</strong> <strong>cakes?</strong>",
+      "chunks": [
+        "Can they",
+        "make cakes?"
+      ],
+      "distractors": [
+        "Can they make biscuits?",
+        "Can you make cakes?"
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L46 can 问答操练",
+      "en": "Yes, they can make cakes.",
+      "zh": "会，他们会做蛋糕。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">they</span> <strong>can</strong> <strong>make</strong> <strong>cakes</strong>.",
+      "chunks": [
+        "Yes, they",
+        "can make cakes."
+      ],
+      "distractors": [
+        "No, they can't make cakes.",
+        "Yes, we can make cakes."
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L46 can 对比操练",
+      "en": "I can put my hat on, but I can't put my coat on.",
+      "zh": "我能戴上帽子，但我穿不上外套。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>put</strong> <span class=\"weak\">my</span> <strong>hat</strong> <span class=\"weak\">on, but I</span> <strong>can't</strong> <strong>put</strong> <span class=\"weak\">my</span> <strong>coat</strong> <strong>on</strong>.",
+      "chunks": [
+        "I can put my",
+        "hat on, but I",
+        "can't put my coat on."
+      ],
+      "distractors": [
+        "I can put my coat on,",
+        "but I can't put my hat on."
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L46 can 对比操练",
+      "en": "I can see that aeroplane, but I can't see a bird.",
+      "zh": "我看得见那架飞机，但我看不见鸟。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>see</strong> <span class=\"weak\">that</span> <strong>aeroplane</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>see</strong> <span class=\"weak\">a</span> <strong>bird</strong>.",
+      "chunks": [
+        "I can see that aeroplane,",
+        "but I can't",
+        "see a bird."
+      ],
+      "distractors": [
+        "I can see a bird,",
+        "but I can't see that aeroplane."
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L46 can 对比操练",
+      "en": "I can paint this bookcase, but I can't paint this room.",
+      "zh": "我能给这个书橱上漆，但我不能粉刷这个房间。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>paint</strong> <span class=\"weak\">this</span> <strong>bookcase</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>paint</strong> <span class=\"weak\">this</span> <strong>room</strong>.",
+      "chunks": [
+        "I can paint this bookcase,",
+        "but I can't",
+        "paint this room."
+      ],
+      "distractors": [
+        "I can paint this room,",
+        "but I can't paint this bookcase."
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L46 can 对比操练",
+      "en": "I can lift that chair, but I can't lift this table.",
+      "zh": "我能搬起那把椅子，但我搬不起这张桌子。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>lift</strong> <span class=\"weak\">that</span> <strong>chair</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>lift</strong> <span class=\"weak\">this</span> <strong>table</strong>.",
+      "chunks": [
+        "I can lift that chair,",
+        "but I can't",
+        "lift this table."
+      ],
+      "distractors": [
+        "I can lift this table,",
+        "but I can't lift that chair."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L46 can 对比操练",
+      "en": "I can read this book, but I can't read that magazine.",
+      "zh": "我能读这本书，但我读不了那本杂志。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>read</strong> <span class=\"weak\">this</span> <strong>book</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>read</strong> <span class=\"weak\">that</span> <strong>magazine</strong>.",
+      "chunks": [
+        "I can read this book,",
+        "but I can't",
+        "read that magazine."
+      ],
+      "distractors": [
+        "I can read that magazine,",
+        "but I can't read this book."
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L46 can 对比操练",
+      "en": "I can jump off this box, but I can't jump off that wall.",
+      "zh": "我能从这个盒子上跳下来，但我不能从那堵墙上跳下来。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>jump</strong> <strong>off</strong> <span class=\"weak\">this</span> <strong>box</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>jump</strong> <strong>off</strong> <span class=\"weak\">that</span> <strong>wall</strong>.",
+      "chunks": [
+        "I can jump off",
+        "this box, but I",
+        "can't jump off that wall."
+      ],
+      "distractors": [
+        "I can jump off that wall,",
+        "but I can't jump off this box."
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L46 can 对比操练",
+      "en": "I can put the vase on the table, but I can't put it on the shelf.",
+      "zh": "我能把花瓶放在桌子上，但我不能把它放在架子上。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>put</strong> <span class=\"weak\">the</span> <strong>vase</strong> <span class=\"weak\">on the</span> <strong>table</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>put</strong> <span class=\"weak\">it on the</span> <strong>shelf</strong>.",
+      "chunks": [
+        "I can put the vase",
+        "on the table, but I",
+        "can't put it on the shelf."
+      ],
+      "distractors": [
+        "I can put the vase on the shelf,",
+        "but I can't put it on the table."
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L46 can 对比操练",
+      "en": "I can make cakes, but I can't make biscuits.",
+      "zh": "我会做蛋糕，但我不会做饼干。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>make</strong> <strong>cakes</strong>, <span class=\"weak\">but I</span> <strong>can't</strong> <strong>make</strong> <strong>biscuits</strong>.",
+      "chunks": [
+        "I can make cakes,",
+        "but I",
+        "can't make biscuits."
+      ],
+      "distractors": [
+        "I can make biscuits,",
+        "but I can't make cakes."
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L46 进行时转 can 操练",
+      "en": "She is making the bed. She can make the bed.",
+      "zh": "她正在整理床铺。她能整理床铺。",
+      "marked": "<span class=\"weak\">She is</span> <strong>making</strong> <span class=\"weak\">the</span> <strong>bed</strong>. <span class=\"weak\">She</span> <strong>can</strong> <strong>make</strong> <span class=\"weak\">the</span> <strong>bed</strong>.",
+      "chunks": [
+        "She is making the bed.",
+        "She can make the bed."
+      ],
+      "distractors": [
+        "She is making cakes.",
+        "She can make cakes."
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L46 进行时转 can 操练",
+      "en": "You are swimming across the river. You can swim across the river.",
+      "zh": "你正在游过这条河。你能游过这条河。",
+      "marked": "<span class=\"weak\">You are</span> <strong>swimming</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>. <span class=\"weak\">You</span> <strong>can</strong> <strong>swim</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
+      "chunks": [
+        "You are swimming across the river.",
+        "You can swim across the river."
+      ],
+      "distractors": [
+        "You are running across the park.",
+        "You can run across the park."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L46 进行时转 can 操练",
+      "en": "We are running across the park. We can run across the park.",
+      "zh": "我们正在跑过公园。我们能跑过公园。",
+      "marked": "<span class=\"weak\">We are</span> <strong>running</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>park</strong>. <span class=\"weak\">We</span> <strong>can</strong> <strong>run</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>park</strong>.",
+      "chunks": [
+        "We are running across the park.",
+        "We can run across the park."
+      ],
+      "distractors": [
+        "We are swimming across the river.",
+        "We can swim across the river."
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L46 进行时转 can 操练",
+      "en": "They are typing these letters. They can type these letters.",
+      "zh": "他们正在打这些信。他们能打这些信。",
+      "marked": "<span class=\"weak\">They are</span> <strong>typing</strong> <strong>these</strong> <strong>letters</strong>. <span class=\"weak\">They</span> <strong>can</strong> <strong>type</strong> <strong>these</strong> <strong>letters</strong>.",
+      "chunks": [
+        "They are typing these letters.",
+        "They can type these letters."
+      ],
+      "distractors": [
+        "They are reading these letters.",
+        "They can read these letters."
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L46 进行时转 can 操练",
+      "en": "We are coming now. We can come now.",
+      "zh": "我们现在正在来。我们现在能来。",
+      "marked": "<span class=\"weak\">We are</span> <strong>coming</strong> <strong>now</strong>. <span class=\"weak\">We</span> <strong>can</strong> <strong>come</strong> <strong>now</strong>.",
+      "chunks": [
+        "We are coming now.",
+        "We can come now."
+      ],
+      "distractors": [
+        "We are going now.",
+        "We can go now."
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L46 进行时转 can 操练",
+      "en": "I am giving him some chocolate. I can give him some chocolate.",
+      "zh": "我正在给他一些巧克力。我能给他一些巧克力。",
+      "marked": "<span class=\"weak\">I am</span> <strong>giving</strong> <span class=\"weak\">him some</span> <strong>chocolate</strong>. <span class=\"weak\">I</span> <strong>can</strong> <strong>give</strong> <span class=\"weak\">him some</span> <strong>chocolate</strong>.",
+      "chunks": [
+        "I am giving him some chocolate.",
+        "I can give him some chocolate."
+      ],
+      "distractors": [
+        "I am giving her some chocolate.",
+        "I can give her some chocolate."
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L46 进行时转 can 操练",
+      "en": "He is sitting on the grass. He can sit on the grass.",
+      "zh": "他正坐在草地上。他能坐在草地上。",
+      "marked": "<span class=\"weak\">He is</span> <strong>sitting</strong> <span class=\"weak\">on the</span> <strong>grass</strong>. <span class=\"weak\">He</span> <strong>can</strong> <strong>sit</strong> <span class=\"weak\">on the</span> <strong>grass</strong>.",
+      "chunks": [
+        "He is sitting on the grass.",
+        "He can sit on the grass."
+      ],
+      "distractors": [
+        "He is sitting on the chair.",
+        "He can sit on the chair."
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "across": {
+      "base": "across",
+      "us": "/əˈkrɔːs/",
+      "uk": "/əˈkrɒs/",
+      "pos": "prep.",
+      "zh": "横过，穿过"
+    },
+    "aeroplane": {
+      "base": "aeroplane",
+      "us": "/ˈerəpleɪn/",
+      "uk": "/ˈeərəpleɪn/",
+      "pos": "n.",
+      "zh": "飞机（英式）"
+    },
+    "am": {
+      "base": "be",
+      "us": "/æm/",
+      "uk": "/æm/",
+      "pos": "v.",
+      "zh": "是（I am）"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "ask": {
+      "base": "ask",
+      "us": "/æsk/",
+      "uk": "/ɑːsk/",
+      "pos": "v.",
+      "zh": "请求，要求；问"
+    },
+    "bed": {
+      "base": "bed",
+      "us": "/bed/",
+      "uk": "/bed/",
+      "pos": "n.",
+      "zh": "床"
+    },
+    "bird": {
+      "base": "bird",
+      "us": "/bɜːrd/",
+      "uk": "/bɜːd/",
+      "pos": "n.",
+      "zh": "鸟"
+    },
+    "biscuit": {
+      "base": "biscuit",
+      "us": "/ˈbɪskɪt/",
+      "uk": "/ˈbɪskɪt/",
+      "pos": "n.",
+      "zh": "饼干"
+    },
+    "biscuits": {
+      "base": "biscuit",
+      "us": "/ˈbɪskɪts/",
+      "uk": "/ˈbɪskɪts/",
+      "pos": "n.",
+      "zh": "饼干（复数）"
+    },
+    "bob": {
+      "base": "bob",
+      "us": "/bɑːb/",
+      "uk": "/bɒb/",
+      "pos": "n.",
+      "zh": "鲍勃（人名）"
+    },
+    "book": {
+      "base": "book",
+      "us": "/bʊk/",
+      "uk": "/bʊk/",
+      "pos": "n.",
+      "zh": "书"
+    },
+    "bookcase": {
+      "base": "bookcase",
+      "us": "/ˈbʊkkeɪs/",
+      "uk": "/ˈbʊkkeɪs/",
+      "pos": "n.",
+      "zh": "书橱，书架"
+    },
+    "boss": {
+      "base": "boss",
+      "us": "/bɔːs/",
+      "uk": "/bɒs/",
+      "pos": "n.",
+      "zh": "老板，上司"
+    },
+    "boss's": {
+      "base": "boss",
+      "us": "/ˈbɔːsɪz/",
+      "uk": "/ˈbɒsɪz/",
+      "pos": "n.",
+      "zh": "老板的"
+    },
+    "box": {
+      "base": "box",
+      "us": "/bɑːks/",
+      "uk": "/bɒks/",
+      "pos": "n.",
+      "zh": "盒子，箱子"
+    },
+    "but": {
+      "base": "but",
+      "us": "/bʌt/",
+      "uk": "/bʌt/",
+      "pos": "conj.",
+      "zh": "但是"
+    },
+    "cake": {
+      "base": "cake",
+      "us": "/keɪk/",
+      "uk": "/keɪk/",
+      "pos": "n.",
+      "zh": "饼，蛋糕"
+    },
+    "cakes": {
+      "base": "cake",
+      "us": "/keɪks/",
+      "uk": "/keɪks/",
+      "pos": "n.",
+      "zh": "蛋糕（复数）"
+    },
+    "can": {
+      "base": "can",
+      "us": "/kæn/",
+      "uk": "/kæn/",
+      "pos": "v.",
+      "zh": "能，会"
+    },
+    "can't": {
+      "base": "can",
+      "us": "/kænt/",
+      "uk": "/kɑːnt/",
+      "pos": "v.",
+      "zh": "不能，不会"
+    },
+    "chair": {
+      "base": "chair",
+      "us": "/tʃer/",
+      "uk": "/tʃeə/",
+      "pos": "n.",
+      "zh": "椅子"
+    },
+    "chocolate": {
+      "base": "chocolate",
+      "us": "/ˈtʃɑːklət/",
+      "uk": "/ˈtʃɒklət/",
+      "pos": "n.",
+      "zh": "巧克力"
+    },
+    "coat": {
+      "base": "coat",
+      "us": "/koʊt/",
+      "uk": "/kəʊt/",
+      "pos": "n.",
+      "zh": "外套，上衣"
+    },
+    "come": {
+      "base": "come",
+      "us": "/kʌm/",
+      "uk": "/kʌm/",
+      "pos": "v.",
+      "zh": "来，过来"
+    },
+    "coming": {
+      "base": "come",
+      "us": "/ˈkʌmɪŋ/",
+      "uk": "/ˈkʌmɪŋ/",
+      "pos": "v.",
+      "zh": "来（现在分词）"
+    },
+    "course": {
+      "base": "course",
+      "us": "/kɔːrs/",
+      "uk": "/kɔːs/",
+      "pos": "n.",
+      "zh": "过程；of course 当然"
+    },
+    "door": {
+      "base": "door",
+      "us": "/dɔːr/",
+      "uk": "/dɔː/",
+      "pos": "n.",
+      "zh": "门"
+    },
+    "for": {
+      "base": "for",
+      "us": "/fɔːr/",
+      "uk": "/fɔː/",
+      "pos": "prep.",
+      "zh": "为，替"
+    },
+    "give": {
+      "base": "give",
+      "us": "/ɡɪv/",
+      "uk": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "给"
+    },
+    "giving": {
+      "base": "give",
+      "us": "/ˈɡɪvɪŋ/",
+      "uk": "/ˈɡɪvɪŋ/",
+      "pos": "v.",
+      "zh": "给（现在分词）"
+    },
+    "grass": {
+      "base": "grass",
+      "us": "/ɡræs/",
+      "uk": "/ɡrɑːs/",
+      "pos": "n.",
+      "zh": "草，草地"
+    },
+    "handwriting": {
+      "base": "handwriting",
+      "us": "/ˈhændˌraɪtɪŋ/",
+      "uk": "/ˈhændˌraɪtɪŋ/",
+      "pos": "n.",
+      "zh": "书写，字迹"
+    },
+    "hat": {
+      "base": "hat",
+      "us": "/hæt/",
+      "uk": "/hæt/",
+      "pos": "n.",
+      "zh": "帽子"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "her": {
+      "base": "her",
+      "us": "/hɜːr/",
+      "uk": "/hɜː/",
+      "pos": "pron.",
+      "zh": "她的；她（宾格）"
+    },
+    "here": {
+      "base": "here",
+      "us": "/hɪr/",
+      "uk": "/hɪə/",
+      "pos": "adv.",
+      "zh": "这里"
+    },
+    "him": {
+      "base": "him",
+      "us": "/hɪm/",
+      "uk": "/hɪm/",
+      "pos": "pron.",
+      "zh": "他（宾格）"
+    },
+    "i": {
+      "base": "i",
+      "us": "/aɪ/",
+      "uk": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "adv./prep.",
+      "zh": "进来；在……里面"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（第三人称单数）"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "jump": {
+      "base": "jump",
+      "us": "/dʒʌmp/",
+      "uk": "/dʒʌmp/",
+      "pos": "v.",
+      "zh": "跳"
+    },
+    "letter": {
+      "base": "letter",
+      "us": "/ˈletər/",
+      "uk": "/ˈletə/",
+      "pos": "n.",
+      "zh": "信"
+    },
+    "letters": {
+      "base": "letter",
+      "us": "/ˈletərz/",
+      "uk": "/ˈletəz/",
+      "pos": "n.",
+      "zh": "信（复数）"
+    },
+    "lift": {
+      "base": "lift",
+      "us": "/lɪft/",
+      "uk": "/lɪft/",
+      "pos": "v.",
+      "zh": "拿起，搬起，举起"
+    },
+    "magazine": {
+      "base": "magazine",
+      "us": "/ˌmæɡəˈziːn/",
+      "uk": "/ˌmæɡəˈziːn/",
+      "pos": "n.",
+      "zh": "杂志"
+    },
+    "make": {
+      "base": "make",
+      "us": "/meɪk/",
+      "uk": "/meɪk/",
+      "pos": "v.",
+      "zh": "整理；make the bed 铺床"
+    },
+    "making": {
+      "base": "make",
+      "us": "/ˈmeɪkɪŋ/",
+      "uk": "/ˈmeɪkɪŋ/",
+      "pos": "v.",
+      "zh": "做（现在分词）"
+    },
+    "matter": {
+      "base": "matter",
+      "us": "/ˈmætər/",
+      "uk": "/ˈmætə/",
+      "pos": "n.",
+      "zh": "事情；What's the matter? 怎么了？"
+    },
+    "me": {
+      "base": "i",
+      "us": "/miː/",
+      "uk": "/miː/",
+      "pos": "pron.",
+      "zh": "我（宾格）"
+    },
+    "minute": {
+      "base": "minute",
+      "us": "/ˈmɪnɪt/",
+      "uk": "/ˈmɪnɪt/",
+      "pos": "n.",
+      "zh": "分钟；a minute 一会儿"
+    },
+    "my": {
+      "base": "my",
+      "us": "/maɪ/",
+      "uk": "/maɪ/",
+      "pos": "pron.",
+      "zh": "我的"
+    },
+    "next": {
+      "base": "next",
+      "us": "/nekst/",
+      "uk": "/nekst/",
+      "pos": "adj.",
+      "zh": "下一个的；next door 在隔壁"
+    },
+    "no": {
+      "base": "no",
+      "us": "/noʊ/",
+      "uk": "/nəʊ/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "now": {
+      "base": "now",
+      "us": "/naʊ/",
+      "uk": "/naʊ/",
+      "pos": "adv.",
+      "zh": "现在"
+    },
+    "of": {
+      "base": "of",
+      "us": "/əv/",
+      "uk": "/əv/",
+      "pos": "prep.",
+      "zh": "……的"
+    },
+    "off": {
+      "base": "off",
+      "us": "/ɔːf/",
+      "uk": "/ɒf/",
+      "pos": "adv.",
+      "zh": "离开；关掉；脱下"
+    },
+    "office": {
+      "base": "office",
+      "us": "/ˈɔːfɪs/",
+      "uk": "/ˈɒfɪs/",
+      "pos": "n.",
+      "zh": "办公室"
+    },
+    "on": {
+      "base": "on",
+      "us": "/ɑːn/",
+      "uk": "/ɒn/",
+      "pos": "adv.",
+      "zh": "打开；穿上"
+    },
+    "paint": {
+      "base": "paint",
+      "us": "/peɪnt/",
+      "uk": "/peɪnt/",
+      "pos": "v.",
+      "zh": "上漆，涂"
+    },
+    "pamela": {
+      "base": "pamela",
+      "us": "/ˈpæmələ/",
+      "uk": "/ˈpæmələ/",
+      "pos": "n.",
+      "zh": "帕梅拉（人名）"
+    },
+    "park": {
+      "base": "park",
+      "us": "/pɑːrk/",
+      "uk": "/pɑːk/",
+      "pos": "n.",
+      "zh": "公园"
+    },
+    "please": {
+      "base": "please",
+      "us": "/pliːz/",
+      "uk": "/pliːz/",
+      "pos": "adv.",
+      "zh": "请（使祈使句更礼貌）"
+    },
+    "put": {
+      "base": "put",
+      "us": "/pʊt/",
+      "uk": "/pʊt/",
+      "pos": "v.",
+      "zh": "放，放置；put on 穿上"
+    },
+    "read": {
+      "base": "read",
+      "us": "/riːd/",
+      "uk": "/riːd/",
+      "pos": "v.",
+      "zh": "读，看懂"
+    },
+    "river": {
+      "base": "river",
+      "us": "/ˈrɪvər/",
+      "uk": "/ˈrɪvə/",
+      "pos": "n.",
+      "zh": "河"
+    },
+    "room": {
+      "base": "room",
+      "us": "/ruːm/",
+      "uk": "/ruːm/",
+      "pos": "n.",
+      "zh": "房间"
+    },
+    "run": {
+      "base": "run",
+      "us": "/rʌn/",
+      "uk": "/rʌn/",
+      "pos": "v.",
+      "zh": "跑"
+    },
+    "running": {
+      "base": "run",
+      "us": "/ˈrʌnɪŋ/",
+      "uk": "/ˈrʌnɪŋ/",
+      "pos": "v.",
+      "zh": "跑（现在分词，双写 n）"
+    },
+    "see": {
+      "base": "see",
+      "us": "/siː/",
+      "uk": "/siː/",
+      "pos": "v.",
+      "zh": "看见"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "she's": {
+      "base": "she",
+      "us": "/ʃiːz/",
+      "uk": "/ʃiːz/",
+      "pos": "pron.",
+      "zh": "她（she is）"
+    },
+    "shelf": {
+      "base": "shelf",
+      "us": "/ʃelf/",
+      "uk": "/ʃelf/",
+      "pos": "n.",
+      "zh": "架子"
+    },
+    "sir": {
+      "base": "sir",
+      "us": "/sɜːr/",
+      "uk": "/sɜː/",
+      "pos": "n.",
+      "zh": "先生（对上司的称呼）"
+    },
+    "sit": {
+      "base": "sit",
+      "us": "/sɪt/",
+      "uk": "/sɪt/",
+      "pos": "v.",
+      "zh": "坐"
+    },
+    "sitting": {
+      "base": "sit",
+      "us": "/ˈsɪtɪŋ/",
+      "uk": "/ˈsɪtɪŋ/",
+      "pos": "v.",
+      "zh": "坐（现在分词，双写 t）"
+    },
+    "some": {
+      "base": "some",
+      "us": "/sʌm/",
+      "uk": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些"
+    },
+    "swim": {
+      "base": "swim",
+      "us": "/swɪm/",
+      "uk": "/swɪm/",
+      "pos": "v.",
+      "zh": "游泳"
+    },
+    "swimming": {
+      "base": "swim",
+      "us": "/ˈswɪmɪŋ/",
+      "uk": "/ˈswɪmɪŋ/",
+      "pos": "v.",
+      "zh": "游泳（现在分词，双写 m）"
+    },
+    "table": {
+      "base": "table",
+      "us": "/ˈteɪbəl/",
+      "uk": "/ˈteɪbəl/",
+      "pos": "n.",
+      "zh": "桌子"
+    },
+    "terrible": {
+      "base": "terrible",
+      "us": "/ˈterəbəl/",
+      "uk": "/ˈterəbəl/",
+      "pos": "adj.",
+      "zh": "糟糕的，可怕的"
+    },
+    "thank": {
+      "base": "thank",
+      "us": "/θæŋk/",
+      "uk": "/θæŋk/",
+      "pos": "v.",
+      "zh": "感谢"
+    },
+    "that": {
+      "base": "that",
+      "us": "/ðæt/",
+      "uk": "/ðæt/",
+      "pos": "pron.",
+      "zh": "那，那个"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（特指双方已知的人或物）"
+    },
+    "these": {
+      "base": "these",
+      "us": "/ðiːz/",
+      "uk": "/ðiːz/",
+      "pos": "pron.",
+      "zh": "这些（this 的复数）"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "this": {
+      "base": "this",
+      "us": "/ðɪs/",
+      "uk": "/ðɪs/",
+      "pos": "pron.",
+      "zh": "这，这个"
+    },
+    "type": {
+      "base": "type",
+      "us": "/taɪp/",
+      "uk": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字"
+    },
+    "typing": {
+      "base": "type",
+      "us": "/ˈtaɪpɪŋ/",
+      "uk": "/ˈtaɪpɪŋ/",
+      "pos": "v.",
+      "zh": "打字（去 e 加 -ing）"
+    },
+    "vase": {
+      "base": "vase",
+      "us": "/veɪs/",
+      "uk": "/vɑːz/",
+      "pos": "n.",
+      "zh": "花瓶"
+    },
+    "wall": {
+      "base": "wall",
+      "us": "/wɔːl/",
+      "uk": "/wɔːl/",
+      "pos": "n.",
+      "zh": "墙"
+    },
+    "we": {
+      "base": "we",
+      "us": "/wiː/",
+      "uk": "/wiː/",
+      "pos": "pron.",
+      "zh": "我们"
+    },
+    "what's": {
+      "base": "what",
+      "us": "/wɑːts/",
+      "uk": "/wɒts/",
+      "pos": "pron.",
+      "zh": "什么是（what is）"
+    },
+    "where's": {
+      "base": "where",
+      "us": "/werz/",
+      "uk": "/weəz/",
+      "pos": "adv.",
+      "zh": "在哪里（where is）"
+    },
+    "yes": {
+      "base": "yes",
+      "us": "/jes/",
+      "uk": "/jes/",
+      "pos": "adv.",
+      "zh": "是的"
+    },
+    "you": {
+      "base": "you",
+      "us": "/juː/",
+      "uk": "/juː/",
+      "pos": "pron.",
+      "zh": "你，你们"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "can",
+      "q": "Can she _____ this letter for me?",
+      "options": [
+        "types",
+        "type",
+        "typing",
+        "to type"
+      ],
+      "answer": 1,
+      "explain": "can 后面用动词原形 type。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "next door",
+      "q": "Where's Pamela? She's _____.",
+      "options": [
+        "next doors",
+        "door next",
+        "next door",
+        "in next"
+      ],
+      "answer": 2,
+      "explain": "在隔壁是 next door，固定说法。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "handwriting",
+      "q": "I can't read it! The boss's _____ is terrible.",
+      "options": [
+        "handwriting",
+        "handwritings",
+        "write",
+        "hand"
+      ],
+      "answer": 0,
+      "explain": "字迹是 handwriting，不可数，不加 -s。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "can 问答",
+      "q": "Can you lift that chair? Yes, I _____.",
+      "options": [
+        "can't",
+        "do",
+        "am",
+        "can"
+      ],
+      "answer": 3,
+      "explain": "Can you ...? 的肯定回答用 Yes, I can."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "can't",
+      "q": "I can make cakes, but I _____ make biscuits.",
+      "options": [
+        "can",
+        "can't",
+        "am not",
+        "don't can"
+      ],
+      "answer": 1,
+      "explain": "否定能力用 can't 加动词原形。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "宾格",
+      "q": "Can she type this letter? Ask _____ please.",
+      "options": [
+        "she",
+        "her",
+        "hers",
+        "he"
+      ],
+      "answer": 1,
+      "explain": "ask 后面用宾格 her，指 Pamela。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "课文细节",
+      "q": "Pamela is in _____ office.",
+      "options": [
+        "she",
+        "hers",
+        "her",
+        "him"
+      ],
+      "answer": 2,
+      "explain": "她的办公室用 her office。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "minute",
+      "q": "Can you come here a _____ (一会儿) please, Bob?",
+      "answer": [
+        "minute"
+      ],
+      "explain": "a minute 在这里表示一会儿。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "type",
+      "q": "She can't _____ (打字) this letter.",
+      "answer": [
+        "type"
+      ],
+      "explain": "can't 后面用动词原形 type。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "lift",
+      "q": "I can lift that chair, but I can't _____ (搬起) this table.",
+      "answer": [
+        "lift"
+      ],
+      "explain": "搬起是 lift。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "所有格",
+      "q": "The _____ (老板的) handwriting is terrible.",
+      "answer": [
+        "boss's"
+      ],
+      "explain": "老板的用所有格 boss's。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "进行时转 can",
+      "q": "They are typing these letters. They _____ type these letters.",
+      "answer": [
+        "can"
+      ],
+      "explain": "把正在做改成能做，用 can 加动词原形。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "can",
+      "q": "改为一般疑问句：\nShe can type this letter.",
+      "answer": [
+        "Can she type this letter?"
+      ],
+      "explain": "把 can 提到主语 she 前面。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "can't",
+      "q": "改为否定句：\nI can read that magazine.",
+      "answer": [
+        "I can't read that magazine.",
+        "I cannot read that magazine."
+      ],
+      "explain": "can 的否定是 can't 或 cannot。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "进行时转 can",
+      "q": "用 can 改写：\nShe is making the bed.",
+      "answer": [
+        "She can make the bed."
+      ],
+      "explain": "去掉 is 和 -ing，换成 can 加动词原形 make。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "课文词汇",
+      "q": "将单词与中文配对：",
+      "pairs": [
+        [
+          "boss",
+          "老板"
+        ],
+        [
+          "minute",
+          "分钟"
+        ],
+        [
+          "handwriting",
+          "字迹"
+        ],
+        [
+          "terrible",
+          "糟糕的"
+        ]
+      ],
+      "explain": "boss 老板；minute 分钟；handwriting 字迹；terrible 糟糕的。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "动宾搭配",
+      "q": "将动作与宾语连线：",
+      "pairs": [
+        [
+          "lift",
+          "that chair"
+        ],
+        [
+          "make",
+          "cakes"
+        ],
+        [
+          "type",
+          "this letter"
+        ],
+        [
+          "read",
+          "that magazine"
+        ]
+      ],
+      "explain": "lift that chair；make cakes；type this letter；read that magazine。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "can 问答",
+      "q": "将问题与回答配对：",
+      "pairs": [
+        [
+          "Can you lift that chair?",
+          "Yes, I can lift it."
+        ],
+        [
+          "Can you lift this table?",
+          "No, I can't lift it."
+        ],
+        [
+          "Can she type this letter?",
+          "Yes, she can type it."
+        ],
+        [
+          "Can he read that magazine?",
+          "No, he can't read it."
+        ]
+      ],
+      "explain": "肯定回答用 can，否定回答用 can't，人称要和问题一致。"
+    }
+  ]
+}
