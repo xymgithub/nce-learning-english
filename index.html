@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="NCE 精练" />
 <meta name="theme-color" content="#F4F6F5" />
-<title>NCE 手机精练 · v4.7</title>
+<title>NCE 手机精练 · v4.8</title>
 <style>
   :root {
     --bg: #F4F6F5;
@@ -1392,12 +1392,14 @@
 <div class="shadow-dock-wrap" id="shadowDockWrap">
   <div class="shadow-dock">
     <div class="dock-popover right" id="popMore">
-      <div class="pop-section-lbl">播放模式</div>
+      <div class="pop-section-lbl">播放方式</div>
       <div class="pop-pills">
-        <button class="mini-pill" id="btnPopRepeatOne" type="button">单句循环</button>
-        <button class="mini-pill" id="btnPopSkipDone" type="button">跳过已掌握</button>
+        <button class="mini-pill" data-shadow-mode="sequence" type="button">顺序连播</button>
+        <button class="mini-pill" data-shadow-mode="single" type="button">单句循环</button>
+        <button class="mini-pill" data-shadow-mode="step" type="button">逐句暂停</button>
+        <button class="mini-pill" id="btnPopSkipDone" type="button">跳过已背</button>
       </div>
-      <div class="pop-section-lbl">单句循环次数</div>
+      <div class="pop-section-lbl">每句遍数</div>
       <div class="pop-pills" id="popLoopPills"></div>
       <div class="pop-section-lbl">播放倍速</div>
       <div class="pop-pills" id="popRatePills"></div>
@@ -1554,12 +1556,14 @@
 
 <script src="./js/course-library.js"></script>
 <script src="./js/progress-store.js"></script>
+<script src="./js/learning-logic.js"></script>
 <script>
 (function () {
   "use strict";
 
   const { DEFAULT_ID, validateCourse, scopeOf, createLibrary } = window.NceCourses;
   const { createStore, parseBackup } = window.NceProgress;
+  const Logic = window.NceLogic;
   const storage = {
     get length() { return localStorage.length; },
     key: (i) => localStorage.key(i),
@@ -1588,7 +1592,7 @@
   /* =========================================================
      App State & Persistence
      ========================================================= */
-  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const todayStr = () => Logic.localDateKey();
 
   let currentCourse = null;
   let courseRequest = 0;
@@ -1600,6 +1604,8 @@
     shadowPause: "auto",
     shadowLoopTarget: 1,
     shadowRepeatOne: false,
+    shadowMode: "sequence",
+    shadowRepeat: 1,
     lastBackupAt: Date.now(),
     streakDays: 0,
     lastStudyDate: "",
@@ -1616,13 +1622,15 @@
     vocabHide: "none",
     // Guided one-flow session
     guidedActive: false,
+    guidedInitialRemaining: [0, 0, 0],
+    guidedTargets: [8, 10, 10],
     guidedStep: 0, // 0: errors, 1: quiz, 2: recite
     showCelebration: false,
     // Shadowing (纯净精听)
     shadowIdx: 0,
     shadowPlaying: false,
-    shadowRepeatOne: false,
-    shadowLoopTarget: 1, // 1 | 2 | 3 | 5 | 0 = infinite
+    shadowMode: "sequence", // sequence | single | step
+    shadowRepeat: 1, // 1 | 2 | 3 | 5, independent from mode
     shadowLoopPlayed: 0,
     shadowFollow: true,
     shadowLangMode: "both", // 'both' | 'en' | 'zh'
@@ -1631,7 +1639,6 @@
     shadowProsody: false,
     shadowSkipDone: false,
     shadowRecording: false,
-    shadowAudioUrl: null,
     shadowPopOpen: "", // '' | 'follow' | 'more'
     shadowRecBoxOpen: false,
     // Quiz (strictly keyed by q.id + frozen session snapshot!)
@@ -1643,7 +1650,10 @@
     quizAnswersById: {}, // q.id -> { correct, userVal }
     quizMatchSelectedLeft: null,
     quizMatchPairsById: {},
-    quizHintById: {}, // q.id -> { leftIdx: rightIdx }
+    quizMatchErrorsById: {},
+    quizOptionOrderById: {},
+    quizShuffleSeed: "",
+    quizHintById: {}, // q.id -> { tries, lastInput }
     quizSessionDone: false,
     quizSessionWrongTags: [],
     // Recite
@@ -1663,12 +1673,15 @@
     recitePureRecord: false,
     reciteListening: false,
     reciteFeedback: null,
-    reciteRecordedUrl: null,
     scramblePicked: [],
     scrambleResult: null,
     // Errors
     errorFilter: "ALL",
-    errorSourceFilter: "ALL"
+    errorSourceFilter: "ALL",
+    errorRevealedKeys: [],
+    resumeCourseId: "",
+    resumeUpdatedAt: 0,
+    resumeRestoring: false
   };
 
   let activeAudioEl = null;
@@ -1681,7 +1694,12 @@
   let lastAudioStatus = "static"; // 'static' | 'fallback'
   let lastAudioReason = "静态音频就绪";
   let ftSpeechRec = null;
-  let ftInterimText = "";
+  let ftCommittedTranscript = "";
+  let ftSessionBaseTranscript = "";
+  let ftSessionFinalTranscript = "";
+  let ftFatalSpeechError = false;
+  const shadowRecordings = new Map();
+  const reciteRecordings = new Map();
   let mediaRecorder = null;
   let recChunks = [];
   let recStream = null;
@@ -1700,14 +1718,21 @@
     }
     if (meta.shadowRate) state.shadowRate = Number(meta.shadowRate) || 1;
     if (meta.shadowPause !== undefined) state.shadowPause = meta.shadowPause;
-    if (meta.shadowLoopTarget !== undefined) state.shadowLoopTarget = Number(meta.shadowLoopTarget);
-    if (meta.shadowRepeatOne !== undefined) state.shadowRepeatOne = !!meta.shadowRepeatOne;
+    const shadowPrefs = Logic.migrateShadowPrefs(meta);
+    state.shadowMode = shadowPrefs.mode;
+    state.shadowRepeat = shadowPrefs.repeat;
+    meta.shadowMode = shadowPrefs.mode;
+    meta.shadowRepeat = shadowPrefs.repeat;
   }
   function saveShadowPrefs() {
     meta.shadowRate = state.shadowRate;
     meta.shadowPause = state.shadowPause;
-    meta.shadowLoopTarget = state.shadowLoopTarget;
-    meta.shadowRepeatOne = state.shadowRepeatOne;
+    meta.shadowMode = state.shadowMode;
+    meta.shadowRepeat = state.shadowRepeat;
+    // Keep legacy fields readable by older builds without letting them
+    // overwrite the independent mode/repeat settings in this build.
+    meta.shadowLoopTarget = state.shadowRepeat;
+    meta.shadowRepeatOne = state.shadowMode === "single";
     saveMeta();
   }
   function reportSaveError(error) {
@@ -1725,7 +1750,8 @@
     }
     meta.todayCount += 1;
     if (meta.lastStudyDate !== t) {
-      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const nowDate = new Date();
+      const y = Logic.localDateKey(new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - 1));
       meta.streakDays = meta.lastStudyDate === y ? (meta.streakDays || 0) + 1 : 1;
       meta.lastStudyDate = t;
     }
@@ -1771,10 +1797,12 @@
   }
 
   function getCourse() { return currentCourse; }
+  function getCourseDose(course = getCourse()) { return Logic.courseDose(course || { sentences: [] }); }
+  function requiredSentenceSet(course = getCourse()) { return new Set(getCourseDose(course).requiredIds); }
   function getProgress(cid) {
     const id = cid || getCourse().id;
     const saved = learning.readProgress(id);
-    const progress = { shadowDone: {}, recited: {}, mastered: {}, quizResults: {} };
+    const progress = { shadowDone: {}, recited: {}, mastered: {}, quizResults: {}, vocabSeen: {}, resume: {} };
     for (const key of Object.keys(progress)) {
       if (saved?.[key] && typeof saved[key] === "object" && !Array.isArray(saved[key])) progress[key] = saved[key];
     }
@@ -1782,6 +1810,57 @@
   }
   function saveProgress(progress, id) {
     try { learning.writeProgress(id || getCourse().id, progress); } catch (error) { reportSaveError(error); }
+  }
+  function currentResume() {
+    return {
+      lastTab: state.tab,
+      shadowIdx: state.shadowIdx,
+      reciteIdx: state.reciteIdx,
+      reciteMode: state.reciteMode,
+      quizFilter: state.quizFilter,
+      quizTag: state.quizTag,
+      quizIdx: state.quizIdx,
+      quizShuffleSeed: state.quizShuffleSeed,
+      errorFilter: state.errorFilter,
+      errorSourceFilter: state.errorSourceFilter,
+      updatedAt: Date.now()
+    };
+  }
+  function saveResume() {
+    const course = getCourse();
+    if (!course || state.resumeCourseId !== course.id) return;
+    const progress = getProgress(course.id);
+    progress.resume = currentResume();
+    if (state.resumeRestoring) progress.resume.updatedAt = state.resumeUpdatedAt;
+    else state.resumeUpdatedAt = progress.resume.updatedAt;
+    saveProgress(progress, course.id);
+  }
+  function markVocabSeen(word) {
+    const course = getCourse();
+    if (!course || !word) return;
+    const progress = getProgress(course.id);
+    const key = Logic.vocabKey(word);
+    if (progress.vocabSeen[key]) return;
+    progress.vocabSeen[key] = true;
+    saveProgress(progress, course.id);
+    document.querySelectorAll(".vocab-card").forEach((card) => {
+      if (Logic.vocabKey(card.dataset.vword) === key) {
+        const dot = card.querySelector(".vocab-dot");
+        if (dot) dot.classList.add("done");
+      }
+    });
+  }
+  function recordingUrl(map, kind) {
+    const course = getCourse();
+    const sentence = course?.sentences?.[kind === "shadow" ? state.shadowIdx : state.reciteIdx];
+    if (!course || !sentence) return null;
+    return map.get(Logic.recordingKey(kind, course.id, sentence.id)) || null;
+  }
+  function setRecording(map, kind, courseId, sentenceId, url) {
+    const key = Logic.recordingKey(kind, courseId, sentenceId);
+    const previous = map.get(key);
+    if (previous && previous !== url) { try { URL.revokeObjectURL(previous); } catch (e) {} }
+    map.set(key, url);
   }
 
   let toastTimer = null;
@@ -1872,6 +1951,7 @@
     const vKey = "w_" + slugifyAudioKey(clean);
     speakText(clean, null, () => {
       if (playToken !== myPassToken) { clearVocabPlayingUI(); return; }
+      markVocabSeen(clean);
       vocabDualTimer = setTimeout(() => {
         if (playToken !== myPassToken) { clearVocabPlayingUI(); return; }
         const secondToken = playToken + 1;
@@ -2040,13 +2120,13 @@
     const expected = resolvePlayableSrc(src);
     return player.src === expected || player.currentSrc === expected || player.getAttribute("src") === src;
   }
-  function haltFailedPlayback(onDone) {
+  function haltFailedPlayback(onError) {
     if (state.shadowPlaying) {
       state.shadowPlaying = false;
       syncShadowDock();
     }
     clearVocabPlayingUI();
-    if (onDone) onDone();
+    if (onError) onError();
   }
   let livePlaybackRate = 1;
   let activeWatchdogRearm = null;
@@ -2063,7 +2143,7 @@
     }
     if (typeof activeWatchdogRearm === "function") activeWatchdogRearm();
   }
-  function playMediaUrl(src, rate, onDone, onBlocked) {
+  function playMediaUrl(src, rate, onDone, onBlocked, onError) {
     const myToken = playToken;
     const player = getSingletonAudio();
     activeAudioEl = player;
@@ -2093,7 +2173,7 @@
       clearTimeout(audioTimer);
       clearTimeout(watchdogTimer);
       showToast(missing ? "这句静态音频还没生成" : "这句音频播放失败，请再点一次");
-      haltFailedPlayback(onDone);
+      haltFailedPlayback(onError || onDone);
     };
     const armWatchdog = () => {
       if (settled || myToken !== playToken) return;
@@ -2128,6 +2208,7 @@
             }
             showToast("点一下继续播放");
             if (onBlocked) onBlocked();
+            else if (onError) onError();
             else if (onDone) onDone();
             return;
           }
@@ -2185,7 +2266,12 @@
 
   function speakText(text, accentOverride, onDone, rateOverride, opts) {
     const clean = String(text || "").trim();
-    if (!clean || meta.muted) { if (onDone) onDone(); return; }
+    if (!clean) { if (onDone) onDone(); return; }
+    if (meta.muted) {
+      if (opts && opts.onError) opts.onError();
+      else if (onDone) onDone();
+      return;
+    }
     unlockAudioOnGesture();
     stopAllAudio(opts);
     setAudioSession("playback");
@@ -2195,16 +2281,16 @@
     const staticUrl = audioKey ? getStaticMp3Url(audioKey, acc) : "";
     if (!staticUrl) {
       showToast("这句还没有静态音频");
-      if (onDone) onDone();
+      haltFailedPlayback((opts && opts.onError) || onDone);
       return;
     }
     if (missingStaticAudio.has(staticUrl)) {
       showToast("这句静态音频还没生成");
-      haltFailedPlayback(onDone);
+      haltFailedPlayback((opts && opts.onError) || onDone);
       return;
     }
     warmStaticAudio(staticUrl).catch(() => {});
-    playMediaUrl(staticUrl, rate, onDone);
+    playMediaUrl(staticUrl, rate, onDone, null, opts && opts.onError);
   }
 
   function speakSequence(texts, accentOverride) {
@@ -2227,28 +2313,50 @@
   /* =========================================================
      Global Error Book & Spaced Repetition (1d / 3d / 7d)
      ========================================================= */
-  const SR_DAYS = [1, 3, 7];
-  function recordErrorItem({ key, kind, title, sub, answer, explain, lessonTag, starred }) {
+  const SR_DAYS = Logic.REVIEW_DAYS;
+  function applyReviewOutcome(item, outcome, options = {}) {
+    const result = Logic.reviewSchedule(item, outcome, Date.now(), options);
+    Object.assign(item, result.item);
+    return result;
+  }
+  function recordErrorItem({ key, kind, title, sub, answer, explain, lessonTag, starred, outcome = "wrong" }) {
     const c = getCourse();
     const ex = meta.globalErrors[key];
     const now = Date.now();
     if (ex) {
-      ex.wrongCount = (ex.wrongCount || 0) + (starred ? 0 : 1);
-      if (!starred) { ex.streak = 0; ex.stage = 0; }
-      ex.nextReviewAt = now + SR_DAYS[0] * 86400000;
       if (starred !== undefined) ex.starred = starred;
+      if (!starred) {
+        if (outcome === "wrong" || outcome === "hinted") ex.wrongCount = (ex.wrongCount || 0) + 1;
+        applyReviewOutcome(ex, outcome);
+      }
       if (sub) ex.sub = sub;
       if (answer) ex.answer = answer;
       if (explain) ex.explain = explain;
+      if (lessonTag) ex.lessonTag = lessonTag;
+      if (kind) ex.kind = kind;
+      if (c && !ex.courseId) ex.courseId = c.id;
     } else {
-      meta.globalErrors[key] = {
-        key, courseId: c.id, lessonTag: lessonTag || c.lesson, kind: kind || "quiz",
+      const item = {
+        key, courseId: c?.id || "", lessonTag: lessonTag || c?.lesson || "", kind: kind || "quiz",
         title, sub: sub || "", answer: answer || "", explain: explain || "",
         wrongCount: starred ? 0 : 1, streak: 0, stage: 0, nextReviewAt: now, starred: !!starred
       };
+      if (!starred) applyReviewOutcome(item, outcome, { isNew: true });
+      meta.globalErrors[key] = item;
     }
     saveMeta();
     updateErrorBadge();
+  }
+  function advanceReviewItem(key) {
+    const item = meta.globalErrors[key];
+    if (!item) return null;
+    const result = applyReviewOutcome(item, "correct");
+    if (result.action === "graduate") delete meta.globalErrors[key];
+    if (result.action !== "unchanged") {
+      saveMeta();
+      updateErrorBadge();
+    }
+    return result;
   }
   function removeErrorStar(key) {
     const item = meta.globalErrors[key];
@@ -2404,7 +2512,14 @@
   function openDictSheet(rawWord, ctxSentence) {
     const clean = String(rawWord || "").toLowerCase().replace(/[^a-z-]/g, "");
     if (!clean) return;
-    wasPlayingBeforeDict = false;
+    const alreadyOpen = document.getElementById("dictSheetWrap").classList.contains("open");
+    if (!alreadyOpen && state.tab === "shadow" && state.shadowPlaying) {
+      wasPlayingBeforeDict = true;
+      state.shadowPlaying = false;
+      stopAllAudio();
+      syncShadowDock();
+      updateShadowMediaSession();
+    }
     const entry = lookupWordLocal(clean);
     dictState.activeWord = clean;
     dictState.baseWord = (entry && entry.base) ? entry.base.toLowerCase() : "";
@@ -2433,10 +2548,16 @@
     document.getElementById("dictBackdrop").classList.add("open");
     document.getElementById("dictSheetWrap").classList.add("open");
   }
-  function closeDictSheet() {
+  function closeDictSheet(resumeShadow = true) {
     document.getElementById("dictBackdrop").classList.remove("open");
     document.getElementById("dictSheetWrap").classList.remove("open");
+    const shouldResume = resumeShadow && wasPlayingBeforeDict && state.tab === "shadow" && !meta.muted;
     wasPlayingBeforeDict = false;
+    if (shouldResume) {
+      state.shadowPlaying = true;
+      syncShadowDock();
+      playShadowCurrent();
+    }
   }
 
   /* =========================================================
@@ -2450,21 +2571,32 @@
     document.getElementById("btnMuteToggle").classList.toggle("muted", !!meta.muted);
     updateErrorBadge();
   }
-  function getGuidedStepRemaining(step) {
+  function getGuidedActualRemaining(step) {
     const c = getCourse();
     const prog = getProgress(c.id);
     if (step === 0) return getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
     if (step === 1) return Math.max(0, (c.quiz || []).filter((q) => !prog.quizResults[q.id]?.correct).length);
-    return Math.max(0, (c.sentences || []).filter((s) => !prog.recited[s.id]).length);
+    const required = requiredSentenceSet(c);
+    return Math.max(0, (c.sentences || []).filter((s) => required.has(s.id) && !prog.recited[s.id]).length);
+  }
+  function getGuidedStepRemaining(step) {
+    const actual = getGuidedActualRemaining(step);
+    const initial = Number(state.guidedInitialRemaining?.[step]) || actual;
+    const target = Number(state.guidedTargets?.[step]) || actual;
+    return Math.max(0, Math.min(actual, actual - Math.max(0, initial - target)));
+  }
+  function armGuidedStep(step) {
+    state.guidedStep = step;
+    state.guidedInitialRemaining[step] = getGuidedActualRemaining(step);
   }
   function updateGuidedBar() {
     const bar = document.getElementById("guidedBar");
     if (!state.guidedActive) { bar.classList.remove("open"); return; }
     const rem = getGuidedStepRemaining(state.guidedStep);
     const labelMap = [
-      `到期错题 · 剩 ${rem} 项`,
-      `语法巩固 · 剩 ${rem} 题`,
-      `开口背诵 · 剩 ${rem} 句`
+      `到期错题 · 今日剩 ${rem} 项`,
+      `语法巩固 · 今日剩 ${rem} 题`,
+      `核心背诵 · 今日剩 ${rem} 句`
     ];
     document.getElementById("guidedLabel").textContent = `快练 ${state.guidedStep + 1}/3 · ${labelMap[state.guidedStep] || ""}`;
     bar.classList.add("open");
@@ -2472,26 +2604,32 @@
   }
   function startGuidedSession() {
     state.guidedActive = true;
+    state.guidedInitialRemaining = [0, 0, 0];
     const due = getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
     if (due > 0) {
-      state.guidedStep = 0;
+      armGuidedStep(0);
       state.errorFilter = "DUE";
       switchTab("errors");
     } else {
-      state.guidedStep = 1;
-      resetQuizSession("UNSEEN", "ALL");
+      armGuidedStep(1);
+      resetQuizSession("NOT_CORRECT", "ALL", { limit: state.guidedTargets[1] });
       switchTab("quiz");
     }
     updateGuidedBar();
   }
   function advanceGuidedStep() {
     if (state.guidedStep === 0) {
-      state.guidedStep = 1;
-      resetQuizSession("UNSEEN", "ALL");
+      armGuidedStep(1);
+      resetQuizSession("NOT_CORRECT", "ALL", { limit: state.guidedTargets[1] });
       switchTab("quiz");
     } else if (state.guidedStep === 1) {
-      state.guidedStep = 2;
+      armGuidedStep(2);
       state.reciteMode = "speak";
+      const course = getCourse();
+      const prog = getProgress(course.id);
+      const required = requiredSentenceSet(course);
+      const firstPending = (course.sentences || []).findIndex((sentence) => required.has(sentence.id) && !prog.recited[sentence.id]);
+      if (firstPending >= 0) state.reciteIdx = firstPending;
       switchTab("recite");
     } else {
       state.guidedActive = false;
@@ -2513,6 +2651,7 @@
     }
     state.tab = tabName;
     state.shadowPopOpen = "";
+    saveResume();
     if (tabName !== "shadow") {
       state.shadowPlaying = false;
       stopRecording();
@@ -2555,16 +2694,29 @@
      View 1: Overview (总览)
      ========================================================= */
   function calcStats(c, prog) {
-    const totalSent = (c.sentences || []).length || 1;
+    const dose = getCourseDose(c);
+    const required = new Set(dose.requiredIds);
+    const totalSent = dose.requiredTotal || 1;
     const totalQuiz = (c.quiz || []).length || 1;
-    const recitedCount = (c.sentences || []).filter((s) => prog.recited?.[s.id]).length;
-    const shadowCount = (c.sentences || []).filter((s) => prog.shadowDone?.[s.id]).length;
+    const recitedCount = (c.sentences || []).filter((s) => required.has(s.id) && prog.recited?.[s.id]).length;
+    const shadowCount = (c.sentences || []).filter((s) => required.has(s.id) && prog.shadowDone?.[s.id]).length;
     const quizCorrect = (c.quiz || []).filter((q) => prog.quizResults?.[q.id]?.correct).length;
     const quizDone = (c.quiz || []).filter((q) => prog.quizResults?.[q.id]).length;
+    const vocab = Logic.vocabProgress(c.vocab || [], prog.vocabSeen || {});
     const pct = Math.min(100, Math.round(((recitedCount / totalSent) * 0.4 + (shadowCount / totalSent) * 0.25 + (quizCorrect / totalQuiz) * 0.35) * 100));
-    return { totalSent, totalQuiz, recitedCount, shadowCount, quizCorrect, quizDone, pct };
+    return { totalSent, allSent: (c.sentences || []).length, coreTotal: dose.coreTotal, practiceTotal: dose.practiceTotal, extensionTotal: dose.extensionTotal, totalQuiz, recitedCount, shadowCount, quizCorrect, quizDone, vocabDone: vocab.done, vocabTotal: vocab.total, vocabPct: vocab.pct, pct };
   }
 
+  function continueLabel() {
+    const c = getCourse();
+    const totalSent = (c.sentences || []).length || 1;
+    const totalQuiz = (c.quiz || []).length || 1;
+    if (state.tab === "shadow") return `继续上次 · 精听第 ${state.shadowIdx + 1}/${totalSent} 句`;
+    if (state.tab === "quiz") return `继续上次 · 语法第 ${state.quizIdx + 1}/${totalQuiz} 题`;
+    if (state.tab === "recite") return `继续上次 · 背诵第 ${state.reciteIdx + 1}/${totalSent} 句`;
+    if (state.tab === "errors") return "继续上次 · 错题复习";
+    return `继续上次 · 精听第 ${state.shadowIdx + 1}/${totalSent} 句`;
+  }
   function renderOverview() {
     const c = getCourse();
     const prog = getProgress(c.id);
@@ -2576,7 +2728,8 @@
     const pendingQuiz = Math.max(0, stats.totalQuiz - stats.quizCorrect);
     const pendingSent = Math.max(0, stats.totalSent - stats.recitedCount);
     const dueErr = getErrorList().filter((e) => (e.nextReviewAt || 0) <= Date.now()).length;
-    const estMins = Math.max(5, Math.round(pendingQuiz * 0.9 + pendingSent * 1.1 + dueErr * 0.6));
+    const estMins = Math.min(60, Math.max(5, Math.round(Math.min(pendingQuiz, 10) * 0.9 + Math.min(pendingSent, 10) * 1.5 + Math.min(dueErr, 8) * 0.6)));
+    const suggestedDays = Math.max(1, Math.ceil((stats.totalSent * 2.2 + stats.totalQuiz * 0.9) / 60));
     const totalTasks = stats.totalQuiz + stats.totalSent;
     const doneTasks = stats.quizCorrect + stats.recitedCount;
     const workloadPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
@@ -2622,7 +2775,7 @@
           </svg>
           <div class="hero-ring-text">
             <span class="hero-pct">${stats.pct}%</span>
-            <span class="hero-pct-lbl">掌握度</span>
+            <span class="hero-pct-lbl">完成度</span>
           </div>
         </div>
         <div class="hero-info">
@@ -2635,28 +2788,29 @@
           </div>
           <div class="hero-title">${escapeHtml(c.subtitle || c.title)}</div>
           <div class="hero-urgency ${hasPending ? "" : "done"}">
-            ${hasPending ? `待攻克：${pendingQuiz} 题语法 · ${pendingSent} 句未掌握 · ${dueErr} 项到期复习 · 预计约 ${estMins} 分钟` : "全部核心任务已完成，保持好状态！"}
+            核心必做 ${stats.totalSent} 句（课文 ${stats.coreTotal} + 代表操练 ${stats.practiceTotal}）· 拓展 ${stats.extensionTotal} 句（可选）<br>
+            ${hasPending ? `今日快练约 ${estMins} 分钟（每天最多 1 小时）· 本组建议分 ${suggestedDays} 天 · 还剩 ${pendingQuiz} 题语法、${pendingSent} 句必做背诵、${dueErr} 项到期复习` : "核心必做已完成，拓展句可按兴趣选学。"}
           </div>
           <div class="hero-workload-bar"><div class="hero-workload-fill" style="width:${workloadPct}%"></div></div>
           <button class="primary-btn" id="btnQuickSession" type="button">⚡ 开始今日快练</button>
+          ${state.resumeUpdatedAt ? `<button class="secondary-btn" id="btnContinueLast" type="button" style="margin-top:8px;width:100%;">${escapeHtml(continueLabel())}</button>` : ""}
         </div>
       </section>
 
       ${(() => {
-        const vocabTotal = (c.vocab || []).length || 1;
-        const vocabStarred = (c.vocab || []).filter((v) => meta.globalErrors[`word:${v.word.toLowerCase()}`]?.starred).length;
+        const vocabTotal = stats.vocabTotal || 1;
         const shadowPending = Math.max(0, stats.totalSent - stats.shadowCount);
         const taskItems = [
-          { jump: "vocab", bg: "var(--accent-soft)", fg: "var(--accent-dark)", icon: "Aa", name: "词表", sub: `${vocabTotal}词`, pct: 100, done: true },
+          { jump: "vocab", bg: "var(--accent-soft)", fg: "var(--accent-dark)", icon: "Aa", name: "词表", sub: `已听/看 ${stats.vocabDone}/${vocabTotal}`, pct: stats.vocabPct, done: stats.vocabDone >= vocabTotal },
           { jump: "quiz", bg: "var(--violet-soft)", fg: "var(--violet)", icon: "✎", name: "语法题", sub: pendingQuiz > 0 ? `剩 ${pendingQuiz} 题` : "✓ 已清零", pct: Math.round((stats.quizCorrect / stats.totalQuiz) * 100), done: pendingQuiz === 0 },
-          { jump: "shadow", bg: "var(--sky-soft)", fg: "var(--sky)", icon: "♪", name: "精听", sub: shadowPending > 0 ? `剩 ${shadowPending} 句` : "✓ 已听完", pct: Math.round((stats.shadowCount / stats.totalSent) * 100), done: shadowPending === 0 },
-          { jump: "recite", bg: "var(--rose-soft)", fg: "var(--rose)", icon: "●", name: "背诵", sub: pendingSent > 0 ? `已背 ${stats.recitedCount}/${stats.totalSent}` : "✓ 已掌握", pct: Math.round((stats.recitedCount / stats.totalSent) * 100), done: pendingSent === 0 },
+          { jump: "shadow", bg: "var(--sky-soft)", fg: "var(--sky)", icon: "♪", name: "精听", sub: shadowPending > 0 ? `必做剩 ${shadowPending} 句` : "✓ 必做已听完", pct: Math.round((stats.shadowCount / stats.totalSent) * 100), done: shadowPending === 0 },
+          { jump: "recite", bg: "var(--rose-soft)", fg: "var(--rose)", icon: "●", name: "背诵", sub: pendingSent > 0 ? `必做 ${stats.recitedCount}/${stats.totalSent}` : "✓ 必做已背完", pct: Math.round((stats.recitedCount / stats.totalSent) * 100), done: pendingSent === 0 },
           { jump: "errors", bg: "var(--amber-soft)", fg: "#B45309", icon: "↻", name: "错题", sub: dueErr > 0 ? `复习 ${dueErr} 项` : "✓ 已清零", pct: dueErr === 0 ? 100 : 25, done: dueErr === 0 }
         ];
         const doneTasksCount = taskItems.filter((t) => t.done).length;
         return `
           <div class="milestone-cue">
-            <span>今日学习任务</span>
+            <span>核心必做任务</span>
             <span>已完成 <b>${doneTasksCount}/5</b> 项</span>
           </div>
           <div class="module-pills" style="margin-top:0;">
@@ -2697,7 +2851,7 @@
         <div class="vocab-grid">
           ${vocabList.map((v) => {
             const tagCls = v.lessonTag === "L29" ? "l29" : (v.lessonTag === "L30" ? "l30" : "");
-            const starred = !!(meta.globalErrors[`word:${v.word.toLowerCase()}`]?.starred);
+            const starred = !!(meta.globalErrors[`word:${v.word.toLowerCase()}`]?.starred) || !!prog.vocabSeen?.[Logic.vocabKey(v.word)];
             return `
               <div class="vocab-card" data-vword="${escapeHtml(v.word)}" data-vex="${escapeHtml(v.example || "")}">
                 <div class="vocab-card-top">
@@ -2743,6 +2897,8 @@
     const cBtn = document.getElementById("btnCloseCelebrate");
     if (cBtn) cBtn.addEventListener("click", () => { state.showCelebration = false; renderOverview(); });
     document.getElementById("btnQuickSession").addEventListener("click", startGuidedSession);
+    const continueBtn = document.getElementById("btnContinueLast");
+    if (continueBtn) continueBtn.addEventListener("click", () => switchTab(state.tab === "overview" ? "shadow" : state.tab));
     el.querySelectorAll(".module-pill").forEach((b) => {
       b.addEventListener("click", () => {
         const j = b.dataset.jump;
@@ -2764,6 +2920,7 @@
     el.querySelectorAll(".vocab-card").forEach((card) => {
       card.addEventListener("click", (e) => {
         if (e.target.closest("[data-vspeak]")) return;
+        markVocabSeen(card.dataset.vword);
         openDictSheet(card.dataset.vword.split(" ")[0], card.dataset.vex || "");
       });
     });
@@ -2775,31 +2932,38 @@
   function computeQuizIds(filterMode, tagMode) {
     const c = getCourse();
     const prog = getProgress(c.id);
-    return (c.quiz || []).filter((item) => {
-      const res = (prog.quizResults || {})[item.id];
-      if (filterMode === "UNSEEN" && res) return false;
-      if (filterMode === "WRONG" && (!res || res.correct)) return false;
-      if (tagMode !== "ALL" && item.tag !== tagMode) return false;
-      return true;
-    }).map((item) => item.id);
+    return Logic.quizIdsForFilter(c.quiz || [], prog.quizResults || {}, filterMode, tagMode);
   }
-  function resetQuizSession(filterMode, tagMode) {
+  function resetQuizSession(filterMode, tagMode, options = {}) {
     if (filterMode !== undefined) state.quizFilter = filterMode;
     if (tagMode !== undefined) state.quizTag = tagMode;
+    state.quizShuffleSeed = options.seed || `${getCourse()?.id || "course"}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
     state.quizSessionIds = computeQuizIds(state.quizFilter, state.quizTag);
-    state.quizIdx = 0;
+    if (Number(options.limit) > 0) state.quizSessionIds = state.quizSessionIds.slice(0, Number(options.limit));
+    state.quizIdx = Number.isFinite(Number(options.idx)) ? Math.min(Math.max(0, Math.floor(Number(options.idx))), Math.max(0, state.quizSessionIds.length - 1)) : 0;
     state.quizSessionDone = false;
     state.quizSessionWrongTags = [];
     state.quizMatchSelectedLeft = null;
-    // Clear transient answers for the new session snapshot
     state.quizAnswersById = {};
     state.quizMatchPairsById = {};
+    state.quizMatchErrorsById = {};
+    state.quizOptionOrderById = {};
+    state.quizHintById = {};
+    if (options.restoreAnswers) {
+      const prog = getProgress(getCourse().id);
+      for (const id of state.quizSessionIds) {
+        const result = prog.quizResults?.[id];
+        if (result) state.quizAnswersById[id] = { correct: !!result.correct, userVal: result.lastVal, quality: result.quality || (result.correct ? "correct" : "wrong") };
+      }
+    }
+    saveResume();
   }
   function getActiveQuizList() {
     const c = getCourse();
     const byId = new Map((c.quiz || []).map((q) => [q.id, q]));
     if (!Array.isArray(state.quizSessionIds)) {
       state.quizSessionIds = computeQuizIds(state.quizFilter, state.quizTag);
+    if (Number(options.limit) > 0) state.quizSessionIds = state.quizSessionIds.slice(0, Number(options.limit));
     }
     return state.quizSessionIds.map((id) => byId.get(id)).filter(Boolean);
   }
@@ -2829,6 +2993,7 @@
           <button class="filter-pill ${state.quizFilter === "ALL" ? "active" : ""}" data-qf="ALL" type="button">全部 (${allQuiz.length})</button>
           <button class="filter-pill ${state.quizFilter === "UNSEEN" ? "active" : ""}" data-qf="UNSEEN" type="button">未做</button>
           <button class="filter-pill ${state.quizFilter === "WRONG" ? "active" : ""}" data-qf="WRONG" type="button">错题</button>
+          <button class="filter-pill ${state.quizFilter === "NOT_CORRECT" ? "active" : ""}" data-qf="NOT_CORRECT" type="button">未答对</button>
         </div>
         ${state.quizStreak >= 2 ? `<div class="streak-badge">🔥 连对 x${state.quizStreak}</div>` : ""}
       </div>
@@ -2881,13 +3046,18 @@
     let bodyHtml = "";
     if (item.type === "mcq") {
       const letters = ["A", "B", "C", "D"];
-      bodyHtml = `<div class="quiz-options">${(item.options || []).map((opt, idx) => {
+      if (!state.quizOptionOrderById[item.id]) {
+        state.quizOptionOrderById[item.id] = Logic.shuffledIndices((item.options || []).length, `${state.quizShuffleSeed}:${c.id}:${item.id}`);
+      }
+      const order = state.quizOptionOrderById[item.id];
+      bodyHtml = `<div class="quiz-options">${order.map((idx, displayIdx) => {
+        const opt = item.options[idx];
         let cls = "";
         if (qAnswerState) {
           if (idx === item.answer) cls = "correct";
           else if (idx === qAnswerState.userVal && !qAnswerState.correct) cls = "wrong";
         }
-        return `<button class="quiz-opt ${cls}" data-opt="${idx}" type="button" ${qAnswerState ? "disabled" : ""}><span class="opt-letter">${letters[idx] || idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+        return `<button class="quiz-opt ${cls}" data-opt="${idx}" type="button" ${qAnswerState ? "disabled" : ""}><span class="opt-letter">${letters[displayIdx] || displayIdx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
       }).join("")}</div>`;
     } else if (item.type === "fill" || item.type === "transform") {
       const hintInfo = !qAnswerState ? state.quizHintById[item.id] : null;
@@ -2953,8 +3123,9 @@
         const ans = Array.isArray(item.answer) ? item.answer : [item.answer];
         const ok = ans.some((a) => normalizeText(a) === normalizeText(v));
         if (ok) {
+          const hinted = !!state.quizHintById[item.id];
           delete state.quizHintById[item.id];
-          finishQuizItem(item, true, v);
+          finishQuizItem(item, true, v, hinted ? "hinted" : "correct");
           return;
         }
         const prev = state.quizHintById[item.id];
@@ -2986,9 +3157,12 @@
           state.quizMatchPairsById[item.id][state.quizMatchSelectedLeft] = ri;
           state.quizMatchSelectedLeft = null;
           playChime("ok");
-          if (Object.keys(state.quizMatchPairsById[item.id]).length === (item.pairs || []).length) finishQuizItem(item, true, "matched");
+          if (Object.keys(state.quizMatchPairsById[item.id]).length === (item.pairs || []).length) {
+            finishQuizItem(item, true, "matched", state.quizMatchErrorsById[item.id] ? "assisted" : "correct");
+          }
           else renderQuiz();
         } else {
+          state.quizMatchErrorsById[item.id] = (state.quizMatchErrorsById[item.id] || 0) + 1;
           b.classList.add("wrong-flash");
           playChime("bad");
           state.quizStreak = 0;
@@ -3000,6 +3174,7 @@
     if (prevBtn && state.quizIdx > 0) prevBtn.addEventListener("click", () => {
       state.quizIdx -= 1;
       state.quizMatchSelectedLeft = null;
+      saveResume();
       renderQuiz();
     });
     if (state.guidedActive && state.guidedStep === 1) updateGuidedBar();
@@ -3008,25 +3183,44 @@
       state.quizMatchSelectedLeft = null;
       if (state.quizIdx + 1 >= filtered.length) state.quizSessionDone = true;
       else state.quizIdx += 1;
+      saveResume();
       renderQuiz();
     });
   }
-  function finishQuizItem(item, correct, userVal) {
+  function finishQuizItem(item, correct, userVal, quality = correct ? "correct" : "wrong") {
     const c = getCourse();
     const prog = getProgress(c.id);
-    prog.quizResults[item.id] = { correct, attempts: ((prog.quizResults[item.id] || {}).attempts || 0) + 1, lastVal: userVal };
+    const pureCorrect = !!correct && quality === "correct";
+    prog.quizResults[item.id] = {
+      correct: pureCorrect,
+      quality,
+      attempts: ((prog.quizResults[item.id] || {}).attempts || 0) + 1,
+      lastVal: userVal,
+      updatedAt: Date.now()
+    };
     saveProgress(prog, c.id);
     bumpDailyActivity();
-    // Strictly keyed by item.id so frozen session list never shifts or bleeds state!
-    state.quizAnswersById[item.id] = { correct, userVal };
-    if (correct) { state.quizStreak += 1; playChime("ok"); }
-    else {
+    state.quizAnswersById[item.id] = { correct: !!correct, userVal, quality };
+    const errorKey = `quiz:${c.id}:${item.id}`;
+    if (pureCorrect) {
+      state.quizStreak += 1;
+      playChime("ok");
+      advanceReviewItem(errorKey);
+    } else {
       state.quizStreak = 0;
       if (item.tag) state.quizSessionWrongTags.push(item.tag);
-      playChime("bad");
-      const ansStr = item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : (item.type === "match" ? "配对题" : item.answer));
-      recordErrorItem({ key: `quiz:${c.id}:${item.id}`, kind: "quiz", lessonTag: item.tag || c.lesson, title: item.q || item.question || "", sub: `考点：${item.tag || "语法"}`, answer: String(ansStr || ""), explain: item.explain || "" });
+      playChime(correct ? "ok" : "bad");
+      const ansStr = item.type === "mcq" ? item.options[item.answer] : (Array.isArray(item.answer) ? item.answer[0] : (item.type === "match" ? (item.pairs || []).map((pair) => pair.join(" → ")).join("；") : item.answer));
+      const matchErrors = state.quizMatchErrorsById[item.id] || 0;
+      recordErrorItem({
+        key: errorKey, kind: "quiz", lessonTag: item.tag || c.lesson,
+        title: item.q || item.question || "",
+        sub: `考点：${item.tag || "语法"}${quality === "hinted" ? " · 提示后答对" : ""}${matchErrors ? ` · 配对错 ${matchErrors} 次` : ""}`,
+        answer: String(ansStr || ""), explain: item.explain || "",
+        outcome: quality === "assisted" ? "hinted" : (quality === "correct" ? "wrong" : quality)
+      });
     }
+    saveResume();
     renderQuiz();
   }
   function bindQuizFilters(el) {
@@ -3043,8 +3237,7 @@
     return Math.min(4500, Math.max(850, words * 270));
   }
   function shadowLoopLimit() {
-    if (state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0) return Infinity;
-    return Math.max(1, Number(state.shadowLoopTarget) || 1);
+    return [1, 2, 3, 5].includes(Number(state.shadowRepeat)) ? Number(state.shadowRepeat) : 1;
   }
   function ensureShadowPopPills() {
     const rateBox = document.getElementById("popRatePills");
@@ -3059,7 +3252,7 @@
     }
     const loopBox = document.getElementById("popLoopPills");
     if (loopBox && !loopBox.dataset.ready) {
-      loopBox.innerHTML = [{ v: 1, l: "1次" }, { v: 2, l: "2次" }, { v: 3, l: "3次" }, { v: 5, l: "5次" }, { v: 0, l: "循环" }].map((p) => `<button class="mini-pill" data-ploop="${p.v}" type="button">${p.l}</button>`).join("");
+      loopBox.innerHTML = [{ v: 1, l: "1遍" }, { v: 2, l: "2遍" }, { v: 3, l: "3遍" }, { v: 5, l: "5遍" }].map((p) => `<button class="mini-pill" data-ploop="${p.v}" type="button">${p.l}</button>`).join("");
       loopBox.dataset.ready = "1";
     }
   }
@@ -3070,19 +3263,24 @@
     const idx = Math.min(total - 1, Math.max(0, state.shadowIdx));
     ensureShadowPopPills();
     document.getElementById("dockFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
-    document.getElementById("dockPos").textContent = `第 ${idx + 1} / ${total} 句`;
+    const dose = getCourseDose(getCourse());
+    const required = new Set(dose.requiredIds);
+    const current = (getCourse().sentences || [])[idx];
+    const requiredPos = dose.requiredIds.indexOf(current?.id);
+    document.getElementById("dockPos").textContent = requiredPos >= 0
+      ? `必做 ${requiredPos + 1}/${dose.requiredTotal} · 拓展 ${dose.extensionTotal} 可选`
+      : `拓展句（可选）· 必做 ${dose.requiredTotal} 句`;
     document.getElementById("dockLangLbl").textContent = state.shadowLangMode === "both" ? "中英" : (state.shadowLangMode === "en" ? "纯英" : "纯中");
     document.getElementById("dockMoreBtn").classList.toggle("active", state.shadowPopOpen === "more");
     document.getElementById("popMore").classList.toggle("open", state.shadowPopOpen === "more");
     document.getElementById("dockPlayIcon").innerHTML = state.shadowPlaying
       ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
       : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-    document.getElementById("btnPopRepeatOne").classList.toggle("active", state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0);
+    document.querySelectorAll("[data-shadow-mode]").forEach((b) => b.classList.toggle("active", state.shadowMode === b.dataset.shadowMode));
     document.querySelectorAll("[data-prate]").forEach((b) => b.classList.toggle("active", Number(state.shadowRate) === Number(b.dataset.prate)));
     document.querySelectorAll("[data-ppause]").forEach((b) => b.classList.toggle("active", String(state.shadowPause) === String(b.dataset.ppause)));
     document.querySelectorAll("[data-ploop]").forEach((b) => {
-      const infinite = state.shadowRepeatOne || Number(state.shadowLoopTarget) === 0;
-      b.classList.toggle("active", infinite ? Number(b.dataset.ploop) === 0 : Number(state.shadowLoopTarget) === Number(b.dataset.ploop));
+      b.classList.toggle("active", Number(state.shadowRepeat) === Number(b.dataset.ploop));
     });
     const customPause = document.getElementById("popPauseCustom");
     if (customPause && document.activeElement !== customPause) {
@@ -3093,11 +3291,12 @@
     document.getElementById("btnPopRecToggle").classList.toggle("active", state.shadowRecBoxOpen);
     document.getElementById("popRecBox").style.display = state.shadowRecBoxOpen ? "block" : "none";
     document.getElementById("btnPopRecStart").textContent = state.shadowRecording ? "停止录音" : "开始录音";
-    document.getElementById("popRecStatus").textContent = state.shadowRecording ? "录音中…" : (state.shadowAudioUrl ? "已录好" : "未录音");
+    const currentRecording = recordingUrl(shadowRecordings, "shadow");
+    document.getElementById("popRecStatus").textContent = state.shadowRecording ? "录音中…" : (currentRecording ? "本句已录好" : "本句未录音");
     const pm = document.getElementById("btnPopPlayMine");
     const pab = document.getElementById("btnPopPlayAB");
-    if (pm) { pm.disabled = !state.shadowAudioUrl; pm.style.opacity = state.shadowAudioUrl ? "1" : "0.45"; }
-    if (pab) { pab.disabled = !state.shadowAudioUrl; pab.style.opacity = state.shadowAudioUrl ? "1" : "0.45"; }
+    if (pm) { pm.disabled = !currentRecording; pm.style.opacity = currentRecording ? "1" : "0.45"; }
+    if (pab) { pab.disabled = !currentRecording; pab.style.opacity = currentRecording ? "1" : "0.45"; }
   }
   let shadowProgrammaticScroll = false;
   let shadowTouchMoved = false;
@@ -3176,6 +3375,7 @@
     state.shadowFollow = true;
     shadowProgrammaticScroll = true;
     if (playNow) state.shadowPlaying = true;
+    saveResume();
     syncShadowCursor({ follow: true });
     if (playNow) playShadowCurrent();
   }
@@ -3187,9 +3387,12 @@
     if (!sents.length) { el.innerHTML = `<div class="card empty-state">本课暂无精听句子。</div>`; return; }
     if (state.shadowIdx >= sents.length) state.shadowIdx = 0;
 
+    const dose = getCourseDose(c);
+    const required = new Set(dose.requiredIds);
     let lastGroup = "";
     const rowsHtml = sents.map((s, idx) => {
-      const header = s.group && s.group !== lastGroup ? `<div class="reader-group-divider">${escapeHtml(s.group)}</div>` : "";
+      const doseLabel = Logic.isCoreSentence(s) ? "核心课文" : (required.has(s.id) ? "代表操练 · 必做" : "拓展 · 可选");
+      const header = s.group && s.group !== lastGroup ? `<div class="reader-group-divider">${escapeHtml(s.group)} · ${doseLabel}</div>` : "";
       lastGroup = s.group || lastGroup;
       const isAct = idx === state.shadowIdx;
       const isDone = !!(prog.shadowDone && prog.shadowDone[s.id]);
@@ -3216,9 +3419,12 @@
       row.addEventListener("click", (e) => {
         if (shadowTouchMoved) { shadowTouchMoved = false; return; }
         e.stopPropagation();
-        selectShadowSentence(Number(row.dataset.ridx), true);
         const tap = e.target.closest(".w-tap");
-        if (tap && tap.dataset.word) openDictSheet(tap.dataset.word, tap.dataset.ctx || "");
+        if (tap && tap.dataset.word) {
+          openDictSheet(tap.dataset.word, tap.dataset.ctx || "");
+          return;
+        }
+        selectShadowSentence(Number(row.dataset.ridx), true);
       });
     });
 
@@ -3228,9 +3434,10 @@
     const c = getCourse();
     const sents = c.sentences || [];
     const prog = getProgress(c.id);
-    if (shadowLoopLimit() === Infinity) return state.shadowIdx;
+    const required = requiredSentenceSet(c);
     for (let step = 1; step <= sents.length; step++) {
       const cand = (state.shadowIdx + step) % sents.length;
+      if (!required.has(sents[cand].id)) continue;
       if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
     }
     return (state.shadowIdx + 1) % sents.length;
@@ -3293,33 +3500,70 @@
     const curr = sents[state.shadowIdx];
     if (!curr) return;
     bindShadowMediaSession();
-    const prog = getProgress(c.id);
-    prog.shadowDone[curr.id] = true;
-    saveProgress(prog, c.id);
+    if (meta.muted) {
+      state.shadowPlaying = false;
+      syncShadowDock();
+      updateShadowMediaSession();
+      showToast("已静音，精听已暂停");
+      return;
+    }
     syncShadowCursor({ follow: state.shadowFollow });
     updateShadowMediaSession();
     const expectedIdx = state.shadowIdx;
+    const expectedCourseId = c.id;
     prefetchShadowWindow();
-    preloadNextShadowMp3(sents[nextShadowIndex()]);
+    if (state.shadowMode === "sequence") preloadNextShadowMp3(sents[nextShadowIndex()]);
     speakText(curr.en, meta.accent, () => {
-      if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx) return;
+      if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx || getCourse()?.id !== expectedCourseId) return;
+      const prog = getProgress(expectedCourseId);
+      prog.shadowDone[curr.id] = true;
+      saveProgress(prog, expectedCourseId);
+      const row = document.querySelector(`#view-shadow .reader-row[data-ridx="${expectedIdx}"] .reader-dot`);
+      if (row) row.classList.add("done");
+      const played = state.shadowLoopPlayed + 1;
+      if (played < shadowLoopLimit()) {
+        state.shadowLoopPlayed = played;
+        const myToken = playToken;
+        clearTimeout(loopTimeout);
+        playShadowKeepAlive();
+        loopTimeout = setTimeout(() => {
+          if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
+          playShadowCurrent();
+        }, computePauseMs(curr));
+        return;
+      }
+      state.shadowLoopPlayed = 0;
+      if (state.shadowMode === "step") {
+        state.shadowPlaying = false;
+        stopAllAudio();
+        syncShadowDock();
+        updateShadowMediaSession();
+        showToast("本句已播完，跟读后点播放继续");
+        return;
+      }
       const myToken = playToken;
       clearTimeout(loopTimeout);
       playShadowKeepAlive();
       updateShadowMediaSession();
       loopTimeout = setTimeout(() => {
         if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
-        state.shadowLoopPlayed += 1;
-        if (state.shadowLoopPlayed < shadowLoopLimit()) {
-          playShadowCurrent();
-          return;
+        if (state.shadowMode === "sequence") {
+          state.shadowIdx = nextShadowIndex();
+          saveResume();
+          syncShadowCursor({ follow: state.shadowFollow });
         }
-        state.shadowLoopPlayed = 0;
-        state.shadowIdx = nextShadowIndex();
-        syncShadowCursor({ follow: state.shadowFollow });
         playShadowCurrent();
       }, computePauseMs(curr));
-    }, null, { audioKey: curr.id });
+    }, null, {
+      audioKey: curr.id,
+      onError: () => {
+        if (state.shadowIdx === expectedIdx && getCourse()?.id === expectedCourseId) {
+          state.shadowPlaying = false;
+          syncShadowDock();
+          updateShadowMediaSession();
+        }
+      }
+    });
   }
 
   /* Recorder helpers (strictly separated from SpeechRecognition) */
@@ -3331,6 +3575,12 @@
     return "";
   }
   async function startShadowRecording() {
+    const course = getCourse();
+    const sentence = course?.sentences?.[state.shadowIdx];
+    if (!course || !sentence) return;
+    const targetCourseId = course.id;
+    const targetSentenceId = sentence.id;
+    state.shadowPlaying = false;
     stopAllAudio();
     stopReciteCapture();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
@@ -3343,8 +3593,8 @@
       mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
       mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
       mediaRecorder.onstop = () => {
-        if (state.shadowAudioUrl) { try { URL.revokeObjectURL(state.shadowAudioUrl); } catch (e) {} }
-        state.shadowAudioUrl = URL.createObjectURL(new Blob(recChunks, { type: mime || "audio/mp4" }));
+        setRecording(shadowRecordings, "shadow", targetCourseId, targetSentenceId,
+          URL.createObjectURL(new Blob(recChunks, { type: mime || "audio/mp4" })));
         state.shadowRecording = false;
         cleanupAudioMeter();
         setAudioSession("playback");
@@ -3466,7 +3716,7 @@
   }
   function getFulltextSentences() {
     const sents = getCourse().sentences || [];
-    if (state.ftScope === "ALL") return sents;
+    if (state.ftScope === "ALL") return sents.filter((s) => Logic.isCoreSentence(s));
     return sents.filter((s) => scopeOf(s) === state.ftScope);
   }
   function getFtHistory(cid, scope) {
@@ -3537,8 +3787,18 @@
     return { overall, accuracy, completeness, fluency, praise, wpm, perSentence, transcript };
   }
   function stopFulltextRec() {
-    try { if (ftSpeechRec) { ftSpeechRec.stop(); ftSpeechRec = null; } } catch (e) {}
     state.ftRecording = false;
+    try {
+      if (ftSpeechRec) {
+        ftSpeechRec.onresult = null;
+        ftSpeechRec.onerror = null;
+        ftSpeechRec.onend = null;
+        ftSpeechRec.stop();
+        ftSpeechRec = null;
+      }
+    } catch (e) {}
+    ftCommittedTranscript = Logic.mergeSpeechTranscript(ftSessionBaseTranscript, ftSessionFinalTranscript, "");
+    state.ftTranscript = ftCommittedTranscript;
   }
   function startFulltextRec() {
     stopAllAudio();
@@ -3552,14 +3812,18 @@
     }
     try {
       setAudioSession("play-and-record");
+      ftCommittedTranscript = "";
+      ftSessionBaseTranscript = "";
+      ftSessionFinalTranscript = "";
+      ftFatalSpeechError = false;
       state.ftTranscript = "";
-      ftInterimText = "";
       state.ftStartedAt = Date.now();
-      ftSpeechRec = new SR();
-      ftSpeechRec.lang = meta.accent === "uk" ? "en-GB" : "en-US";
-      ftSpeechRec.continuous = true;
-      ftSpeechRec.interimResults = true;
-      ftSpeechRec.onresult = (ev) => {
+      const recognition = new SR();
+      ftSpeechRec = recognition;
+      recognition.lang = meta.accent === "uk" ? "en-GB" : "en-US";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onresult = (ev) => {
         let finalStr = "";
         let interimStr = "";
         for (let i = 0; i < ev.results.length; i++) {
@@ -3567,18 +3831,36 @@
           if (ev.results[i].isFinal) finalStr += " " + txt;
           else interimStr += " " + txt;
         }
-        state.ftTranscript = (finalStr + " " + interimStr).trim();
-        ftInterimText = interimStr.trim();
+        ftSessionFinalTranscript = finalStr.trim();
+        ftCommittedTranscript = Logic.mergeSpeechTranscript(ftSessionBaseTranscript, ftSessionFinalTranscript, "");
+        state.ftTranscript = Logic.mergeSpeechTranscript(ftCommittedTranscript, "", interimStr);
         const chip = document.getElementById("ftLiveTranscript");
         if (chip) chip.innerHTML = `<b>实时识别：</b>${escapeHtml(state.ftTranscript || "请开始朗读课文…")}`;
       };
-      ftSpeechRec.onerror = () => {
-        if (state.ftRecording) showToast("识别短暂波动，可继续朗读或点结束打分");
+      recognition.onerror = (ev) => {
+        const error = ev?.error || "";
+        if (Logic.isFatalSpeechError(error)) {
+          ftFatalSpeechError = true;
+          state.ftRecording = false;
+          setAudioSession("playback");
+          showToast(error === "not-allowed" || error === "service-not-allowed"
+            ? "麦克风或语音识别权限未开启，已停止识别"
+            : "语音识别不可用，已停止自动重启");
+          if (state.tab === "recite") renderRecite();
+        } else if (state.ftRecording) {
+          showToast("识别短暂波动，可继续朗读或点结束打分");
+        }
       };
-      ftSpeechRec.onend = () => {
-        if (state.ftRecording) { try { ftSpeechRec.start(); } catch (e) {} }
+      recognition.onend = () => {
+        if (!state.ftRecording || ftFatalSpeechError || ftSpeechRec !== recognition) return;
+        ftSessionBaseTranscript = ftCommittedTranscript;
+        ftSessionFinalTranscript = "";
+        try { recognition.start(); } catch (e) {
+          state.ftRecording = false;
+          if (state.tab === "recite") renderRecite();
+        }
       };
-      ftSpeechRec.start();
+      recognition.start();
       state.ftRecording = true;
       renderRecite();
     } catch (e) {
@@ -3643,7 +3925,7 @@
       el.innerHTML = `${topSeg}
         <div class="report-hero">
           <div>
-            <div style="font-size:12px;opacity:0.92;font-weight:600;">NCE${c.book || 1} L${escapeHtml(c.lesson)} · ${state.ftScope === "ALL" ? "全课" : state.ftScope} · ${escapeHtml(diffName)}</div>
+            <div style="font-size:12px;opacity:0.92;font-weight:600;">NCE${c.book || 1} L${escapeHtml(c.lesson)} · ${state.ftScope === "ALL" ? "核心课文" : state.ftScope} · ${escapeHtml(diffName)}</div>
             <div style="font-size:24px;font-weight:800;margin-top:2px;">背诵结果</div>
             <div style="font-size:12px;opacity:0.92;margin-top:4px;">本次 ${r.overall} 分 · 最高 ${r.best} 分 · 第 ${r.attempts} 次练习 ${r.delta > 0 ? `<span class="delta-badge">+${r.delta}</span>` : ""}</div>
           </div>
@@ -3708,7 +3990,7 @@
         <button class="ft-step-btn" id="btnFtDiffMinus" type="button" ${state.ftDiff <= 0 ? "disabled" : ""} aria-label="降低难度">−</button>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
           <select class="ft-scope-select" id="ftScopeSelect" aria-label="选择范围">
-            <option value="ALL" ${state.ftScope === "ALL" ? "selected" : ""}>全课</option>
+            <option value="ALL" ${state.ftScope === "ALL" ? "selected" : ""}>核心课文（必做）</option>
             ${[...new Set((c.sentences || []).map(scopeOf).filter(Boolean))].map((scope) =>
               `<option value="${scope}" ${state.ftScope === scope ? "selected" : ""}>${scope}</option>`).join("")}
           </select>
@@ -3787,16 +4069,18 @@
     const kbs = document.getElementById("btnFtKbSubmit");
     if (kbs) kbs.addEventListener("click", () => finishFulltextAndScore(document.getElementById("ftKbArea").value));
   }
+  function setReciteMode(mode) {
+    stopReciteCapture();
+    stopFulltextRec();
+    state.reciteMode = mode;
+    state.ftReport = null;
+    state.scramblePicked = [];
+    state.scrambleResult = null;
+    saveResume();
+    renderRecite();
+  }
   function bindReciteModeSwitch(el) {
-    el.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => {
-      stopReciteCapture();
-      stopFulltextRec();
-      state.reciteMode = b.dataset.rmode;
-      state.ftReport = null;
-      state.scramblePicked = [];
-      state.scrambleResult = null;
-      renderRecite();
-    }));
+    el.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => setReciteMode(b.dataset.rmode)));
   }
 
   function renderRecite() {
@@ -3808,6 +4092,12 @@
     const el = document.getElementById("view-recite");
     if (!curr) { el.innerHTML = `<div class="card empty-state">本课暂无背诵句子。</div>`; return; }
     const isDone = !!(prog.recited && prog.recited[curr.id]);
+    const dose = getCourseDose(c);
+    const required = new Set(dose.requiredIds);
+    const statsForRecite = {
+      done: sents.filter((sentence) => required.has(sentence.id) && prog.recited?.[sentence.id]).length,
+      total: dose.requiredTotal
+    };
 
     if (state.reciteMode === "fulltext") { renderFulltextRecite(el); return; }
     if (state.reciteMode === "scramble") {
@@ -3823,10 +4113,10 @@
             <button class="seg-btn" data-rmode="fulltext" type="button">全文背诵</button>
             <button class="seg-btn active" data-rmode="scramble" type="button">拼句</button>
           </div>
-          <span style="font-size:12.5px;color:var(--ink-2);font-weight:600;">${state.reciteIdx + 1} / ${sents.length}</span>
+          <span style="font-size:12.5px;color:var(--ink-2);font-weight:600;">必做 ${statsForRecite.done}/${statsForRecite.total} · 当前${requiredSentenceSet(c).has(curr.id) ? "必做" : "拓展"}</span>
         </div>
         <section class="card recite-focus-card" style="min-height:auto;">
-          <div class="recite-meta"><span class="lesson-tag l30">${escapeHtml(curr.group || "拼句")}</span><span class="mastery-dot ${isDone ? "done" : ""}"></span></div>
+          <div class="recite-meta"><span class="lesson-tag l30">${escapeHtml(curr.group || "拼句")} · ${required.has(curr.id) ? "必做" : "拓展可选"}</span><span class="mastery-dot ${isDone ? "done" : ""}"></span></div>
           <div class="recite-zh">${escapeHtml(curr.zh)}</div>
           <div class="scramble-slots">
             ${pickedWords.length === 0 ? `<span style="font-size:13px;color:var(--ink-3);margin:auto;">按顺序点击下方词块拼出句子</span>` :
@@ -3848,7 +4138,7 @@
           <button class="secondary-btn" id="btnRecitePrev" type="button">← 上一句</button>
           <button class="secondary-btn" id="btnReciteNext" type="button">下一句 →</button>
         </div>`;
-      el.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => { state.reciteMode = b.dataset.rmode; state.scramblePicked = []; state.scrambleResult = null; renderRecite(); }));
+      bindReciteModeSwitch(el);
       el.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { state.scramblePicked.push(Number(b.dataset.pick)); state.scrambleResult = null; renderRecite(); }));
       el.querySelectorAll("[data-unpick]").forEach((b) => b.addEventListener("click", () => { state.scramblePicked.splice(Number(b.dataset.unpick), 1); state.scrambleResult = null; renderRecite(); }));
       document.getElementById("btnScrambleListen").addEventListener("click", () => speakText(curr.en, meta.accent, null, null, { audioKey: curr.id }));
@@ -3873,10 +4163,10 @@
           <button class="seg-btn" data-rmode="fulltext" type="button">全文背诵</button>
           <button class="seg-btn" data-rmode="scramble" type="button">拼句</button>
         </div>
-        <span style="font-size:12.5px;color:var(--ink-2);font-weight:600;">${state.reciteIdx + 1} / ${sents.length}</span>
+        <span style="font-size:12.5px;color:var(--ink-2);font-weight:600;">必做 ${statsForRecite.done}/${statsForRecite.total} · 当前${requiredSentenceSet(c).has(curr.id) ? "必做" : "拓展"}</span>
       </div>
       <section class="card recite-focus-card">
-        <div class="recite-meta"><span class="lesson-tag l29">${escapeHtml(curr.group || "课文")}</span><span class="mastery-dot ${isDone ? "done" : ""}"></span></div>
+        <div class="recite-meta"><span class="lesson-tag l29">${escapeHtml(curr.group || "课文")} · ${required.has(curr.id) ? "必做" : "拓展可选"}</span><span class="mastery-dot ${isDone ? "done" : ""}"></span></div>
         <div class="recite-zh">${escapeHtml(curr.zh)}</div>
         <div class="recite-helper-chips">
           <button class="chip-soft ${state.reciteHintLevel === 1 ? "active" : ""}" data-h="1" type="button">首字母提示</button>
@@ -3915,7 +4205,7 @@
         <div class="recite-cta-label">${state.reciteListening ? (state.recitePureRecord ? "录音中，再点停止" : "正在聆听…再点停止") : "点击开口说"}</div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
           <button class="recite-mode-switch" id="btnPureRecSwitch" type="button"><span class="switch-track ${state.recitePureRecord ? "on" : ""}"><span class="switch-thumb"></span></span><span>只录自听</span></button>
-          ${state.reciteRecordedUrl ? `<button class="chip-soft" id="btnRecitePlayMine" type="button">▶ 听我的录音</button>` : ""}
+          ${recordingUrl(reciteRecordings, "recite") ? `<button class="chip-soft" id="btnRecitePlayMine" type="button">▶ 听本句录音</button>` : ""}
         </div>
       </section>
       <div style="display:flex;justify-content:space-between;margin-top:10px;">
@@ -3923,14 +4213,18 @@
         <button class="secondary-btn" id="btnReciteNext" type="button">下一句 →</button>
       </div>`;
 
-    el.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => { stopReciteCapture(); state.reciteMode = b.dataset.rmode; renderRecite(); }));
+    bindReciteModeSwitch(el);
     el.querySelectorAll("[data-h]").forEach((b) => b.addEventListener("click", () => { const lvl = Number(b.dataset.h); state.reciteHintLevel = state.reciteHintLevel === lvl ? 0 : lvl; renderRecite(); }));
     document.getElementById("btnReciteListen").addEventListener("click", () => speakText(curr.en, meta.accent, null, null, { audioKey: curr.id }));
     document.getElementById("btnReciteKbToggle").addEventListener("click", () => { state.reciteKbOpen = !state.reciteKbOpen; renderRecite(); });
     document.getElementById("btnPureRecSwitch").addEventListener("click", () => { stopReciteCapture(); state.recitePureRecord = !state.recitePureRecord; renderRecite(); });
     document.getElementById("btnReciteMicCta").addEventListener("click", () => { if (state.reciteListening) stopReciteCapture(); else startReciteCapture(curr); });
     const pm = document.getElementById("btnRecitePlayMine");
-    if (pm) pm.addEventListener("click", () => { stopAllAudio(); unlockAudioOnGesture(); playMediaUrl(state.reciteRecordedUrl, 1, null, () => showToast("请再点一次播放")); });
+    if (pm) pm.addEventListener("click", () => {
+      const url = recordingUrl(reciteRecordings, "recite");
+      if (!url) return;
+      stopAllAudio(); unlockAudioOnGesture(); playMediaUrl(url, 1, null, () => showToast("请再点一次播放"));
+    });
     const kb = document.getElementById("btnReciteKbCheck");
     if (kb) {
       const inp = document.getElementById("reciteKbInput");
@@ -3949,11 +4243,26 @@
   }
   function moveRecite(delta, total) {
     stopReciteCapture();
-    state.reciteIdx = (state.reciteIdx + delta + total) % total;
+    const course = getCourse();
+    const required = requiredSentenceSet(course);
+    const requiredIndices = (course.sentences || []).map((sentence, index) => required.has(sentence.id) ? index : -1).filter((index) => index >= 0);
+    if (requiredIndices.length) {
+      const currentPos = requiredIndices.indexOf(state.reciteIdx);
+      if (currentPos >= 0) {
+        state.reciteIdx = requiredIndices[(currentPos + delta + requiredIndices.length) % requiredIndices.length];
+      } else if (delta > 0) {
+        state.reciteIdx = requiredIndices.find((index) => index > state.reciteIdx) ?? requiredIndices[0];
+      } else {
+        state.reciteIdx = [...requiredIndices].reverse().find((index) => index < state.reciteIdx) ?? requiredIndices[requiredIndices.length - 1];
+      }
+    } else {
+      state.reciteIdx = (state.reciteIdx + delta + total) % total;
+    }
     state.reciteHintLevel = 0;
     state.reciteFeedback = null;
     state.scramblePicked = [];
     state.scrambleResult = null;
+    saveResume();
     renderRecite();
   }
   function applyReciteFeedback(curr, spoken) {
@@ -3973,6 +4282,8 @@
     renderRecite();
   }
   async function startReciteCapture(curr) {
+    const targetCourseId = getCourse().id;
+    const targetSentenceId = curr.id;
     stopAllAudio();
     stopRecording();
     state.reciteFeedback = null;
@@ -3986,8 +4297,8 @@
         mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
         mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
         mediaRecorder.onstop = () => {
-          if (state.reciteRecordedUrl) { try { URL.revokeObjectURL(state.reciteRecordedUrl); } catch (e) {} }
-          state.reciteRecordedUrl = URL.createObjectURL(new Blob(recChunks, { type: mime || "audio/mp4" }));
+          setRecording(reciteRecordings, "recite", targetCourseId, targetSentenceId,
+            URL.createObjectURL(new Blob(recChunks, { type: mime || "audio/mp4" })));
           state.reciteListening = false; setAudioSession("playback");
           if (state.tab === "recite") renderRecite();
         };
@@ -4037,6 +4348,7 @@
     const quizSrcCount = statusList.filter((e) => e.kind !== "word" && e.kind !== "recite").length;
     const wordSrcCount = statusList.filter((e) => e.kind === "word").length;
     const reciteSrcCount = statusList.filter((e) => e.kind === "recite").length;
+    const revealed = new Set(state.errorRevealedKeys || []);
 
     el.innerHTML = `
       <div class="quiz-header-row" style="flex-direction:column;align-items:stretch;gap:8px;">
@@ -4055,35 +4367,70 @@
       ${list.length === 0 ? `<div class="card empty-state" style="margin-top:10px;"><div class="empty-icon">🌿</div><div>${all.length === 0 ? "目前还没有错题或星标生词，练习时会自动收集到这里。" : "当前筛选下暂无待复习项。"}</div></div>` :
         list.map((e) => {
           const isDue = (e.nextReviewAt || 0) <= now;
+          const isRevealed = revealed.has(e.key);
+          const stage = Math.min(3, Math.max(0, Number(e.stage) || 0));
+          const dueDate = e.nextReviewAt ? Logic.localDateKey(new Date(e.nextReviewAt)) : "";
           const kindLabel = e.kind === "word" ? "生词" : (e.kind === "recite" ? "背诵" : "语法题");
           return `<div class="err-item">
             <div class="err-top">
-              <div style="display:flex;gap:6px;"><span class="err-type-tag ${e.starred ? "star" : ""}">${kindLabel}</span>${isDue ? `<span class="err-type-tag due">待复习</span>` : `<span class="err-type-tag">连对 ${e.streak || 0}/2</span>`}</div>
+              <div style="display:flex;gap:6px;"><span class="err-type-tag ${e.starred ? "star" : ""}">${kindLabel}</span>${isDue ? `<span class="err-type-tag due">待复习</span>` : `<span class="err-type-tag">${dueDate} 复查</span>`}<span class="err-type-tag">阶段 ${stage}/3</span></div>
               <span style="font-size:11.5px;color:var(--ink-3);">${escapeHtml(e.lessonTag || "")}</span>
             </div>
             <div class="err-main">${e.kind === "word" ? renderTappableEnglish(e.title, true) : escapeHtml(e.title)}</div>
-            ${e.answer ? `<div class="err-sub">答案：<b>${escapeHtml(e.answer)}</b></div>` : ""}
-            ${e.sub ? `<div class="err-sub">${escapeHtml(e.sub)}</div>` : ""}
-            ${e.explain ? `<div class="err-sub" style="margin-top:3px;color:var(--ink-3);">${escapeHtml(e.explain)}</div>` : ""}
+            ${isRevealed ? `
+              ${e.answer ? `<div class="err-sub">答案：<b>${escapeHtml(e.answer)}</b></div>` : ""}
+              ${e.sub ? `<div class="err-sub">${escapeHtml(e.sub)}</div>` : ""}
+              ${e.explain ? `<div class="err-sub" style="margin-top:3px;color:var(--ink-3);">${escapeHtml(e.explain)}</div>` : ""}
+            ` : `<div class="err-sub">先在心里作答，再显示答案。</div>`}
             <div class="err-actions">
-              <button class="chip-soft" data-eok="${escapeHtml(e.key)}" type="button">✓ 我会了（连对2次毕业）</button>
+              ${isRevealed
+                ? `<button class="chip-soft" data-eok="${escapeHtml(e.key)}" type="button" ${isDue ? "" : "disabled style='opacity:0.45'"}>${isDue ? "✓ 我会了" : `未到期 · ${dueDate} 再复习`}</button>
+                   ${isDue ? `<button class="chip-soft" data-ewrong="${escapeHtml(e.key)}" type="button">还不会</button>` : ""}`
+                : `<button class="chip-soft" data-ereveal="${escapeHtml(e.key)}" type="button">显示答案</button>`}
               <button class="chip-soft" data-edel="${escapeHtml(e.key)}" type="button" style="color:var(--rose);">移除</button>
             </div>
           </div>`;
         }).join("")}`;
 
-    el.querySelectorAll("[data-ef]").forEach((b) => b.addEventListener("click", () => { state.errorFilter = b.dataset.ef; renderErrors(); }));
-    el.querySelectorAll("[data-esf]").forEach((b) => b.addEventListener("click", () => { state.errorSourceFilter = b.dataset.esf; renderErrors(); }));
+    el.querySelectorAll("[data-ef]").forEach((b) => b.addEventListener("click", () => { state.errorFilter = b.dataset.ef; saveResume(); renderErrors(); }));
+    el.querySelectorAll("[data-esf]").forEach((b) => b.addEventListener("click", () => { state.errorSourceFilter = b.dataset.esf; saveResume(); renderErrors(); }));
+    el.querySelectorAll("[data-ereveal]").forEach((b) => b.addEventListener("click", () => {
+      if (!state.errorRevealedKeys.includes(b.dataset.ereveal)) state.errorRevealedKeys.push(b.dataset.ereveal);
+      renderErrors();
+    }));
     el.querySelectorAll("[data-eok]").forEach((b) => b.addEventListener("click", () => {
       const item = meta.globalErrors[b.dataset.eok];
       if (!item) return;
-      item.streak = (item.streak || 0) + 1;
+      const result = advanceReviewItem(b.dataset.eok);
+      if (!result || result.action === "unchanged") {
+        showToast("还没到期，不能提前推进复习");
+        return;
+      }
+      state.errorRevealedKeys = state.errorRevealedKeys.filter((key) => key !== b.dataset.eok);
       bumpDailyActivity();
-      if (item.streak >= 2) { delete meta.globalErrors[b.dataset.eok]; showToast("已掌握并移出错题本！"); }
-      else { item.stage = Math.min(SR_DAYS.length - 1, (item.stage || 0) + 1); item.nextReviewAt = Date.now() + SR_DAYS[item.stage] * 86400000; showToast(`已标记会了，${SR_DAYS[item.stage]} 天后复查`); }
-      saveMeta(); updateErrorBadge(); renderErrors();
+      showToast(result.action === "graduate" ? "已完成 1/3/7 天复习并移出错题本！" : `已标记会了，${result.days} 天后复查`);
+      updateErrorBadge();
+      updateGuidedBar();
+      renderErrors();
     }));
-    el.querySelectorAll("[data-edel]").forEach((b) => b.addEventListener("click", () => { delete meta.globalErrors[b.dataset.edel]; saveMeta(); updateErrorBadge(); renderErrors(); }));
+    el.querySelectorAll("[data-ewrong]").forEach((b) => b.addEventListener("click", () => {
+      const item = meta.globalErrors[b.dataset.ewrong];
+      if (!item || (item.nextReviewAt || 0) > Date.now()) return;
+      item.wrongCount = (item.wrongCount || 0) + 1;
+      applyReviewOutcome(item, "wrong");
+      state.errorRevealedKeys = state.errorRevealedKeys.filter((key) => key !== b.dataset.ewrong);
+      saveMeta();
+      bumpDailyActivity();
+      showToast("已安排明天再复习");
+      updateErrorBadge();
+      updateGuidedBar();
+      renderErrors();
+    }));
+    el.querySelectorAll("[data-edel]").forEach((b) => b.addEventListener("click", () => {
+      delete meta.globalErrors[b.dataset.edel];
+      state.errorRevealedKeys = state.errorRevealedKeys.filter((key) => key !== b.dataset.edel);
+      saveMeta(); updateErrorBadge(); updateGuidedBar(); renderErrors();
+    }));
   }
 
   /* =========================================================
@@ -4127,37 +4474,51 @@
     }
   }
   function activateCourse(course, { remember = false } = {}) {
+    if (currentCourse && state.resumeCourseId === currentCourse.id) saveResume();
     state.shadowPlaying = false;
-    if (mediaRecorder) mediaRecorder.onstop = null;
-    for (const recognition of [speechRec, ftSpeechRec]) {
-      if (recognition) recognition.onresult = recognition.onerror = recognition.onend = null;
-    }
+    wasPlayingBeforeDict = false;
     stopRecording();
     stopReciteCapture();
     stopFulltextRec();
     stopAllAudio();
-    closeDictSheet();
-    for (const url of [state.shadowAudioUrl, state.reciteRecordedUrl]) {
-      if (url) URL.revokeObjectURL(url);
-    }
+    closeDictSheet(false);
     currentCourse = normalizeCourse(course);
     if (remember) {
       meta.currentCourseId = course.id;
       saveMeta();
     }
+    const progress = getProgress(currentCourse.id);
+    const resume = Logic.sanitizeResume(progress.resume, {
+      sentences: (currentCourse.sentences || []).length || 1,
+      quiz: (currentCourse.quiz || []).length || 1
+    });
     Object.assign(state, {
       guidedActive: false, showCelebration: false, vocabFilter: "ALL",
-      shadowIdx: 0, shadowLoopPlayed: 0, shadowFollow: true, shadowAudioUrl: null, shadowRecBoxOpen: false,
+      tab: resume.lastTab,
+      shadowIdx: resume.shadowIdx, shadowLoopPlayed: 0, shadowFollow: true, shadowRecBoxOpen: false,
       quizHintById: {}, quizStreak: 0,
-      reciteIdx: 0, reciteHintLevel: 0, reciteFeedback: null, reciteRecordedUrl: null, reciteKbOpen: false,
+      reciteIdx: resume.reciteIdx, reciteMode: resume.reciteMode,
+      reciteHintLevel: 0, reciteFeedback: null, reciteKbOpen: false,
       ftScope: "ALL", ftReport: null, ftPeeks: {}, ftTranscript: "", ftStartedAt: 0, ftKbOpen: false,
-      scramblePicked: [], scrambleResult: null
+      scramblePicked: [], scrambleResult: null,
+      errorFilter: resume.errorFilter, errorSourceFilter: resume.errorSourceFilter,
+      errorRevealedKeys: [], resumeCourseId: currentCourse.id, resumeUpdatedAt: resume.updatedAt,
+      resumeRestoring: true
     });
-    resetQuizSession("ALL", "ALL");
+    ftCommittedTranscript = "";
+    ftSessionBaseTranscript = "";
+    ftSessionFinalTranscript = "";
+    resetQuizSession(resume.quizFilter, resume.quizTag, {
+      seed: resume.quizShuffleSeed || undefined,
+      idx: resume.quizIdx,
+      restoreAnswers: true
+    });
     updateHeader();
     updateHeaderHeightVar();
     updateGuidedBar();
     switchTab(state.tab);
+    state.resumeRestoring = false;
+    state.resumeUpdatedAt = resume.updatedAt;
     if (bindShadowMediaSession.done) updateShadowMediaSession();
   }
   async function loadPreferredCourse({ refresh = false } = {}) {
@@ -4232,6 +4593,10 @@
       </button>`;
     }).join("");
     box.querySelectorAll("[data-switch-cid]").forEach((button) => button.addEventListener("click", async () => {
+      if (button.dataset.switchCid === getCourse()?.id) {
+        document.getElementById("courseModal").classList.remove("open");
+        return;
+      }
       const token = ++courseRequest;
       button.disabled = true;
       status.textContent = "正在加载课程…";
@@ -4277,7 +4642,17 @@
         if (state.shadowPlaying) playShadowCurrent();
       }
     });
-    document.getElementById("btnMuteToggle").addEventListener("click", () => { meta.muted = !meta.muted; if (meta.muted) stopAllAudio(); saveMeta(); updateHeader(); showToast(meta.muted ? "已静音" : "已开启声音"); });
+    document.getElementById("btnMuteToggle").addEventListener("click", () => {
+      meta.muted = !meta.muted;
+      if (meta.muted) {
+        state.shadowPlaying = false;
+        wasPlayingBeforeDict = false;
+        stopAllAudio();
+        syncShadowDock();
+        updateShadowMediaSession();
+      }
+      saveMeta(); updateHeader(); showToast(meta.muted ? "已静音，精听已暂停" : "已开启声音");
+    });
 
     // Floating 5-Icon Dock
     document.getElementById("dockLangBtn").addEventListener("click", () => {
@@ -4292,6 +4667,10 @@
       selectShadowSentence(state.shadowIdx + 1, state.shadowPlaying);
     });
     document.getElementById("dockPlayBtn").addEventListener("click", () => {
+      if (meta.muted && !state.shadowPlaying) {
+        showToast("已静音，先点右上角开启声音");
+        return;
+      }
       state.shadowPlaying = !state.shadowPlaying;
       if (state.shadowPlaying) {
         state.shadowFollow = true;
@@ -4307,15 +4686,14 @@
       state.shadowPopOpen = state.shadowPopOpen === "more" ? "" : "more";
       syncShadowDock();
     });
-    document.getElementById("btnPopRepeatOne").addEventListener("click", (e) => {
+    document.querySelectorAll("[data-shadow-mode]").forEach((button) => button.addEventListener("click", (e) => {
       e.stopPropagation();
-      state.shadowRepeatOne = !state.shadowRepeatOne;
-      state.shadowLoopTarget = state.shadowRepeatOne ? 0 : 1;
+      state.shadowMode = button.dataset.shadowMode;
       state.shadowLoopPlayed = 0;
       saveShadowPrefs();
       syncShadowDock();
-      showToast(state.shadowRepeatOne ? "已开启单句循环" : "已切换顺序连播");
-    });
+      showToast(state.shadowMode === "single" ? "单句循环" : (state.shadowMode === "step" ? "逐句暂停" : "顺序连播"));
+    }));
     document.getElementById("btnShadowFollow").addEventListener("click", () => {
       state.shadowFollow = true;
       shadowProgrammaticScroll = true;
@@ -4344,8 +4722,7 @@
       const btn = e.target.closest("[data-ploop]");
       if (!btn) return;
       e.stopPropagation();
-      state.shadowLoopTarget = Number(btn.dataset.ploop);
-      state.shadowRepeatOne = state.shadowLoopTarget === 0;
+      state.shadowRepeat = Number(btn.dataset.ploop);
       state.shadowLoopPlayed = 0;
       saveShadowPrefs();
       syncShadowDock();
@@ -4402,14 +4779,21 @@
     document.getElementById("btnPopRecToggle").addEventListener("click", (e) => { e.stopPropagation(); state.shadowRecBoxOpen = !state.shadowRecBoxOpen; syncShadowDock(); });
     document.getElementById("btnPopRecStart").addEventListener("click", () => { if (state.shadowRecording) stopRecording(); else startShadowRecording(); });
     document.getElementById("btnPopPlayMine").addEventListener("click", () => {
-      if (!state.shadowAudioUrl) return;
-      stopAllAudio(); unlockAudioOnGesture(); playMediaUrl(state.shadowAudioUrl, 1, null, () => showToast("请再点一次播放"));
+      const url = recordingUrl(shadowRecordings, "shadow");
+      if (!url) return;
+      state.shadowPlaying = false;
+      stopAllAudio(); unlockAudioOnGesture(); playMediaUrl(url, 1, null, () => showToast("请再点一次播放"));
+      syncShadowDock();
     });
     document.getElementById("btnPopPlayAB").addEventListener("click", () => {
-      if (!state.shadowAudioUrl) return;
+      const url = recordingUrl(shadowRecordings, "shadow");
       const curr = (getCourse().sentences || [])[state.shadowIdx];
-      if (!curr) return;
-      speakText(curr.en, meta.accent, () => { setTimeout(() => { playMediaUrl(state.shadowAudioUrl, 1); }, 250); }, null, { audioKey: curr.id });
+      if (!url || !curr) return;
+      state.shadowPlaying = false;
+      syncShadowDock();
+      speakText(curr.en, meta.accent, () => {
+        loopTimeout = setTimeout(() => { playMediaUrl(url, 1); }, 250);
+      }, null, { audioKey: curr.id, onError: () => {} });
     });
 
     // Dictionary Sheet + Closed-Loop Actions
@@ -4438,7 +4822,7 @@
     document.getElementById("dictGoQuizBtn").addEventListener("click", () => {
       const w = dictState.showingBase ? dictState.baseWord : dictState.activeWord;
       const tag = findRelatedQuizTag(w);
-      closeDictSheet();
+      closeDictSheet(false);
       resetQuizSession("ALL", tag || "ALL");
       switchTab("quiz");
       showToast(tag ? `已筛选「${tag}」语法题` : "已跳转至本课语法题");
@@ -4506,6 +4890,13 @@
     updateHeader();
     updateHeaderHeightVar();
     window.addEventListener("resize", updateHeaderHeightVar);
+    window.addEventListener("beforeunload", () => {
+      saveResume();
+      for (const map of [shadowRecordings, reciteRecordings]) {
+        for (const url of map.values()) { try { URL.revokeObjectURL(url); } catch (e) {} }
+        map.clear();
+      }
+    });
     updateGuidedBar();
     startCatalog();
   }

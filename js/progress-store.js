@@ -11,7 +11,8 @@
   const idOK = (id) => typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id) &&
     !Object.prototype.hasOwnProperty.call(Object.prototype, id);
   const number = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
-  const progressFields = ["shadowDone", "recited", "mastered", "quizResults"];
+  const progressFields = ["shadowDone", "recited", "mastered", "quizResults", "vocabSeen"];
+  const resumeValue = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
   const metaChecks = {
     currentCourseId: idOK,
     accent: (v) => v === "us" || v === "uk",
@@ -20,12 +21,15 @@
     shadowPause: (v) => v === "auto" || number(v),
     shadowLoopTarget: number,
     shadowRepeatOne: (v) => typeof v === "boolean",
+    shadowMode: (v) => ["sequence", "single", "step"].includes(v),
+    shadowRepeat: (v) => [1, 2, 3, 5].includes(v),
     lastBackupAt: number,
     streakDays: number,
     lastStudyDate: (v) => typeof v === "string",
     todayCount: number,
     todayDate: (v) => typeof v === "string",
-    globalErrors: (v) => record(v) && Object.values(v).every((e) => record(e) && typeof e.key === "string" && typeof e.title === "string"),
+    globalErrors: (v) => record(v) && Object.values(v).every((e) => record(e) && typeof e.key === "string" && typeof e.title === "string" &&
+      ["stage", "streak", "wrongCount", "nextReviewAt", "lastReviewedAt"].every((key) => !has(e, key) || number(e[key]))),
     fulltextHistory: (v) => record(v) && Object.values(v).every(record)
   };
 
@@ -43,14 +47,21 @@
     const progress = Object.create(null);
     for (const [id, item] of Object.entries(value.progress)) {
       if (!idOK(id) || !record(item)) throw new Error(`备份中的课程进度无效：${id}`);
-      progress[id] = Object.fromEntries(progressFields.map((field) => {
+      const entry = Object.fromEntries(progressFields.map((field) => {
         const values = has(item, field) ? item[field] : {};
         if (!record(values) || !Object.keys(values).every(idOK) ||
-            (field === "quizResults" && !Object.values(values).every((r) => record(r) && typeof r.correct === "boolean"))) {
+            (field === "quizResults" && !Object.values(values).every((r) => record(r) && typeof r.correct === "boolean" &&
+              (!has(r, "quality") || typeof r.quality === "string")))) {
           throw new Error(`备份中的进度无效：${id} / ${field}`);
         }
         return [field, values];
       }));
+      const resume = has(item, "resume") ? item.resume : {};
+      if (!record(resume) || !Object.entries(resume).every(([key, value]) => idOK(key) && resumeValue(value))) {
+        throw new Error(`备份中的进度无效：${id} / resume`);
+      }
+      entry.resume = resume;
+      progress[id] = entry;
     }
     return { meta, progress, legacyCourses: legacy ? value.courses : [] };
   }
