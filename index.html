@@ -752,6 +752,8 @@
     letter-spacing: -0.01em;
   }
   .reader-row.active .reader-en { color: #0F172A; }
+  .reader-row.out-of-scope { opacity: 0.42; }
+  .reader-row.out-of-scope.active { opacity: 1; }
   .reader-zh {
     font-size: 13px;
     color: var(--ink-2);
@@ -1392,6 +1394,12 @@
 <div class="shadow-dock-wrap" id="shadowDockWrap">
   <div class="shadow-dock">
     <div class="dock-popover right" id="popMore">
+      <div class="pop-section-lbl">播放范围</div>
+      <div class="pop-pills">
+        <button class="mini-pill" data-shadow-scope="required" type="button">今日必做</button>
+        <button class="mini-pill" data-shadow-scope="all" type="button">全部句子</button>
+        <button class="mini-pill" data-shadow-scope="core" type="button">课文原句</button>
+      </div>
       <div class="pop-section-lbl">播放方式</div>
       <div class="pop-pills">
         <button class="mini-pill" data-shadow-mode="sequence" type="button">顺序连播</button>
@@ -1605,6 +1613,7 @@
     shadowLoopTarget: 1,
     shadowRepeatOne: false,
     shadowMode: "sequence",
+    shadowScope: "required",
     shadowRepeat: 1,
     lastBackupAt: Date.now(),
     streakDays: 0,
@@ -1630,6 +1639,7 @@
     shadowIdx: 0,
     shadowPlaying: false,
     shadowMode: "sequence", // sequence | single | step
+    shadowScope: "required", // required | all | core
     shadowRepeat: 1, // 1 | 2 | 3 | 5, independent from mode
     shadowLoopPlayed: 0,
     shadowFollow: true,
@@ -1722,6 +1732,7 @@
     if (meta.shadowPause !== undefined) state.shadowPause = meta.shadowPause;
     const shadowPrefs = Logic.migrateShadowPrefs(meta);
     state.shadowMode = shadowPrefs.mode;
+    state.shadowScope = ["required", "all", "core"].includes(meta.shadowScope) ? meta.shadowScope : "required";
     state.shadowRepeat = shadowPrefs.repeat;
     meta.shadowMode = shadowPrefs.mode;
     meta.shadowRepeat = shadowPrefs.repeat;
@@ -1730,6 +1741,7 @@
     meta.shadowRate = state.shadowRate;
     meta.shadowPause = state.shadowPause;
     meta.shadowMode = state.shadowMode;
+    meta.shadowScope = state.shadowScope;
     meta.shadowRepeat = state.shadowRepeat;
     // Keep legacy fields readable by older builds without letting them
     // overwrite the independent mode/repeat settings in this build.
@@ -2698,6 +2710,7 @@
   function calcStats(c, prog) {
     const dose = getCourseDose(c);
     const required = new Set(dose.requiredIds);
+    const inScope = new Set(shadowScopeIndices(c));
     const totalSent = dose.requiredTotal || 1;
     const totalQuiz = (c.quiz || []).length || 1;
     const recitedCount = (c.sentences || []).filter((s) => required.has(s.id) && prog.recited?.[s.id]).length;
@@ -3258,26 +3271,39 @@
       loopBox.dataset.ready = "1";
     }
   }
+  const SHADOW_SCOPE_LABELS = { required: "今日必做", all: "全部句子", core: "课文原句" };
+  function shadowScopeIndices(course = getCourse()) {
+    const sents = (course && course.sentences) || [];
+    if (state.shadowScope === "all") return sents.map((s, i) => i);
+    if (state.shadowScope === "core") {
+      const core = sents.map((s, i) => Logic.isCoreSentence(s) ? i : -1).filter((i) => i >= 0);
+      return core.length ? core : sents.map((s, i) => i);
+    }
+    const required = requiredSentenceSet(course);
+    const idxs = sents.map((s, i) => required.has(s.id) ? i : -1).filter((i) => i >= 0);
+    return idxs.length ? idxs : sents.map((s, i) => i);
+  }
   function syncShadowDock() {
     const c = getCourse();
     const sents = c.sentences || [];
     const total = sents.length || 1;
     const idx = Math.min(total - 1, Math.max(0, state.shadowIdx));
     ensureShadowPopPills();
-    document.getElementById("dockFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
-    const dose = getCourseDose(getCourse());
-    const required = new Set(dose.requiredIds);
-    const current = (getCourse().sentences || [])[idx];
-    const requiredPos = dose.requiredIds.indexOf(current?.id);
-    document.getElementById("dockPos").textContent = requiredPos >= 0
-      ? `必做 ${requiredPos + 1}/${dose.requiredTotal} · 拓展 ${dose.extensionTotal} 可选`
-      : `拓展句（可选）· 必做 ${dose.requiredTotal} 句`;
+    const scopeIdxs = shadowScopeIndices(c);
+    const scopePos = scopeIdxs.indexOf(idx);
+    document.getElementById("dockFill").style.width = scopePos >= 0
+      ? `${Math.round(((scopePos + 1) / scopeIdxs.length) * 100)}%`
+      : `${Math.round(((idx + 1) / total) * 100)}%`;
+    document.getElementById("dockPos").textContent = scopePos >= 0
+      ? `第 ${scopePos + 1}/${scopeIdxs.length} 句 · ${SHADOW_SCOPE_LABELS[state.shadowScope]}`
+      : `范围外单句 · 本轮 ${SHADOW_SCOPE_LABELS[state.shadowScope]} ${scopeIdxs.length} 句`;
     document.getElementById("dockLangLbl").textContent = state.shadowLangMode === "both" ? "中英" : (state.shadowLangMode === "en" ? "纯英" : "纯中");
     document.getElementById("dockMoreBtn").classList.toggle("active", state.shadowPopOpen === "more");
     document.getElementById("popMore").classList.toggle("open", state.shadowPopOpen === "more");
     document.getElementById("dockPlayIcon").innerHTML = state.shadowPlaying
       ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
       : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+    document.querySelectorAll("[data-shadow-scope]").forEach((b) => b.classList.toggle("active", state.shadowScope === b.dataset.shadowScope));
     document.querySelectorAll("[data-shadow-mode]").forEach((b) => b.classList.toggle("active", state.shadowMode === b.dataset.shadowMode));
     document.querySelectorAll("[data-prate]").forEach((b) => b.classList.toggle("active", Number(state.shadowRate) === Number(b.dataset.prate)));
     document.querySelectorAll("[data-ppause]").forEach((b) => b.classList.toggle("active", String(state.shadowPause) === String(b.dataset.ppause)));
@@ -3402,7 +3428,7 @@
       const showZh = state.shadowLangMode !== "en";
       return `
         ${header}
-        <div class="reader-row ${isAct ? "active" : ""}" data-ridx="${idx}">
+        <div class="reader-row ${isAct ? "active" : ""}${inScope.has(idx) ? "" : " out-of-scope"}" data-ridx="${idx}">
           <span class="reader-dot ${isDone ? "done" : ""}"></span>
           <div class="reader-body">
             ${showEn ? `<div class="reader-en ${state.shadowProsody ? "prosody-on" : ""}">${state.shadowProsody ? renderProsodyMarked(s, true) : renderTappableEnglish(s.en, true)}</div>` : ""}
@@ -3435,16 +3461,29 @@
   function nextShadowIndex() {
     const c = getCourse();
     const sents = c.sentences || [];
-    if (!sents.length) return 0;
     const prog = getProgress(c.id);
-    // Sequence playback follows the visible list order, extension
-    // sentences included. Required/extension only affects dose stats;
-    // silently skipping listed sentences feels like a playback bug.
-    for (let step = 1; step <= sents.length; step++) {
-      const cand = (state.shadowIdx + step) % sents.length;
+    // Advance only inside the explicit playback scope, in list order,
+    // and stop at the end of the round instead of wrapping forever.
+    for (const cand of shadowScopeIndices(c)) {
+      if (cand <= state.shadowIdx) continue;
       if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
     }
-    return (state.shadowIdx + 1) % sents.length;
+    return -1;
+  }
+  function moveShadowInScope(delta, playNow) {
+    const scopeIdxs = shadowScopeIndices();
+    if (!scopeIdxs.length) return;
+    const pos = scopeIdxs.indexOf(state.shadowIdx);
+    let target;
+    if (pos >= 0) target = scopeIdxs[pos + delta];
+    else target = delta > 0
+      ? scopeIdxs.find((i) => i > state.shadowIdx)
+      : [...scopeIdxs].reverse().find((i) => i < state.shadowIdx);
+    if (target === undefined) {
+      showToast(delta > 0 ? "已是本轮最后一句" : "已是本轮第一句");
+      return;
+    }
+    selectShadowSentence(target, playNow);
   }
   function updateShadowMediaSession() {
     if (!navigator.mediaSession || typeof MediaMetadata !== "function") return;
@@ -3478,11 +3517,11 @@
     }));
     safe(() => navigator.mediaSession.setActionHandler("previoustrack", () => {
       if (state.tab !== "shadow") return;
-      selectShadowSentence(state.shadowIdx - 1, true);
+      moveShadowInScope(-1, true);
     }));
     safe(() => navigator.mediaSession.setActionHandler("nexttrack", () => {
       if (state.tab !== "shadow") return;
-      selectShadowSentence(state.shadowIdx + 1, true);
+      moveShadowInScope(1, true);
     }));
   }
   function playShadowKeepAlive() {
@@ -3516,7 +3555,10 @@
     const expectedIdx = state.shadowIdx;
     const expectedCourseId = c.id;
     prefetchShadowWindow();
-    if (state.shadowMode === "sequence") preloadNextShadowMp3(sents[nextShadowIndex()]);
+    if (state.shadowMode === "sequence") {
+      const upcoming = nextShadowIndex();
+      if (upcoming >= 0) preloadNextShadowMp3(sents[upcoming]);
+    }
     speakText(curr.en, meta.accent, () => {
       if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx || getCourse()?.id !== expectedCourseId) return;
       const prog = getProgress(expectedCourseId);
@@ -3552,7 +3594,16 @@
       loopTimeout = setTimeout(() => {
         if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
         if (state.shadowMode === "sequence") {
-          state.shadowIdx = nextShadowIndex();
+          const nextIdx = nextShadowIndex();
+          if (nextIdx < 0) {
+            state.shadowPlaying = false;
+            stopAllAudio();
+            syncShadowDock();
+            updateShadowMediaSession();
+            showToast(`本轮${SHADOW_SCOPE_LABELS[state.shadowScope]}已播完`);
+            return;
+          }
+          state.shadowIdx = nextIdx;
           saveResume();
           syncShadowCursor({ follow: state.shadowFollow });
         }
@@ -4697,10 +4748,10 @@
       renderShadow();
     });
     document.getElementById("dockPrevBtn").addEventListener("click", () => {
-      selectShadowSentence(state.shadowIdx - 1, state.shadowPlaying);
+      moveShadowInScope(-1, state.shadowPlaying);
     });
     document.getElementById("dockNextBtn").addEventListener("click", () => {
-      selectShadowSentence(state.shadowIdx + 1, state.shadowPlaying);
+      moveShadowInScope(1, state.shadowPlaying);
     });
     document.getElementById("dockPlayBtn").addEventListener("click", () => {
       if (meta.muted && !state.shadowPlaying) {
@@ -4722,6 +4773,19 @@
       state.shadowPopOpen = state.shadowPopOpen === "more" ? "" : "more";
       syncShadowDock();
     });
+    document.querySelectorAll("[data-shadow-scope]").forEach((button) => button.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.shadowScope = button.dataset.shadowScope;
+      state.shadowLoopPlayed = 0;
+      saveShadowPrefs();
+      const scopeIdxs = shadowScopeIndices();
+      if (!scopeIdxs.includes(state.shadowIdx) && scopeIdxs.length) {
+        state.shadowIdx = scopeIdxs[0];
+        saveResume();
+      }
+      renderShadow();
+      showToast(`${SHADOW_SCOPE_LABELS[state.shadowScope]} · 共 ${scopeIdxs.length} 句`);
+    }));
     document.querySelectorAll("[data-shadow-mode]").forEach((button) => button.addEventListener("click", (e) => {
       e.stopPropagation();
       state.shadowMode = button.dataset.shadowMode;
