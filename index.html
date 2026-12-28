@@ -1707,6 +1707,8 @@
   let analyser = null;
   let waveRaf = null;
   let speechRec = null;
+  let reciteCaptureToken = 0;
+  let reciteStopRequested = false;
   let dictState = { activeWord: "", baseWord: "", showingBase: false, contextSentence: "" };
 
   function loadMeta() {
@@ -3433,11 +3435,13 @@
   function nextShadowIndex() {
     const c = getCourse();
     const sents = c.sentences || [];
+    if (!sents.length) return 0;
     const prog = getProgress(c.id);
-    const required = requiredSentenceSet(c);
+    // Sequence playback follows the visible list order, extension
+    // sentences included. Required/extension only affects dose stats;
+    // silently skipping listed sentences feels like a playback bug.
     for (let step = 1; step <= sents.length; step++) {
       const cand = (state.shadowIdx + step) % sents.length;
-      if (!required.has(sents[cand].id)) continue;
       if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
     }
     return (state.shadowIdx + 1) % sents.length;
@@ -4284,14 +4288,21 @@
   async function startReciteCapture(curr) {
     const targetCourseId = getCourse().id;
     const targetSentenceId = curr.id;
+    const myToken = ++reciteCaptureToken;
+    reciteStopRequested = false;
     stopAllAudio();
     stopRecording();
     state.reciteFeedback = null;
     if (state.recitePureRecord) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("当前浏览器不支持录音"); return; }
+      state.reciteListening = true; renderRecite();
       try {
         setAudioSession("play-and-record");
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (myToken !== reciteCaptureToken) {
+          try { stream.getTracks().forEach((track) => track.stop()); } catch (e) {}
+          return;
+        }
         recStream = stream; recChunks = [];
         const mime = pickRecorderMime();
         mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
@@ -4299,11 +4310,16 @@
         mediaRecorder.onstop = () => {
           setRecording(reciteRecordings, "recite", targetCourseId, targetSentenceId,
             URL.createObjectURL(new Blob(recChunks, { type: mime || "audio/mp4" })));
-          state.reciteListening = false; setAudioSession("playback");
-          if (state.tab === "recite") renderRecite();
+          if (myToken === reciteCaptureToken) {
+            state.reciteListening = false; setAudioSession("playback");
+            if (state.tab === "recite") renderRecite();
+          }
         };
         mediaRecorder.start(); state.reciteListening = true; renderRecite();
-      } catch (e) { showToast("无法开启麦克风，请检查权限"); }
+      } catch (e) {
+        if (myToken === reciteCaptureToken) { state.reciteListening = false; renderRecite(); }
+        showToast("无法开启麦克风，请检查权限");
+      }
       return;
     }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -4314,20 +4330,40 @@
       speechRec.lang = meta.accent === "uk" ? "en-GB" : "en-US";
       speechRec.interimResults = false; speechRec.maxAlternatives = 1;
       speechRec.onresult = (ev) => {
+        if (myToken !== reciteCaptureToken) return;
         const t = ev.results?.[0]?.[0]?.transcript || "";
         state.reciteListening = false; setAudioSession("playback");
         if (t) applyReciteFeedback(curr, t); else renderRecite();
       };
-      speechRec.onerror = () => { state.reciteListening = false; setAudioSession("playback"); showToast("未听清，请再试一次"); renderRecite(); };
-      speechRec.onend = () => { if (state.reciteListening) { state.reciteListening = false; setAudioSession("playback"); renderRecite(); } };
+      speechRec.onerror = (ev) => {
+        if (myToken !== reciteCaptureToken) return;
+        state.reciteListening = false; setAudioSession("playback");
+        const code = ev && ev.error;
+        if (!(reciteStopRequested && (code === "aborted" || code === "no-speech"))) {
+          showToast("未听清，请再试一次");
+        }
+        renderRecite();
+      };
+      speechRec.onend = () => {
+        if (myToken !== reciteCaptureToken) return;
+        if (state.reciteListening) { state.reciteListening = false; setAudioSession("playback"); renderRecite(); }
+      };
       speechRec.start(); state.reciteListening = true; renderRecite();
     } catch (e) { state.reciteListening = false; showToast("语音识别启动失败"); }
   }
   function stopReciteCapture() {
-    try { if (speechRec) { speechRec.stop(); speechRec = null; } } catch (e) {}
+    reciteStopRequested = true;
+    // Keep speechRec referenced until its result/end arrives so a
+    // stop after speaking can still score; the token guards stale
+    // callbacks if a new capture starts first.
+    try { if (speechRec) speechRec.stop(); } catch (e) {}
     try { if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); } catch (e) {}
     if (recStream) { try { recStream.getTracks().forEach((t) => t.stop()); } catch (e) {} recStream = null; }
+    const wasListening = state.reciteListening;
     state.reciteListening = false;
+    // Reflect the tap immediately. iOS may delay or never fire
+    // recognition onend, which previously left the red button stuck.
+    if (wasListening && state.tab === "recite") renderRecite();
   }
 
   /* =========================================================
