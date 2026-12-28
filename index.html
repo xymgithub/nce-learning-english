@@ -2710,7 +2710,6 @@
   function calcStats(c, prog) {
     const dose = getCourseDose(c);
     const required = new Set(dose.requiredIds);
-    const inScope = new Set(shadowScopeIndices(c));
     const totalSent = dose.requiredTotal || 1;
     const totalQuiz = (c.quiz || []).length || 1;
     const recitedCount = (c.sentences || []).filter((s) => required.has(s.id) && prog.recited?.[s.id]).length;
@@ -3411,6 +3410,7 @@
     const c = getCourse();
     const sents = c.sentences || [];
     const prog = getProgress(c.id);
+    const inScope = new Set(shadowScopeIndices(c));
     const el = document.getElementById("view-shadow");
     if (!sents.length) { el.innerHTML = `<div class="card empty-state">本课暂无精听句子。</div>`; return; }
     if (state.shadowIdx >= sents.length) state.shadowIdx = 0;
