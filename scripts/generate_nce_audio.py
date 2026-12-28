@@ -180,7 +180,15 @@ def synth_edge(text: str, accent: str, out_path: Path, force: bool, attempts: in
     import asyncio
     import time
 
-    import edge_tts
+    try:
+        import edge_tts
+    except ImportError:
+        # The publish workflow does not install edge-tts yet; bootstrap it
+        # here so the workflow file does not need to change.
+        subprocess.check_call(
+            [sys.executable, "-m", "pip", "install", "--quiet", "edge-tts==7.4.3"]
+        )
+        import edge_tts
 
     info = EDGE_VOICES[accent]
     out_path.parent.mkdir(parents=True, exist_ok=True)
