@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 1,
+  "dataVersion": 2,
   "id": "nce1_l47_48",
   "book": 1,
   "lesson": "47-48",
@@ -178,7 +178,7 @@
       "examples": [
         "Do you want a cup?",
         "Do you want any sugar?",
-        "Do you want one? Yes, please."
+        "Do you want one?"
       ]
     },
     {
@@ -186,7 +186,7 @@
       "formula": "I like honey, but I don't want any.\nShe likes biscuits, but she doesn't want one.",
       "note": "喜欢不等于现在想要，这是本课最重要的对比。第三人称单数 likes 加 -s，否定用 doesn't 加动词原形（doesn't want，不是 doesn't wants）；I / you / they 用 don't。",
       "examples": [
-        "Yes, I do. I like pure honey, but I don't want any.",
+        "I like pure honey, but I don't want any.",
         "Christine likes biscuits, but she doesn't want one.",
         "They like eggs, but they don't want any."
       ]
@@ -347,35 +347,65 @@
     {
       "id": "s11",
       "group": "L47 课文原句",
-      "en": "Do you like biscuits? Yes, I do.",
-      "zh": "你喜欢饼干吗？是的，我喜欢。",
-      "marked": "<span class=\"weak\">Do you</span> <strong>like</strong> <strong>biscuits?</strong> <strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
+      "en": "Do you like biscuits?",
+      "zh": "你喜欢饼干吗？",
+      "marked": "<span class=\"weak\">Do you</span> <strong>like</strong> <strong>biscuits?</strong>",
       "chunks": [
-        "Do you like biscuits?",
-        "Yes, I do."
+        "Do you",
+        "like biscuits?"
       ],
       "distractors": [
-        "Do you like biscuits? No, I don't.",
-        "Do you want biscuits? Yes, please."
+        "Do you like coffee?",
+        "Do you want biscuits?"
       ]
     },
     {
       "id": "s12",
       "group": "L47 课文原句",
-      "en": "Do you want one? Yes, please.",
-      "zh": "你想要一块吗？好的，请给我。",
-      "marked": "<span class=\"weak\">Do you</span> <strong>want</strong> <strong>one?</strong> <strong>Yes</strong>, <strong>please</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Do you want one?",
-        "Yes, please."
+        "Yes,",
+        "I do."
       ],
       "distractors": [
-        "Do you want one? No, thank you.",
-        "Do you like one? Yes, I do."
+        "No, I don't.",
+        "Yes, she does."
       ]
     },
     {
       "id": "s13",
+      "group": "L47 课文原句",
+      "en": "Do you want one?",
+      "zh": "你想要一块吗？",
+      "marked": "<span class=\"weak\">Do you</span> <strong>want</strong> <strong>one?</strong>",
+      "chunks": [
+        "Do you",
+        "want one?"
+      ],
+      "distractors": [
+        "Do you want any?",
+        "Do you like one?"
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L47 课文原句",
+      "en": "Yes, please.",
+      "zh": "好的，请给我。",
+      "marked": "<strong>Yes</strong>, <strong>please</strong>.",
+      "chunks": [
+        "Yes,",
+        "please."
+      ],
+      "distractors": [
+        "No, thank you.",
+        "Yes, I do."
+      ]
+    },
+    {
+      "id": "s15",
       "group": "L48 like 问答操练",
       "en": "Do you like butter?",
       "zh": "你喜欢黄油吗？",
@@ -390,15 +420,30 @@
       ]
     },
     {
-      "id": "s14",
+      "id": "s16",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like butter, but I don't want any.",
-      "zh": "喜欢。我喜欢黄油，但我现在不想要。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>butter</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>any</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L48 like 问答操练",
+      "en": "I like butter, but I don't want any.",
+      "zh": "我喜欢黄油，但我现在不想要。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>butter</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>any</strong>.",
+      "chunks": [
         "I like butter,",
-        "but I don't want any."
+        "but I",
+        "don't want any."
       ],
       "distractors": [
         "Yes, I do. I like butter, but I don't want one.",
@@ -406,7 +451,7 @@
       ]
     },
     {
-      "id": "s15",
+      "id": "s18",
       "group": "L48 like 问答操练",
       "en": "Do you like pure honey?",
       "zh": "你喜欢纯蜂蜜吗？",
@@ -421,15 +466,30 @@
       ]
     },
     {
-      "id": "s16",
+      "id": "s19",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like pure honey, but I don't want any.",
-      "zh": "喜欢。我喜欢纯蜂蜜，但我现在不想要。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>pure</strong> <strong>honey</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>any</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L48 like 问答操练",
+      "en": "I like pure honey, but I don't want any.",
+      "zh": "我喜欢纯蜂蜜，但我现在不想要。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>pure</strong> <strong>honey</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>any</strong>.",
+      "chunks": [
         "I like pure honey,",
-        "but I don't want any."
+        "but I",
+        "don't want any."
       ],
       "distractors": [
         "Yes, I do. I like pure honey, but I don't want one.",
@@ -437,7 +497,7 @@
       ]
     },
     {
-      "id": "s17",
+      "id": "s21",
       "group": "L48 like 问答操练",
       "en": "Do you like Scotch whisky?",
       "zh": "你喜欢苏格兰威士忌吗？",
@@ -452,15 +512,30 @@
       ]
     },
     {
-      "id": "s18",
+      "id": "s22",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like Scotch whisky, but I don't want any.",
-      "zh": "喜欢。我喜欢苏格兰威士忌，但我现在不想要。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>Scotch</strong> <strong>whisky</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>any</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L48 like 问答操练",
+      "en": "I like Scotch whisky, but I don't want any.",
+      "zh": "我喜欢苏格兰威士忌，但我现在不想要。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>Scotch</strong> <strong>whisky</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>any</strong>.",
+      "chunks": [
         "I like Scotch whisky,",
-        "but I don't want any."
+        "but I",
+        "don't want any."
       ],
       "distractors": [
         "Yes, I do. I like Scotch whisky, but I don't want one.",
@@ -468,7 +543,7 @@
       ]
     },
     {
-      "id": "s19",
+      "id": "s24",
       "group": "L48 like 问答操练",
       "en": "Do you like fresh eggs?",
       "zh": "你喜欢新鲜的鸡蛋吗？",
@@ -483,15 +558,30 @@
       ]
     },
     {
-      "id": "s20",
+      "id": "s25",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like fresh eggs, but I don't want one.",
-      "zh": "喜欢。我喜欢新鲜的鸡蛋，但我现在不想要一个。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>fresh</strong> <strong>eggs</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L48 like 问答操练",
+      "en": "I like fresh eggs, but I don't want one.",
+      "zh": "我喜欢新鲜的鸡蛋，但我现在不想要一个。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>fresh</strong> <strong>eggs</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "chunks": [
         "I like fresh eggs,",
-        "but I don't want one."
+        "but I",
+        "don't want one."
       ],
       "distractors": [
         "Yes, I do. I like fresh eggs, but I don't want any.",
@@ -499,7 +589,7 @@
       ]
     },
     {
-      "id": "s21",
+      "id": "s27",
       "group": "L48 like 问答操练",
       "en": "Do you like sweet oranges?",
       "zh": "你喜欢甜橙子吗？",
@@ -514,15 +604,30 @@
       ]
     },
     {
-      "id": "s22",
+      "id": "s28",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like sweet oranges, but I don't want one.",
-      "zh": "喜欢。我喜欢甜橙子，但我现在不想要一个。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>sweet</strong> <strong>oranges</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L48 like 问答操练",
+      "en": "I like sweet oranges, but I don't want one.",
+      "zh": "我喜欢甜橙子，但我现在不想要一个。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>sweet</strong> <strong>oranges</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "chunks": [
         "I like sweet oranges,",
-        "but I don't want one."
+        "but I",
+        "don't want one."
       ],
       "distractors": [
         "Yes, I do. I like sweet oranges, but I don't want any.",
@@ -530,7 +635,7 @@
       ]
     },
     {
-      "id": "s23",
+      "id": "s30",
       "group": "L48 like 问答操练",
       "en": "Do you like ripe bananas?",
       "zh": "你喜欢成熟的香蕉吗？",
@@ -545,15 +650,30 @@
       ]
     },
     {
-      "id": "s24",
+      "id": "s31",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like ripe bananas, but I don't want one.",
-      "zh": "喜欢。我喜欢成熟的香蕉，但我现在不想要一根。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>ripe</strong> <strong>bananas</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L48 like 问答操练",
+      "en": "I like ripe bananas, but I don't want one.",
+      "zh": "我喜欢成熟的香蕉，但我现在不想要一根。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>ripe</strong> <strong>bananas</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "chunks": [
         "I like ripe bananas,",
-        "but I don't want one."
+        "but I",
+        "don't want one."
       ],
       "distractors": [
         "Yes, I do. I like ripe bananas, but I don't want any.",
@@ -561,7 +681,7 @@
       ]
     },
     {
-      "id": "s25",
+      "id": "s33",
       "group": "L48 like 问答操练",
       "en": "Do you like choice apples?",
       "zh": "你喜欢上等的苹果吗？",
@@ -576,15 +696,30 @@
       ]
     },
     {
-      "id": "s26",
+      "id": "s34",
       "group": "L48 like 问答操练",
-      "en": "Yes, I do. I like choice apples, but I don't want one.",
-      "zh": "喜欢。我喜欢上等的苹果，但我现在不想要一个。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">I do. I</span> <strong>like</strong> <strong>choice</strong> <strong>apples</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "en": "Yes, I do.",
+      "zh": "是的，我喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">I</span> <strong>do</strong>.",
       "chunks": [
-        "Yes, I do.",
+        "Yes,",
+        "I do."
+      ],
+      "distractors": [
+        "No, I don't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L48 like 问答操练",
+      "en": "I like choice apples, but I don't want one.",
+      "zh": "我喜欢上等的苹果，但我现在不想要一个。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>choice</strong> <strong>apples</strong>, <span class=\"weak\">but I</span> <strong>don't</strong> <strong>want</strong> <strong>one</strong>.",
+      "chunks": [
         "I like choice apples,",
-        "but I don't want one."
+        "but I",
+        "don't want one."
       ],
       "distractors": [
         "Yes, I do. I like choice apples, but I don't want any.",
@@ -592,7 +727,7 @@
       ]
     },
     {
-      "id": "s27",
+      "id": "s36",
       "group": "L48 like 与 want 对比",
       "en": "He likes honey, but he doesn't want any.",
       "zh": "他喜欢蜂蜜，但他现在不想要。",
@@ -608,7 +743,7 @@
       ]
     },
     {
-      "id": "s28",
+      "id": "s37",
       "group": "L48 like 与 want 对比",
       "en": "She likes ripe bananas, but she doesn't want one.",
       "zh": "她喜欢成熟的香蕉，但她现在不想要一根。",
@@ -624,7 +759,7 @@
       ]
     },
     {
-      "id": "s29",
+      "id": "s38",
       "group": "L48 like 与 want 对比",
       "en": "They like eggs, but they don't want any.",
       "zh": "他们喜欢鸡蛋，但他们现在不想要。",
@@ -640,7 +775,7 @@
       ]
     },
     {
-      "id": "s30",
+      "id": "s39",
       "group": "L48 like 与 want 对比",
       "en": "Christine likes biscuits, but she doesn't want one.",
       "zh": "克里斯廷喜欢饼干，但她现在不想要一块。",
@@ -656,7 +791,7 @@
       ]
     },
     {
-      "id": "s31",
+      "id": "s40",
       "group": "L48 like 与 want 对比",
       "en": "We like jam, but we don't want any.",
       "zh": "我们喜欢果酱，但我们现在不想要。",
@@ -672,7 +807,7 @@
       ]
     },
     {
-      "id": "s32",
+      "id": "s41",
       "group": "L48 like 与 want 对比",
       "en": "I like wine, but I don't want any.",
       "zh": "我喜欢酒，但我现在不想要。",
@@ -688,7 +823,7 @@
       ]
     },
     {
-      "id": "s33",
+      "id": "s42",
       "group": "L48 like 与 want 对比",
       "en": "I like beer, but I don't want any.",
       "zh": "我喜欢啤酒，但我现在不想要。",
@@ -704,7 +839,7 @@
       ]
     },
     {
-      "id": "s34",
+      "id": "s43",
       "group": "L48 like 与 want 对比",
       "en": "Ann likes black coffee, but she doesn't like milk in it.",
       "zh": "安喜欢不加奶的咖啡，但她不喜欢在里面加牛奶。",
@@ -720,7 +855,7 @@
       ]
     },
     {
-      "id": "s35",
+      "id": "s44",
       "group": "L48 want 问答操练",
       "en": "Do you want any jam?",
       "zh": "你想要果酱吗？",
@@ -735,22 +870,37 @@
       ]
     },
     {
-      "id": "s36",
+      "id": "s45",
       "group": "L48 want 问答操练",
-      "en": "Yes, please. I want some jam.",
-      "zh": "好的，请给我。我想要一些果酱。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">please. I</span> <strong>want</strong> <span class=\"weak\">some</span> <strong>jam</strong>.",
+      "en": "Yes, please.",
+      "zh": "好的，请给我。",
+      "marked": "<strong>Yes</strong>, <strong>please</strong>.",
       "chunks": [
-        "Yes, please.",
-        "I want some jam."
+        "Yes,",
+        "please."
       ],
       "distractors": [
-        "No, thank you. I don't want any jam.",
-        "Yes, please. I want some honey."
+        "No, thank you.",
+        "Yes, I do."
       ]
     },
     {
-      "id": "s37",
+      "id": "s46",
+      "group": "L48 want 问答操练",
+      "en": "I want some jam.",
+      "zh": "我想要一些果酱。",
+      "marked": "<span class=\"weak\">I</span> <strong>want</strong> <span class=\"weak\">some</span> <strong>jam</strong>.",
+      "chunks": [
+        "I want",
+        "some jam."
+      ],
+      "distractors": [
+        "I don't want any jam.",
+        "I want some honey."
+      ]
+    },
+    {
+      "id": "s47",
       "group": "L48 want 问答操练",
       "en": "Do you want an apple?",
       "zh": "你想要一个苹果吗？",
@@ -765,22 +915,37 @@
       ]
     },
     {
-      "id": "s38",
+      "id": "s48",
       "group": "L48 want 问答操练",
-      "en": "No, thank you. I don't want an apple.",
-      "zh": "不用了，谢谢。我不想要苹果。",
-      "marked": "<strong>No</strong>, <strong>thank</strong> <span class=\"weak\">you. I</span> <strong>don't</strong> <strong>want</strong> <span class=\"weak\">an</span> <strong>apple</strong>.",
+      "en": "No, thank you.",
+      "zh": "不用了，谢谢。",
+      "marked": "<strong>No</strong>, <strong>thank</strong> <strong>you</strong>.",
       "chunks": [
-        "No, thank you.",
-        "I don't want an apple."
+        "No,",
+        "thank you."
       ],
       "distractors": [
-        "Yes, please. I want an apple.",
-        "No, thank you. I don't want an orange."
+        "Yes, please.",
+        "No, I don't."
       ]
     },
     {
-      "id": "s39",
+      "id": "s49",
+      "group": "L48 want 问答操练",
+      "en": "I don't want an apple.",
+      "zh": "我不想要苹果。",
+      "marked": "<span class=\"weak\">I</span> <strong>don't</strong> <strong>want</strong> <span class=\"weak\">an</span> <strong>apple</strong>.",
+      "chunks": [
+        "I don't want",
+        "an apple."
+      ],
+      "distractors": [
+        "I want an apple.",
+        "I don't want an orange."
+      ]
+    },
+    {
+      "id": "s50",
       "group": "L48 want 问答操练",
       "en": "Do you want any wine?",
       "zh": "你想要酒吗？",
@@ -795,22 +960,37 @@
       ]
     },
     {
-      "id": "s40",
+      "id": "s51",
       "group": "L48 want 问答操练",
-      "en": "No, thank you. I don't want any wine.",
-      "zh": "不用了，谢谢。我不想要酒。",
-      "marked": "<strong>No</strong>, <strong>thank</strong> <span class=\"weak\">you. I</span> <strong>don't</strong> <strong>want</strong> <span class=\"weak\">any</span> <strong>wine</strong>.",
+      "en": "No, thank you.",
+      "zh": "不用了，谢谢。",
+      "marked": "<strong>No</strong>, <strong>thank</strong> <strong>you</strong>.",
       "chunks": [
-        "No, thank you.",
-        "I don't want any wine."
+        "No,",
+        "thank you."
       ],
       "distractors": [
-        "Yes, please. I want some wine.",
-        "No, thank you. I don't want any beer."
+        "Yes, please.",
+        "No, I don't."
       ]
     },
     {
-      "id": "s41",
+      "id": "s52",
+      "group": "L48 want 问答操练",
+      "en": "I don't want any wine.",
+      "zh": "我不想要酒。",
+      "marked": "<span class=\"weak\">I</span> <strong>don't</strong> <strong>want</strong> <span class=\"weak\">any</span> <strong>wine</strong>.",
+      "chunks": [
+        "I don't want",
+        "any wine."
+      ],
+      "distractors": [
+        "I want some wine.",
+        "I don't want any beer."
+      ]
+    },
+    {
+      "id": "s53",
       "group": "L48 want 问答操练",
       "en": "Do you want a banana?",
       "zh": "你想要一根香蕉吗？",
@@ -825,18 +1005,33 @@
       ]
     },
     {
-      "id": "s42",
+      "id": "s54",
       "group": "L48 want 问答操练",
-      "en": "Yes, please. I want a ripe banana.",
-      "zh": "好的，请给我。我想要一根成熟的香蕉。",
-      "marked": "<strong>Yes</strong>, <span class=\"weak\">please. I</span> <strong>want</strong> <span class=\"weak\">a</span> <strong>ripe</strong> <strong>banana</strong>.",
+      "en": "Yes, please.",
+      "zh": "好的，请给我。",
+      "marked": "<strong>Yes</strong>, <strong>please</strong>.",
       "chunks": [
-        "Yes, please.",
-        "I want a ripe banana."
+        "Yes,",
+        "please."
       ],
       "distractors": [
-        "No, thank you. I don't want a banana.",
-        "Yes, please. I want a fresh banana."
+        "No, thank you.",
+        "Yes, I do."
+      ]
+    },
+    {
+      "id": "s55",
+      "group": "L48 want 问答操练",
+      "en": "I want a ripe banana.",
+      "zh": "我想要一根成熟的香蕉。",
+      "marked": "<span class=\"weak\">I</span> <strong>want</strong> <span class=\"weak\">a</span> <strong>ripe</strong> <strong>banana</strong>.",
+      "chunks": [
+        "I want",
+        "a ripe banana."
+      ],
+      "distractors": [
+        "I don't want a banana.",
+        "I want a fresh banana."
       ]
     }
   ],
@@ -1513,7 +1708,7 @@
         ],
         [
           "Do you like butter?",
-          "Yes, I do. I like butter, but I don't want any."
+          "I like butter, but I don't want any."
         ]
       ],
       "explain": "like 用 do 回答，want 用 please / thank you 回答。"

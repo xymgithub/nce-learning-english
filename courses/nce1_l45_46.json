@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": 1,
+  "dataVersion": 2,
   "id": "nce1_l45_46",
   "book": 1,
   "lesson": "45-46",
@@ -385,20 +385,34 @@
     {
       "id": "s14",
       "group": "L45 课文原句",
-      "en": "Yes? What's the matter?",
-      "zh": "什么事？怎么了？",
-      "marked": "<strong>Yes?</strong> <strong>What's</strong> <span class=\"weak\">the</span> <strong>matter?</strong>",
+      "en": "Yes?",
+      "zh": "什么事？",
+      "marked": "<strong>Yes?</strong>",
       "chunks": [
-        "Yes?",
-        "What's the matter?"
+        "Yes?"
       ],
       "distractors": [
-        "Yes? What's the letter?",
-        "No? What's the matter?"
+        "No?",
+        "Yes, sir?"
       ]
     },
     {
       "id": "s15",
+      "group": "L45 课文原句",
+      "en": "What's the matter?",
+      "zh": "怎么了？",
+      "marked": "<strong>What's</strong> <span class=\"weak\">the</span> <strong>matter?</strong>",
+      "chunks": [
+        "What's",
+        "the matter?"
+      ],
+      "distractors": [
+        "What's the letter?",
+        "Where's the matter?"
+      ]
+    },
+    {
+      "id": "s16",
       "group": "L45 课文原句",
       "en": "I can't type this letter.",
       "zh": "我打不了这封信。",
@@ -413,7 +427,7 @@
       ]
     },
     {
-      "id": "s16",
+      "id": "s17",
       "group": "L45 课文原句",
       "en": "I can't read it!",
       "zh": "我看不懂它！",
@@ -428,7 +442,7 @@
       ]
     },
     {
-      "id": "s17",
+      "id": "s18",
       "group": "L45 课文原句",
       "en": "The boss's handwriting is terrible!",
       "zh": "老板的字迹太糟糕了！",
@@ -443,7 +457,7 @@
       ]
     },
     {
-      "id": "s18",
+      "id": "s19",
       "group": "L46 can 问答操练",
       "en": "Can you lift this table?",
       "zh": "你能搬起这张桌子吗？",
@@ -458,7 +472,7 @@
       ]
     },
     {
-      "id": "s19",
+      "id": "s20",
       "group": "L46 can 问答操练",
       "en": "No, I can't lift it.",
       "zh": "不能，我搬不起它。",
@@ -473,7 +487,7 @@
       ]
     },
     {
-      "id": "s20",
+      "id": "s21",
       "group": "L46 can 问答操练",
       "en": "Can you lift that chair?",
       "zh": "你能搬起那把椅子吗？",
@@ -488,7 +502,7 @@
       ]
     },
     {
-      "id": "s21",
+      "id": "s22",
       "group": "L46 can 问答操练",
       "en": "Yes, I can lift it.",
       "zh": "能，我能搬起它。",
@@ -503,7 +517,7 @@
       ]
     },
     {
-      "id": "s22",
+      "id": "s23",
       "group": "L46 can 问答操练",
       "en": "Can she type this letter?",
       "zh": "她能打这封信吗？",
@@ -518,7 +532,7 @@
       ]
     },
     {
-      "id": "s23",
+      "id": "s24",
       "group": "L46 can 问答操练",
       "en": "Yes, she can type it.",
       "zh": "能，她能打它。",
@@ -533,7 +547,7 @@
       ]
     },
     {
-      "id": "s24",
+      "id": "s25",
       "group": "L46 can 问答操练",
       "en": "Can he read that magazine?",
       "zh": "他能读那本杂志吗？",
@@ -548,7 +562,7 @@
       ]
     },
     {
-      "id": "s25",
+      "id": "s26",
       "group": "L46 can 问答操练",
       "en": "No, he can't read it.",
       "zh": "不能，他读不了它。",
@@ -563,7 +577,7 @@
       ]
     },
     {
-      "id": "s26",
+      "id": "s27",
       "group": "L46 can 问答操练",
       "en": "Can you make biscuits?",
       "zh": "你会做饼干吗？",
@@ -578,7 +592,7 @@
       ]
     },
     {
-      "id": "s27",
+      "id": "s28",
       "group": "L46 can 问答操练",
       "en": "No, I can't make biscuits.",
       "zh": "不会，我不会做饼干。",
@@ -593,7 +607,7 @@
       ]
     },
     {
-      "id": "s28",
+      "id": "s29",
       "group": "L46 can 问答操练",
       "en": "Can they make cakes?",
       "zh": "他们会做蛋糕吗？",
@@ -608,7 +622,7 @@
       ]
     },
     {
-      "id": "s29",
+      "id": "s30",
       "group": "L46 can 问答操练",
       "en": "Yes, they can make cakes.",
       "zh": "会，他们会做蛋糕。",
@@ -623,7 +637,7 @@
       ]
     },
     {
-      "id": "s30",
+      "id": "s31",
       "group": "L46 can 对比操练",
       "en": "I can put my hat on, but I can't put my coat on.",
       "zh": "我能戴上帽子，但我穿不上外套。",
@@ -639,7 +653,7 @@
       ]
     },
     {
-      "id": "s31",
+      "id": "s32",
       "group": "L46 can 对比操练",
       "en": "I can see that aeroplane, but I can't see a bird.",
       "zh": "我看得见那架飞机，但我看不见鸟。",
@@ -655,7 +669,7 @@
       ]
     },
     {
-      "id": "s32",
+      "id": "s33",
       "group": "L46 can 对比操练",
       "en": "I can paint this bookcase, but I can't paint this room.",
       "zh": "我能给这个书橱上漆，但我不能粉刷这个房间。",
@@ -671,7 +685,7 @@
       ]
     },
     {
-      "id": "s33",
+      "id": "s34",
       "group": "L46 can 对比操练",
       "en": "I can lift that chair, but I can't lift this table.",
       "zh": "我能搬起那把椅子，但我搬不起这张桌子。",
@@ -687,7 +701,7 @@
       ]
     },
     {
-      "id": "s34",
+      "id": "s35",
       "group": "L46 can 对比操练",
       "en": "I can read this book, but I can't read that magazine.",
       "zh": "我能读这本书，但我读不了那本杂志。",
@@ -703,7 +717,7 @@
       ]
     },
     {
-      "id": "s35",
+      "id": "s36",
       "group": "L46 can 对比操练",
       "en": "I can jump off this box, but I can't jump off that wall.",
       "zh": "我能从这个盒子上跳下来，但我不能从那堵墙上跳下来。",
@@ -719,7 +733,7 @@
       ]
     },
     {
-      "id": "s36",
+      "id": "s37",
       "group": "L46 can 对比操练",
       "en": "I can put the vase on the table, but I can't put it on the shelf.",
       "zh": "我能把花瓶放在桌子上，但我不能把它放在架子上。",
@@ -735,7 +749,7 @@
       ]
     },
     {
-      "id": "s37",
+      "id": "s38",
       "group": "L46 can 对比操练",
       "en": "I can make cakes, but I can't make biscuits.",
       "zh": "我会做蛋糕，但我不会做饼干。",
@@ -751,108 +765,213 @@
       ]
     },
     {
-      "id": "s38",
+      "id": "s39",
       "group": "L46 进行时转 can 操练",
-      "en": "She is making the bed. She can make the bed.",
-      "zh": "她正在整理床铺。她能整理床铺。",
-      "marked": "<span class=\"weak\">She is</span> <strong>making</strong> <span class=\"weak\">the</span> <strong>bed</strong>. <span class=\"weak\">She</span> <strong>can</strong> <strong>make</strong> <span class=\"weak\">the</span> <strong>bed</strong>.",
+      "en": "She is making the bed.",
+      "zh": "她正在整理床铺。",
+      "marked": "<span class=\"weak\">She is</span> <strong>making</strong> <span class=\"weak\">the</span> <strong>bed</strong>.",
       "chunks": [
-        "She is making the bed.",
-        "She can make the bed."
+        "She is making",
+        "the bed."
       ],
       "distractors": [
         "She is making cakes.",
-        "She can make cakes."
-      ]
-    },
-    {
-      "id": "s39",
-      "group": "L46 进行时转 can 操练",
-      "en": "You are swimming across the river. You can swim across the river.",
-      "zh": "你正在游过这条河。你能游过这条河。",
-      "marked": "<span class=\"weak\">You are</span> <strong>swimming</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>. <span class=\"weak\">You</span> <strong>can</strong> <strong>swim</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
-      "chunks": [
-        "You are swimming across the river.",
-        "You can swim across the river."
-      ],
-      "distractors": [
-        "You are running across the park.",
-        "You can run across the park."
+        "She can make the bed."
       ]
     },
     {
       "id": "s40",
       "group": "L46 进行时转 can 操练",
-      "en": "We are running across the park. We can run across the park.",
-      "zh": "我们正在跑过公园。我们能跑过公园。",
-      "marked": "<span class=\"weak\">We are</span> <strong>running</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>park</strong>. <span class=\"weak\">We</span> <strong>can</strong> <strong>run</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>park</strong>.",
+      "en": "She can make the bed.",
+      "zh": "她能整理床铺。",
+      "marked": "<span class=\"weak\">She</span> <strong>can</strong> <strong>make</strong> <span class=\"weak\">the</span> <strong>bed</strong>.",
       "chunks": [
-        "We are running across the park.",
-        "We can run across the park."
+        "She can make",
+        "the bed."
       ],
       "distractors": [
-        "We are swimming across the river.",
-        "We can swim across the river."
+        "She can make cakes.",
+        "She is making the bed."
       ]
     },
     {
       "id": "s41",
       "group": "L46 进行时转 can 操练",
-      "en": "They are typing these letters. They can type these letters.",
-      "zh": "他们正在打这些信。他们能打这些信。",
-      "marked": "<span class=\"weak\">They are</span> <strong>typing</strong> <strong>these</strong> <strong>letters</strong>. <span class=\"weak\">They</span> <strong>can</strong> <strong>type</strong> <strong>these</strong> <strong>letters</strong>.",
+      "en": "You are swimming across the river.",
+      "zh": "你正在游过这条河。",
+      "marked": "<span class=\"weak\">You are</span> <strong>swimming</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
       "chunks": [
-        "They are typing these letters.",
-        "They can type these letters."
+        "You are swimming",
+        "across the river."
       ],
       "distractors": [
-        "They are reading these letters.",
-        "They can read these letters."
+        "You are running across the park.",
+        "You can swim across the river."
       ]
     },
     {
       "id": "s42",
       "group": "L46 进行时转 can 操练",
-      "en": "We are coming now. We can come now.",
-      "zh": "我们现在正在来。我们现在能来。",
-      "marked": "<span class=\"weak\">We are</span> <strong>coming</strong> <strong>now</strong>. <span class=\"weak\">We</span> <strong>can</strong> <strong>come</strong> <strong>now</strong>.",
+      "en": "You can swim across the river.",
+      "zh": "你能游过这条河。",
+      "marked": "<span class=\"weak\">You</span> <strong>can</strong> <strong>swim</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>river</strong>.",
       "chunks": [
-        "We are coming now.",
-        "We can come now."
+        "You can swim",
+        "across the river."
       ],
       "distractors": [
-        "We are going now.",
-        "We can go now."
+        "You can run across the park.",
+        "You are swimming across the river."
       ]
     },
     {
       "id": "s43",
       "group": "L46 进行时转 can 操练",
-      "en": "I am giving him some chocolate. I can give him some chocolate.",
-      "zh": "我正在给他一些巧克力。我能给他一些巧克力。",
-      "marked": "<span class=\"weak\">I am</span> <strong>giving</strong> <span class=\"weak\">him some</span> <strong>chocolate</strong>. <span class=\"weak\">I</span> <strong>can</strong> <strong>give</strong> <span class=\"weak\">him some</span> <strong>chocolate</strong>.",
+      "en": "We are running across the park.",
+      "zh": "我们正在跑过公园。",
+      "marked": "<span class=\"weak\">We are</span> <strong>running</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>park</strong>.",
       "chunks": [
-        "I am giving him some chocolate.",
-        "I can give him some chocolate."
+        "We are running",
+        "across the park."
       ],
       "distractors": [
-        "I am giving her some chocolate.",
-        "I can give her some chocolate."
+        "We are swimming across the river.",
+        "We can run across the park."
       ]
     },
     {
       "id": "s44",
       "group": "L46 进行时转 can 操练",
-      "en": "He is sitting on the grass. He can sit on the grass.",
-      "zh": "他正坐在草地上。他能坐在草地上。",
-      "marked": "<span class=\"weak\">He is</span> <strong>sitting</strong> <span class=\"weak\">on the</span> <strong>grass</strong>. <span class=\"weak\">He</span> <strong>can</strong> <strong>sit</strong> <span class=\"weak\">on the</span> <strong>grass</strong>.",
+      "en": "We can run across the park.",
+      "zh": "我们能跑过公园。",
+      "marked": "<span class=\"weak\">We</span> <strong>can</strong> <strong>run</strong> <strong>across</strong> <span class=\"weak\">the</span> <strong>park</strong>.",
       "chunks": [
-        "He is sitting on the grass.",
-        "He can sit on the grass."
+        "We can run",
+        "across the park."
+      ],
+      "distractors": [
+        "We can swim across the river.",
+        "We are running across the park."
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L46 进行时转 can 操练",
+      "en": "They are typing these letters.",
+      "zh": "他们正在打这些信。",
+      "marked": "<span class=\"weak\">They are</span> <strong>typing</strong> <strong>these</strong> <strong>letters</strong>.",
+      "chunks": [
+        "They are",
+        "typing these letters."
+      ],
+      "distractors": [
+        "They are reading these letters.",
+        "They can type these letters."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L46 进行时转 can 操练",
+      "en": "They can type these letters.",
+      "zh": "他们能打这些信。",
+      "marked": "<span class=\"weak\">They</span> <strong>can</strong> <strong>type</strong> <strong>these</strong> <strong>letters</strong>.",
+      "chunks": [
+        "They can",
+        "type these letters."
+      ],
+      "distractors": [
+        "They can read these letters.",
+        "They are typing these letters."
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L46 进行时转 can 操练",
+      "en": "We are coming now.",
+      "zh": "我们现在正在来。",
+      "marked": "<span class=\"weak\">We are</span> <strong>coming</strong> <strong>now</strong>.",
+      "chunks": [
+        "We are",
+        "coming now."
+      ],
+      "distractors": [
+        "We are going now.",
+        "We can come now."
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L46 进行时转 can 操练",
+      "en": "We can come now.",
+      "zh": "我们现在能来。",
+      "marked": "<span class=\"weak\">We</span> <strong>can</strong> <strong>come</strong> <strong>now</strong>.",
+      "chunks": [
+        "We can",
+        "come now."
+      ],
+      "distractors": [
+        "We can go now.",
+        "We are coming now."
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L46 进行时转 can 操练",
+      "en": "I am giving him some chocolate.",
+      "zh": "我正在给他一些巧克力。",
+      "marked": "<span class=\"weak\">I am</span> <strong>giving</strong> <span class=\"weak\">him some</span> <strong>chocolate</strong>.",
+      "chunks": [
+        "I am giving",
+        "him some chocolate."
+      ],
+      "distractors": [
+        "I am giving her some chocolate.",
+        "I can give him some chocolate."
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L46 进行时转 can 操练",
+      "en": "I can give him some chocolate.",
+      "zh": "我能给他一些巧克力。",
+      "marked": "<span class=\"weak\">I</span> <strong>can</strong> <strong>give</strong> <span class=\"weak\">him some</span> <strong>chocolate</strong>.",
+      "chunks": [
+        "I can give",
+        "him some chocolate."
+      ],
+      "distractors": [
+        "I can give her some chocolate.",
+        "I am giving him some chocolate."
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L46 进行时转 can 操练",
+      "en": "He is sitting on the grass.",
+      "zh": "他正坐在草地上。",
+      "marked": "<span class=\"weak\">He is</span> <strong>sitting</strong> <span class=\"weak\">on the</span> <strong>grass</strong>.",
+      "chunks": [
+        "He is sitting",
+        "on the grass."
       ],
       "distractors": [
         "He is sitting on the chair.",
-        "He can sit on the chair."
+        "He can sit on the grass."
+      ]
+    },
+    {
+      "id": "s52",
+      "group": "L46 进行时转 can 操练",
+      "en": "He can sit on the grass.",
+      "zh": "他能坐在草地上。",
+      "marked": "<span class=\"weak\">He</span> <strong>can</strong> <strong>sit</strong> <span class=\"weak\">on the</span> <strong>grass</strong>.",
+      "chunks": [
+        "He can sit",
+        "on the grass."
+      ],
+      "distractors": [
+        "He can sit on the chair.",
+        "He is sitting on the grass."
       ]
     }
   ],
