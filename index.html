@@ -3462,26 +3462,30 @@
     const c = getCourse();
     const sents = c.sentences || [];
     const prog = getProgress(c.id);
-    // Advance only inside the explicit playback scope, in list order,
-    // and stop at the end of the round instead of wrapping forever.
-    for (const cand of shadowScopeIndices(c)) {
-      if (cand <= state.shadowIdx) continue;
+    const scopeIdxs = shadowScopeIndices(c);
+    if (!scopeIdxs.length) return state.shadowIdx;
+    // Sequence playback loops inside the explicit scope: after the
+    // last in-scope sentence it wraps to the first, never stops.
+    const ordered = [
+      ...scopeIdxs.filter((i) => i > state.shadowIdx),
+      ...scopeIdxs.filter((i) => i <= state.shadowIdx)
+    ];
+    for (const cand of ordered) {
       if (!state.shadowSkipDone || !prog.recited[sents[cand].id]) return cand;
     }
-    return -1;
+    return scopeIdxs[0];
   }
   function moveShadowInScope(delta, playNow) {
     const scopeIdxs = shadowScopeIndices();
     if (!scopeIdxs.length) return;
     const pos = scopeIdxs.indexOf(state.shadowIdx);
     let target;
-    if (pos >= 0) target = scopeIdxs[pos + delta];
-    else target = delta > 0
-      ? scopeIdxs.find((i) => i > state.shadowIdx)
-      : [...scopeIdxs].reverse().find((i) => i < state.shadowIdx);
-    if (target === undefined) {
-      showToast(delta > 0 ? "已是本轮最后一句" : "已是本轮第一句");
-      return;
+    if (pos >= 0) {
+      target = scopeIdxs[(pos + delta + scopeIdxs.length) % scopeIdxs.length];
+    } else {
+      target = delta > 0
+        ? (scopeIdxs.find((i) => i > state.shadowIdx) ?? scopeIdxs[0])
+        : ([...scopeIdxs].reverse().find((i) => i < state.shadowIdx) ?? scopeIdxs[scopeIdxs.length - 1]);
     }
     selectShadowSentence(target, playNow);
   }
@@ -3556,8 +3560,7 @@
     const expectedCourseId = c.id;
     prefetchShadowWindow();
     if (state.shadowMode === "sequence") {
-      const upcoming = nextShadowIndex();
-      if (upcoming >= 0) preloadNextShadowMp3(sents[upcoming]);
+      preloadNextShadowMp3(sents[nextShadowIndex()]);
     }
     speakText(curr.en, meta.accent, () => {
       if (!state.shadowPlaying || state.tab !== "shadow" || state.shadowIdx !== expectedIdx || getCourse()?.id !== expectedCourseId) return;
@@ -3594,16 +3597,7 @@
       loopTimeout = setTimeout(() => {
         if (!state.shadowPlaying || state.tab !== "shadow" || myToken !== playToken) return;
         if (state.shadowMode === "sequence") {
-          const nextIdx = nextShadowIndex();
-          if (nextIdx < 0) {
-            state.shadowPlaying = false;
-            stopAllAudio();
-            syncShadowDock();
-            updateShadowMediaSession();
-            showToast(`本轮${SHADOW_SCOPE_LABELS[state.shadowScope]}已播完`);
-            return;
-          }
-          state.shadowIdx = nextIdx;
+          state.shadowIdx = nextShadowIndex();
           saveResume();
           syncShadowCursor({ follow: state.shadowFollow });
         }
