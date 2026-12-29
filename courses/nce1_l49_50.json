@@ -1,0 +1,1755 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "audioEngine": "edge",
+  "id": "nce1_l49_50",
+  "book": 1,
+  "lesson": "49-50",
+  "title": "NCE1 L49-50",
+  "subtitle": "doesn't 第三人称否定、either 与 too、选择疑问句",
+  "vocab": [
+    {
+      "word": "butcher",
+      "ipa": "/ˈbʊtʃə/",
+      "pos": "n.",
+      "zh": "肉商；卖肉的人",
+      "lessonTag": "L49",
+      "example": "The butcher likes beef, but he doesn't like lamb."
+    },
+    {
+      "word": "meat",
+      "ipa": "/miːt/",
+      "pos": "n.",
+      "zh": "肉",
+      "lessonTag": "L49",
+      "example": "Do you want any meat today, Mrs. Bird?"
+    },
+    {
+      "word": "beef",
+      "ipa": "/biːf/",
+      "pos": "n.",
+      "zh": "牛肉",
+      "lessonTag": "L49",
+      "example": "Do you want beef or lamb?"
+    },
+    {
+      "word": "lamb",
+      "ipa": "/læm/",
+      "pos": "n.",
+      "zh": "羊肉",
+      "lessonTag": "L49",
+      "example": "I like lamb, but my husband doesn't."
+    },
+    {
+      "word": "husband",
+      "ipa": "/ˈhʌzbənd/",
+      "pos": "n.",
+      "zh": "丈夫",
+      "lessonTag": "L49",
+      "example": "My husband likes steak, but he doesn't like chicken."
+    },
+    {
+      "word": "steak",
+      "ipa": "/steɪk/",
+      "pos": "n.",
+      "zh": "牛排",
+      "lessonTag": "L49",
+      "example": "What about some steak?"
+    },
+    {
+      "word": "mince",
+      "ipa": "/mɪns/",
+      "pos": "n.",
+      "zh": "肉馅，绞肉",
+      "lessonTag": "L49",
+      "example": "And a pound of mince, too."
+    },
+    {
+      "word": "chicken",
+      "ipa": "/ˈtʃɪkɪn/",
+      "pos": "n.",
+      "zh": "鸡；鸡肉",
+      "lessonTag": "L49",
+      "example": "Do you want a chicken, Mrs. Bird?"
+    },
+    {
+      "word": "tell",
+      "ipa": "/tel/",
+      "pos": "v.",
+      "zh": "告诉；说",
+      "lessonTag": "L49",
+      "example": "To tell you the truth, Mrs. Bird, I don't like chicken either!"
+    },
+    {
+      "word": "truth",
+      "ipa": "/truːθ/",
+      "pos": "n.",
+      "zh": "实话，真相",
+      "lessonTag": "L49",
+      "example": "To tell you the truth, Mrs. Bird, I don't like chicken either!"
+    },
+    {
+      "word": "either",
+      "ipa": "/ˈaɪðə/",
+      "pos": "adv.",
+      "zh": "也（用于否定句）",
+      "lessonTag": "L49",
+      "example": "I don't like chicken either."
+    },
+    {
+      "word": "tomato",
+      "ipa": "/təˈmɑːtəʊ/",
+      "pos": "n.",
+      "zh": "西红柿",
+      "lessonTag": "L50",
+      "example": "He likes tomatoes, but he doesn't like potatoes."
+    },
+    {
+      "word": "potato",
+      "ipa": "/pəˈteɪtəʊ/",
+      "pos": "n.",
+      "zh": "土豆",
+      "lessonTag": "L50",
+      "example": "He likes tomatoes, but he doesn't like potatoes."
+    },
+    {
+      "word": "cabbage",
+      "ipa": "/ˈkæbɪdʒ/",
+      "pos": "n.",
+      "zh": "卷心菜，洋白菜",
+      "lessonTag": "L50",
+      "example": "She likes cabbage, but she doesn't like lettuce."
+    },
+    {
+      "word": "lettuce",
+      "ipa": "/ˈletɪs/",
+      "pos": "n.",
+      "zh": "生菜",
+      "lessonTag": "L50",
+      "example": "She doesn't like lettuce, but she likes cabbage."
+    },
+    {
+      "word": "pea",
+      "ipa": "/piː/",
+      "pos": "n.",
+      "zh": "豌豆",
+      "lessonTag": "L50",
+      "example": "He likes peas, but he doesn't like beans."
+    },
+    {
+      "word": "bean",
+      "ipa": "/biːn/",
+      "pos": "n.",
+      "zh": "豆子；菜豆",
+      "lessonTag": "L50",
+      "example": "She doesn't like peas, but she likes beans."
+    },
+    {
+      "word": "pear",
+      "ipa": "/peə/",
+      "pos": "n.",
+      "zh": "梨",
+      "lessonTag": "L50",
+      "example": "She likes pears, but she doesn't like grapes."
+    },
+    {
+      "word": "grape",
+      "ipa": "/ɡreɪp/",
+      "pos": "n.",
+      "zh": "葡萄",
+      "lessonTag": "L50",
+      "example": "I like grapes too."
+    },
+    {
+      "word": "peach",
+      "ipa": "/piːtʃ/",
+      "pos": "n.",
+      "zh": "桃子",
+      "lessonTag": "L50",
+      "example": "He likes peaches, but he doesn't like apples."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "doesn't 第三人称否定",
+      "formula": "He/She likes ..., but he/she doesn't like ...\nDoes he like ...? Yes, he does. / No, he doesn't.",
+      "note": "第三人称单数肯定句 likes 加 -s；否定用 doesn't 加动词原形，like 不再加 -s（doesn't like，不是 doesn't likes）。疑问句用 Does 开头，回答 Yes, he does. / No, he doesn't.。I / you / they 用 don't。",
+      "examples": [
+        "My husband likes steak, but he doesn't like chicken.",
+        "I like lamb, but my husband doesn't.",
+        "Does he like tomatoes?"
+      ]
+    },
+    {
+      "title": "either 与 too：否定用 either，肯定用 too",
+      "formula": "I like steak too.（肯定句，句末 too）\nI don't like chicken either.（否定句，句末 either）",
+      "note": "两者都表示「也」，区别在句子肯定还是否定：肯定句句末用 too，否定句句末用 either，不能互换。either 英音读 /ˈaɪðə/，美音常读 /ˈiːðər/。",
+      "examples": [
+        "And a pound of mince, too.",
+        "I don't like chicken either.",
+        "He doesn't like cabbage either."
+      ]
+    },
+    {
+      "title": "选择疑问句与 What about ...? 提议",
+      "formula": "Do you want beef or lamb?\nWhat about some steak?",
+      "note": "选择疑问句用 or 连接两个选项，回答时直接说选哪个（Beef, please.），不用 Yes/No。What about + 名词表示提议「……怎么样」，some 用在肯定提议里（some steak）。",
+      "examples": [
+        "Do you want beef or lamb?",
+        "Beef, please.",
+        "What about some steak?"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L49 课文原句",
+      "en": "Do you want any meat today, Mrs. Bird?",
+      "zh": "伯德夫人，您今天要买肉吗？",
+      "marked": "<span class=\"weak\">Do you</span> <strong>want</strong> <span class=\"weak\">any</span> <strong>meat</strong> <strong>today</strong>, <strong>Mrs</strong>. <strong>Bird?</strong>",
+      "chunks": [
+        "Do you want",
+        "any meat today, Mrs.",
+        "Bird?"
+      ],
+      "distractors": [
+        "Do you want any beef today,",
+        "Mrs. Smith?"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L49 课文原句",
+      "en": "Yes, please.",
+      "zh": "是的，请给我拿一点。",
+      "marked": "<strong>Yes</strong>, <strong>please</strong>.",
+      "chunks": [
+        "Yes,",
+        "please."
+      ],
+      "distractors": [
+        "No, thank you.",
+        "Yes, I do."
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L49 课文原句",
+      "en": "Do you want beef or lamb?",
+      "zh": "您要牛肉还是羊肉？",
+      "marked": "<span class=\"weak\">Do you</span> <strong>want</strong> <strong>beef</strong> <strong>or</strong> <strong>lamb?</strong>",
+      "chunks": [
+        "Do you want",
+        "beef or lamb?"
+      ],
+      "distractors": [
+        "Do you want steak or chicken?",
+        "Do you like beef or lamb?"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L49 课文原句",
+      "en": "Beef, please.",
+      "zh": "请给我牛肉。",
+      "marked": "<strong>Beef</strong>, <strong>please</strong>.",
+      "chunks": [
+        "Beef,",
+        "please."
+      ],
+      "distractors": [
+        "Lamb, please.",
+        "Beef, thank you."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L49 课文原句",
+      "en": "This lamb's very good.",
+      "zh": "这羊肉非常好。",
+      "marked": "<span class=\"weak\">This</span> <strong>lamb's</strong> <strong>very</strong> <strong>good</strong>.",
+      "chunks": [
+        "This lamb's",
+        "very good."
+      ],
+      "distractors": [
+        "This beef's very good.",
+        "That lamb's very nice."
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L49 课文原句",
+      "en": "I like lamb, but my husband doesn't.",
+      "zh": "我喜欢羊肉，但我丈夫不喜欢。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>lamb</strong>, <span class=\"weak\">but my</span> <strong>husband</strong> <strong>doesn't</strong>.",
+      "chunks": [
+        "I like lamb,",
+        "but my",
+        "husband doesn't."
+      ],
+      "distractors": [
+        "I like beef, but my husband doesn't.",
+        "She likes lamb, but her husband doesn't."
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L49 课文原句",
+      "en": "What about some steak?",
+      "zh": "来点儿牛排怎么样？",
+      "marked": "<strong>What</strong> <strong>about</strong> <span class=\"weak\">some</span> <strong>steak?</strong>",
+      "chunks": [
+        "What about",
+        "some steak?"
+      ],
+      "distractors": [
+        "What about some mince?",
+        "How about some chicken?"
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L49 课文原句",
+      "en": "This is a nice piece.",
+      "zh": "这是一块好肉。",
+      "marked": "<span class=\"weak\">This is a</span> <strong>nice</strong> <strong>piece</strong>.",
+      "chunks": [
+        "This is",
+        "a nice piece."
+      ],
+      "distractors": [
+        "That is a nice piece.",
+        "This is a good piece."
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L49 课文原句",
+      "en": "Give me that piece, please.",
+      "zh": "请把那块给我。",
+      "marked": "<strong>Give</strong> <span class=\"weak\">me that</span> <strong>piece</strong>, <strong>please</strong>.",
+      "chunks": [
+        "Give me",
+        "that piece, please."
+      ],
+      "distractors": [
+        "Give me this piece, please.",
+        "Give her that piece, please."
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L49 课文原句",
+      "en": "And a pound of mince, too.",
+      "zh": "再来一磅肉馅。",
+      "marked": "<span class=\"weak\">And a</span> <strong>pound</strong> <span class=\"weak\">of</span> <strong>mince</strong>, <strong>too</strong>.",
+      "chunks": [
+        "And a pound",
+        "of mince, too."
+      ],
+      "distractors": [
+        "And a pound of steak, too.",
+        "And some mince, too."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L49 课文原句",
+      "en": "Do you want a chicken, Mrs. Bird?",
+      "zh": "伯德夫人，您要一只鸡吗？",
+      "marked": "<span class=\"weak\">Do you</span> <strong>want</strong> <span class=\"weak\">a</span> <strong>chicken</strong>, <strong>Mrs</strong>. <strong>Bird?</strong>",
+      "chunks": [
+        "Do you want a chicken, Mrs.",
+        "Bird?"
+      ],
+      "distractors": [
+        "Do you want any meat,",
+        "Mrs. Bird?"
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L49 课文原句",
+      "en": "They're very nice.",
+      "zh": "它们非常好。",
+      "marked": "<strong>They're</strong> <strong>very</strong> <strong>nice</strong>.",
+      "chunks": [
+        "They're",
+        "very nice."
+      ],
+      "distractors": [
+        "They're very good.",
+        "It's very nice."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L49 课文原句",
+      "en": "No, thank you.",
+      "zh": "不了，谢谢。",
+      "marked": "<strong>No</strong>, <strong>thank</strong> <strong>you</strong>.",
+      "chunks": [
+        "No,",
+        "thank you."
+      ],
+      "distractors": [
+        "Yes, please.",
+        "No, I don't."
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L49 课文原句",
+      "en": "My husband likes steak, but he doesn't like chicken.",
+      "zh": "我丈夫喜欢牛排，但他不喜欢鸡肉。",
+      "marked": "<span class=\"weak\">My</span> <strong>husband</strong> <strong>likes</strong> <strong>steak</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>chicken</strong>.",
+      "chunks": [
+        "My husband likes steak,",
+        "but he",
+        "doesn't like chicken."
+      ],
+      "distractors": [
+        "My husband likes chicken, but he doesn't like steak.",
+        "Her husband likes steak, but he doesn't like lamb."
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L49 课文原句",
+      "en": "To tell you the truth, Mrs. Bird, I don't like chicken either!",
+      "zh": "说实在的，伯德夫人，我也不喜欢鸡肉！",
+      "marked": "<span class=\"weak\">To</span> <strong>tell</strong> <span class=\"weak\">you the</span> <strong>truth</strong>, <strong>Mrs</strong>. <strong>Bird</strong>, <span class=\"weak\">I</span> <strong>don't</strong> <strong>like</strong> <strong>chicken</strong> <strong>either!</strong>",
+      "chunks": [
+        "To tell you the truth, Mrs.",
+        "Bird, I don't like chicken either!"
+      ],
+      "distractors": [
+        "To tell you the truth, Mrs. Bird, I like chicken too!",
+        "To tell you the truth, Mrs. Smith, I don't like steak either!"
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L50 likes 对比操练",
+      "en": "She likes cabbage, but she doesn't like lettuce.",
+      "zh": "她喜欢卷心菜，但她不喜欢生菜。",
+      "marked": "<span class=\"weak\">She</span> <strong>likes</strong> <strong>cabbage</strong>, <span class=\"weak\">but she</span> <strong>doesn't</strong> <strong>like</strong> <strong>lettuce</strong>.",
+      "chunks": [
+        "She likes cabbage,",
+        "but she",
+        "doesn't like lettuce."
+      ],
+      "distractors": [
+        "She likes lettuce, but she doesn't like cabbage.",
+        "He likes cabbage, but he doesn't like lettuce."
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L50 likes 对比操练",
+      "en": "He likes peas, but he doesn't like beans.",
+      "zh": "他喜欢豌豆，但他不喜欢豆子。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>peas</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>beans</strong>.",
+      "chunks": [
+        "He likes peas,",
+        "but he",
+        "doesn't like beans."
+      ],
+      "distractors": [
+        "He likes beans, but he doesn't like peas.",
+        "She likes peas, but she doesn't like beans."
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L50 likes 对比操练",
+      "en": "She likes steak, but she doesn't like chicken.",
+      "zh": "她喜欢牛排，但她不喜欢鸡肉。",
+      "marked": "<span class=\"weak\">She</span> <strong>likes</strong> <strong>steak</strong>, <span class=\"weak\">but she</span> <strong>doesn't</strong> <strong>like</strong> <strong>chicken</strong>.",
+      "chunks": [
+        "She likes steak,",
+        "but she",
+        "doesn't like chicken."
+      ],
+      "distractors": [
+        "She likes chicken, but she doesn't like steak.",
+        "He likes steak, but he doesn't like mince."
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L50 likes 对比操练",
+      "en": "He likes peaches, but he doesn't like apples.",
+      "zh": "他喜欢桃子，但他不喜欢苹果。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>peaches</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>apples</strong>.",
+      "chunks": [
+        "He likes peaches,",
+        "but he",
+        "doesn't like apples."
+      ],
+      "distractors": [
+        "He likes apples, but he doesn't like peaches.",
+        "She likes peaches, but she doesn't like apples."
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L50 likes 对比操练",
+      "en": "He likes mince, but he doesn't like steak.",
+      "zh": "他喜欢肉馅，但他不喜欢牛排。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>mince</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>steak</strong>.",
+      "chunks": [
+        "He likes mince,",
+        "but he",
+        "doesn't like steak."
+      ],
+      "distractors": [
+        "He likes steak, but he doesn't like mince.",
+        "She likes mince, but she doesn't like chicken."
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L50 likes 对比操练",
+      "en": "She likes pears, but she doesn't like grapes.",
+      "zh": "她喜欢梨，但她不喜欢葡萄。",
+      "marked": "<span class=\"weak\">She</span> <strong>likes</strong> <strong>pears</strong>, <span class=\"weak\">but she</span> <strong>doesn't</strong> <strong>like</strong> <strong>grapes</strong>.",
+      "chunks": [
+        "She likes pears,",
+        "but she",
+        "doesn't like grapes."
+      ],
+      "distractors": [
+        "She likes grapes, but she doesn't like pears.",
+        "He likes pears, but he doesn't like grapes."
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L50 likes 对比操练",
+      "en": "She likes oranges, but she doesn't like bananas.",
+      "zh": "她喜欢橙子，但她不喜欢香蕉。",
+      "marked": "<span class=\"weak\">She</span> <strong>likes</strong> <strong>oranges</strong>, <span class=\"weak\">but she</span> <strong>doesn't</strong> <strong>like</strong> <strong>bananas</strong>.",
+      "chunks": [
+        "She likes oranges,",
+        "but she",
+        "doesn't like bananas."
+      ],
+      "distractors": [
+        "She likes bananas, but she doesn't like oranges.",
+        "He likes oranges, but he doesn't like peaches."
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L50 likes 对比操练",
+      "en": "He likes tomatoes, but he doesn't like potatoes.",
+      "zh": "他喜欢西红柿，但他不喜欢土豆。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>tomatoes</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>potatoes</strong>.",
+      "chunks": [
+        "He likes tomatoes,",
+        "but he",
+        "doesn't like potatoes."
+      ],
+      "distractors": [
+        "He likes potatoes, but he doesn't like tomatoes.",
+        "She likes tomatoes, but she doesn't like potatoes."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L50 likes 对比操练",
+      "en": "The butcher likes beef, but he doesn't like lamb.",
+      "zh": "肉商喜欢牛肉，但他不喜欢羊肉。",
+      "marked": "<span class=\"weak\">The</span> <strong>butcher</strong> <strong>likes</strong> <strong>beef</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>lamb</strong>.",
+      "chunks": [
+        "The butcher likes beef,",
+        "but he",
+        "doesn't like lamb."
+      ],
+      "distractors": [
+        "The butcher likes lamb, but he doesn't like beef.",
+        "Mrs. Bird likes beef, but she doesn't like lamb."
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L50 Does 问答操练",
+      "en": "Does she like peas?",
+      "zh": "她喜欢豌豆吗？",
+      "marked": "<span class=\"weak\">Does she</span> <strong>like</strong> <strong>peas?</strong>",
+      "chunks": [
+        "Does she",
+        "like peas?"
+      ],
+      "distractors": [
+        "Does she like beans?",
+        "Does he like peas?"
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L50 Does 问答操练",
+      "en": "No, she doesn't.",
+      "zh": "不，她不喜欢。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">she</span> <strong>doesn't</strong>.",
+      "chunks": [
+        "No,",
+        "she doesn't."
+      ],
+      "distractors": [
+        "Yes, she does.",
+        "No, he doesn't."
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L50 Does 问答操练",
+      "en": "She doesn't like peas, but she likes beans.",
+      "zh": "她不喜欢豌豆，但她喜欢豆子。",
+      "marked": "<span class=\"weak\">She</span> <strong>doesn't</strong> <strong>like</strong> <strong>peas</strong>, <span class=\"weak\">but she</span> <strong>likes</strong> <strong>beans</strong>.",
+      "chunks": [
+        "She doesn't like peas,",
+        "but she",
+        "likes beans."
+      ],
+      "distractors": [
+        "She doesn't like beans, but she likes peas.",
+        "He doesn't like peas, but he likes beans."
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L50 Does 问答操练",
+      "en": "Does he like tomatoes?",
+      "zh": "他喜欢西红柿吗？",
+      "marked": "<span class=\"weak\">Does he</span> <strong>like</strong> <strong>tomatoes?</strong>",
+      "chunks": [
+        "Does he",
+        "like tomatoes?"
+      ],
+      "distractors": [
+        "Does he like potatoes?",
+        "Does she like tomatoes?"
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L50 Does 问答操练",
+      "en": "Yes, he does.",
+      "zh": "是的，他喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">he</span> <strong>does</strong>.",
+      "chunks": [
+        "Yes,",
+        "he does."
+      ],
+      "distractors": [
+        "No, he doesn't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L50 Does 问答操练",
+      "en": "He likes tomatoes, but he doesn't like cabbage.",
+      "zh": "他喜欢西红柿，但他不喜欢卷心菜。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>tomatoes</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>cabbage</strong>.",
+      "chunks": [
+        "He likes tomatoes,",
+        "but he",
+        "doesn't like cabbage."
+      ],
+      "distractors": [
+        "He likes cabbage, but he doesn't like tomatoes.",
+        "She likes tomatoes, but she doesn't like lettuce."
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L50 Does 问答操练",
+      "en": "Does he like pears?",
+      "zh": "他喜欢梨吗？",
+      "marked": "<span class=\"weak\">Does he</span> <strong>like</strong> <strong>pears?</strong>",
+      "chunks": [
+        "Does he",
+        "like pears?"
+      ],
+      "distractors": [
+        "Does he like peaches?",
+        "Does she like pears?"
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L50 Does 问答操练",
+      "en": "Yes, he does.",
+      "zh": "是的，他喜欢。",
+      "marked": "<strong>Yes</strong>, <span class=\"weak\">he</span> <strong>does</strong>.",
+      "chunks": [
+        "Yes,",
+        "he does."
+      ],
+      "distractors": [
+        "No, he doesn't.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L50 Does 问答操练",
+      "en": "He likes pears, but he doesn't like grapes.",
+      "zh": "他喜欢梨，但他不喜欢葡萄。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>pears</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong> <strong>like</strong> <strong>grapes</strong>.",
+      "chunks": [
+        "He likes pears,",
+        "but he",
+        "doesn't like grapes."
+      ],
+      "distractors": [
+        "He likes grapes, but he doesn't like pears.",
+        "She likes pears, but she doesn't like peaches."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L50 Does 问答操练",
+      "en": "Does she like lettuce?",
+      "zh": "她喜欢生菜吗？",
+      "marked": "<span class=\"weak\">Does she</span> <strong>like</strong> <strong>lettuce?</strong>",
+      "chunks": [
+        "Does she",
+        "like lettuce?"
+      ],
+      "distractors": [
+        "Does she like cabbage?",
+        "Does he like lettuce?"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L50 Does 问答操练",
+      "en": "No, she doesn't.",
+      "zh": "不，她不喜欢。",
+      "marked": "<strong>No</strong>, <span class=\"weak\">she</span> <strong>doesn't</strong>.",
+      "chunks": [
+        "No,",
+        "she doesn't."
+      ],
+      "distractors": [
+        "Yes, she does.",
+        "No, he doesn't."
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L50 Does 问答操练",
+      "en": "She doesn't like lettuce, but she likes cabbage.",
+      "zh": "她不喜欢生菜，但她喜欢卷心菜。",
+      "marked": "<span class=\"weak\">She</span> <strong>doesn't</strong> <strong>like</strong> <strong>lettuce</strong>, <span class=\"weak\">but she</span> <strong>likes</strong> <strong>cabbage</strong>.",
+      "chunks": [
+        "She doesn't like lettuce,",
+        "but she",
+        "likes cabbage."
+      ],
+      "distractors": [
+        "She doesn't like cabbage, but she likes lettuce.",
+        "He doesn't like lettuce, but he likes peas."
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L50 either 与 too 操练",
+      "en": "She likes tea, but he doesn't.",
+      "zh": "她喜欢茶，但他不喜欢。",
+      "marked": "<span class=\"weak\">She</span> <strong>likes</strong> <strong>tea</strong>, <span class=\"weak\">but he</span> <strong>doesn't</strong>.",
+      "chunks": [
+        "She likes tea,",
+        "but he doesn't."
+      ],
+      "distractors": [
+        "She likes coffee, but he doesn't.",
+        "He likes tea, but she doesn't."
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L50 either 与 too 操练",
+      "en": "He doesn't like cabbage either.",
+      "zh": "他也不喜欢卷心菜。",
+      "marked": "<span class=\"weak\">He</span> <strong>doesn't</strong> <strong>like</strong> <strong>cabbage</strong> <strong>either</strong>.",
+      "chunks": [
+        "He doesn't",
+        "like cabbage either."
+      ],
+      "distractors": [
+        "He likes cabbage too.",
+        "She doesn't like cabbage either."
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L50 either 与 too 操练",
+      "en": "I like grapes too.",
+      "zh": "我也喜欢葡萄。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>grapes</strong> <strong>too</strong>.",
+      "chunks": [
+        "I like",
+        "grapes too."
+      ],
+      "distractors": [
+        "I don't like grapes either.",
+        "He likes grapes too."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L50 either 与 too 操练",
+      "en": "She likes peaches too.",
+      "zh": "她也喜欢桃子。",
+      "marked": "<span class=\"weak\">She</span> <strong>likes</strong> <strong>peaches</strong> <strong>too</strong>.",
+      "chunks": [
+        "She likes",
+        "peaches too."
+      ],
+      "distractors": [
+        "She doesn't like peaches either.",
+        "I like peaches too."
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L50 either 与 too 操练",
+      "en": "They like bananas, but we don't.",
+      "zh": "他们喜欢香蕉，但我们不喜欢。",
+      "marked": "<span class=\"weak\">They</span> <strong>like</strong> <strong>bananas</strong>, <span class=\"weak\">but we</span> <strong>don't</strong>.",
+      "chunks": [
+        "They like bananas,",
+        "but we don't."
+      ],
+      "distractors": [
+        "They like oranges, but we don't.",
+        "We like bananas, but they don't."
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L50 either 与 too 操练",
+      "en": "I don't like lettuce either.",
+      "zh": "我也不喜欢生菜。",
+      "marked": "<span class=\"weak\">I</span> <strong>don't</strong> <strong>like</strong> <strong>lettuce</strong> <strong>either</strong>.",
+      "chunks": [
+        "I don't",
+        "like lettuce either."
+      ],
+      "distractors": [
+        "I like lettuce too.",
+        "She doesn't like lettuce either."
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L50 either 与 too 操练",
+      "en": "He likes steak too.",
+      "zh": "他也喜欢牛排。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>steak</strong> <strong>too</strong>.",
+      "chunks": [
+        "He likes",
+        "steak too."
+      ],
+      "distractors": [
+        "He doesn't like steak either.",
+        "I like steak too."
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L50 either 与 too 操练",
+      "en": "I don't like chicken either.",
+      "zh": "我也不喜欢鸡肉。",
+      "marked": "<span class=\"weak\">I</span> <strong>don't</strong> <strong>like</strong> <strong>chicken</strong> <strong>either</strong>.",
+      "chunks": [
+        "I don't",
+        "like chicken either."
+      ],
+      "distractors": [
+        "I like chicken too.",
+        "He doesn't like chicken either."
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L50 either 与 too 操练",
+      "en": "I like oranges, but she doesn't.",
+      "zh": "我喜欢橙子，但她不喜欢。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>oranges</strong>, <span class=\"weak\">but she</span> <strong>doesn't</strong>.",
+      "chunks": [
+        "I like oranges,",
+        "but she doesn't."
+      ],
+      "distractors": [
+        "I like bananas, but she doesn't.",
+        "She likes oranges, but I don't."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L50 either 与 too 操练",
+      "en": "We like milk, but they don't.",
+      "zh": "我们喜欢牛奶，但他们不喜欢。",
+      "marked": "<span class=\"weak\">We</span> <strong>like</strong> <strong>milk</strong>, <span class=\"weak\">but they</span> <strong>don't</strong>.",
+      "chunks": [
+        "We like milk,",
+        "but they don't."
+      ],
+      "distractors": [
+        "We like beer, but they don't.",
+        "They like milk, but we don't."
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L50 either 与 too 操练",
+      "en": "You like beer, but I don't.",
+      "zh": "你喜欢啤酒，但我不喜欢。",
+      "marked": "<span class=\"weak\">You</span> <strong>like</strong> <strong>beer</strong>, <span class=\"weak\">but I</span> <strong>don't</strong>.",
+      "chunks": [
+        "You like beer,",
+        "but I don't."
+      ],
+      "distractors": [
+        "You like milk, but I don't.",
+        "I like beer, but you don't."
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L50 either 与 too 操练",
+      "en": "He likes coffee, but I don't.",
+      "zh": "他喜欢咖啡，但我不喜欢。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>coffee</strong>, <span class=\"weak\">but I</span> <strong>don't</strong>.",
+      "chunks": [
+        "He likes coffee,",
+        "but I don't."
+      ],
+      "distractors": [
+        "He likes tea, but I don't.",
+        "She likes coffee, but he doesn't."
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "about": {
+      "base": "about",
+      "us": "/əˈbaʊt/",
+      "uk": "/əˈbaʊt/",
+      "pos": "prep.",
+      "zh": "关于；What about ...? ……怎么样？"
+    },
+    "and": {
+      "base": "and",
+      "us": "/ænd/",
+      "uk": "/ænd/",
+      "pos": "conj.",
+      "zh": "和，并且"
+    },
+    "any": {
+      "base": "any",
+      "us": "/ˈeni/",
+      "uk": "/ˈeni/",
+      "pos": "det.",
+      "zh": "一些，任何"
+    },
+    "apples": {
+      "base": "apple",
+      "us": "/ˈæpəlz/",
+      "uk": "/ˈæpəlz/",
+      "pos": "n.",
+      "zh": "苹果（复数）"
+    },
+    "bananas": {
+      "base": "banana",
+      "us": "/bəˈnænəz/",
+      "uk": "/bəˈnɑːnəz/",
+      "pos": "n.",
+      "zh": "香蕉（复数）"
+    },
+    "bean": {
+      "base": "bean",
+      "us": "/biːn/",
+      "uk": "/biːn/",
+      "pos": "n.",
+      "zh": "豆子；菜豆"
+    },
+    "beans": {
+      "base": "bean",
+      "us": "/biːnz/",
+      "uk": "/biːnz/",
+      "pos": "n.",
+      "zh": "豆子（复数）"
+    },
+    "beef": {
+      "base": "beef",
+      "us": "/biːf/",
+      "uk": "/biːf/",
+      "pos": "n.",
+      "zh": "牛肉"
+    },
+    "beer": {
+      "base": "beer",
+      "us": "/bɪr/",
+      "uk": "/bɪə/",
+      "pos": "n.",
+      "zh": "啤酒"
+    },
+    "bird": {
+      "base": "bird",
+      "us": "/bɜːrd/",
+      "uk": "/bɜːd/",
+      "pos": "n.",
+      "zh": "鸟；Mrs. Bird 伯德夫人（人名）"
+    },
+    "but": {
+      "base": "but",
+      "us": "/bʌt/",
+      "uk": "/bʌt/",
+      "pos": "conj.",
+      "zh": "但是"
+    },
+    "butcher": {
+      "base": "butcher",
+      "us": "/ˈbʊtʃər/",
+      "uk": "/ˈbʊtʃə/",
+      "pos": "n.",
+      "zh": "肉商；卖肉的人"
+    },
+    "cabbage": {
+      "base": "cabbage",
+      "us": "/ˈkæbɪdʒ/",
+      "uk": "/ˈkæbɪdʒ/",
+      "pos": "n.",
+      "zh": "卷心菜，洋白菜"
+    },
+    "chicken": {
+      "base": "chicken",
+      "us": "/ˈtʃɪkɪn/",
+      "uk": "/ˈtʃɪkɪn/",
+      "pos": "n.",
+      "zh": "鸡；鸡肉"
+    },
+    "coffee": {
+      "base": "coffee",
+      "us": "/ˈkɔːfi/",
+      "uk": "/ˈkɒfi/",
+      "pos": "n.",
+      "zh": "咖啡"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "助动词；Yes, I do. 是的"
+    },
+    "does": {
+      "base": "do",
+      "us": "/dʌz/",
+      "uk": "/dʌz/",
+      "pos": "v.",
+      "zh": "助动词（第三人称单数）"
+    },
+    "doesn't": {
+      "base": "do",
+      "us": "/ˈdʌznt/",
+      "uk": "/ˈdʌznt/",
+      "pos": "v.",
+      "zh": "不（does not）"
+    },
+    "don't": {
+      "base": "do",
+      "us": "/doʊnt/",
+      "uk": "/dəʊnt/",
+      "pos": "v.",
+      "zh": "不（do not）"
+    },
+    "either": {
+      "base": "either",
+      "us": "/ˈiːðər/",
+      "uk": "/ˈaɪðə/",
+      "pos": "adv.",
+      "zh": "也（用于否定句）"
+    },
+    "give": {
+      "base": "give",
+      "us": "/ɡɪv/",
+      "uk": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "给"
+    },
+    "good": {
+      "base": "good",
+      "us": "/ɡʊd/",
+      "uk": "/ɡʊd/",
+      "pos": "adj.",
+      "zh": "好的"
+    },
+    "grape": {
+      "base": "grape",
+      "us": "/ɡreɪp/",
+      "uk": "/ɡreɪp/",
+      "pos": "n.",
+      "zh": "葡萄"
+    },
+    "grapes": {
+      "base": "grape",
+      "us": "/ɡreɪpz/",
+      "uk": "/ɡreɪpz/",
+      "pos": "n.",
+      "zh": "葡萄（复数）"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "husband": {
+      "base": "husband",
+      "us": "/ˈhʌzbənd/",
+      "uk": "/ˈhʌzbənd/",
+      "pos": "n.",
+      "zh": "丈夫"
+    },
+    "i": {
+      "base": "i",
+      "us": "/aɪ/",
+      "uk": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（第三人称单数）"
+    },
+    "lamb": {
+      "base": "lamb",
+      "us": "/læm/",
+      "uk": "/læm/",
+      "pos": "n.",
+      "zh": "羊肉"
+    },
+    "lamb's": {
+      "base": "lamb",
+      "us": "/læmz/",
+      "uk": "/læmz/",
+      "pos": "n.",
+      "zh": "羊肉是（lamb is）"
+    },
+    "lettuce": {
+      "base": "lettuce",
+      "us": "/ˈletɪs/",
+      "uk": "/ˈletɪs/",
+      "pos": "n.",
+      "zh": "生菜"
+    },
+    "like": {
+      "base": "like",
+      "us": "/laɪk/",
+      "uk": "/laɪk/",
+      "pos": "v.",
+      "zh": "喜欢"
+    },
+    "likes": {
+      "base": "like",
+      "us": "/laɪks/",
+      "uk": "/laɪks/",
+      "pos": "v.",
+      "zh": "喜欢（第三人称单数）"
+    },
+    "me": {
+      "base": "i",
+      "us": "/miː/",
+      "uk": "/miː/",
+      "pos": "pron.",
+      "zh": "我（宾格）"
+    },
+    "meat": {
+      "base": "meat",
+      "us": "/miːt/",
+      "uk": "/miːt/",
+      "pos": "n.",
+      "zh": "肉"
+    },
+    "milk": {
+      "base": "milk",
+      "us": "/mɪlk/",
+      "uk": "/mɪlk/",
+      "pos": "n.",
+      "zh": "牛奶"
+    },
+    "mince": {
+      "base": "mince",
+      "us": "/mɪns/",
+      "uk": "/mɪns/",
+      "pos": "n.",
+      "zh": "肉馅，绞肉"
+    },
+    "mrs": {
+      "base": "mrs",
+      "us": "/ˈmɪsɪz/",
+      "uk": "/ˈmɪsɪz/",
+      "pos": "n.",
+      "zh": "夫人，太太（Mrs.）"
+    },
+    "my": {
+      "base": "my",
+      "us": "/maɪ/",
+      "uk": "/maɪ/",
+      "pos": "pron.",
+      "zh": "我的"
+    },
+    "nice": {
+      "base": "nice",
+      "us": "/naɪs/",
+      "uk": "/naɪs/",
+      "pos": "adj.",
+      "zh": "好的，不错的"
+    },
+    "no": {
+      "base": "no",
+      "us": "/noʊ/",
+      "uk": "/nəʊ/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "of": {
+      "base": "of",
+      "us": "/əv/",
+      "uk": "/əv/",
+      "pos": "prep.",
+      "zh": "……的"
+    },
+    "or": {
+      "base": "or",
+      "us": "/ɔːr/",
+      "uk": "/ɔː/",
+      "pos": "conj.",
+      "zh": "或者，还是"
+    },
+    "oranges": {
+      "base": "orange",
+      "us": "/ˈɔːrɪndʒɪz/",
+      "uk": "/ˈɒrɪndʒɪz/",
+      "pos": "n.",
+      "zh": "橙子（复数）"
+    },
+    "pea": {
+      "base": "pea",
+      "us": "/piː/",
+      "uk": "/piː/",
+      "pos": "n.",
+      "zh": "豌豆"
+    },
+    "peach": {
+      "base": "peach",
+      "us": "/piːtʃ/",
+      "uk": "/piːtʃ/",
+      "pos": "n.",
+      "zh": "桃子"
+    },
+    "peaches": {
+      "base": "peach",
+      "us": "/ˈpiːtʃɪz/",
+      "uk": "/ˈpiːtʃɪz/",
+      "pos": "n.",
+      "zh": "桃子（复数）"
+    },
+    "pear": {
+      "base": "pear",
+      "us": "/per/",
+      "uk": "/peə/",
+      "pos": "n.",
+      "zh": "梨"
+    },
+    "pears": {
+      "base": "pear",
+      "us": "/perz/",
+      "uk": "/peəz/",
+      "pos": "n.",
+      "zh": "梨（复数）"
+    },
+    "peas": {
+      "base": "pea",
+      "us": "/piːz/",
+      "uk": "/piːz/",
+      "pos": "n.",
+      "zh": "豌豆（复数）"
+    },
+    "piece": {
+      "base": "piece",
+      "us": "/piːs/",
+      "uk": "/piːs/",
+      "pos": "n.",
+      "zh": "一块，一片"
+    },
+    "please": {
+      "base": "please",
+      "us": "/pliːz/",
+      "uk": "/pliːz/",
+      "pos": "adv.",
+      "zh": "请（使祈使句更礼貌）"
+    },
+    "potato": {
+      "base": "potato",
+      "us": "/pəˈteɪtoʊ/",
+      "uk": "/pəˈteɪtəʊ/",
+      "pos": "n.",
+      "zh": "土豆"
+    },
+    "potatoes": {
+      "base": "potato",
+      "us": "/pəˈteɪtoʊz/",
+      "uk": "/pəˈteɪtəʊz/",
+      "pos": "n.",
+      "zh": "土豆（复数）"
+    },
+    "pound": {
+      "base": "pound",
+      "us": "/paʊnd/",
+      "uk": "/paʊnd/",
+      "pos": "n.",
+      "zh": "磅（重量单位）"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "some": {
+      "base": "some",
+      "us": "/sʌm/",
+      "uk": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些"
+    },
+    "steak": {
+      "base": "steak",
+      "us": "/steɪk/",
+      "uk": "/steɪk/",
+      "pos": "n.",
+      "zh": "牛排"
+    },
+    "tea": {
+      "base": "tea",
+      "us": "/tiː/",
+      "uk": "/tiː/",
+      "pos": "n.",
+      "zh": "茶"
+    },
+    "tell": {
+      "base": "tell",
+      "us": "/tel/",
+      "uk": "/tel/",
+      "pos": "v.",
+      "zh": "告诉；说"
+    },
+    "thank": {
+      "base": "thank",
+      "us": "/θæŋk/",
+      "uk": "/θæŋk/",
+      "pos": "v.",
+      "zh": "感谢"
+    },
+    "that": {
+      "base": "that",
+      "us": "/ðæt/",
+      "uk": "/ðæt/",
+      "pos": "pron.",
+      "zh": "那，那个"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（特指双方已知的人或物）"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "they're": {
+      "base": "they",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们是（they are）"
+    },
+    "this": {
+      "base": "this",
+      "us": "/ðɪs/",
+      "uk": "/ðɪs/",
+      "pos": "pron.",
+      "zh": "这，这个"
+    },
+    "to": {
+      "base": "to",
+      "us": "/tə/",
+      "uk": "/tə/",
+      "pos": "prep.",
+      "zh": "向，到（going to / listen to）"
+    },
+    "today": {
+      "base": "today",
+      "us": "/təˈdeɪ/",
+      "uk": "/təˈdeɪ/",
+      "pos": "adv.",
+      "zh": "今天"
+    },
+    "tomato": {
+      "base": "tomato",
+      "us": "/təˈmeɪtoʊ/",
+      "uk": "/təˈmɑːtəʊ/",
+      "pos": "n.",
+      "zh": "西红柿"
+    },
+    "tomatoes": {
+      "base": "tomato",
+      "us": "/təˈmeɪtoʊz/",
+      "uk": "/təˈmɑːtəʊz/",
+      "pos": "n.",
+      "zh": "西红柿（复数）"
+    },
+    "too": {
+      "base": "too",
+      "us": "/tuː/",
+      "uk": "/tuː/",
+      "pos": "adv.",
+      "zh": "也（用于肯定句）"
+    },
+    "truth": {
+      "base": "truth",
+      "us": "/truːθ/",
+      "uk": "/truːθ/",
+      "pos": "n.",
+      "zh": "实话，真相"
+    },
+    "very": {
+      "base": "very",
+      "us": "/ˈveri/",
+      "uk": "/ˈveri/",
+      "pos": "adv.",
+      "zh": "很，非常"
+    },
+    "want": {
+      "base": "want",
+      "us": "/wɑːnt/",
+      "uk": "/wɒnt/",
+      "pos": "v.",
+      "zh": "想要，想"
+    },
+    "we": {
+      "base": "we",
+      "us": "/wiː/",
+      "uk": "/wiː/",
+      "pos": "pron.",
+      "zh": "我们"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wʌt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么；What about ...? ……怎么样？"
+    },
+    "yes": {
+      "base": "yes",
+      "us": "/jes/",
+      "uk": "/jes/",
+      "pos": "adv.",
+      "zh": "是的"
+    },
+    "you": {
+      "base": "you",
+      "us": "/juː/",
+      "uk": "/juː/",
+      "pos": "pron.",
+      "zh": "你，你们"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "doesn't",
+      "q": "He likes steak, but he _____ like chicken.",
+      "options": [
+        "don't",
+        "doesn't",
+        "isn't",
+        "does"
+      ],
+      "answer": 1,
+      "explain": "he 的否定用 doesn't 加动词原形 like。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "likes",
+      "q": "My husband _____ steak.",
+      "options": [
+        "like",
+        "likes",
+        "liking",
+        "do like"
+      ],
+      "answer": 1,
+      "explain": "第三人称单数 husband 后面用 likes。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "either",
+      "q": "I don't like chicken _____.",
+      "options": [
+        "too",
+        "either",
+        "also",
+        "neither"
+      ],
+      "answer": 1,
+      "explain": "否定句句末表示「也」用 either。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "too",
+      "q": "And a pound of mince, _____.",
+      "options": [
+        "either",
+        "also",
+        "too",
+        "neither"
+      ],
+      "answer": 2,
+      "explain": "肯定句句末表示「也」用 too。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "选择疑问句",
+      "q": "Do you want beef _____ lamb?",
+      "options": [
+        "and",
+        "but",
+        "or",
+        "to"
+      ],
+      "answer": 2,
+      "explain": "选择疑问句用 or 连接两个选项。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "Does 问答",
+      "q": "Does she like peas? No, she _____.",
+      "options": [
+        "does",
+        "don't",
+        "doesn't",
+        "isn't"
+      ],
+      "answer": 2,
+      "explain": "Does she ...? 否定回答用 No, she doesn't."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "复数",
+      "q": "He likes _____, but he doesn't like potatoes.",
+      "options": [
+        "tomato",
+        "tomatos",
+        "tomatoes",
+        "tomatoe"
+      ],
+      "answer": 2,
+      "explain": "tomato 的复数是 tomatoes，加 -es。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "doesn't",
+      "q": "She likes cabbage, but she _____ (不) like lettuce.",
+      "answer": [
+        "doesn't",
+        "does not"
+      ],
+      "explain": "she 的否定用 doesn't。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "either",
+      "q": "He doesn't like cabbage _____ (也).",
+      "answer": [
+        "either"
+      ],
+      "explain": "否定句用 either。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "too",
+      "q": "She likes peaches _____ (也).",
+      "answer": [
+        "too"
+      ],
+      "explain": "肯定句用 too。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "truth",
+      "q": "To tell you the _____ (实话), I don't like chicken either.",
+      "answer": [
+        "truth"
+      ],
+      "explain": "说实在的：To tell you the truth。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "pound",
+      "q": "And a _____ (磅) of mince, too.",
+      "answer": [
+        "pound"
+      ],
+      "explain": "一磅肉馅：a pound of mince。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "doesn't",
+      "q": "改为否定句：\nHe likes chicken.",
+      "answer": [
+        "He doesn't like chicken.",
+        "He does not like chicken."
+      ],
+      "explain": "he 用 doesn't，likes 变回原形 like。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "Does 疑问",
+      "q": "改为一般疑问句：\nShe likes peas.",
+      "answer": [
+        "Does she like peas?"
+      ],
+      "explain": "句首加 Does，likes 变回原形 like。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "书面练习 A",
+      "q": "补全否定：\nThey like bananas, but we _____.",
+      "answer": [
+        "don't",
+        "do not"
+      ],
+      "explain": "we 的否定用 don't，省略重复的 like bananas。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "肉类词汇",
+      "q": "将单词与中文配对：",
+      "pairs": [
+        [
+          "beef",
+          "牛肉"
+        ],
+        [
+          "lamb",
+          "羊肉"
+        ],
+        [
+          "steak",
+          "牛排"
+        ],
+        [
+          "mince",
+          "肉馅"
+        ]
+      ],
+      "explain": "beef 牛肉；lamb 羊肉；steak 牛排；mince 肉馅。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "蔬果词汇",
+      "q": "将单词与中文配对：",
+      "pairs": [
+        [
+          "tomatoes",
+          "西红柿"
+        ],
+        [
+          "cabbage",
+          "卷心菜"
+        ],
+        [
+          "lettuce",
+          "生菜"
+        ],
+        [
+          "peaches",
+          "桃子"
+        ]
+      ],
+      "explain": "tomatoes 西红柿；cabbage 卷心菜；lettuce 生菜；peaches 桃子。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "Does 问答",
+      "q": "将问题与回答配对：",
+      "pairs": [
+        [
+          "Does he like tomatoes?",
+          "Yes, he does."
+        ],
+        [
+          "Does she like peas?",
+          "No, she doesn't."
+        ],
+        [
+          "Do you want beef or lamb?",
+          "Beef, please."
+        ],
+        [
+          "Do you want a chicken, Mrs. Bird?",
+          "No, thank you."
+        ]
+      ],
+      "explain": "Does 问句用 does/doesn't 回答；选择疑问句直接说选项；want 用 please/thank you 回答。"
+    }
+  ]
+}
