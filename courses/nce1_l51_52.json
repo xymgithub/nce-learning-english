@@ -1,2064 +1,2064 @@
 {
-  "schemaVersion": 1,
-  "dataVersion": 1,
-  "audioEngine": "edge",
-  "id": "nce1_l51_52",
-  "book": 1,
-  "lesson": "51-52",
-  "title": "NCE1 L51-52",
-  "subtitle": "What's ... like? 问天气、come from 与国籍、频度副词",
-  "vocab": [
-    {
-      "word": "Greece",
-      "ipa": "/ɡriːs/",
-      "pos": "n.",
-      "zh": "希腊",
-      "lessonTag": "L51",
-      "example": "I come from Greece."
-    },
-    {
-      "word": "climate",
-      "ipa": "/ˈklaɪmət/",
-      "pos": "n.",
-      "zh": "气候",
-      "lessonTag": "L51",
-      "example": "What's the climate like in your country?"
-    },
-    {
-      "word": "country",
-      "ipa": "/ˈkʌntri/",
-      "pos": "n.",
-      "zh": "国家",
-      "lessonTag": "L51",
-      "example": "What's the climate like in your country?"
-    },
-    {
-      "word": "pleasant",
-      "ipa": "/ˈplezənt/",
-      "pos": "adj.",
-      "zh": "宜人的",
-      "lessonTag": "L51",
-      "example": "It's very pleasant."
-    },
-    {
-      "word": "weather",
-      "ipa": "/ˈweðə/",
-      "pos": "n.",
-      "zh": "天气",
-      "lessonTag": "L51",
-      "example": "What's the weather like in spring?"
-    },
-    {
-      "word": "spring",
-      "ipa": "/sprɪŋ/",
-      "pos": "n.",
-      "zh": "春天",
-      "lessonTag": "L51",
-      "example": "What's the weather like in spring?"
-    },
-    {
-      "word": "windy",
-      "ipa": "/ˈwɪndi/",
-      "pos": "adj.",
-      "zh": "多风的",
-      "lessonTag": "L51",
-      "example": "It's often windy in March."
-    },
-    {
-      "word": "rain",
-      "ipa": "/reɪn/",
-      "pos": "v./n.",
-      "zh": "下雨；雨",
-      "lessonTag": "L51",
-      "example": "It's always warm in April and May, but it rains sometimes."
-    },
-    {
-      "word": "sometimes",
-      "ipa": "/ˈsʌmtaɪmz/",
-      "pos": "adv.",
-      "zh": "有时候",
-      "lessonTag": "L51",
-      "example": "It snows sometimes."
-    },
-    {
-      "word": "summer",
-      "ipa": "/ˈsʌmə/",
-      "pos": "n.",
-      "zh": "夏天",
-      "lessonTag": "L51",
-      "example": "What's it like in summer?"
-    },
-    {
-      "word": "autumn",
-      "ipa": "/ˈɔːtəm/",
-      "pos": "n.",
-      "zh": "秋天",
-      "lessonTag": "L51",
-      "example": "Is it cold or warm in autumn?"
-    },
-    {
-      "word": "winter",
-      "ipa": "/ˈwɪntə/",
-      "pos": "n.",
-      "zh": "冬天",
-      "lessonTag": "L51",
-      "example": "Is it very cold in winter?"
-    },
-    {
-      "word": "snow",
-      "ipa": "/snəʊ/",
-      "pos": "v./n.",
-      "zh": "下雪；雪",
-      "lessonTag": "L51",
-      "example": "It snows sometimes."
-    },
-    {
-      "word": "March, April, May",
-      "ipa": "/mɑːtʃ, ˈeɪprəl, meɪ/",
-      "pos": "n.",
-      "zh": "三月、四月、五月",
-      "lessonTag": "L51",
-      "example": "It's often windy in March."
-    },
-    {
-      "word": "June, July, August",
-      "ipa": "/dʒuːn, dʒʊˈlaɪ, ˈɔːɡəst/",
-      "pos": "n.",
-      "zh": "六月、七月、八月",
-      "lessonTag": "L51",
-      "example": "It's always hot in June, July and August."
-    },
-    {
-      "word": "September, October, November",
-      "ipa": "/sepˈtembə, ɒkˈtəʊbə, nəʊˈvembə/",
-      "pos": "n.",
-      "zh": "九月、十月、十一月",
-      "lessonTag": "L51",
-      "example": "It's always warm in September and October."
-    },
-    {
-      "word": "December, January, February",
-      "ipa": "/dɪˈsembə, ˈdʒænjuəri, ˈfebruəri/",
-      "pos": "n.",
-      "zh": "十二月、一月、二月",
-      "lessonTag": "L51",
-      "example": "It's often cold in December, January and February."
-    },
-    {
-      "word": "the U.S.",
-      "ipa": "/ðə ˌjuː ˈes/",
-      "pos": "n.",
-      "zh": "美国",
-      "lessonTag": "L52",
-      "example": "I come from the U.S."
-    },
-    {
-      "word": "Brazil",
-      "ipa": "/brəˈzɪl/",
-      "pos": "n.",
-      "zh": "巴西",
-      "lessonTag": "L52",
-      "example": "He comes from Brazil."
-    },
-    {
-      "word": "Holland",
-      "ipa": "/ˈhɒlənd/",
-      "pos": "n.",
-      "zh": "荷兰",
-      "lessonTag": "L52",
-      "example": "She comes from Holland."
-    },
-    {
-      "word": "England",
-      "ipa": "/ˈɪŋɡlənd/",
-      "pos": "n.",
-      "zh": "英格兰",
-      "lessonTag": "L52",
-      "example": "They come from England."
-    },
-    {
-      "word": "France",
-      "ipa": "/frɑːns/",
-      "pos": "n.",
-      "zh": "法国",
-      "lessonTag": "L52",
-      "example": "They come from France."
-    },
-    {
-      "word": "Germany",
-      "ipa": "/ˈdʒɜːməni/",
-      "pos": "n.",
-      "zh": "德国",
-      "lessonTag": "L52",
-      "example": "You come from Germany."
-    },
-    {
-      "word": "Italy",
-      "ipa": "/ˈɪtəli/",
-      "pos": "n.",
-      "zh": "意大利",
-      "lessonTag": "L52",
-      "example": "You come from Italy."
-    },
-    {
-      "word": "Norway",
-      "ipa": "/ˈnɔːweɪ/",
-      "pos": "n.",
-      "zh": "挪威",
-      "lessonTag": "L52",
-      "example": "They come from Norway."
-    },
-    {
-      "word": "Russia",
-      "ipa": "/ˈrʌʃə/",
-      "pos": "n.",
-      "zh": "俄罗斯",
-      "lessonTag": "L52",
-      "example": "They come from Russia."
-    },
-    {
-      "word": "Spain",
-      "ipa": "/speɪn/",
-      "pos": "n.",
-      "zh": "西班牙",
-      "lessonTag": "L52",
-      "example": "She comes from Spain."
-    },
-    {
-      "word": "Sweden",
-      "ipa": "/ˈswiːdən/",
-      "pos": "n.",
-      "zh": "瑞典",
-      "lessonTag": "L52",
-      "example": "I come from Sweden."
-    }
-  ],
-  "grammar": [
-    {
-      "title": "What's ... like? 问天气与气候",
-      "formula": "What's the weather/climate like in spring?\nIt's often windy. / It's very pleasant.",
-      "note": "这里的 like 是介词，意思是「像……样」，不是动词「喜欢」。What's ... like? 用来问天气、气候怎么样，回答用 It's + 形容词。问某地某时怎么样也可以简说 What's it like in summer?",
-      "examples": [
-        "What's the climate like in your country?",
-        "What's the weather like in spring?",
-        "What's it like in summer?"
-      ]
-    },
-    {
-      "title": "come from 与 comes from：来自哪里",
-      "formula": "I/You/We/They come from ...\nHe/She comes from ...\nWhat nationality is she? She's American.",
-      "note": "come from 表示来自某地。第三人称单数用 comes（He comes from Brazil.），其他人称用 come。国名和国籍词要分清：come from 后面接国名（France），be 动词后面接国籍词（They're French.）。",
-      "examples": [
-        "Where do you come from?",
-        "He comes from Brazil.",
-        "What nationality is she?"
-      ]
-    },
-    {
-      "title": "频度副词 always / often / sometimes",
-      "formula": "It's always warm in April.（总是）\nIt's often windy in March.（常常）\nIt rains sometimes.（有时）",
-      "note": "频度从高到低：always 总是 > often 常常 > sometimes 有时。always/often 放在 be 动词之后（It's always warm），sometimes 常放句末（It snows sometimes.）。",
-      "examples": [
-        "It's often windy in March.",
-        "It's always warm in April and May, but it rains sometimes.",
-        "It snows sometimes."
-      ]
-    }
-  ],
-  "sentences": [
-    {
-      "id": "s1",
-      "group": "L51 课文原句",
-      "en": "Where do you come from?",
-      "zh": "你来自哪里？",
-      "marked": "<strong>Where</strong> <span class=\"weak\">do you</span> <strong>come</strong> <strong>from?</strong>",
-      "chunks": [
-        "Where do",
-        "you come from?"
-      ],
-      "distractors": [
-        "Where does he come from?",
-        "Where do you live?"
-      ]
-    },
-    {
-      "id": "s2",
-      "group": "L51 课文原句",
-      "en": "I come from Greece.",
-      "zh": "我来自希腊。",
-      "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>Greece</strong>.",
-      "chunks": [
-        "I come",
-        "from Greece."
-      ],
-      "distractors": [
-        "I come from Germany.",
-        "He comes from Greece."
-      ]
-    },
-    {
-      "id": "s3",
-      "group": "L51 课文原句",
-      "en": "What's the climate like in your country?",
-      "zh": "你们国家的气候怎么样？",
-      "marked": "<strong>What's</strong> <span class=\"weak\">the</span> <strong>climate</strong> <strong>like</strong> <span class=\"weak\">in your</span> <strong>country?</strong>",
-      "chunks": [
-        "What's the",
-        "climate like",
-        "in your country?"
-      ],
-      "distractors": [
-        "What's the weather like in your country?",
-        "What's the climate like in Greece?"
-      ]
-    },
-    {
-      "id": "s4",
-      "group": "L51 课文原句",
-      "en": "It's very pleasant.",
-      "zh": "气候非常宜人。",
-      "marked": "<strong>It's</strong> <strong>very</strong> <strong>pleasant</strong>.",
-      "chunks": [
-        "It's",
-        "very pleasant."
-      ],
-      "distractors": [
-        "It's very warm.",
-        "It's very nice."
-      ]
-    },
-    {
-      "id": "s5",
-      "group": "L51 课文原句",
-      "en": "What's the weather like in spring?",
-      "zh": "春天天气怎么样？",
-      "marked": "<strong>What's</strong> <span class=\"weak\">the</span> <strong>weather</strong> <strong>like</strong> <span class=\"weak\">in</span> <strong>spring?</strong>",
-      "chunks": [
-        "What's the weather",
-        "like in spring?"
-      ],
-      "distractors": [
-        "What's the weather like in summer?",
-        "What's the climate like in spring?"
-      ]
-    },
-    {
-      "id": "s6",
-      "group": "L51 课文原句",
-      "en": "It's often windy in March.",
-      "zh": "三月常常刮风。",
-      "marked": "<strong>It's</strong> <strong>often</strong> <strong>windy</strong> <span class=\"weak\">in</span> <strong>March</strong>.",
-      "chunks": [
-        "It's often windy",
-        "in March."
-      ],
-      "distractors": [
-        "It's often cold in March.",
-        "It's always windy in March."
-      ]
-    },
-    {
-      "id": "s7",
-      "group": "L51 课文原句",
-      "en": "It's always warm in April and May, but it rains sometimes.",
-      "zh": "四月和五月总是很暖和，但有时会下雨。",
-      "marked": "<strong>It's</strong> <strong>always</strong> <strong>warm</strong> <span class=\"weak\">in</span> <strong>April</strong> <span class=\"weak\">and</span> <strong>May</strong>, <span class=\"weak\">but it</span> <strong>rains</strong> <strong>sometimes</strong>.",
-      "chunks": [
-        "It's always warm",
-        "in April and May,",
-        "but it rains sometimes."
-      ],
-      "distractors": [
-        "It's always warm in April and May, but it snows sometimes.",
-        "It's often warm in April and May, but it rains sometimes."
-      ]
-    },
-    {
-      "id": "s8",
-      "group": "L51 课文原句",
-      "en": "What's it like in summer?",
-      "zh": "夏天怎么样？",
-      "marked": "<strong>What's</strong> <span class=\"weak\">it</span> <strong>like</strong> <span class=\"weak\">in</span> <strong>summer?</strong>",
-      "chunks": [
-        "What's it like",
-        "in summer?"
-      ],
-      "distractors": [
-        "What's it like in winter?",
-        "What's the weather like in summer?"
-      ]
-    },
-    {
-      "id": "s9",
-      "group": "L51 课文原句",
-      "en": "It's always hot in June, July and August.",
-      "zh": "六月、七月和八月总是很热。",
-      "marked": "<strong>It's</strong> <strong>always</strong> <strong>hot</strong> <span class=\"weak\">in</span> <strong>June</strong>, <strong>July</strong> <span class=\"weak\">and</span> <strong>August</strong>.",
-      "chunks": [
-        "It's always hot",
-        "in June,",
-        "July and August."
-      ],
-      "distractors": [
-        "It's always warm in June, July and August.",
-        "It's often hot in June, July and August."
-      ]
-    },
-    {
-      "id": "s10",
-      "group": "L51 课文原句",
-      "en": "The sun shines every day.",
-      "zh": "太阳每天都照耀。",
-      "marked": "<span class=\"weak\">The</span> <strong>sun</strong> <strong>shines</strong> <strong>every</strong> <strong>day</strong>.",
-      "chunks": [
-        "The sun",
-        "shines every day."
-      ],
-      "distractors": [
-        "The sun shines sometimes.",
-        "It rains every day."
-      ]
-    },
-    {
-      "id": "s11",
-      "group": "L51 课文原句",
-      "en": "Is it cold or warm in autumn?",
-      "zh": "秋天是冷还是暖和？",
-      "marked": "<span class=\"weak\">Is it</span> <strong>cold</strong> <strong>or</strong> <strong>warm</strong> <span class=\"weak\">in</span> <strong>autumn?</strong>",
-      "chunks": [
-        "Is it",
-        "cold or warm",
-        "in autumn?"
-      ],
-      "distractors": [
-        "Is it hot or warm in autumn?",
-        "Is it cold or warm in winter?"
-      ]
-    },
-    {
-      "id": "s12",
-      "group": "L51 课文原句",
-      "en": "It's always warm in September and October.",
-      "zh": "九月和十月总是很暖和。",
-      "marked": "<strong>It's</strong> <strong>always</strong> <strong>warm</strong> <span class=\"weak\">in</span> <strong>September</strong> <span class=\"weak\">and</span> <strong>October</strong>.",
-      "chunks": [
-        "It's always",
-        "warm in",
-        "September and October."
-      ],
-      "distractors": [
-        "It's always cold in September and October.",
-        "It's often warm in September and October."
-      ]
-    },
-    {
-      "id": "s13",
-      "group": "L51 课文原句",
-      "en": "It's often cold in November and it rains sometimes.",
-      "zh": "十一月常常很冷，有时还会下雨。",
-      "marked": "<strong>It's</strong> <strong>often</strong> <strong>cold</strong> <span class=\"weak\">in</span> <strong>November</strong> <span class=\"weak\">and it</span> <strong>rains</strong> <strong>sometimes</strong>.",
-      "chunks": [
-        "It's often cold",
-        "in November and",
-        "it rains sometimes."
-      ],
-      "distractors": [
-        "It's often windy in November and it rains sometimes.",
-        "It's always cold in November and it snows sometimes."
-      ]
-    },
-    {
-      "id": "s14",
-      "group": "L51 课文原句",
-      "en": "Is it very cold in winter?",
-      "zh": "冬天很冷吗？",
-      "marked": "<span class=\"weak\">Is it</span> <strong>very</strong> <strong>cold</strong> <span class=\"weak\">in</span> <strong>winter?</strong>",
-      "chunks": [
-        "Is it very",
-        "cold in winter?"
-      ],
-      "distractors": [
-        "Is it very cold in autumn?",
-        "Is it very hot in winter?"
-      ]
-    },
-    {
-      "id": "s15",
-      "group": "L51 课文原句",
-      "en": "It's often cold in December, January and February.",
-      "zh": "十二月、一月和二月常常很冷。",
-      "marked": "<strong>It's</strong> <strong>often</strong> <strong>cold</strong> <span class=\"weak\">in</span> <strong>December</strong>, <strong>January</strong> <span class=\"weak\">and</span> <strong>February</strong>.",
-      "chunks": [
-        "It's often cold",
-        "in December,",
-        "January and February."
-      ],
-      "distractors": [
-        "It's always cold in December, January and February.",
-        "It's often cold in November, December and January."
-      ]
-    },
-    {
-      "id": "s16",
-      "group": "L51 课文原句",
-      "en": "It snows sometimes.",
-      "zh": "有时会下雪。",
-      "marked": "<span class=\"weak\">It</span> <strong>snows</strong> <strong>sometimes</strong>.",
-      "chunks": [
-        "It",
-        "snows sometimes."
-      ],
-      "distractors": [
-        "It rains sometimes.",
-        "It snows every day."
-      ]
-    },
-    {
-      "id": "s17",
-      "group": "L52 国籍与 come from 操练",
-      "en": "I'm American.",
-      "zh": "我是美国人。",
-      "marked": "<strong>I'm</strong> <strong>American</strong>.",
-      "chunks": [
-        "I'm",
-        "American."
-      ],
-      "distractors": [
-        "I'm English.",
-        "He's American."
-      ]
-    },
-    {
-      "id": "s18",
-      "group": "L52 国籍与 come from 操练",
-      "en": "I come from the U.S.",
-      "zh": "我来自美国。",
-      "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <span class=\"weak\">the</span> <strong>U.S</strong>.",
-      "chunks": [
-        "I come from",
-        "the U.S."
-      ],
-      "distractors": [
-        "I come from England.",
-        "He comes from the U.S."
-      ]
-    },
-    {
-      "id": "s19",
-      "group": "L52 国籍与 come from 操练",
-      "en": "He comes from Brazil.",
-      "zh": "他来自巴西。",
-      "marked": "<span class=\"weak\">He</span> <strong>comes</strong> <strong>from</strong> <strong>Brazil</strong>.",
-      "chunks": [
-        "He comes",
-        "from Brazil."
-      ],
-      "distractors": [
-        "He comes from Spain.",
-        "She comes from Brazil."
-      ]
-    },
-    {
-      "id": "s20",
-      "group": "L52 国籍与 come from 操练",
-      "en": "He's Brazilian.",
-      "zh": "他是巴西人。",
-      "marked": "<strong>He's</strong> <strong>Brazilian</strong>.",
-      "chunks": [
-        "He's",
-        "Brazilian."
-      ],
-      "distractors": [
-        "He's Spanish.",
-        "She's Brazilian."
-      ]
-    },
-    {
-      "id": "s21",
-      "group": "L52 国籍与 come from 操练",
-      "en": "She's Dutch.",
-      "zh": "她是荷兰人。",
-      "marked": "<strong>She's</strong> <strong>Dutch</strong>.",
-      "chunks": [
-        "She's",
-        "Dutch."
-      ],
-      "distractors": [
-        "She's German.",
-        "He's Dutch."
-      ]
-    },
-    {
-      "id": "s22",
-      "group": "L52 国籍与 come from 操练",
-      "en": "She comes from Holland.",
-      "zh": "她来自荷兰。",
-      "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <strong>Holland</strong>.",
-      "chunks": [
-        "She comes",
-        "from Holland."
-      ],
-      "distractors": [
-        "She comes from Germany.",
-        "He comes from Holland."
-      ]
-    },
-    {
-      "id": "s23",
-      "group": "L52 国籍与 come from 操练",
-      "en": "We come from Germany, but Dimitri comes from Greece.",
-      "zh": "我们来自德国，但迪米特里来自希腊。",
-      "marked": "<span class=\"weak\">We</span> <strong>come</strong> <strong>from</strong> <strong>Germany</strong>, <span class=\"weak\">but</span> <strong>Dimitri</strong> <strong>comes</strong> <strong>from</strong> <strong>Greece</strong>.",
-      "chunks": [
-        "We come from Germany,",
-        "but Dimitri",
-        "comes from Greece."
-      ],
-      "distractors": [
-        "We come from Greece, but Dimitri comes from Germany.",
-        "They come from Germany, but Dimitri comes from Greece."
-      ]
-    },
-    {
-      "id": "s24",
-      "group": "L52 国籍与 come from 操练",
-      "en": "I like cold weather, but he likes warm weather.",
-      "zh": "我喜欢寒冷的天气，但他喜欢温暖的天气。",
-      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>cold</strong> <strong>weather</strong>, <span class=\"weak\">but he</span> <strong>likes</strong> <strong>warm</strong> <strong>weather</strong>.",
-      "chunks": [
-        "I like cold weather,",
-        "but he",
-        "likes warm weather."
-      ],
-      "distractors": [
-        "I like warm weather, but he likes cold weather.",
-        "She likes cold weather, but he likes warm weather."
-      ]
-    },
-    {
-      "id": "s25",
-      "group": "L52 国籍与 come from 操练",
-      "en": "They're French.",
-      "zh": "他们是法国人。",
-      "marked": "<strong>They're</strong> <strong>French</strong>.",
-      "chunks": [
-        "They're",
-        "French."
-      ],
-      "distractors": [
-        "They're Italian.",
-        "We're French."
-      ]
-    },
-    {
-      "id": "s26",
-      "group": "L52 国籍与 come from 操练",
-      "en": "They come from France.",
-      "zh": "他们来自法国。",
-      "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>France</strong>.",
-      "chunks": [
-        "They come",
-        "from France."
-      ],
-      "distractors": [
-        "They come from Italy.",
-        "We come from France."
-      ]
-    },
-    {
-      "id": "s27",
-      "group": "L52 国籍与 come from 操练",
-      "en": "You're German.",
-      "zh": "你是德国人。",
-      "marked": "<strong>You're</strong> <strong>German</strong>.",
-      "chunks": [
-        "You're",
-        "German."
-      ],
-      "distractors": [
-        "You're Dutch.",
-        "I'm German."
-      ]
-    },
-    {
-      "id": "s28",
-      "group": "L52 国籍与 come from 操练",
-      "en": "You come from Germany.",
-      "zh": "你来自德国。",
-      "marked": "<span class=\"weak\">You</span> <strong>come</strong> <strong>from</strong> <strong>Germany</strong>.",
-      "chunks": [
-        "You come",
-        "from Germany."
-      ],
-      "distractors": [
-        "You come from Holland.",
-        "I come from Germany."
-      ]
-    },
-    {
-      "id": "s29",
-      "group": "L52 国籍与 come from 操练",
-      "en": "He comes from the U.S., but she comes from England.",
-      "zh": "他来自美国，但她来自英格兰。",
-      "marked": "<span class=\"weak\">He</span> <strong>comes</strong> <strong>from</strong> <span class=\"weak\">the</span> <strong>U.S</strong>., <span class=\"weak\">but she</span> <strong>comes</strong> <strong>from</strong> <strong>England</strong>.",
-      "chunks": [
-        "He comes from",
-        "the U.S.,",
-        "but she comes from England."
-      ],
-      "distractors": [
-        "He comes from England, but she comes from the U.S.",
-        "She comes from the U.S., but he comes from England."
-      ]
-    },
-    {
-      "id": "s30",
-      "group": "L52 国籍与 come from 操练",
-      "en": "She doesn't like the winter, but she likes the summer.",
-      "zh": "她不喜欢冬天，但她喜欢夏天。",
-      "marked": "<span class=\"weak\">She</span> <strong>doesn't</strong> <strong>like</strong> <span class=\"weak\">the</span> <strong>winter</strong>, <span class=\"weak\">but she</span> <strong>likes</strong> <span class=\"weak\">the</span> <strong>summer</strong>.",
-      "chunks": [
-        "She doesn't like",
-        "the winter,",
-        "but she likes the summer."
-      ],
-      "distractors": [
-        "She doesn't like the summer, but she likes the winter.",
-        "He doesn't like the winter, but he likes the summer."
-      ]
-    },
-    {
-      "id": "s31",
-      "group": "L52 国籍与 come from 操练",
-      "en": "You come from Italy.",
-      "zh": "你来自意大利。",
-      "marked": "<span class=\"weak\">You</span> <strong>come</strong> <strong>from</strong> <strong>Italy</strong>.",
-      "chunks": [
-        "You come",
-        "from Italy."
-      ],
-      "distractors": [
-        "You come from Spain.",
-        "I come from Italy."
-      ]
-    },
-    {
-      "id": "s32",
-      "group": "L52 国籍与 come from 操练",
-      "en": "You're Italian.",
-      "zh": "你是意大利人。",
-      "marked": "<strong>You're</strong> <strong>Italian</strong>.",
-      "chunks": [
-        "You're",
-        "Italian."
-      ],
-      "distractors": [
-        "You're Spanish.",
-        "I'm Italian."
-      ]
-    },
-    {
-      "id": "s33",
-      "group": "L52 国籍与 come from 操练",
-      "en": "They're Norwegian.",
-      "zh": "他们是挪威人。",
-      "marked": "<strong>They're</strong> <strong>Norwegian</strong>.",
-      "chunks": [
-        "They're",
-        "Norwegian."
-      ],
-      "distractors": [
-        "They're Swedish.",
-        "We're Norwegian."
-      ]
-    },
-    {
-      "id": "s34",
-      "group": "L52 国籍与 come from 操练",
-      "en": "They come from Norway.",
-      "zh": "他们来自挪威。",
-      "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>Norway</strong>.",
-      "chunks": [
-        "They come",
-        "from Norway."
-      ],
-      "distractors": [
-        "They come from Sweden.",
-        "We come from Norway."
-      ]
-    },
-    {
-      "id": "s35",
-      "group": "L52 国籍与 come from 操练",
-      "en": "I come from Norway, but you come from Spain.",
-      "zh": "我来自挪威，但你来自西班牙。",
-      "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>Norway</strong>, <span class=\"weak\">but you</span> <strong>come</strong> <strong>from</strong> <strong>Spain</strong>.",
-      "chunks": [
-        "I come from Norway,",
-        "but you",
-        "come from Spain."
-      ],
-      "distractors": [
-        "I come from Spain, but you come from Norway.",
-        "You come from Norway, but I come from Spain."
-      ]
-    },
-    {
-      "id": "s36",
-      "group": "L52 国籍与 come from 操练",
-      "en": "Stella comes from Spain, but Hans and Karl come from Germany.",
-      "zh": "斯特拉来自西班牙，但汉斯和卡尔来自德国。",
-      "marked": "<strong>Stella</strong> <strong>comes</strong> <strong>from</strong> <strong>Spain</strong>, <span class=\"weak\">but</span> <strong>Hans</strong> <span class=\"weak\">and</span> <strong>Karl</strong> <strong>come</strong> <strong>from</strong> <strong>Germany</strong>.",
-      "chunks": [
-        "Stella comes from Spain,",
-        "but Hans and",
-        "Karl come from Germany."
-      ],
-      "distractors": [
-        "Stella comes from Germany, but Hans and Karl come from Spain.",
-        "Hans comes from Spain, but Stella and Karl come from Germany."
-      ]
-    },
-    {
-      "id": "s37",
-      "group": "L52 国籍与 come from 操练",
-      "en": "She's Spanish.",
-      "zh": "她是西班牙人。",
-      "marked": "<strong>She's</strong> <strong>Spanish</strong>.",
-      "chunks": [
-        "She's",
-        "Spanish."
-      ],
-      "distractors": [
-        "She's Italian.",
-        "He's Spanish."
-      ]
-    },
-    {
-      "id": "s38",
-      "group": "L52 国籍与 come from 操练",
-      "en": "She comes from Spain.",
-      "zh": "她来自西班牙。",
-      "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <strong>Spain</strong>.",
-      "chunks": [
-        "She comes",
-        "from Spain."
-      ],
-      "distractors": [
-        "She comes from Italy.",
-        "He comes from Spain."
-      ]
-    },
-    {
-      "id": "s39",
-      "group": "L52 国籍与 come from 操练",
-      "en": "We don't come from Spain.",
-      "zh": "我们不来自西班牙。",
-      "marked": "<span class=\"weak\">We</span> <strong>don't</strong> <strong>come</strong> <strong>from</strong> <strong>Spain</strong>.",
-      "chunks": [
-        "We don't",
-        "come from Spain."
-      ],
-      "distractors": [
-        "We don't come from Brazil.",
-        "They don't come from Spain."
-      ]
-    },
-    {
-      "id": "s40",
-      "group": "L52 国籍与 come from 操练",
-      "en": "We come from Brazil.",
-      "zh": "我们来自巴西。",
-      "marked": "<span class=\"weak\">We</span> <strong>come</strong> <strong>from</strong> <strong>Brazil</strong>.",
-      "chunks": [
-        "We come",
-        "from Brazil."
-      ],
-      "distractors": [
-        "We come from Spain.",
-        "They come from Brazil."
-      ]
-    },
-    {
-      "id": "s41",
-      "group": "L52 国籍问答操练",
-      "en": "Where do they come from?",
-      "zh": "他们来自哪里？",
-      "marked": "<strong>Where</strong> <span class=\"weak\">do they</span> <strong>come</strong> <strong>from?</strong>",
-      "chunks": [
-        "Where do",
-        "they come from?"
-      ],
-      "distractors": [
-        "Where does she come from?",
-        "Where do you come from?"
-      ]
-    },
-    {
-      "id": "s42",
-      "group": "L52 国籍问答操练",
-      "en": "Do they come from France?",
-      "zh": "他们来自法国吗？",
-      "marked": "<span class=\"weak\">Do they</span> <strong>come</strong> <strong>from</strong> <strong>France?</strong>",
-      "chunks": [
-        "Do they",
-        "come from France?"
-      ],
-      "distractors": [
-        "Do they come from Italy?",
-        "Does she come from France?"
-      ]
-    },
-    {
-      "id": "s43",
-      "group": "L52 国籍问答操练",
-      "en": "No, they don't come from France.",
-      "zh": "不，他们不来自法国。",
-      "marked": "<strong>No</strong>, <span class=\"weak\">they</span> <strong>don't</strong> <strong>come</strong> <strong>from</strong> <strong>France</strong>.",
-      "chunks": [
-        "No, they don't",
-        "come from France."
-      ],
-      "distractors": [
-        "Yes, they come from France.",
-        "No, she doesn't come from France."
-      ]
-    },
-    {
-      "id": "s44",
-      "group": "L52 国籍问答操练",
-      "en": "They come from England.",
-      "zh": "他们来自英格兰。",
-      "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>England</strong>.",
-      "chunks": [
-        "They come",
-        "from England."
-      ],
-      "distractors": [
-        "They come from France.",
-        "We come from England."
-      ]
-    },
-    {
-      "id": "s45",
-      "group": "L52 国籍问答操练",
-      "en": "What nationality are they?",
-      "zh": "他们是哪国人？",
-      "marked": "<strong>What</strong> <strong>nationality</strong> <span class=\"weak\">are</span> <strong>they?</strong>",
-      "chunks": [
-        "What nationality",
-        "are they?"
-      ],
-      "distractors": [
-        "What nationality is she?",
-        "What nationality are you?"
-      ]
-    },
-    {
-      "id": "s46",
-      "group": "L52 国籍问答操练",
-      "en": "They're English.",
-      "zh": "他们是英国人。",
-      "marked": "<strong>They're</strong> <strong>English</strong>.",
-      "chunks": [
-        "They're",
-        "English."
-      ],
-      "distractors": [
-        "They're French.",
-        "We're English."
-      ]
-    },
-    {
-      "id": "s47",
-      "group": "L52 国籍问答操练",
-      "en": "Where does she come from?",
-      "zh": "她来自哪里？",
-      "marked": "<strong>Where</strong> <span class=\"weak\">does she</span> <strong>come</strong> <strong>from?</strong>",
-      "chunks": [
-        "Where does",
-        "she come from?"
-      ],
-      "distractors": [
-        "Where does he come from?",
-        "Where do they come from?"
-      ]
-    },
-    {
-      "id": "s48",
-      "group": "L52 国籍问答操练",
-      "en": "Does she come from England?",
-      "zh": "她来自英格兰吗？",
-      "marked": "<span class=\"weak\">Does she</span> <strong>come</strong> <strong>from</strong> <strong>England?</strong>",
-      "chunks": [
-        "Does she",
-        "come from England?"
-      ],
-      "distractors": [
-        "Does she come from France?",
-        "Does he come from England?"
-      ]
-    },
-    {
-      "id": "s49",
-      "group": "L52 国籍问答操练",
-      "en": "No, she doesn't come from England.",
-      "zh": "不，她不来自英格兰。",
-      "marked": "<strong>No</strong>, <span class=\"weak\">she</span> <strong>doesn't</strong> <strong>come</strong> <strong>from</strong> <strong>England</strong>.",
-      "chunks": [
-        "No, she doesn't",
-        "come from England."
-      ],
-      "distractors": [
-        "Yes, she comes from England.",
-        "No, he doesn't come from England."
-      ]
-    },
-    {
-      "id": "s50",
-      "group": "L52 国籍问答操练",
-      "en": "She comes from the U.S.",
-      "zh": "她来自美国。",
-      "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <span class=\"weak\">the</span> <strong>U.S</strong>.",
-      "chunks": [
-        "She comes from",
-        "the U.S."
-      ],
-      "distractors": [
-        "She comes from England.",
-        "He comes from the U.S."
-      ]
-    },
-    {
-      "id": "s51",
-      "group": "L52 国籍问答操练",
-      "en": "What nationality is she?",
-      "zh": "她是哪国人？",
-      "marked": "<strong>What</strong> <strong>nationality</strong> <span class=\"weak\">is</span> <strong>she?</strong>",
-      "chunks": [
-        "What nationality",
-        "is she?"
-      ],
-      "distractors": [
-        "What nationality is he?",
-        "What nationality are they?"
-      ]
-    },
-    {
-      "id": "s52",
-      "group": "L52 国籍问答操练",
-      "en": "She's American.",
-      "zh": "她是美国人。",
-      "marked": "<strong>She's</strong> <strong>American</strong>.",
-      "chunks": [
-        "She's",
-        "American."
-      ],
-      "distractors": [
-        "She's English.",
-        "He's American."
-      ]
-    }
-  ],
-  "wordDict": {
-    "always": {
-      "base": "always",
-      "us": "/ˈɔːlweɪz/",
-      "uk": "/ˈɔːlweɪz/",
-      "pos": "adv.",
-      "zh": "总是"
-    },
-    "american": {
-      "base": "american",
-      "us": "/əˈmerɪkən/",
-      "uk": "/əˈmerɪkən/",
-      "pos": "adj./n.",
-      "zh": "美国的；美国人"
-    },
-    "and": {
-      "base": "and",
-      "us": "/ænd/",
-      "uk": "/ænd/",
-      "pos": "conj.",
-      "zh": "和，并且"
-    },
-    "april": {
-      "base": "april",
-      "us": "/ˈeɪprəl/",
-      "uk": "/ˈeɪprəl/",
-      "pos": "n.",
-      "zh": "四月"
-    },
-    "april,": {
-      "base": "april",
-      "us": "/ˈeɪprəl/",
-      "uk": "/ˈeɪprəl/",
-      "pos": "n.",
-      "zh": "四月"
-    },
-    "are": {
-      "base": "be",
-      "us": "/ɑːr/",
-      "uk": "/ɑː/",
-      "pos": "v.",
-      "zh": "是（be 的复数）"
-    },
-    "august": {
-      "base": "august",
-      "us": "/ˈɔːɡəst/",
-      "uk": "/ˈɔːɡəst/",
-      "pos": "n.",
-      "zh": "八月"
-    },
-    "autumn": {
-      "base": "autumn",
-      "us": "/ˈɔːtəm/",
-      "uk": "/ˈɔːtəm/",
-      "pos": "n.",
-      "zh": "秋天"
-    },
-    "brazil": {
-      "base": "brazil",
-      "us": "/brəˈzɪl/",
-      "uk": "/brəˈzɪl/",
-      "pos": "n.",
-      "zh": "巴西"
-    },
-    "brazilian": {
-      "base": "brazilian",
-      "us": "/brəˈzɪliən/",
-      "uk": "/brəˈzɪliən/",
-      "pos": "adj./n.",
-      "zh": "巴西的；巴西人"
-    },
-    "but": {
-      "base": "but",
-      "us": "/bʌt/",
-      "uk": "/bʌt/",
-      "pos": "conj.",
-      "zh": "但是"
-    },
-    "climate": {
-      "base": "climate",
-      "us": "/ˈklaɪmət/",
-      "uk": "/ˈklaɪmət/",
-      "pos": "n.",
-      "zh": "气候"
-    },
-    "cold": {
-      "base": "cold",
-      "us": "/koʊld/",
-      "uk": "/kəʊld/",
-      "pos": "adj.",
-      "zh": "冷的"
-    },
-    "come": {
-      "base": "come",
-      "us": "/kʌm/",
-      "uk": "/kʌm/",
-      "pos": "v.",
-      "zh": "来；come from 来自"
-    },
-    "comes": {
-      "base": "come",
-      "us": "/kʌmz/",
-      "uk": "/kʌmz/",
-      "pos": "v.",
-      "zh": "来（第三人称单数）；comes from 来自"
-    },
-    "country": {
-      "base": "country",
-      "us": "/ˈkʌntri/",
-      "uk": "/ˈkʌntri/",
-      "pos": "n.",
-      "zh": "国家；乡村"
-    },
-    "day": {
-      "base": "day",
-      "us": "/deɪ/",
-      "uk": "/deɪ/",
-      "pos": "n.",
-      "zh": "天，白天"
-    },
-    "december": {
-      "base": "december",
-      "us": "/dɪˈsembər/",
-      "uk": "/dɪˈsembə/",
-      "pos": "n.",
-      "zh": "十二月"
-    },
-    "december,": {
-      "base": "december",
-      "us": "/dɪˈsembər/",
-      "uk": "/dɪˈsembə/",
-      "pos": "n.",
-      "zh": "十二月"
-    },
-    "dimitri": {
-      "base": "dimitri",
-      "us": "/dɪˈmiːtri/",
-      "uk": "/dɪˈmiːtri/",
-      "pos": "n.",
-      "zh": "迪米特里（人名）"
-    },
-    "do": {
-      "base": "do",
-      "us": "/duː/",
-      "uk": "/duː/",
-      "pos": "v.",
-      "zh": "助动词；Yes, I do. 是的"
-    },
-    "does": {
-      "base": "do",
-      "us": "/dʌz/",
-      "uk": "/dʌz/",
-      "pos": "v.",
-      "zh": "助动词（第三人称单数）"
-    },
-    "doesn't": {
-      "base": "do",
-      "us": "/ˈdʌznt/",
-      "uk": "/ˈdʌznt/",
-      "pos": "v.",
-      "zh": "不（does not）"
-    },
-    "don't": {
-      "base": "do",
-      "us": "/doʊnt/",
-      "uk": "/dəʊnt/",
-      "pos": "v.",
-      "zh": "不（do not）"
-    },
-    "dutch": {
-      "base": "dutch",
-      "us": "/dʌtʃ/",
-      "uk": "/dʌtʃ/",
-      "pos": "adj./n.",
-      "zh": "荷兰的；荷兰人"
-    },
-    "england": {
-      "base": "england",
-      "us": "/ˈɪŋɡlənd/",
-      "uk": "/ˈɪŋɡlənd/",
-      "pos": "n.",
-      "zh": "英格兰"
-    },
-    "english": {
-      "base": "english",
-      "us": "/ˈɪŋɡlɪʃ/",
-      "uk": "/ˈɪŋɡlɪʃ/",
-      "pos": "adj./n.",
-      "zh": "英格兰的；英国人；英语"
-    },
-    "every": {
-      "base": "every",
-      "us": "/ˈevri/",
-      "uk": "/ˈevri/",
-      "pos": "adj.",
-      "zh": "每，每一"
-    },
-    "february": {
-      "base": "february",
-      "us": "/ˈfebruˌeri/",
-      "uk": "/ˈfebruəri/",
-      "pos": "n.",
-      "zh": "二月"
-    },
-    "france": {
-      "base": "france",
-      "us": "/fræns/",
-      "uk": "/frɑːns/",
-      "pos": "n.",
-      "zh": "法国"
-    },
-    "french": {
-      "base": "french",
-      "us": "/frentʃ/",
-      "uk": "/frentʃ/",
-      "pos": "adj./n.",
-      "zh": "法国的；法国人；法语"
-    },
-    "from": {
-      "base": "from",
-      "us": "/frʌm/",
-      "uk": "/frɒm/",
-      "pos": "prep.",
-      "zh": "从，来自"
-    },
-    "german": {
-      "base": "german",
-      "us": "/ˈdʒɜːrmən/",
-      "uk": "/ˈdʒɜːmən/",
-      "pos": "adj./n.",
-      "zh": "德国的；德国人；德语"
-    },
-    "germany": {
-      "base": "germany",
-      "us": "/ˈdʒɜːrməni/",
-      "uk": "/ˈdʒɜːməni/",
-      "pos": "n.",
-      "zh": "德国"
-    },
-    "greece": {
-      "base": "greece",
-      "us": "/ɡriːs/",
-      "uk": "/ɡriːs/",
-      "pos": "n.",
-      "zh": "希腊"
-    },
-    "hans": {
-      "base": "hans",
-      "us": "/hɑːns/",
-      "uk": "/hɑːns/",
-      "pos": "n.",
-      "zh": "汉斯（人名）"
-    },
-    "he": {
-      "base": "he",
-      "us": "/hiː/",
-      "uk": "/hiː/",
-      "pos": "pron.",
-      "zh": "他"
-    },
-    "he's": {
-      "base": "he",
-      "us": "/hiːz/",
-      "uk": "/hiːz/",
-      "pos": "pron.",
-      "zh": "他是（he is）"
-    },
-    "holland": {
-      "base": "holland",
-      "us": "/ˈhɑːlənd/",
-      "uk": "/ˈhɒlənd/",
-      "pos": "n.",
-      "zh": "荷兰"
-    },
-    "hot": {
-      "base": "hot",
-      "us": "/hɑːt/",
-      "uk": "/hɒt/",
-      "pos": "adj.",
-      "zh": "热的"
-    },
-    "i": {
-      "base": "i",
-      "us": "/aɪ/",
-      "uk": "/aɪ/",
-      "pos": "pron.",
-      "zh": "我"
-    },
-    "i'm": {
-      "base": "i",
-      "us": "/aɪm/",
-      "uk": "/aɪm/",
-      "pos": "pron.",
-      "zh": "我是（I am）"
-    },
-    "in": {
-      "base": "in",
-      "us": "/ɪn/",
-      "uk": "/ɪn/",
-      "pos": "adv./prep.",
-      "zh": "进来；在……里面"
-    },
-    "is": {
-      "base": "be",
-      "us": "/ɪz/",
-      "uk": "/ɪz/",
-      "pos": "v.",
-      "zh": "是（第三人称单数）"
-    },
-    "it": {
-      "base": "it",
-      "us": "/ɪt/",
-      "uk": "/ɪt/",
-      "pos": "pron.",
-      "zh": "它"
-    },
-    "it's": {
-      "base": "it",
-      "us": "/ɪts/",
-      "uk": "/ɪts/",
-      "pos": "pron.",
-      "zh": "它是（it is）"
-    },
-    "italian": {
-      "base": "italian",
-      "us": "/ɪˈtæliən/",
-      "uk": "/ɪˈtæliən/",
-      "pos": "adj./n.",
-      "zh": "意大利的；意大利人；意大利语"
-    },
-    "italy": {
-      "base": "italy",
-      "us": "/ˈɪtəli/",
-      "uk": "/ˈɪtəli/",
-      "pos": "n.",
-      "zh": "意大利"
-    },
-    "january": {
-      "base": "january",
-      "us": "/ˈdʒænjuˌeri/",
-      "uk": "/ˈdʒænjuəri/",
-      "pos": "n.",
-      "zh": "一月"
-    },
-    "january,": {
-      "base": "january",
-      "us": "/ˈdʒænjuˌeri/",
-      "uk": "/ˈdʒænjuəri/",
-      "pos": "n.",
-      "zh": "一月"
-    },
-    "july": {
-      "base": "july",
-      "us": "/dʒʊˈlaɪ/",
-      "uk": "/dʒʊˈlaɪ/",
-      "pos": "n.",
-      "zh": "七月"
-    },
-    "july,": {
-      "base": "july",
-      "us": "/dʒʊˈlaɪ/",
-      "uk": "/dʒʊˈlaɪ/",
-      "pos": "n.",
-      "zh": "七月"
-    },
-    "june": {
-      "base": "june",
-      "us": "/dʒuːn/",
-      "uk": "/dʒuːn/",
-      "pos": "n.",
-      "zh": "六月"
-    },
-    "june,": {
-      "base": "june",
-      "us": "/dʒuːn/",
-      "uk": "/dʒuːn/",
-      "pos": "n.",
-      "zh": "六月"
-    },
-    "karl": {
-      "base": "karl",
-      "us": "/kɑːrl/",
-      "uk": "/kɑːl/",
-      "pos": "n.",
-      "zh": "卡尔（人名）"
-    },
-    "like": {
-      "base": "like",
-      "us": "/laɪk/",
-      "uk": "/laɪk/",
-      "pos": "prep./v.",
-      "zh": "像；What's ... like? ……怎么样；喜欢"
-    },
-    "likes": {
-      "base": "like",
-      "us": "/laɪks/",
-      "uk": "/laɪks/",
-      "pos": "v.",
-      "zh": "喜欢（第三人称单数）"
-    },
-    "march": {
-      "base": "march",
-      "us": "/mɑːrtʃ/",
-      "uk": "/mɑːtʃ/",
-      "pos": "n.",
-      "zh": "三月"
-    },
-    "march,": {
-      "base": "march",
-      "us": "/mɑːrtʃ/",
-      "uk": "/mɑːtʃ/",
-      "pos": "n.",
-      "zh": "三月"
-    },
-    "may": {
-      "base": "may",
-      "us": "/meɪ/",
-      "uk": "/meɪ/",
-      "pos": "n.",
-      "zh": "五月"
-    },
-    "nationality": {
-      "base": "nationality",
-      "us": "/ˌnæʃəˈnæləti/",
-      "uk": "/ˌnæʃəˈnæləti/",
-      "pos": "n.",
-      "zh": "国籍"
-    },
-    "no": {
-      "base": "no",
-      "us": "/noʊ/",
-      "uk": "/nəʊ/",
-      "pos": "adv.",
-      "zh": "不"
-    },
-    "norway": {
-      "base": "norway",
-      "us": "/ˈnɔːrweɪ/",
-      "uk": "/ˈnɔːweɪ/",
-      "pos": "n.",
-      "zh": "挪威"
-    },
-    "norwegian": {
-      "base": "norwegian",
-      "us": "/nɔːrˈwiːdʒən/",
-      "uk": "/nɔːˈwiːdʒən/",
-      "pos": "adj./n.",
-      "zh": "挪威的；挪威人；挪威语"
-    },
-    "november": {
-      "base": "november",
-      "us": "/noʊˈvembər/",
-      "uk": "/nəʊˈvembə/",
-      "pos": "n.",
-      "zh": "十一月"
-    },
-    "october": {
-      "base": "october",
-      "us": "/ɑːkˈtoʊbər/",
-      "uk": "/ɒkˈtəʊbə/",
-      "pos": "n.",
-      "zh": "十月"
-    },
-    "october,": {
-      "base": "october",
-      "us": "/ɑːkˈtoʊbər/",
-      "uk": "/ɒkˈtəʊbə/",
-      "pos": "n.",
-      "zh": "十月"
-    },
-    "often": {
-      "base": "often",
-      "us": "/ˈɔːfən/",
-      "uk": "/ˈɒfən/",
-      "pos": "adv.",
-      "zh": "常常"
-    },
-    "or": {
-      "base": "or",
-      "us": "/ɔːr/",
-      "uk": "/ɔː/",
-      "pos": "conj.",
-      "zh": "或者，还是"
-    },
-    "pleasant": {
-      "base": "pleasant",
-      "us": "/ˈplezənt/",
-      "uk": "/ˈplezənt/",
-      "pos": "adj.",
-      "zh": "宜人的，令人愉快的"
-    },
-    "rain": {
-      "base": "rain",
-      "us": "/reɪn/",
-      "uk": "/reɪn/",
-      "pos": "v./n.",
-      "zh": "下雨；雨"
-    },
-    "rains": {
-      "base": "rain",
-      "us": "/reɪnz/",
-      "uk": "/reɪnz/",
-      "pos": "v.",
-      "zh": "下雨（第三人称单数）"
-    },
-    "russia": {
-      "base": "russia",
-      "us": "/ˈrʌʃə/",
-      "uk": "/ˈrʌʃə/",
-      "pos": "n.",
-      "zh": "俄罗斯"
-    },
-    "s": {
-      "base": "u.s.",
-      "us": "/es/",
-      "uk": "/es/",
-      "pos": "n.",
-      "zh": "美国（the U.S.）"
-    },
-    "september": {
-      "base": "september",
-      "us": "/sepˈtembər/",
-      "uk": "/sepˈtembə/",
-      "pos": "n.",
-      "zh": "九月"
-    },
-    "september,": {
-      "base": "september",
-      "us": "/sepˈtembər/",
-      "uk": "/sepˈtembə/",
-      "pos": "n.",
-      "zh": "九月"
-    },
-    "she": {
-      "base": "she",
-      "us": "/ʃiː/",
-      "uk": "/ʃiː/",
-      "pos": "pron.",
-      "zh": "她"
-    },
-    "she's": {
-      "base": "she",
-      "us": "/ʃiːz/",
-      "uk": "/ʃiːz/",
-      "pos": "pron.",
-      "zh": "她是（she is）"
-    },
-    "shines": {
-      "base": "shine",
-      "us": "/ʃaɪnz/",
-      "uk": "/ʃaɪnz/",
-      "pos": "v.",
-      "zh": "照耀（第三人称单数）"
-    },
-    "snow": {
-      "base": "snow",
-      "us": "/snoʊ/",
-      "uk": "/snəʊ/",
-      "pos": "v./n.",
-      "zh": "下雪；雪"
-    },
-    "snows": {
-      "base": "snow",
-      "us": "/snoʊz/",
-      "uk": "/snəʊz/",
-      "pos": "v.",
-      "zh": "下雪（第三人称单数）"
-    },
-    "sometimes": {
-      "base": "sometimes",
-      "us": "/ˈsʌmtaɪmz/",
-      "uk": "/ˈsʌmtaɪmz/",
-      "pos": "adv.",
-      "zh": "有时候"
-    },
-    "spain": {
-      "base": "spain",
-      "us": "/speɪn/",
-      "uk": "/speɪn/",
-      "pos": "n.",
-      "zh": "西班牙"
-    },
-    "spanish": {
-      "base": "spanish",
-      "us": "/ˈspænɪʃ/",
-      "uk": "/ˈspænɪʃ/",
-      "pos": "adj./n.",
-      "zh": "西班牙的；西班牙人；西班牙语"
-    },
-    "spring": {
-      "base": "spring",
-      "us": "/sprɪŋ/",
-      "uk": "/sprɪŋ/",
-      "pos": "n.",
-      "zh": "春天"
-    },
-    "stella": {
-      "base": "stella",
-      "us": "/ˈstelə/",
-      "uk": "/ˈstelə/",
-      "pos": "n.",
-      "zh": "斯特拉（人名）"
-    },
-    "summer": {
-      "base": "summer",
-      "us": "/ˈsʌmər/",
-      "uk": "/ˈsʌmə/",
-      "pos": "n.",
-      "zh": "夏天"
-    },
-    "sun": {
-      "base": "sun",
-      "us": "/sʌn/",
-      "uk": "/sʌn/",
-      "pos": "n.",
-      "zh": "太阳"
-    },
-    "sweden": {
-      "base": "sweden",
-      "us": "/ˈswiːdən/",
-      "uk": "/ˈswiːdən/",
-      "pos": "n.",
-      "zh": "瑞典"
-    },
-    "the": {
-      "base": "the",
-      "us": "/ðə/",
-      "uk": "/ðə/",
-      "pos": "art.",
-      "zh": "这，那（特指双方已知的人或物）"
-    },
-    "they": {
-      "base": "they",
-      "us": "/ðeɪ/",
-      "uk": "/ðeɪ/",
-      "pos": "pron.",
-      "zh": "他们"
-    },
-    "they're": {
-      "base": "they",
-      "us": "/ðer/",
-      "uk": "/ðeə/",
-      "pos": "pron.",
-      "zh": "他们是（they are）"
-    },
-    "u": {
-      "base": "u.s.",
-      "us": "/juː/",
-      "uk": "/juː/",
-      "pos": "n.",
-      "zh": "美国（the U.S.）"
-    },
-    "u.s.": {
-      "base": "u.s.",
-      "us": "/ˌjuː ˈes/",
-      "uk": "/ˌjuː ˈes/",
-      "pos": "n.",
-      "zh": "美国（the U.S.）"
-    },
-    "very": {
-      "base": "very",
-      "us": "/ˈveri/",
-      "uk": "/ˈveri/",
-      "pos": "adv.",
-      "zh": "很，非常"
-    },
-    "warm": {
-      "base": "warm",
-      "us": "/wɔːrm/",
-      "uk": "/wɔːm/",
-      "pos": "adj.",
-      "zh": "温暖的"
-    },
-    "we": {
-      "base": "we",
-      "us": "/wiː/",
-      "uk": "/wiː/",
-      "pos": "pron.",
-      "zh": "我们"
-    },
-    "weather": {
-      "base": "weather",
-      "us": "/ˈweðər/",
-      "uk": "/ˈweðə/",
-      "pos": "n.",
-      "zh": "天气"
-    },
-    "what": {
-      "base": "what",
-      "us": "/wʌt/",
-      "uk": "/wɒt/",
-      "pos": "pron.",
-      "zh": "什么；What about ...? ……怎么样？"
-    },
-    "what's": {
-      "base": "what",
-      "us": "/wʌts/",
-      "uk": "/wɒts/",
-      "pos": "pron.",
-      "zh": "什么（what is）"
-    },
-    "where": {
-      "base": "where",
-      "us": "/wer/",
-      "uk": "/weə/",
-      "pos": "adv.",
-      "zh": "哪里"
-    },
-    "windy": {
-      "base": "windy",
-      "us": "/ˈwɪndi/",
-      "uk": "/ˈwɪndi/",
-      "pos": "adj.",
-      "zh": "多风的"
-    },
-    "winter": {
-      "base": "winter",
-      "us": "/ˈwɪntər/",
-      "uk": "/ˈwɪntə/",
-      "pos": "n.",
-      "zh": "冬天"
-    },
-    "you": {
-      "base": "you",
-      "us": "/juː/",
-      "uk": "/juː/",
-      "pos": "pron.",
-      "zh": "你，你们"
-    },
-    "you're": {
-      "base": "you",
-      "us": "/jʊr/",
-      "uk": "/jʊə/",
-      "pos": "pron.",
-      "zh": "你是（you are）"
-    },
-    "your": {
-      "base": "your",
-      "us": "/jʊr/",
-      "uk": "/jʊə/",
-      "pos": "pron.",
-      "zh": "你的，你们的"
-    }
+ "schemaVersion": 1,
+ "dataVersion": 1,
+ "audioEngine": "edge",
+ "id": "nce1_l51_52",
+ "book": 1,
+ "lesson": "51-52",
+ "title": "NCE1 L51-52",
+ "subtitle": "What's ... like? 问天气、come from 与国籍、频度副词 always / often / sometimes",
+ "vocab": [
+  {
+   "word": "Greece",
+   "ipa": "/ɡriːs/",
+   "pos": "n.",
+   "zh": "希腊",
+   "lessonTag": "L51",
+   "example": "I come from Greece."
   },
-  "quiz": [
-    {
-      "id": "q1",
-      "type": "mcq",
-      "tag": "What's ... like",
-      "q": "What's the weather _____ in spring?",
-      "options": [
-        "likes",
-        "like",
-        "liking",
-        "look"
-      ],
-      "answer": 1,
-      "explain": "What's ... like? 问天气怎么样，like 是介词。"
-    },
-    {
-      "id": "q2",
-      "type": "mcq",
-      "tag": "comes from",
-      "q": "He _____ from Brazil.",
-      "options": [
-        "come",
-        "comes",
-        "coming",
-        "is come"
-      ],
-      "answer": 1,
-      "explain": "第三人称单数 he 用 comes from。"
-    },
-    {
-      "id": "q3",
-      "type": "mcq",
-      "tag": "come from",
-      "q": "They _____ from France.",
-      "options": [
-        "comes",
-        "come",
-        "is come",
-        "coming"
-      ],
-      "answer": 1,
-      "explain": "they 用 come from，不加 -s。"
-    },
-    {
-      "id": "q4",
-      "type": "mcq",
-      "tag": "国籍",
-      "q": "She comes from Holland. She's _____.",
-      "options": [
-        "German",
-        "Dutch",
-        "French",
-        "Spanish"
-      ],
-      "answer": 1,
-      "explain": "荷兰人的国籍词是 Dutch。"
-    },
-    {
-      "id": "q5",
-      "type": "mcq",
-      "tag": "频度副词",
-      "q": "It's _____ windy in March.（常常）",
-      "options": [
-        "always",
-        "often",
-        "sometimes",
-        "every"
-      ],
-      "answer": 1,
-      "explain": "常常是 often，放在 be 动词之后。"
-    },
-    {
-      "id": "q6",
-      "type": "mcq",
-      "tag": "月份",
-      "q": "It's always hot in June, July and _____.",
-      "options": [
-        "March",
-        "August",
-        "October",
-        "January"
-      ],
-      "answer": 1,
-      "explain": "夏天是六、七、八月，August 是八月。"
-    },
-    {
-      "id": "q7",
-      "type": "mcq",
-      "tag": "nationality",
-      "q": "What _____ is she? She's American.",
-      "options": [
-        "country",
-        "climate",
-        "nationality",
-        "weather"
-      ],
-      "answer": 2,
-      "explain": "问国籍用 What nationality is she?"
-    },
-    {
-      "id": "q8",
-      "type": "fill",
-      "tag": "climate",
-      "q": "What's the _____ (气候) like in your country?",
-      "answer": [
-        "climate"
-      ],
-      "explain": "气候是 climate。"
-    },
-    {
-      "id": "q9",
-      "type": "fill",
-      "tag": "pleasant",
-      "q": "It's very _____ (宜人的).",
-      "answer": [
-        "pleasant"
-      ],
-      "explain": "宜人的是 pleasant。"
-    },
-    {
-      "id": "q10",
-      "type": "fill",
-      "tag": "comes",
-      "q": "Dimitri _____ (来自) from Greece.",
-      "answer": [
-        "comes"
-      ],
-      "explain": "Dimitri 是第三人称单数，用 comes from。"
-    },
-    {
-      "id": "q11",
-      "type": "fill",
-      "tag": "sometimes",
-      "q": "It snows _____ (有时候).",
-      "answer": [
-        "sometimes"
-      ],
-      "explain": "有时候是 sometimes，常放句末。"
-    },
-    {
-      "id": "q12",
-      "type": "fill",
-      "tag": "windy",
-      "q": "It's often _____ (多风的) in March.",
-      "answer": [
-        "windy"
-      ],
-      "explain": "多风的是 windy。"
-    },
-    {
-      "id": "q13",
-      "type": "transform",
-      "tag": "come from 疑问",
-      "q": "改为一般疑问句：\nShe comes from Spain.",
-      "answer": [
-        "Does she come from Spain?"
-      ],
-      "explain": "句首加 Does，comes 变回原形 come。"
-    },
-    {
-      "id": "q14",
-      "type": "transform",
-      "tag": "否定",
-      "q": "改为否定句：\nThey come from France.",
-      "answer": [
-        "They don't come from France.",
-        "They do not come from France."
-      ],
-      "explain": "they 的否定用 don't 加动词原形 come。"
-    },
-    {
-      "id": "q15",
-      "type": "transform",
-      "tag": "国籍问答",
-      "q": "用国籍回答：\nHe comes from Germany. What nationality is he?",
-      "answer": [
-        "He's German.",
-        "He is German."
-      ],
-      "explain": "来自德国，国籍词是 German。"
-    },
-    {
-      "id": "q16",
-      "type": "match",
-      "tag": "季节月份",
-      "q": "将季节与月份配对：",
-      "pairs": [
-        [
-          "spring",
-          "March"
-        ],
-        [
-          "summer",
-          "August"
-        ],
-        [
-          "autumn",
-          "October"
-        ],
-        [
-          "winter",
-          "January"
-        ]
-      ],
-      "explain": "spring 三月；summer 八月；autumn 十月；winter 一月。"
-    },
-    {
-      "id": "q17",
-      "type": "match",
-      "tag": "国名国籍",
-      "q": "将国名与国籍词配对：",
-      "pairs": [
-        [
-          "Brazil",
-          "Brazilian"
-        ],
-        [
-          "Holland",
-          "Dutch"
-        ],
-        [
-          "France",
-          "French"
-        ],
-        [
-          "Sweden",
-          "Swedish"
-        ]
-      ],
-      "explain": "Brazil-Brazilian；Holland-Dutch；France-French；Sweden-Swedish。"
-    },
-    {
-      "id": "q18",
-      "type": "match",
-      "tag": "天气词汇",
-      "q": "将单词与中文配对：",
-      "pairs": [
-        [
-          "climate",
-          "气候"
-        ],
-        [
-          "weather",
-          "天气"
-        ],
-        [
-          "windy",
-          "多风的"
-        ],
-        [
-          "pleasant",
-          "宜人的"
-        ]
-      ],
-      "explain": "climate 气候；weather 天气；windy 多风的；pleasant 宜人的。"
-    }
-  ]
+  {
+   "word": "climate",
+   "ipa": "/ˈklaɪmət/",
+   "pos": "n.",
+   "zh": "气候",
+   "lessonTag": "L51",
+   "example": "What's the climate like in your country?"
+  },
+  {
+   "word": "country",
+   "ipa": "/ˈkʌntri/",
+   "pos": "n.",
+   "zh": "国家",
+   "lessonTag": "L51",
+   "example": "What's the climate like in your country?"
+  },
+  {
+   "word": "pleasant",
+   "ipa": "/ˈplezənt/",
+   "pos": "adj.",
+   "zh": "宜人的",
+   "lessonTag": "L51",
+   "example": "It's very pleasant."
+  },
+  {
+   "word": "weather",
+   "ipa": "/ˈweðə/",
+   "pos": "n.",
+   "zh": "天气",
+   "lessonTag": "L51",
+   "example": "What's the weather like in spring?"
+  },
+  {
+   "word": "spring",
+   "ipa": "/sprɪŋ/",
+   "pos": "n.",
+   "zh": "春天",
+   "lessonTag": "L51",
+   "example": "What's the weather like in spring?"
+  },
+  {
+   "word": "windy",
+   "ipa": "/ˈwɪndi/",
+   "pos": "adj.",
+   "zh": "多风的",
+   "lessonTag": "L51",
+   "example": "It's often windy in March."
+  },
+  {
+   "word": "rain",
+   "ipa": "/reɪn/",
+   "pos": "v./n.",
+   "zh": "下雨；雨",
+   "lessonTag": "L51",
+   "example": "It's always warm in April and May, but it rains sometimes."
+  },
+  {
+   "word": "sometimes",
+   "ipa": "/ˈsʌmtaɪmz/",
+   "pos": "adv.",
+   "zh": "有时候",
+   "lessonTag": "L51",
+   "example": "It snows sometimes."
+  },
+  {
+   "word": "summer",
+   "ipa": "/ˈsʌmə/",
+   "pos": "n.",
+   "zh": "夏天",
+   "lessonTag": "L51",
+   "example": "What's it like in summer?"
+  },
+  {
+   "word": "autumn",
+   "ipa": "/ˈɔːtəm/",
+   "pos": "n.",
+   "zh": "秋天",
+   "lessonTag": "L51",
+   "example": "Is it cold or warm in autumn?"
+  },
+  {
+   "word": "winter",
+   "ipa": "/ˈwɪntə/",
+   "pos": "n.",
+   "zh": "冬天",
+   "lessonTag": "L51",
+   "example": "Is it very cold in winter?"
+  },
+  {
+   "word": "snow",
+   "ipa": "/snəʊ/",
+   "pos": "v./n.",
+   "zh": "下雪；雪",
+   "lessonTag": "L51",
+   "example": "It snows sometimes."
+  },
+  {
+   "word": "March, April, May",
+   "ipa": "/mɑːtʃ, ˈeɪprəl, meɪ/",
+   "pos": "n.",
+   "zh": "三月、四月、五月",
+   "lessonTag": "L51",
+   "example": "It's often windy in March."
+  },
+  {
+   "word": "June, July, August",
+   "ipa": "/dʒuːn, dʒʊˈlaɪ, ˈɔːɡəst/",
+   "pos": "n.",
+   "zh": "六月、七月、八月",
+   "lessonTag": "L51",
+   "example": "It's always hot in June, July and August."
+  },
+  {
+   "word": "September, October, November",
+   "ipa": "/sepˈtembə, ɒkˈtəʊbə, nəʊˈvembə/",
+   "pos": "n.",
+   "zh": "九月、十月、十一月",
+   "lessonTag": "L51",
+   "example": "It's always warm in September and October."
+  },
+  {
+   "word": "December, January, February",
+   "ipa": "/dɪˈsembə, ˈdʒænjuəri, ˈfebruəri/",
+   "pos": "n.",
+   "zh": "十二月、一月、二月",
+   "lessonTag": "L51",
+   "example": "It's often cold in December, January and February."
+  },
+  {
+   "word": "the U.S.",
+   "ipa": "/ðə ˌjuː ˈes/",
+   "pos": "n.",
+   "zh": "美国",
+   "lessonTag": "L52",
+   "example": "I come from the U.S."
+  },
+  {
+   "word": "Brazil",
+   "ipa": "/brəˈzɪl/",
+   "pos": "n.",
+   "zh": "巴西",
+   "lessonTag": "L52",
+   "example": "He comes from Brazil."
+  },
+  {
+   "word": "Holland",
+   "ipa": "/ˈhɒlənd/",
+   "pos": "n.",
+   "zh": "荷兰",
+   "lessonTag": "L52",
+   "example": "She comes from Holland."
+  },
+  {
+   "word": "England",
+   "ipa": "/ˈɪŋɡlənd/",
+   "pos": "n.",
+   "zh": "英格兰",
+   "lessonTag": "L52",
+   "example": "They come from England."
+  },
+  {
+   "word": "France",
+   "ipa": "/frɑːns/",
+   "pos": "n.",
+   "zh": "法国",
+   "lessonTag": "L52",
+   "example": "They come from France."
+  },
+  {
+   "word": "Germany",
+   "ipa": "/ˈdʒɜːməni/",
+   "pos": "n.",
+   "zh": "德国",
+   "lessonTag": "L52",
+   "example": "You come from Germany."
+  },
+  {
+   "word": "Italy",
+   "ipa": "/ˈɪtəli/",
+   "pos": "n.",
+   "zh": "意大利",
+   "lessonTag": "L52",
+   "example": "You come from Italy."
+  },
+  {
+   "word": "Norway",
+   "ipa": "/ˈnɔːweɪ/",
+   "pos": "n.",
+   "zh": "挪威",
+   "lessonTag": "L52",
+   "example": "They come from Norway."
+  },
+  {
+   "word": "Russia",
+   "ipa": "/ˈrʌʃə/",
+   "pos": "n.",
+   "zh": "俄罗斯",
+   "lessonTag": "L52",
+   "example": "They come from Russia."
+  },
+  {
+   "word": "Spain",
+   "ipa": "/speɪn/",
+   "pos": "n.",
+   "zh": "西班牙",
+   "lessonTag": "L52",
+   "example": "She comes from Spain."
+  },
+  {
+   "word": "Sweden",
+   "ipa": "/ˈswiːdən/",
+   "pos": "n.",
+   "zh": "瑞典",
+   "lessonTag": "L52",
+   "example": "I come from Sweden."
+  }
+ ],
+ "grammar": [
+  {
+   "title": "What's ... like? 问天气与气候",
+   "formula": "What's the weather/climate like in spring?\nIt's often windy. / It's very pleasant.",
+   "note": "这里的 like 是介词，意思是「像……样」，不是动词「喜欢」。What's ... like? 用来问天气、气候怎么样，回答用 It's + 形容词。问某地某时怎么样也可以简说 What's it like in summer?",
+   "examples": [
+    "What's the climate like in your country?",
+    "What's the weather like in spring?",
+    "What's it like in summer?"
+   ]
+  },
+  {
+   "title": "come from 与 comes from：来自哪里",
+   "formula": "I/You/We/They come from ...\nHe/She comes from ...\nWhat nationality is she? She's American.",
+   "note": "come from 表示来自某地。第三人称单数用 comes（He comes from Brazil.），其他人称用 come。国名和国籍词要分清：come from 后面接国名（France），be 动词后面接国籍词（They're French.）。",
+   "examples": [
+    "Where do you come from?",
+    "He comes from Brazil.",
+    "What nationality is she?"
+   ]
+  },
+  {
+   "title": "频度副词 always / often / sometimes",
+   "formula": "It's always warm in April.（总是）\nIt's often windy in March.（常常）\nIt rains sometimes.（有时）",
+   "note": "频度从高到低：always 总是 > often 常常 > sometimes 有时。always/often 放在 be 动词之后（It's always warm），sometimes 常放句末（It snows sometimes.）。",
+   "examples": [
+    "It's often windy in March.",
+    "It's always warm in April and May, but it rains sometimes.",
+    "It snows sometimes."
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "group": "L51 课文原句",
+   "en": "Where do you come from?",
+   "zh": "你来自哪里？",
+   "marked": "<strong>Where</strong> <span class=\"weak\">do you</span> <strong>come</strong> <strong>from?</strong>",
+   "chunks": [
+    "Where do",
+    "you come from?"
+   ],
+   "distractors": [
+    "Where does he come from?",
+    "Where do you live?"
+   ]
+  },
+  {
+   "id": "s2",
+   "group": "L51 课文原句",
+   "en": "I come from Greece.",
+   "zh": "我来自希腊。",
+   "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>Greece</strong>.",
+   "chunks": [
+    "I come",
+    "from Greece."
+   ],
+   "distractors": [
+    "I come from Germany.",
+    "He comes from Greece."
+   ]
+  },
+  {
+   "id": "s3",
+   "group": "L51 课文原句",
+   "en": "What's the climate like in your country?",
+   "zh": "你们国家的气候怎么样？",
+   "marked": "<strong>What's</strong> <span class=\"weak\">the</span> <strong>climate</strong> <strong>like</strong> <span class=\"weak\">in your</span> <strong>country?</strong>",
+   "chunks": [
+    "What's the",
+    "climate like",
+    "in your country?"
+   ],
+   "distractors": [
+    "What's the weather like in your country?",
+    "What's the climate like in Greece?"
+   ]
+  },
+  {
+   "id": "s4",
+   "group": "L51 课文原句",
+   "en": "It's very pleasant.",
+   "zh": "气候非常宜人。",
+   "marked": "<strong>It's</strong> <strong>very</strong> <strong>pleasant</strong>.",
+   "chunks": [
+    "It's",
+    "very pleasant."
+   ],
+   "distractors": [
+    "It's very warm.",
+    "It's very nice."
+   ]
+  },
+  {
+   "id": "s5",
+   "group": "L51 课文原句",
+   "en": "What's the weather like in spring?",
+   "zh": "春天天气怎么样？",
+   "marked": "<strong>What's</strong> <span class=\"weak\">the</span> <strong>weather</strong> <strong>like</strong> <span class=\"weak\">in</span> <strong>spring?</strong>",
+   "chunks": [
+    "What's the weather",
+    "like in spring?"
+   ],
+   "distractors": [
+    "What's the weather like in summer?",
+    "What's the climate like in spring?"
+   ]
+  },
+  {
+   "id": "s6",
+   "group": "L51 课文原句",
+   "en": "It's often windy in March.",
+   "zh": "三月常常刮风。",
+   "marked": "<strong>It's</strong> <strong>often</strong> <strong>windy</strong> <span class=\"weak\">in</span> <strong>March</strong>.",
+   "chunks": [
+    "It's often windy",
+    "in March."
+   ],
+   "distractors": [
+    "It's often cold in March.",
+    "It's always windy in March."
+   ]
+  },
+  {
+   "id": "s7",
+   "group": "L51 课文原句",
+   "en": "It's always warm in April and May, but it rains sometimes.",
+   "zh": "四月和五月总是很暖和，但有时会下雨。",
+   "marked": "<strong>It's</strong> <strong>always</strong> <strong>warm</strong> <span class=\"weak\">in</span> <strong>April</strong> <span class=\"weak\">and</span> <strong>May</strong>, <span class=\"weak\">but it</span> <strong>rains</strong> <strong>sometimes</strong>.",
+   "chunks": [
+    "It's always warm",
+    "in April and May,",
+    "but it rains sometimes."
+   ],
+   "distractors": [
+    "It's always warm in April and May, but it snows sometimes.",
+    "It's often warm in April and May, but it rains sometimes."
+   ]
+  },
+  {
+   "id": "s8",
+   "group": "L51 课文原句",
+   "en": "What's it like in summer?",
+   "zh": "夏天怎么样？",
+   "marked": "<strong>What's</strong> <span class=\"weak\">it</span> <strong>like</strong> <span class=\"weak\">in</span> <strong>summer?</strong>",
+   "chunks": [
+    "What's it like",
+    "in summer?"
+   ],
+   "distractors": [
+    "What's it like in winter?",
+    "What's the weather like in summer?"
+   ]
+  },
+  {
+   "id": "s9",
+   "group": "L51 课文原句",
+   "en": "It's always hot in June, July and August.",
+   "zh": "六月、七月和八月总是很热。",
+   "marked": "<strong>It's</strong> <strong>always</strong> <strong>hot</strong> <span class=\"weak\">in</span> <strong>June</strong>, <strong>July</strong> <span class=\"weak\">and</span> <strong>August</strong>.",
+   "chunks": [
+    "It's always hot",
+    "in June,",
+    "July and August."
+   ],
+   "distractors": [
+    "It's always warm in June, July and August.",
+    "It's often hot in June, July and August."
+   ]
+  },
+  {
+   "id": "s10",
+   "group": "L51 课文原句",
+   "en": "The sun shines every day.",
+   "zh": "太阳每天都照耀。",
+   "marked": "<span class=\"weak\">The</span> <strong>sun</strong> <strong>shines</strong> <strong>every</strong> <strong>day</strong>.",
+   "chunks": [
+    "The sun",
+    "shines every day."
+   ],
+   "distractors": [
+    "The sun shines sometimes.",
+    "It rains every day."
+   ]
+  },
+  {
+   "id": "s11",
+   "group": "L51 课文原句",
+   "en": "Is it cold or warm in autumn?",
+   "zh": "秋天是冷还是暖和？",
+   "marked": "<span class=\"weak\">Is it</span> <strong>cold</strong> <strong>or</strong> <strong>warm</strong> <span class=\"weak\">in</span> <strong>autumn?</strong>",
+   "chunks": [
+    "Is it",
+    "cold or warm",
+    "in autumn?"
+   ],
+   "distractors": [
+    "Is it hot or warm in autumn?",
+    "Is it cold or warm in winter?"
+   ]
+  },
+  {
+   "id": "s12",
+   "group": "L51 课文原句",
+   "en": "It's always warm in September and October.",
+   "zh": "九月和十月总是很暖和。",
+   "marked": "<strong>It's</strong> <strong>always</strong> <strong>warm</strong> <span class=\"weak\">in</span> <strong>September</strong> <span class=\"weak\">and</span> <strong>October</strong>.",
+   "chunks": [
+    "It's always",
+    "warm in",
+    "September and October."
+   ],
+   "distractors": [
+    "It's always cold in September and October.",
+    "It's often warm in September and October."
+   ]
+  },
+  {
+   "id": "s13",
+   "group": "L51 课文原句",
+   "en": "It's often cold in November and it rains sometimes.",
+   "zh": "十一月常常很冷，有时还会下雨。",
+   "marked": "<strong>It's</strong> <strong>often</strong> <strong>cold</strong> <span class=\"weak\">in</span> <strong>November</strong> <span class=\"weak\">and it</span> <strong>rains</strong> <strong>sometimes</strong>.",
+   "chunks": [
+    "It's often cold",
+    "in November and",
+    "it rains sometimes."
+   ],
+   "distractors": [
+    "It's often windy in November and it rains sometimes.",
+    "It's always cold in November and it snows sometimes."
+   ]
+  },
+  {
+   "id": "s14",
+   "group": "L51 课文原句",
+   "en": "Is it very cold in winter?",
+   "zh": "冬天很冷吗？",
+   "marked": "<span class=\"weak\">Is it</span> <strong>very</strong> <strong>cold</strong> <span class=\"weak\">in</span> <strong>winter?</strong>",
+   "chunks": [
+    "Is it very",
+    "cold in winter?"
+   ],
+   "distractors": [
+    "Is it very cold in autumn?",
+    "Is it very hot in winter?"
+   ]
+  },
+  {
+   "id": "s15",
+   "group": "L51 课文原句",
+   "en": "It's often cold in December, January and February.",
+   "zh": "十二月、一月和二月常常很冷。",
+   "marked": "<strong>It's</strong> <strong>often</strong> <strong>cold</strong> <span class=\"weak\">in</span> <strong>December</strong>, <strong>January</strong> <span class=\"weak\">and</span> <strong>February</strong>.",
+   "chunks": [
+    "It's often cold",
+    "in December,",
+    "January and February."
+   ],
+   "distractors": [
+    "It's always cold in December, January and February.",
+    "It's often cold in November, December and January."
+   ]
+  },
+  {
+   "id": "s16",
+   "group": "L51 课文原句",
+   "en": "It snows sometimes.",
+   "zh": "有时会下雪。",
+   "marked": "<span class=\"weak\">It</span> <strong>snows</strong> <strong>sometimes</strong>.",
+   "chunks": [
+    "It",
+    "snows sometimes."
+   ],
+   "distractors": [
+    "It rains sometimes.",
+    "It snows every day."
+   ]
+  },
+  {
+   "id": "s17",
+   "group": "L52 国籍与 come from 操练",
+   "en": "I'm American.",
+   "zh": "我是美国人。",
+   "marked": "<strong>I'm</strong> <strong>American</strong>.",
+   "chunks": [
+    "I'm",
+    "American."
+   ],
+   "distractors": [
+    "I'm English.",
+    "He's American."
+   ]
+  },
+  {
+   "id": "s18",
+   "group": "L52 国籍与 come from 操练",
+   "en": "I come from the U.S.",
+   "zh": "我来自美国。",
+   "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <span class=\"weak\">the</span> <strong>U.S</strong>.",
+   "chunks": [
+    "I come from",
+    "the U.S."
+   ],
+   "distractors": [
+    "I come from England.",
+    "He comes from the U.S."
+   ]
+  },
+  {
+   "id": "s19",
+   "group": "L52 国籍与 come from 操练",
+   "en": "He comes from Brazil.",
+   "zh": "他来自巴西。",
+   "marked": "<span class=\"weak\">He</span> <strong>comes</strong> <strong>from</strong> <strong>Brazil</strong>.",
+   "chunks": [
+    "He comes",
+    "from Brazil."
+   ],
+   "distractors": [
+    "He comes from Spain.",
+    "She comes from Brazil."
+   ]
+  },
+  {
+   "id": "s20",
+   "group": "L52 国籍与 come from 操练",
+   "en": "He's Brazilian.",
+   "zh": "他是巴西人。",
+   "marked": "<strong>He's</strong> <strong>Brazilian</strong>.",
+   "chunks": [
+    "He's",
+    "Brazilian."
+   ],
+   "distractors": [
+    "He's Spanish.",
+    "She's Brazilian."
+   ]
+  },
+  {
+   "id": "s21",
+   "group": "L52 国籍与 come from 操练",
+   "en": "She's Dutch.",
+   "zh": "她是荷兰人。",
+   "marked": "<strong>She's</strong> <strong>Dutch</strong>.",
+   "chunks": [
+    "She's",
+    "Dutch."
+   ],
+   "distractors": [
+    "She's German.",
+    "He's Dutch."
+   ]
+  },
+  {
+   "id": "s22",
+   "group": "L52 国籍与 come from 操练",
+   "en": "She comes from Holland.",
+   "zh": "她来自荷兰。",
+   "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <strong>Holland</strong>.",
+   "chunks": [
+    "She comes",
+    "from Holland."
+   ],
+   "distractors": [
+    "She comes from Germany.",
+    "He comes from Holland."
+   ]
+  },
+  {
+   "id": "s23",
+   "group": "L52 国籍与 come from 操练",
+   "en": "We come from Germany, but Dimitri comes from Greece.",
+   "zh": "我们来自德国，但迪米特里来自希腊。",
+   "marked": "<span class=\"weak\">We</span> <strong>come</strong> <strong>from</strong> <strong>Germany</strong>, <span class=\"weak\">but</span> <strong>Dimitri</strong> <strong>comes</strong> <strong>from</strong> <strong>Greece</strong>.",
+   "chunks": [
+    "We come from Germany,",
+    "but Dimitri",
+    "comes from Greece."
+   ],
+   "distractors": [
+    "We come from Greece, but Dimitri comes from Germany.",
+    "They come from Germany, but Dimitri comes from Greece."
+   ]
+  },
+  {
+   "id": "s24",
+   "group": "L52 国籍与 come from 操练",
+   "en": "I like cold weather, but he likes warm weather.",
+   "zh": "我喜欢寒冷的天气，但他喜欢温暖的天气。",
+   "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>cold</strong> <strong>weather</strong>, <span class=\"weak\">but he</span> <strong>likes</strong> <strong>warm</strong> <strong>weather</strong>.",
+   "chunks": [
+    "I like cold weather,",
+    "but he",
+    "likes warm weather."
+   ],
+   "distractors": [
+    "I like warm weather, but he likes cold weather.",
+    "She likes cold weather, but he likes warm weather."
+   ]
+  },
+  {
+   "id": "s25",
+   "group": "L52 国籍与 come from 操练",
+   "en": "They're French.",
+   "zh": "他们是法国人。",
+   "marked": "<strong>They're</strong> <strong>French</strong>.",
+   "chunks": [
+    "They're",
+    "French."
+   ],
+   "distractors": [
+    "They're Italian.",
+    "We're French."
+   ]
+  },
+  {
+   "id": "s26",
+   "group": "L52 国籍与 come from 操练",
+   "en": "They come from France.",
+   "zh": "他们来自法国。",
+   "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>France</strong>.",
+   "chunks": [
+    "They come",
+    "from France."
+   ],
+   "distractors": [
+    "They come from Italy.",
+    "We come from France."
+   ]
+  },
+  {
+   "id": "s27",
+   "group": "L52 国籍与 come from 操练",
+   "en": "You're German.",
+   "zh": "你是德国人。",
+   "marked": "<strong>You're</strong> <strong>German</strong>.",
+   "chunks": [
+    "You're",
+    "German."
+   ],
+   "distractors": [
+    "You're Dutch.",
+    "I'm German."
+   ]
+  },
+  {
+   "id": "s28",
+   "group": "L52 国籍与 come from 操练",
+   "en": "You come from Germany.",
+   "zh": "你来自德国。",
+   "marked": "<span class=\"weak\">You</span> <strong>come</strong> <strong>from</strong> <strong>Germany</strong>.",
+   "chunks": [
+    "You come",
+    "from Germany."
+   ],
+   "distractors": [
+    "You come from Holland.",
+    "I come from Germany."
+   ]
+  },
+  {
+   "id": "s29",
+   "group": "L52 国籍与 come from 操练",
+   "en": "He comes from the U.S., but she comes from England.",
+   "zh": "他来自美国，但她来自英格兰。",
+   "marked": "<span class=\"weak\">He</span> <strong>comes</strong> <strong>from</strong> <span class=\"weak\">the</span> <strong>U.S</strong>., <span class=\"weak\">but she</span> <strong>comes</strong> <strong>from</strong> <strong>England</strong>.",
+   "chunks": [
+    "He comes from",
+    "the U.S.,",
+    "but she comes from England."
+   ],
+   "distractors": [
+    "He comes from England, but she comes from the U.S.",
+    "She comes from the U.S., but he comes from England."
+   ]
+  },
+  {
+   "id": "s30",
+   "group": "L52 国籍与 come from 操练",
+   "en": "She doesn't like the winter, but she likes the summer.",
+   "zh": "她不喜欢冬天，但她喜欢夏天。",
+   "marked": "<span class=\"weak\">She</span> <strong>doesn't</strong> <strong>like</strong> <span class=\"weak\">the</span> <strong>winter</strong>, <span class=\"weak\">but she</span> <strong>likes</strong> <span class=\"weak\">the</span> <strong>summer</strong>.",
+   "chunks": [
+    "She doesn't like",
+    "the winter,",
+    "but she likes the summer."
+   ],
+   "distractors": [
+    "She doesn't like the summer, but she likes the winter.",
+    "He doesn't like the winter, but he likes the summer."
+   ]
+  },
+  {
+   "id": "s31",
+   "group": "L52 国籍与 come from 操练",
+   "en": "You come from Italy.",
+   "zh": "你来自意大利。",
+   "marked": "<span class=\"weak\">You</span> <strong>come</strong> <strong>from</strong> <strong>Italy</strong>.",
+   "chunks": [
+    "You come",
+    "from Italy."
+   ],
+   "distractors": [
+    "You come from Spain.",
+    "I come from Italy."
+   ]
+  },
+  {
+   "id": "s32",
+   "group": "L52 国籍与 come from 操练",
+   "en": "You're Italian.",
+   "zh": "你是意大利人。",
+   "marked": "<strong>You're</strong> <strong>Italian</strong>.",
+   "chunks": [
+    "You're",
+    "Italian."
+   ],
+   "distractors": [
+    "You're Spanish.",
+    "I'm Italian."
+   ]
+  },
+  {
+   "id": "s33",
+   "group": "L52 国籍与 come from 操练",
+   "en": "They're Norwegian.",
+   "zh": "他们是挪威人。",
+   "marked": "<strong>They're</strong> <strong>Norwegian</strong>.",
+   "chunks": [
+    "They're",
+    "Norwegian."
+   ],
+   "distractors": [
+    "They're Swedish.",
+    "We're Norwegian."
+   ]
+  },
+  {
+   "id": "s34",
+   "group": "L52 国籍与 come from 操练",
+   "en": "They come from Norway.",
+   "zh": "他们来自挪威。",
+   "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>Norway</strong>.",
+   "chunks": [
+    "They come",
+    "from Norway."
+   ],
+   "distractors": [
+    "They come from Sweden.",
+    "We come from Norway."
+   ]
+  },
+  {
+   "id": "s35",
+   "group": "L52 国籍与 come from 操练",
+   "en": "I come from Norway, but you come from Spain.",
+   "zh": "我来自挪威，但你来自西班牙。",
+   "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>Norway</strong>, <span class=\"weak\">but you</span> <strong>come</strong> <strong>from</strong> <strong>Spain</strong>.",
+   "chunks": [
+    "I come from Norway,",
+    "but you",
+    "come from Spain."
+   ],
+   "distractors": [
+    "I come from Spain, but you come from Norway.",
+    "You come from Norway, but I come from Spain."
+   ]
+  },
+  {
+   "id": "s36",
+   "group": "L52 国籍与 come from 操练",
+   "en": "Stella comes from Spain, but Hans and Karl come from Germany.",
+   "zh": "斯特拉来自西班牙，但汉斯和卡尔来自德国。",
+   "marked": "<strong>Stella</strong> <strong>comes</strong> <strong>from</strong> <strong>Spain</strong>, <span class=\"weak\">but</span> <strong>Hans</strong> <span class=\"weak\">and</span> <strong>Karl</strong> <strong>come</strong> <strong>from</strong> <strong>Germany</strong>.",
+   "chunks": [
+    "Stella comes from Spain,",
+    "but Hans and",
+    "Karl come from Germany."
+   ],
+   "distractors": [
+    "Stella comes from Germany, but Hans and Karl come from Spain.",
+    "Hans comes from Spain, but Stella and Karl come from Germany."
+   ]
+  },
+  {
+   "id": "s37",
+   "group": "L52 国籍与 come from 操练",
+   "en": "She's Spanish.",
+   "zh": "她是西班牙人。",
+   "marked": "<strong>She's</strong> <strong>Spanish</strong>.",
+   "chunks": [
+    "She's",
+    "Spanish."
+   ],
+   "distractors": [
+    "She's Italian.",
+    "He's Spanish."
+   ]
+  },
+  {
+   "id": "s38",
+   "group": "L52 国籍与 come from 操练",
+   "en": "She comes from Spain.",
+   "zh": "她来自西班牙。",
+   "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <strong>Spain</strong>.",
+   "chunks": [
+    "She comes",
+    "from Spain."
+   ],
+   "distractors": [
+    "She comes from Italy.",
+    "He comes from Spain."
+   ]
+  },
+  {
+   "id": "s39",
+   "group": "L52 国籍与 come from 操练",
+   "en": "We don't come from Spain.",
+   "zh": "我们不来自西班牙。",
+   "marked": "<span class=\"weak\">We</span> <strong>don't</strong> <strong>come</strong> <strong>from</strong> <strong>Spain</strong>.",
+   "chunks": [
+    "We don't",
+    "come from Spain."
+   ],
+   "distractors": [
+    "We don't come from Brazil.",
+    "They don't come from Spain."
+   ]
+  },
+  {
+   "id": "s40",
+   "group": "L52 国籍与 come from 操练",
+   "en": "We come from Brazil.",
+   "zh": "我们来自巴西。",
+   "marked": "<span class=\"weak\">We</span> <strong>come</strong> <strong>from</strong> <strong>Brazil</strong>.",
+   "chunks": [
+    "We come",
+    "from Brazil."
+   ],
+   "distractors": [
+    "We come from Spain.",
+    "They come from Brazil."
+   ]
+  },
+  {
+   "id": "s41",
+   "group": "L52 国籍问答操练",
+   "en": "Where do they come from?",
+   "zh": "他们来自哪里？",
+   "marked": "<strong>Where</strong> <span class=\"weak\">do they</span> <strong>come</strong> <strong>from?</strong>",
+   "chunks": [
+    "Where do",
+    "they come from?"
+   ],
+   "distractors": [
+    "Where does she come from?",
+    "Where do you come from?"
+   ]
+  },
+  {
+   "id": "s42",
+   "group": "L52 国籍问答操练",
+   "en": "Do they come from France?",
+   "zh": "他们来自法国吗？",
+   "marked": "<span class=\"weak\">Do they</span> <strong>come</strong> <strong>from</strong> <strong>France?</strong>",
+   "chunks": [
+    "Do they",
+    "come from France?"
+   ],
+   "distractors": [
+    "Do they come from Italy?",
+    "Does she come from France?"
+   ]
+  },
+  {
+   "id": "s43",
+   "group": "L52 国籍问答操练",
+   "en": "No, they don't come from France.",
+   "zh": "不，他们不来自法国。",
+   "marked": "<strong>No</strong>, <span class=\"weak\">they</span> <strong>don't</strong> <strong>come</strong> <strong>from</strong> <strong>France</strong>.",
+   "chunks": [
+    "No, they don't",
+    "come from France."
+   ],
+   "distractors": [
+    "Yes, they come from France.",
+    "No, she doesn't come from France."
+   ]
+  },
+  {
+   "id": "s44",
+   "group": "L52 国籍问答操练",
+   "en": "They come from England.",
+   "zh": "他们来自英格兰。",
+   "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>England</strong>.",
+   "chunks": [
+    "They come",
+    "from England."
+   ],
+   "distractors": [
+    "They come from France.",
+    "We come from England."
+   ]
+  },
+  {
+   "id": "s45",
+   "group": "L52 国籍问答操练",
+   "en": "What nationality are they?",
+   "zh": "他们是哪国人？",
+   "marked": "<strong>What</strong> <strong>nationality</strong> <span class=\"weak\">are</span> <strong>they?</strong>",
+   "chunks": [
+    "What nationality",
+    "are they?"
+   ],
+   "distractors": [
+    "What nationality is she?",
+    "What nationality are you?"
+   ]
+  },
+  {
+   "id": "s46",
+   "group": "L52 国籍问答操练",
+   "en": "They're English.",
+   "zh": "他们是英国人。",
+   "marked": "<strong>They're</strong> <strong>English</strong>.",
+   "chunks": [
+    "They're",
+    "English."
+   ],
+   "distractors": [
+    "They're French.",
+    "We're English."
+   ]
+  },
+  {
+   "id": "s47",
+   "group": "L52 国籍问答操练",
+   "en": "Where does she come from?",
+   "zh": "她来自哪里？",
+   "marked": "<strong>Where</strong> <span class=\"weak\">does she</span> <strong>come</strong> <strong>from?</strong>",
+   "chunks": [
+    "Where does",
+    "she come from?"
+   ],
+   "distractors": [
+    "Where does he come from?",
+    "Where do they come from?"
+   ]
+  },
+  {
+   "id": "s48",
+   "group": "L52 国籍问答操练",
+   "en": "Does she come from England?",
+   "zh": "她来自英格兰吗？",
+   "marked": "<span class=\"weak\">Does she</span> <strong>come</strong> <strong>from</strong> <strong>England?</strong>",
+   "chunks": [
+    "Does she",
+    "come from England?"
+   ],
+   "distractors": [
+    "Does she come from France?",
+    "Does he come from England?"
+   ]
+  },
+  {
+   "id": "s49",
+   "group": "L52 国籍问答操练",
+   "en": "No, she doesn't come from England.",
+   "zh": "不，她不来自英格兰。",
+   "marked": "<strong>No</strong>, <span class=\"weak\">she</span> <strong>doesn't</strong> <strong>come</strong> <strong>from</strong> <strong>England</strong>.",
+   "chunks": [
+    "No, she doesn't",
+    "come from England."
+   ],
+   "distractors": [
+    "Yes, she comes from England.",
+    "No, he doesn't come from England."
+   ]
+  },
+  {
+   "id": "s50",
+   "group": "L52 国籍问答操练",
+   "en": "She comes from the U.S.",
+   "zh": "她来自美国。",
+   "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <span class=\"weak\">the</span> <strong>U.S</strong>.",
+   "chunks": [
+    "She comes from",
+    "the U.S."
+   ],
+   "distractors": [
+    "She comes from England.",
+    "He comes from the U.S."
+   ]
+  },
+  {
+   "id": "s51",
+   "group": "L52 国籍问答操练",
+   "en": "What nationality is she?",
+   "zh": "她是哪国人？",
+   "marked": "<strong>What</strong> <strong>nationality</strong> <span class=\"weak\">is</span> <strong>she?</strong>",
+   "chunks": [
+    "What nationality",
+    "is she?"
+   ],
+   "distractors": [
+    "What nationality is he?",
+    "What nationality are they?"
+   ]
+  },
+  {
+   "id": "s52",
+   "group": "L52 国籍问答操练",
+   "en": "She's American.",
+   "zh": "她是美国人。",
+   "marked": "<strong>She's</strong> <strong>American</strong>.",
+   "chunks": [
+    "She's",
+    "American."
+   ],
+   "distractors": [
+    "She's English.",
+    "He's American."
+   ]
+  }
+ ],
+ "wordDict": {
+  "always": {
+   "base": "always",
+   "us": "/ˈɔːlweɪz/",
+   "uk": "/ˈɔːlweɪz/",
+   "pos": "adv.",
+   "zh": "总是"
+  },
+  "american": {
+   "base": "american",
+   "us": "/əˈmerɪkən/",
+   "uk": "/əˈmerɪkən/",
+   "pos": "adj./n.",
+   "zh": "美国的；美国人"
+  },
+  "and": {
+   "base": "and",
+   "us": "/ænd/",
+   "uk": "/ænd/",
+   "pos": "conj.",
+   "zh": "和，并且"
+  },
+  "april": {
+   "base": "april",
+   "us": "/ˈeɪprəl/",
+   "uk": "/ˈeɪprəl/",
+   "pos": "n.",
+   "zh": "四月"
+  },
+  "april,": {
+   "base": "april",
+   "us": "/ˈeɪprəl/",
+   "uk": "/ˈeɪprəl/",
+   "pos": "n.",
+   "zh": "四月"
+  },
+  "are": {
+   "base": "be",
+   "us": "/ɑːr/",
+   "uk": "/ɑː/",
+   "pos": "v.",
+   "zh": "是（be 的复数）"
+  },
+  "august": {
+   "base": "august",
+   "us": "/ˈɔːɡəst/",
+   "uk": "/ˈɔːɡəst/",
+   "pos": "n.",
+   "zh": "八月"
+  },
+  "autumn": {
+   "base": "autumn",
+   "us": "/ˈɔːtəm/",
+   "uk": "/ˈɔːtəm/",
+   "pos": "n.",
+   "zh": "秋天"
+  },
+  "brazil": {
+   "base": "brazil",
+   "us": "/brəˈzɪl/",
+   "uk": "/brəˈzɪl/",
+   "pos": "n.",
+   "zh": "巴西"
+  },
+  "brazilian": {
+   "base": "brazilian",
+   "us": "/brəˈzɪliən/",
+   "uk": "/brəˈzɪliən/",
+   "pos": "adj./n.",
+   "zh": "巴西的；巴西人"
+  },
+  "but": {
+   "base": "but",
+   "us": "/bʌt/",
+   "uk": "/bʌt/",
+   "pos": "conj.",
+   "zh": "但是"
+  },
+  "climate": {
+   "base": "climate",
+   "us": "/ˈklaɪmət/",
+   "uk": "/ˈklaɪmət/",
+   "pos": "n.",
+   "zh": "气候"
+  },
+  "cold": {
+   "base": "cold",
+   "us": "/koʊld/",
+   "uk": "/kəʊld/",
+   "pos": "adj.",
+   "zh": "冷的"
+  },
+  "come": {
+   "base": "come",
+   "us": "/kʌm/",
+   "uk": "/kʌm/",
+   "pos": "v.",
+   "zh": "来；come from 来自"
+  },
+  "comes": {
+   "base": "come",
+   "us": "/kʌmz/",
+   "uk": "/kʌmz/",
+   "pos": "v.",
+   "zh": "来（第三人称单数）；comes from 来自"
+  },
+  "country": {
+   "base": "country",
+   "us": "/ˈkʌntri/",
+   "uk": "/ˈkʌntri/",
+   "pos": "n.",
+   "zh": "国家；乡村"
+  },
+  "day": {
+   "base": "day",
+   "us": "/deɪ/",
+   "uk": "/deɪ/",
+   "pos": "n.",
+   "zh": "天，白天"
+  },
+  "december": {
+   "base": "december",
+   "us": "/dɪˈsembər/",
+   "uk": "/dɪˈsembə/",
+   "pos": "n.",
+   "zh": "十二月"
+  },
+  "december,": {
+   "base": "december",
+   "us": "/dɪˈsembər/",
+   "uk": "/dɪˈsembə/",
+   "pos": "n.",
+   "zh": "十二月"
+  },
+  "dimitri": {
+   "base": "dimitri",
+   "us": "/dɪˈmiːtri/",
+   "uk": "/dɪˈmiːtri/",
+   "pos": "n.",
+   "zh": "迪米特里（人名）"
+  },
+  "do": {
+   "base": "do",
+   "us": "/duː/",
+   "uk": "/duː/",
+   "pos": "v.",
+   "zh": "助动词；Yes, I do. 是的"
+  },
+  "does": {
+   "base": "do",
+   "us": "/dʌz/",
+   "uk": "/dʌz/",
+   "pos": "v.",
+   "zh": "助动词（第三人称单数）"
+  },
+  "doesn't": {
+   "base": "do",
+   "us": "/ˈdʌznt/",
+   "uk": "/ˈdʌznt/",
+   "pos": "v.",
+   "zh": "不（does not）"
+  },
+  "don't": {
+   "base": "do",
+   "us": "/doʊnt/",
+   "uk": "/dəʊnt/",
+   "pos": "v.",
+   "zh": "不（do not）"
+  },
+  "dutch": {
+   "base": "dutch",
+   "us": "/dʌtʃ/",
+   "uk": "/dʌtʃ/",
+   "pos": "adj./n.",
+   "zh": "荷兰的；荷兰人"
+  },
+  "england": {
+   "base": "england",
+   "us": "/ˈɪŋɡlənd/",
+   "uk": "/ˈɪŋɡlənd/",
+   "pos": "n.",
+   "zh": "英格兰"
+  },
+  "english": {
+   "base": "english",
+   "us": "/ˈɪŋɡlɪʃ/",
+   "uk": "/ˈɪŋɡlɪʃ/",
+   "pos": "adj./n.",
+   "zh": "英格兰的；英国人；英语"
+  },
+  "every": {
+   "base": "every",
+   "us": "/ˈevri/",
+   "uk": "/ˈevri/",
+   "pos": "adj.",
+   "zh": "每，每一"
+  },
+  "february": {
+   "base": "february",
+   "us": "/ˈfebruˌeri/",
+   "uk": "/ˈfebruəri/",
+   "pos": "n.",
+   "zh": "二月"
+  },
+  "france": {
+   "base": "france",
+   "us": "/fræns/",
+   "uk": "/frɑːns/",
+   "pos": "n.",
+   "zh": "法国"
+  },
+  "french": {
+   "base": "french",
+   "us": "/frentʃ/",
+   "uk": "/frentʃ/",
+   "pos": "adj./n.",
+   "zh": "法国的；法国人；法语"
+  },
+  "from": {
+   "base": "from",
+   "us": "/frʌm/",
+   "uk": "/frɒm/",
+   "pos": "prep.",
+   "zh": "从，来自"
+  },
+  "german": {
+   "base": "german",
+   "us": "/ˈdʒɜːrmən/",
+   "uk": "/ˈdʒɜːmən/",
+   "pos": "adj./n.",
+   "zh": "德国的；德国人；德语"
+  },
+  "germany": {
+   "base": "germany",
+   "us": "/ˈdʒɜːrməni/",
+   "uk": "/ˈdʒɜːməni/",
+   "pos": "n.",
+   "zh": "德国"
+  },
+  "greece": {
+   "base": "greece",
+   "us": "/ɡriːs/",
+   "uk": "/ɡriːs/",
+   "pos": "n.",
+   "zh": "希腊"
+  },
+  "hans": {
+   "base": "hans",
+   "us": "/hɑːns/",
+   "uk": "/hɑːns/",
+   "pos": "n.",
+   "zh": "汉斯（人名）"
+  },
+  "he": {
+   "base": "he",
+   "us": "/hiː/",
+   "uk": "/hiː/",
+   "pos": "pron.",
+   "zh": "他"
+  },
+  "he's": {
+   "base": "he",
+   "us": "/hiːz/",
+   "uk": "/hiːz/",
+   "pos": "pron.",
+   "zh": "他是（he is）"
+  },
+  "holland": {
+   "base": "holland",
+   "us": "/ˈhɑːlənd/",
+   "uk": "/ˈhɒlənd/",
+   "pos": "n.",
+   "zh": "荷兰"
+  },
+  "hot": {
+   "base": "hot",
+   "us": "/hɑːt/",
+   "uk": "/hɒt/",
+   "pos": "adj.",
+   "zh": "热的"
+  },
+  "i": {
+   "base": "i",
+   "us": "/aɪ/",
+   "uk": "/aɪ/",
+   "pos": "pron.",
+   "zh": "我"
+  },
+  "i'm": {
+   "base": "i",
+   "us": "/aɪm/",
+   "uk": "/aɪm/",
+   "pos": "pron.",
+   "zh": "我是（I am）"
+  },
+  "in": {
+   "base": "in",
+   "us": "/ɪn/",
+   "uk": "/ɪn/",
+   "pos": "adv./prep.",
+   "zh": "进来；在……里面"
+  },
+  "is": {
+   "base": "be",
+   "us": "/ɪz/",
+   "uk": "/ɪz/",
+   "pos": "v.",
+   "zh": "是（第三人称单数）"
+  },
+  "it": {
+   "base": "it",
+   "us": "/ɪt/",
+   "uk": "/ɪt/",
+   "pos": "pron.",
+   "zh": "它"
+  },
+  "it's": {
+   "base": "it",
+   "us": "/ɪts/",
+   "uk": "/ɪts/",
+   "pos": "pron.",
+   "zh": "它是（it is）"
+  },
+  "italian": {
+   "base": "italian",
+   "us": "/ɪˈtæliən/",
+   "uk": "/ɪˈtæliən/",
+   "pos": "adj./n.",
+   "zh": "意大利的；意大利人；意大利语"
+  },
+  "italy": {
+   "base": "italy",
+   "us": "/ˈɪtəli/",
+   "uk": "/ˈɪtəli/",
+   "pos": "n.",
+   "zh": "意大利"
+  },
+  "january": {
+   "base": "january",
+   "us": "/ˈdʒænjuˌeri/",
+   "uk": "/ˈdʒænjuəri/",
+   "pos": "n.",
+   "zh": "一月"
+  },
+  "january,": {
+   "base": "january",
+   "us": "/ˈdʒænjuˌeri/",
+   "uk": "/ˈdʒænjuəri/",
+   "pos": "n.",
+   "zh": "一月"
+  },
+  "july": {
+   "base": "july",
+   "us": "/dʒʊˈlaɪ/",
+   "uk": "/dʒʊˈlaɪ/",
+   "pos": "n.",
+   "zh": "七月"
+  },
+  "july,": {
+   "base": "july",
+   "us": "/dʒʊˈlaɪ/",
+   "uk": "/dʒʊˈlaɪ/",
+   "pos": "n.",
+   "zh": "七月"
+  },
+  "june": {
+   "base": "june",
+   "us": "/dʒuːn/",
+   "uk": "/dʒuːn/",
+   "pos": "n.",
+   "zh": "六月"
+  },
+  "june,": {
+   "base": "june",
+   "us": "/dʒuːn/",
+   "uk": "/dʒuːn/",
+   "pos": "n.",
+   "zh": "六月"
+  },
+  "karl": {
+   "base": "karl",
+   "us": "/kɑːrl/",
+   "uk": "/kɑːl/",
+   "pos": "n.",
+   "zh": "卡尔（人名）"
+  },
+  "like": {
+   "base": "like",
+   "us": "/laɪk/",
+   "uk": "/laɪk/",
+   "pos": "prep./v.",
+   "zh": "像；What's ... like? ……怎么样；喜欢"
+  },
+  "likes": {
+   "base": "like",
+   "us": "/laɪks/",
+   "uk": "/laɪks/",
+   "pos": "v.",
+   "zh": "喜欢（第三人称单数）"
+  },
+  "march": {
+   "base": "march",
+   "us": "/mɑːrtʃ/",
+   "uk": "/mɑːtʃ/",
+   "pos": "n.",
+   "zh": "三月"
+  },
+  "march,": {
+   "base": "march",
+   "us": "/mɑːrtʃ/",
+   "uk": "/mɑːtʃ/",
+   "pos": "n.",
+   "zh": "三月"
+  },
+  "may": {
+   "base": "may",
+   "us": "/meɪ/",
+   "uk": "/meɪ/",
+   "pos": "n.",
+   "zh": "五月"
+  },
+  "nationality": {
+   "base": "nationality",
+   "us": "/ˌnæʃəˈnæləti/",
+   "uk": "/ˌnæʃəˈnæləti/",
+   "pos": "n.",
+   "zh": "国籍"
+  },
+  "no": {
+   "base": "no",
+   "us": "/noʊ/",
+   "uk": "/nəʊ/",
+   "pos": "adv.",
+   "zh": "不"
+  },
+  "norway": {
+   "base": "norway",
+   "us": "/ˈnɔːrweɪ/",
+   "uk": "/ˈnɔːweɪ/",
+   "pos": "n.",
+   "zh": "挪威"
+  },
+  "norwegian": {
+   "base": "norwegian",
+   "us": "/nɔːrˈwiːdʒən/",
+   "uk": "/nɔːˈwiːdʒən/",
+   "pos": "adj./n.",
+   "zh": "挪威的；挪威人；挪威语"
+  },
+  "november": {
+   "base": "november",
+   "us": "/noʊˈvembər/",
+   "uk": "/nəʊˈvembə/",
+   "pos": "n.",
+   "zh": "十一月"
+  },
+  "october": {
+   "base": "october",
+   "us": "/ɑːkˈtoʊbər/",
+   "uk": "/ɒkˈtəʊbə/",
+   "pos": "n.",
+   "zh": "十月"
+  },
+  "october,": {
+   "base": "october",
+   "us": "/ɑːkˈtoʊbər/",
+   "uk": "/ɒkˈtəʊbə/",
+   "pos": "n.",
+   "zh": "十月"
+  },
+  "often": {
+   "base": "often",
+   "us": "/ˈɔːfən/",
+   "uk": "/ˈɒfən/",
+   "pos": "adv.",
+   "zh": "常常"
+  },
+  "or": {
+   "base": "or",
+   "us": "/ɔːr/",
+   "uk": "/ɔː/",
+   "pos": "conj.",
+   "zh": "或者，还是"
+  },
+  "pleasant": {
+   "base": "pleasant",
+   "us": "/ˈplezənt/",
+   "uk": "/ˈplezənt/",
+   "pos": "adj.",
+   "zh": "宜人的，令人愉快的"
+  },
+  "rain": {
+   "base": "rain",
+   "us": "/reɪn/",
+   "uk": "/reɪn/",
+   "pos": "v./n.",
+   "zh": "下雨；雨"
+  },
+  "rains": {
+   "base": "rain",
+   "us": "/reɪnz/",
+   "uk": "/reɪnz/",
+   "pos": "v.",
+   "zh": "下雨（第三人称单数）"
+  },
+  "russia": {
+   "base": "russia",
+   "us": "/ˈrʌʃə/",
+   "uk": "/ˈrʌʃə/",
+   "pos": "n.",
+   "zh": "俄罗斯"
+  },
+  "s": {
+   "base": "u.s.",
+   "us": "/es/",
+   "uk": "/es/",
+   "pos": "n.",
+   "zh": "美国（the U.S.）"
+  },
+  "september": {
+   "base": "september",
+   "us": "/sepˈtembər/",
+   "uk": "/sepˈtembə/",
+   "pos": "n.",
+   "zh": "九月"
+  },
+  "september,": {
+   "base": "september",
+   "us": "/sepˈtembər/",
+   "uk": "/sepˈtembə/",
+   "pos": "n.",
+   "zh": "九月"
+  },
+  "she": {
+   "base": "she",
+   "us": "/ʃiː/",
+   "uk": "/ʃiː/",
+   "pos": "pron.",
+   "zh": "她"
+  },
+  "she's": {
+   "base": "she",
+   "us": "/ʃiːz/",
+   "uk": "/ʃiːz/",
+   "pos": "pron.",
+   "zh": "她是（she is）"
+  },
+  "shines": {
+   "base": "shine",
+   "us": "/ʃaɪnz/",
+   "uk": "/ʃaɪnz/",
+   "pos": "v.",
+   "zh": "照耀（第三人称单数）"
+  },
+  "snow": {
+   "base": "snow",
+   "us": "/snoʊ/",
+   "uk": "/snəʊ/",
+   "pos": "v./n.",
+   "zh": "下雪；雪"
+  },
+  "snows": {
+   "base": "snow",
+   "us": "/snoʊz/",
+   "uk": "/snəʊz/",
+   "pos": "v.",
+   "zh": "下雪（第三人称单数）"
+  },
+  "sometimes": {
+   "base": "sometimes",
+   "us": "/ˈsʌmtaɪmz/",
+   "uk": "/ˈsʌmtaɪmz/",
+   "pos": "adv.",
+   "zh": "有时候"
+  },
+  "spain": {
+   "base": "spain",
+   "us": "/speɪn/",
+   "uk": "/speɪn/",
+   "pos": "n.",
+   "zh": "西班牙"
+  },
+  "spanish": {
+   "base": "spanish",
+   "us": "/ˈspænɪʃ/",
+   "uk": "/ˈspænɪʃ/",
+   "pos": "adj./n.",
+   "zh": "西班牙的；西班牙人；西班牙语"
+  },
+  "spring": {
+   "base": "spring",
+   "us": "/sprɪŋ/",
+   "uk": "/sprɪŋ/",
+   "pos": "n.",
+   "zh": "春天"
+  },
+  "stella": {
+   "base": "stella",
+   "us": "/ˈstelə/",
+   "uk": "/ˈstelə/",
+   "pos": "n.",
+   "zh": "斯特拉（人名）"
+  },
+  "summer": {
+   "base": "summer",
+   "us": "/ˈsʌmər/",
+   "uk": "/ˈsʌmə/",
+   "pos": "n.",
+   "zh": "夏天"
+  },
+  "sun": {
+   "base": "sun",
+   "us": "/sʌn/",
+   "uk": "/sʌn/",
+   "pos": "n.",
+   "zh": "太阳"
+  },
+  "sweden": {
+   "base": "sweden",
+   "us": "/ˈswiːdən/",
+   "uk": "/ˈswiːdən/",
+   "pos": "n.",
+   "zh": "瑞典"
+  },
+  "the": {
+   "base": "the",
+   "us": "/ðə/",
+   "uk": "/ðə/",
+   "pos": "art.",
+   "zh": "这，那（特指双方已知的人或物）"
+  },
+  "they": {
+   "base": "they",
+   "us": "/ðeɪ/",
+   "uk": "/ðeɪ/",
+   "pos": "pron.",
+   "zh": "他们"
+  },
+  "they're": {
+   "base": "they",
+   "us": "/ðer/",
+   "uk": "/ðeə/",
+   "pos": "pron.",
+   "zh": "他们是（they are）"
+  },
+  "u": {
+   "base": "u.s.",
+   "us": "/juː/",
+   "uk": "/juː/",
+   "pos": "n.",
+   "zh": "美国（the U.S.）"
+  },
+  "u.s.": {
+   "base": "u.s.",
+   "us": "/ˌjuː ˈes/",
+   "uk": "/ˌjuː ˈes/",
+   "pos": "n.",
+   "zh": "美国（the U.S.）"
+  },
+  "very": {
+   "base": "very",
+   "us": "/ˈveri/",
+   "uk": "/ˈveri/",
+   "pos": "adv.",
+   "zh": "很，非常"
+  },
+  "warm": {
+   "base": "warm",
+   "us": "/wɔːrm/",
+   "uk": "/wɔːm/",
+   "pos": "adj.",
+   "zh": "温暖的"
+  },
+  "we": {
+   "base": "we",
+   "us": "/wiː/",
+   "uk": "/wiː/",
+   "pos": "pron.",
+   "zh": "我们"
+  },
+  "weather": {
+   "base": "weather",
+   "us": "/ˈweðər/",
+   "uk": "/ˈweðə/",
+   "pos": "n.",
+   "zh": "天气"
+  },
+  "what": {
+   "base": "what",
+   "us": "/wʌt/",
+   "uk": "/wɒt/",
+   "pos": "pron.",
+   "zh": "什么；What about ...? ……怎么样？"
+  },
+  "what's": {
+   "base": "what",
+   "us": "/wʌts/",
+   "uk": "/wɒts/",
+   "pos": "pron.",
+   "zh": "什么（what is）"
+  },
+  "where": {
+   "base": "where",
+   "us": "/wer/",
+   "uk": "/weə/",
+   "pos": "adv.",
+   "zh": "哪里"
+  },
+  "windy": {
+   "base": "windy",
+   "us": "/ˈwɪndi/",
+   "uk": "/ˈwɪndi/",
+   "pos": "adj.",
+   "zh": "多风的"
+  },
+  "winter": {
+   "base": "winter",
+   "us": "/ˈwɪntər/",
+   "uk": "/ˈwɪntə/",
+   "pos": "n.",
+   "zh": "冬天"
+  },
+  "you": {
+   "base": "you",
+   "us": "/juː/",
+   "uk": "/juː/",
+   "pos": "pron.",
+   "zh": "你，你们"
+  },
+  "you're": {
+   "base": "you",
+   "us": "/jʊr/",
+   "uk": "/jʊə/",
+   "pos": "pron.",
+   "zh": "你是（you are）"
+  },
+  "your": {
+   "base": "your",
+   "us": "/jʊr/",
+   "uk": "/jʊə/",
+   "pos": "pron.",
+   "zh": "你的，你们的"
+  }
+ },
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "tag": "What's ... like",
+   "q": "What's the weather _____ in spring?",
+   "options": [
+    "likes",
+    "like",
+    "liking",
+    "look"
+   ],
+   "answer": 1,
+   "explain": "What's ... like? 问天气怎么样，like 是介词。"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "tag": "comes from",
+   "q": "He _____ from Brazil.",
+   "options": [
+    "come",
+    "comes",
+    "coming",
+    "is come"
+   ],
+   "answer": 1,
+   "explain": "第三人称单数 he 用 comes from。"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "tag": "come from",
+   "q": "They _____ from France.",
+   "options": [
+    "comes",
+    "come",
+    "is come",
+    "coming"
+   ],
+   "answer": 1,
+   "explain": "they 用 come from，不加 -s。"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "tag": "国籍",
+   "q": "She comes from Holland. She's _____.",
+   "options": [
+    "German",
+    "Dutch",
+    "French",
+    "Spanish"
+   ],
+   "answer": 1,
+   "explain": "荷兰人的国籍词是 Dutch。"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "tag": "频度副词",
+   "q": "It's _____ windy in March.（常常）",
+   "options": [
+    "always",
+    "often",
+    "sometimes",
+    "every"
+   ],
+   "answer": 1,
+   "explain": "常常是 often，放在 be 动词之后。"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "tag": "月份",
+   "q": "It's always hot in June, July and _____.",
+   "options": [
+    "March",
+    "August",
+    "October",
+    "January"
+   ],
+   "answer": 1,
+   "explain": "夏天是六、七、八月，August 是八月。"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "tag": "nationality",
+   "q": "What _____ is she? She's American.",
+   "options": [
+    "country",
+    "climate",
+    "nationality",
+    "weather"
+   ],
+   "answer": 2,
+   "explain": "问国籍用 What nationality is she?"
+  },
+  {
+   "id": "q8",
+   "type": "fill",
+   "tag": "climate",
+   "q": "What's the _____ (气候) like in your country?",
+   "answer": [
+    "climate"
+   ],
+   "explain": "气候是 climate。"
+  },
+  {
+   "id": "q9",
+   "type": "fill",
+   "tag": "pleasant",
+   "q": "It's very _____ (宜人的).",
+   "answer": [
+    "pleasant"
+   ],
+   "explain": "宜人的是 pleasant。"
+  },
+  {
+   "id": "q10",
+   "type": "fill",
+   "tag": "comes",
+   "q": "Dimitri _____ (来自) from Greece.",
+   "answer": [
+    "comes"
+   ],
+   "explain": "Dimitri 是第三人称单数，用 comes from。"
+  },
+  {
+   "id": "q11",
+   "type": "fill",
+   "tag": "sometimes",
+   "q": "It snows _____ (有时候).",
+   "answer": [
+    "sometimes"
+   ],
+   "explain": "有时候是 sometimes，常放句末。"
+  },
+  {
+   "id": "q12",
+   "type": "fill",
+   "tag": "windy",
+   "q": "It's often _____ (多风的) in March.",
+   "answer": [
+    "windy"
+   ],
+   "explain": "多风的是 windy。"
+  },
+  {
+   "id": "q13",
+   "type": "transform",
+   "tag": "come from 疑问",
+   "q": "改为一般疑问句：\nShe comes from Spain.",
+   "answer": [
+    "Does she come from Spain?"
+   ],
+   "explain": "句首加 Does，comes 变回原形 come。"
+  },
+  {
+   "id": "q14",
+   "type": "transform",
+   "tag": "否定",
+   "q": "改为否定句：\nThey come from France.",
+   "answer": [
+    "They don't come from France.",
+    "They do not come from France."
+   ],
+   "explain": "they 的否定用 don't 加动词原形 come。"
+  },
+  {
+   "id": "q15",
+   "type": "transform",
+   "tag": "国籍问答",
+   "q": "用国籍回答：\nHe comes from Germany. What nationality is he?",
+   "answer": [
+    "He's German.",
+    "He is German."
+   ],
+   "explain": "来自德国，国籍词是 German。"
+  },
+  {
+   "id": "q16",
+   "type": "match",
+   "tag": "季节月份",
+   "q": "将季节与月份配对：",
+   "pairs": [
+    [
+     "spring",
+     "March"
+    ],
+    [
+     "summer",
+     "August"
+    ],
+    [
+     "autumn",
+     "October"
+    ],
+    [
+     "winter",
+     "January"
+    ]
+   ],
+   "explain": "spring 三月；summer 八月；autumn 十月；winter 一月。"
+  },
+  {
+   "id": "q17",
+   "type": "match",
+   "tag": "国名国籍",
+   "q": "将国名与国籍词配对：",
+   "pairs": [
+    [
+     "Brazil",
+     "Brazilian"
+    ],
+    [
+     "Holland",
+     "Dutch"
+    ],
+    [
+     "France",
+     "French"
+    ],
+    [
+     "Sweden",
+     "Swedish"
+    ]
+   ],
+   "explain": "Brazil-Brazilian；Holland-Dutch；France-French；Sweden-Swedish。"
+  },
+  {
+   "id": "q18",
+   "type": "match",
+   "tag": "天气词汇",
+   "q": "将单词与中文配对：",
+   "pairs": [
+    [
+     "climate",
+     "气候"
+    ],
+    [
+     "weather",
+     "天气"
+    ],
+    [
+     "windy",
+     "多风的"
+    ],
+    [
+     "pleasant",
+     "宜人的"
+    ]
+   ],
+   "explain": "climate 气候；weather 天气；windy 多风的；pleasant 宜人的。"
+  }
+ ]
 }
