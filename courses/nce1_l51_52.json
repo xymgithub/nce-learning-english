@@ -1089,13 +1089,6 @@
    "pos": "n.",
    "zh": "四月"
   },
-  "april,": {
-   "base": "april",
-   "us": "/ˈeɪprəl/",
-   "uk": "/ˈeɪprəl/",
-   "pos": "n.",
-   "zh": "四月"
-  },
   "are": {
    "base": "be",
    "us": "/ɑːr/",
@@ -1181,13 +1174,6 @@
    "zh": "天，白天"
   },
   "december": {
-   "base": "december",
-   "us": "/dɪˈsembər/",
-   "uk": "/dɪˈsembə/",
-   "pos": "n.",
-   "zh": "十二月"
-  },
-  "december,": {
    "base": "december",
    "us": "/dɪˈsembər/",
    "uk": "/dɪˈsembə/",
@@ -1404,13 +1390,6 @@
    "pos": "n.",
    "zh": "一月"
   },
-  "january,": {
-   "base": "january",
-   "us": "/ˈdʒænjuˌeri/",
-   "uk": "/ˈdʒænjuəri/",
-   "pos": "n.",
-   "zh": "一月"
-  },
   "july": {
    "base": "july",
    "us": "/dʒʊˈlaɪ/",
@@ -1418,21 +1397,7 @@
    "pos": "n.",
    "zh": "七月"
   },
-  "july,": {
-   "base": "july",
-   "us": "/dʒʊˈlaɪ/",
-   "uk": "/dʒʊˈlaɪ/",
-   "pos": "n.",
-   "zh": "七月"
-  },
   "june": {
-   "base": "june",
-   "us": "/dʒuːn/",
-   "uk": "/dʒuːn/",
-   "pos": "n.",
-   "zh": "六月"
-  },
-  "june,": {
    "base": "june",
    "us": "/dʒuːn/",
    "uk": "/dʒuːn/",
@@ -1461,13 +1426,6 @@
    "zh": "喜欢（第三人称单数）"
   },
   "march": {
-   "base": "march",
-   "us": "/mɑːrtʃ/",
-   "uk": "/mɑːtʃ/",
-   "pos": "n.",
-   "zh": "三月"
-  },
-  "march,": {
    "base": "march",
    "us": "/mɑːrtʃ/",
    "uk": "/mɑːtʃ/",
@@ -1517,13 +1475,6 @@
    "zh": "十一月"
   },
   "october": {
-   "base": "october",
-   "us": "/ɑːkˈtoʊbər/",
-   "uk": "/ɒkˈtəʊbə/",
-   "pos": "n.",
-   "zh": "十月"
-  },
-  "october,": {
    "base": "october",
    "us": "/ɑːkˈtoʊbər/",
    "uk": "/ɒkˈtəʊbə/",
@@ -1580,13 +1531,6 @@
    "zh": "美国（the U.S.）"
   },
   "september": {
-   "base": "september",
-   "us": "/sepˈtembər/",
-   "uk": "/sepˈtembə/",
-   "pos": "n.",
-   "zh": "九月"
-  },
-  "september,": {
    "base": "september",
    "us": "/sepˈtembər/",
    "uk": "/sepˈtembə/",
