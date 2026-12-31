@@ -1,0 +1,2032 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "audioEngine": "edge",
+  "id": "nce1_l53_54",
+  "book": 1,
+  "lesson": "53-54",
+  "title": "NCE1 L53-54",
+  "subtitle": "一般现在时第三人称、like 动词与介词、国籍",
+  "vocab": [
+    {
+      "word": "mild",
+      "ipa": "/maɪld/",
+      "pos": "adj.",
+      "zh": "温和的，温暖的",
+      "lessonTag": "L53",
+      "example": "It's mild, but it's not always pleasant."
+    },
+    {
+      "word": "always",
+      "ipa": "/ˈɔːlweɪz/",
+      "pos": "adv.",
+      "zh": "总是",
+      "lessonTag": "L53",
+      "example": "It's mild, but it's not always pleasant."
+    },
+    {
+      "word": "north",
+      "ipa": "/nɔːθ/",
+      "pos": "n.",
+      "zh": "北方，北部",
+      "lessonTag": "L53",
+      "example": "The weather's often cold in the North and windy in the East."
+    },
+    {
+      "word": "east",
+      "ipa": "/iːst/",
+      "pos": "n.",
+      "zh": "东方，东部",
+      "lessonTag": "L53",
+      "example": "The weather's often cold in the North and windy in the East."
+    },
+    {
+      "word": "wet",
+      "ipa": "/wet/",
+      "pos": "adj.",
+      "zh": "潮湿的，多雨的",
+      "lessonTag": "L53",
+      "example": "It's often wet in the West and sometimes warm in the South."
+    },
+    {
+      "word": "west",
+      "ipa": "/west/",
+      "pos": "n.",
+      "zh": "西方，西部",
+      "lessonTag": "L53",
+      "example": "It's often wet in the West and sometimes warm in the South."
+    },
+    {
+      "word": "south",
+      "ipa": "/saʊθ/",
+      "pos": "n.",
+      "zh": "南方，南部",
+      "lessonTag": "L53",
+      "example": "It's often wet in the West and sometimes warm in the South."
+    },
+    {
+      "word": "season",
+      "ipa": "/ˈsiːzən/",
+      "pos": "n.",
+      "zh": "季节",
+      "lessonTag": "L53",
+      "example": "Which seasons do you like best?"
+    },
+    {
+      "word": "best",
+      "ipa": "/best/",
+      "pos": "adv.",
+      "zh": "最",
+      "lessonTag": "L53",
+      "example": "Which seasons do you like best?"
+    },
+    {
+      "word": "night",
+      "ipa": "/naɪt/",
+      "pos": "n.",
+      "zh": "夜晚",
+      "lessonTag": "L53",
+      "example": "The days are long and the nights are short."
+    },
+    {
+      "word": "rise",
+      "ipa": "/raɪz/",
+      "pos": "v.",
+      "zh": "升起",
+      "lessonTag": "L53",
+      "example": "The sun rises early and sets late."
+    },
+    {
+      "word": "early",
+      "ipa": "/ˈɜːli/",
+      "pos": "adv.",
+      "zh": "早",
+      "lessonTag": "L53",
+      "example": "The sun rises early and sets late."
+    },
+    {
+      "word": "set",
+      "ipa": "/set/",
+      "pos": "v.",
+      "zh": "落下（太阳落山）",
+      "lessonTag": "L53",
+      "example": "The sun rises early and sets late."
+    },
+    {
+      "word": "late",
+      "ipa": "/leɪt/",
+      "pos": "adv.",
+      "zh": "晚",
+      "lessonTag": "L53",
+      "example": "The sun rises late and sets early."
+    },
+    {
+      "word": "interesting",
+      "ipa": "/ˈɪntrəstɪŋ/",
+      "pos": "adj.",
+      "zh": "有趣的，有意思的",
+      "lessonTag": "L53",
+      "example": "Our climate is not very good, but it's certainly interesting."
+    },
+    {
+      "word": "subject",
+      "ipa": "/ˈsʌbdʒɪkt/",
+      "pos": "n.",
+      "zh": "话题，主题",
+      "lessonTag": "L53",
+      "example": "It's our favourite subject of conversation."
+    },
+    {
+      "word": "conversation",
+      "ipa": "/ˌkɒnvəˈseɪʃən/",
+      "pos": "n.",
+      "zh": "谈话，交谈",
+      "lessonTag": "L53",
+      "example": "It's our favourite subject of conversation."
+    },
+    {
+      "word": "Australia",
+      "ipa": "/ɒˈstreɪliə/",
+      "pos": "n.",
+      "zh": "澳大利亚",
+      "lessonTag": "L54",
+      "example": "I come from Australia."
+    },
+    {
+      "word": "Australian",
+      "ipa": "/ɒˈstreɪliən/",
+      "pos": "adj./n.",
+      "zh": "澳大利亚的；澳大利亚人",
+      "lessonTag": "L54",
+      "example": "I'm Australian."
+    },
+    {
+      "word": "Canada",
+      "ipa": "/ˈkænədə/",
+      "pos": "n.",
+      "zh": "加拿大",
+      "lessonTag": "L54",
+      "example": "He comes from Canada."
+    },
+    {
+      "word": "Canadian",
+      "ipa": "/kəˈneɪdiən/",
+      "pos": "adj./n.",
+      "zh": "加拿大的；加拿大人",
+      "lessonTag": "L54",
+      "example": "He's Canadian."
+    },
+    {
+      "word": "China",
+      "ipa": "/ˈtʃaɪnə/",
+      "pos": "n.",
+      "zh": "中国",
+      "lessonTag": "L54",
+      "example": "We come from China."
+    },
+    {
+      "word": "Chinese",
+      "ipa": "/ˌtʃaɪˈniːz/",
+      "pos": "adj./n.",
+      "zh": "中国的；中国人",
+      "lessonTag": "L54",
+      "example": "We're Chinese."
+    },
+    {
+      "word": "Japan",
+      "ipa": "/dʒəˈpæn/",
+      "pos": "n.",
+      "zh": "日本",
+      "lessonTag": "L54",
+      "example": "You come from Japan."
+    },
+    {
+      "word": "Japanese",
+      "ipa": "/ˌdʒæpəˈniːz/",
+      "pos": "adj./n.",
+      "zh": "日本的；日本人",
+      "lessonTag": "L54",
+      "example": "You're Japanese."
+    },
+    {
+      "word": "Korea",
+      "ipa": "/kəˈriːə/",
+      "pos": "n.",
+      "zh": "韩国",
+      "lessonTag": "L54",
+      "example": "I come from Korea."
+    },
+    {
+      "word": "Korean",
+      "ipa": "/kəˈriːən/",
+      "pos": "adj./n.",
+      "zh": "韩国的；韩国人",
+      "lessonTag": "L54",
+      "example": "I'm Korean."
+    },
+    {
+      "word": "India",
+      "ipa": "/ˈɪndiə/",
+      "pos": "n.",
+      "zh": "印度",
+      "lessonTag": "L54",
+      "example": "She comes from India."
+    },
+    {
+      "word": "Indian",
+      "ipa": "/ˈɪndiən/",
+      "pos": "adj./n.",
+      "zh": "印度的；印度人",
+      "lessonTag": "L54",
+      "example": "She's Indian."
+    },
+    {
+      "word": "Poland",
+      "ipa": "/ˈpəʊlənd/",
+      "pos": "n.",
+      "zh": "波兰",
+      "lessonTag": "L54",
+      "example": "They come from Poland."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "一般现在时第三人称：rises / sets / comes",
+      "formula": "The sun rises early. / He comes from Canada.\nDoes the sun rise early? / Does he come from Canada?\nThe sun doesn't rise early.",
+      "note": "主语是第三人称单数（he/she/it、the sun、Jim）时，动词加 -s：rises、sets、comes、likes、wants。变疑问句和否定句时借 Does/doesn't，动词变回原形：Does the sun rise early? The sun doesn't rise early. 注意 Mrs. Jones 的否定官方说法用代词：She doesn't want a biscuit.",
+      "examples": [
+        "The sun rises early and sets late.",
+        "Does the sun rise early?",
+        "Jim doesn't come from England."
+      ]
+    },
+    {
+      "title": "like 动词与 like 介词",
+      "formula": "I like spring and summer.（喜欢，动词）\nWhat's the climate like?（怎么样，介词）",
+      "note": "like 有两种用法：作动词是「喜欢」，后面接名词（I like spring. / He likes ice cream.）；作介词是「像……样」，出现在 What's ... like? 里问天气、气候怎么样。看位置区分：主语 + like(s) + 名词是喜欢；What's ... like? 是问怎么样。",
+      "examples": [
+        "What's the climate like in your country?",
+        "I like spring and summer.",
+        "He likes ice cream."
+      ]
+    },
+    {
+      "title": "Which ... do you like best? 与 favourite",
+      "formula": "Which seasons do you like best?\nIt's our favourite subject of conversation.",
+      "note": "Which ... do you like best? 问「你最喜欢哪个/哪些」，best 是「最」。favourite 是「最喜欢的」，英式拼写带 u（美式 favorite），课文用英式拼写 favourite subject 是「最喜欢谈论的话题」。",
+      "examples": [
+        "Which seasons do you like best?",
+        "I like spring and summer.",
+        "It's our favourite subject of conversation."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L53 课文原句",
+      "en": "Where do you come from?",
+      "zh": "你来自哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">do you</span> <strong>come</strong> <strong>from?</strong>",
+      "chunks": [
+        "Where do",
+        "you come from?"
+      ],
+      "distractors": [
+        "Where does he come from?",
+        "Where do you live?"
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L53 课文原句",
+      "en": "I come from England.",
+      "zh": "我来自英格兰。",
+      "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>England</strong>.",
+      "chunks": [
+        "I come",
+        "from England."
+      ],
+      "distractors": [
+        "I come from Greece.",
+        "He comes from England."
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L53 课文原句",
+      "en": "What's the climate like in your country?",
+      "zh": "你们国家的气候怎么样？",
+      "marked": "<strong>What's</strong> <span class=\"weak\">the</span> <strong>climate</strong> <strong>like</strong> <span class=\"weak\">in your</span> <strong>country?</strong>",
+      "chunks": [
+        "What's the",
+        "climate like",
+        "in your country?"
+      ],
+      "distractors": [
+        "What's the weather like in your country?",
+        "What's the climate like in England?"
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L53 课文原句",
+      "en": "It's mild, but it's not always pleasant.",
+      "zh": "气候温和，但并不总是宜人。",
+      "marked": "<strong>It's</strong> <strong>mild</strong>, <span class=\"weak\">but</span> <strong>it's</strong> <strong>not</strong> <strong>always</strong> <strong>pleasant</strong>.",
+      "chunks": [
+        "It's mild,",
+        "but it's",
+        "not always pleasant."
+      ],
+      "distractors": [
+        "It's mild, but it's always pleasant.",
+        "It's warm, but it's not always pleasant."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L53 课文原句",
+      "en": "The weather's often cold in the North and windy in the East.",
+      "zh": "北部天气常常寒冷，东部常常刮风。",
+      "marked": "<span class=\"weak\">The</span> <strong>weather's</strong> <strong>often</strong> <strong>cold</strong> <span class=\"weak\">in the</span> <strong>North</strong> <span class=\"weak\">and</span> <strong>windy</strong> <span class=\"weak\">in the</span> <strong>East</strong>.",
+      "chunks": [
+        "The weather's often cold",
+        "in the North and",
+        "windy in the East."
+      ],
+      "distractors": [
+        "The weather's often cold in the South and windy in the West.",
+        "The weather's always cold in the North and windy in the East."
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L53 课文原句",
+      "en": "It's often wet in the West and sometimes warm in the South.",
+      "zh": "西部常常潮湿多雨，南部有时温暖。",
+      "marked": "<strong>It's</strong> <strong>often</strong> <strong>wet</strong> <span class=\"weak\">in the</span> <strong>West</strong> <span class=\"weak\">and</span> <strong>sometimes</strong> <strong>warm</strong> <span class=\"weak\">in the</span> <strong>South</strong>.",
+      "chunks": [
+        "It's often wet in",
+        "the West and sometimes",
+        "warm in the South."
+      ],
+      "distractors": [
+        "It's often wet in the East and sometimes warm in the North.",
+        "It's always wet in the West and sometimes cold in the South."
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L53 课文原句",
+      "en": "Which seasons do you like best?",
+      "zh": "你最喜欢哪些季节？",
+      "marked": "<strong>Which</strong> <strong>seasons</strong> <span class=\"weak\">do you</span> <strong>like</strong> <strong>best?</strong>",
+      "chunks": [
+        "Which seasons do",
+        "you like best?"
+      ],
+      "distractors": [
+        "Which season do you like best?",
+        "What seasons do you like best?"
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L53 课文原句",
+      "en": "I like spring and summer.",
+      "zh": "我喜欢春天和夏天。",
+      "marked": "<span class=\"weak\">I</span> <strong>like</strong> <strong>spring</strong> <span class=\"weak\">and</span> <strong>summer</strong>.",
+      "chunks": [
+        "I like",
+        "spring and summer."
+      ],
+      "distractors": [
+        "I like autumn and winter.",
+        "He likes spring and summer."
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L53 课文原句",
+      "en": "The days are long and the nights are short.",
+      "zh": "白天长，夜晚短。",
+      "marked": "<span class=\"weak\">The</span> <strong>days</strong> <span class=\"weak\">are</span> <strong>long</strong> <span class=\"weak\">and the</span> <strong>nights</strong> <span class=\"weak\">are</span> <strong>short</strong>.",
+      "chunks": [
+        "The days are",
+        "long and the",
+        "nights are short."
+      ],
+      "distractors": [
+        "The days are short and the nights are long.",
+        "The days are long and the nights are warm."
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L53 课文原句",
+      "en": "The sun rises early and sets late.",
+      "zh": "太阳升得早，落得晚。",
+      "marked": "<span class=\"weak\">The</span> <strong>sun</strong> <strong>rises</strong> <strong>early</strong> <span class=\"weak\">and</span> <strong>sets</strong> <strong>late</strong>.",
+      "chunks": [
+        "The sun",
+        "rises early",
+        "and sets late."
+      ],
+      "distractors": [
+        "The sun rises late and sets early.",
+        "The sun rises early and sets early."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L53 课文原句",
+      "en": "I don't like autumn and winter.",
+      "zh": "我不喜欢秋天和冬天。",
+      "marked": "<span class=\"weak\">I</span> <strong>don't</strong> <strong>like</strong> <strong>autumn</strong> <span class=\"weak\">and</span> <strong>winter</strong>.",
+      "chunks": [
+        "I don't like",
+        "autumn and winter."
+      ],
+      "distractors": [
+        "I don't like spring and summer.",
+        "He doesn't like autumn and winter."
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L53 课文原句",
+      "en": "The days are short and the nights are long.",
+      "zh": "白天短，夜晚长。",
+      "marked": "<span class=\"weak\">The</span> <strong>days</strong> <span class=\"weak\">are</span> <strong>short</strong> <span class=\"weak\">and the</span> <strong>nights</strong> <span class=\"weak\">are</span> <strong>long</strong>.",
+      "chunks": [
+        "The days are",
+        "short and the",
+        "nights are long."
+      ],
+      "distractors": [
+        "The days are long and the nights are short.",
+        "The nights are short and the days are long."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L53 课文原句",
+      "en": "The sun rises late and sets early.",
+      "zh": "太阳升得晚，落得早。",
+      "marked": "<span class=\"weak\">The</span> <strong>sun</strong> <strong>rises</strong> <strong>late</strong> <span class=\"weak\">and</span> <strong>sets</strong> <strong>early</strong>.",
+      "chunks": [
+        "The sun",
+        "rises late",
+        "and sets early."
+      ],
+      "distractors": [
+        "The sun rises early and sets late.",
+        "The sun sets late and rises early."
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L53 课文原句",
+      "en": "Our climate is not very good, but it's certainly interesting.",
+      "zh": "我们的气候不是很好，但确实很有意思。",
+      "marked": "<span class=\"weak\">Our</span> <strong>climate</strong> <span class=\"weak\">is</span> <strong>not</strong> <strong>very</strong> <strong>good</strong>, <span class=\"weak\">but</span> <strong>it's</strong> <strong>certainly</strong> <strong>interesting</strong>.",
+      "chunks": [
+        "Our climate is",
+        "not very good,",
+        "but it's certainly interesting."
+      ],
+      "distractors": [
+        "Our climate is very good, but it's certainly interesting.",
+        "Our weather is not very good, but it's certainly pleasant."
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L53 课文原句",
+      "en": "It's our favourite subject of conversation.",
+      "zh": "这是我们最喜欢谈论的话题。",
+      "marked": "<strong>It's</strong> <span class=\"weak\">our</span> <strong>favourite</strong> <strong>subject</strong> <span class=\"weak\">of</span> <strong>conversation</strong>.",
+      "chunks": [
+        "It's our favourite",
+        "subject of conversation."
+      ],
+      "distractors": [
+        "It's our favourite subject of conversation?",
+        "It's their favourite subject of conversation."
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L54 国籍与 come from 操练",
+      "en": "He's Canadian.",
+      "zh": "他是加拿大人。",
+      "marked": "<strong>He's</strong> <strong>Canadian</strong>.",
+      "chunks": [
+        "He's",
+        "Canadian."
+      ],
+      "distractors": [
+        "He's American.",
+        "She's Canadian."
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L54 国籍与 come from 操练",
+      "en": "He comes from Canada.",
+      "zh": "他来自加拿大。",
+      "marked": "<span class=\"weak\">He</span> <strong>comes</strong> <strong>from</strong> <strong>Canada</strong>.",
+      "chunks": [
+        "He comes",
+        "from Canada."
+      ],
+      "distractors": [
+        "He comes from China.",
+        "She comes from Canada."
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L54 国籍与 come from 操练",
+      "en": "I come from Australia.",
+      "zh": "我来自澳大利亚。",
+      "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>Australia</strong>.",
+      "chunks": [
+        "I come",
+        "from Australia."
+      ],
+      "distractors": [
+        "I come from Austria.",
+        "He comes from Australia."
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L54 国籍与 come from 操练",
+      "en": "I'm Australian.",
+      "zh": "我是澳大利亚人。",
+      "marked": "<strong>I'm</strong> <strong>Australian</strong>.",
+      "chunks": [
+        "I'm",
+        "Australian."
+      ],
+      "distractors": [
+        "I'm Austrian.",
+        "He's Australian."
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L54 国籍与 come from 操练",
+      "en": "She's Indian.",
+      "zh": "她是印度人。",
+      "marked": "<strong>She's</strong> <strong>Indian</strong>.",
+      "chunks": [
+        "She's",
+        "Indian."
+      ],
+      "distractors": [
+        "She's Thai.",
+        "He's Indian."
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L54 国籍与 come from 操练",
+      "en": "She comes from India.",
+      "zh": "她来自印度。",
+      "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <strong>India</strong>.",
+      "chunks": [
+        "She comes",
+        "from India."
+      ],
+      "distractors": [
+        "She comes from Thailand.",
+        "He comes from India."
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L54 国籍与 come from 操练",
+      "en": "We come from China.",
+      "zh": "我们来自中国。",
+      "marked": "<span class=\"weak\">We</span> <strong>come</strong> <strong>from</strong> <strong>China</strong>.",
+      "chunks": [
+        "We come",
+        "from China."
+      ],
+      "distractors": [
+        "We come from Japan.",
+        "They come from China."
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L54 国籍与 come from 操练",
+      "en": "We're Chinese.",
+      "zh": "我们是中国人。",
+      "marked": "<strong>We're</strong> <strong>Chinese</strong>.",
+      "chunks": [
+        "We're",
+        "Chinese."
+      ],
+      "distractors": [
+        "We're Japanese.",
+        "They're Chinese."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L54 国籍与 come from 操练",
+      "en": "I'm Korean.",
+      "zh": "我是韩国人。",
+      "marked": "<strong>I'm</strong> <strong>Korean</strong>.",
+      "chunks": [
+        "I'm",
+        "Korean."
+      ],
+      "distractors": [
+        "I'm Chinese.",
+        "He's Korean."
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L54 国籍与 come from 操练",
+      "en": "I come from Korea.",
+      "zh": "我来自韩国。",
+      "marked": "<span class=\"weak\">I</span> <strong>come</strong> <strong>from</strong> <strong>Korea</strong>.",
+      "chunks": [
+        "I come",
+        "from Korea."
+      ],
+      "distractors": [
+        "I come from China.",
+        "He comes from Korea."
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L54 国籍与 come from 操练",
+      "en": "You're Japanese.",
+      "zh": "你是日本人。",
+      "marked": "<strong>You're</strong> <strong>Japanese</strong>.",
+      "chunks": [
+        "You're",
+        "Japanese."
+      ],
+      "distractors": [
+        "You're Chinese.",
+        "I'm Japanese."
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L54 国籍与 come from 操练",
+      "en": "You come from Japan.",
+      "zh": "你来自日本。",
+      "marked": "<span class=\"weak\">You</span> <strong>come</strong> <strong>from</strong> <strong>Japan</strong>.",
+      "chunks": [
+        "You come",
+        "from Japan."
+      ],
+      "distractors": [
+        "You come from Korea.",
+        "I come from Japan."
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L54 国籍与 come from 操练",
+      "en": "They're Polish.",
+      "zh": "他们是波兰人。",
+      "marked": "<strong>They're</strong> <strong>Polish</strong>.",
+      "chunks": [
+        "They're",
+        "Polish."
+      ],
+      "distractors": [
+        "They're Turkish.",
+        "We're Polish."
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L54 国籍与 come from 操练",
+      "en": "They come from Poland.",
+      "zh": "他们来自波兰。",
+      "marked": "<span class=\"weak\">They</span> <strong>come</strong> <strong>from</strong> <strong>Poland</strong>.",
+      "chunks": [
+        "They come",
+        "from Poland."
+      ],
+      "distractors": [
+        "They come from Turkey.",
+        "We come from Poland."
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L54 一般现在时问答操练",
+      "en": "He likes ice cream.",
+      "zh": "他喜欢冰淇淋。",
+      "marked": "<span class=\"weak\">He</span> <strong>likes</strong> <strong>ice</strong> <strong>cream</strong>.",
+      "chunks": [
+        "He likes",
+        "ice cream."
+      ],
+      "distractors": [
+        "He likes biscuits.",
+        "She likes ice cream."
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L54 一般现在时问答操练",
+      "en": "Does he like ice cream?",
+      "zh": "他喜欢冰淇淋吗？",
+      "marked": "<span class=\"weak\">Does he</span> <strong>like</strong> <strong>ice</strong> <strong>cream?</strong>",
+      "chunks": [
+        "Does he",
+        "like ice cream?"
+      ],
+      "distractors": [
+        "Does he like biscuits?",
+        "Does she like ice cream?"
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L54 一般现在时问答操练",
+      "en": "He doesn't like ice cream.",
+      "zh": "他不喜欢冰淇淋。",
+      "marked": "<span class=\"weak\">He</span> <strong>doesn't</strong> <strong>like</strong> <strong>ice</strong> <strong>cream</strong>.",
+      "chunks": [
+        "He doesn't",
+        "like ice cream."
+      ],
+      "distractors": [
+        "He doesn't like biscuits.",
+        "She doesn't like ice cream."
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L54 一般现在时问答操练",
+      "en": "Jim comes from England.",
+      "zh": "吉姆来自英格兰。",
+      "marked": "<strong>Jim</strong> <strong>comes</strong> <strong>from</strong> <strong>England</strong>.",
+      "chunks": [
+        "Jim comes",
+        "from England."
+      ],
+      "distractors": [
+        "Jim comes from Greece.",
+        "Jim comes from Germany."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L54 一般现在时问答操练",
+      "en": "Does Jim come from England?",
+      "zh": "吉姆来自英格兰吗？",
+      "marked": "<span class=\"weak\">Does</span> <strong>Jim</strong> <strong>come</strong> <strong>from</strong> <strong>England?</strong>",
+      "chunks": [
+        "Does Jim",
+        "come from England?"
+      ],
+      "distractors": [
+        "Does Jim come from Greece?",
+        "Do Jim come from England?"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L54 一般现在时问答操练",
+      "en": "Jim doesn't come from England.",
+      "zh": "吉姆不来自英格兰。",
+      "marked": "<strong>Jim</strong> <strong>doesn't</strong> <strong>come</strong> <strong>from</strong> <strong>England</strong>.",
+      "chunks": [
+        "Jim doesn't",
+        "come from England."
+      ],
+      "distractors": [
+        "Jim doesn't come from Greece.",
+        "Jim don't come from England."
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L54 一般现在时问答操练",
+      "en": "The sun rises early.",
+      "zh": "太阳升得早。",
+      "marked": "<span class=\"weak\">The</span> <strong>sun</strong> <strong>rises</strong> <strong>early</strong>.",
+      "chunks": [
+        "The sun",
+        "rises early."
+      ],
+      "distractors": [
+        "The sun rises late.",
+        "The sun sets early."
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L54 一般现在时问答操练",
+      "en": "Does the sun rise early?",
+      "zh": "太阳升得早吗？",
+      "marked": "<span class=\"weak\">Does the</span> <strong>sun</strong> <strong>rise</strong> <strong>early?</strong>",
+      "chunks": [
+        "Does the",
+        "sun rise early?"
+      ],
+      "distractors": [
+        "Does the sun rise late?",
+        "Does the sun set early?"
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L54 一般现在时问答操练",
+      "en": "The sun doesn't rise early.",
+      "zh": "太阳升得不早。",
+      "marked": "<span class=\"weak\">The</span> <strong>sun</strong> <strong>doesn't</strong> <strong>rise</strong> <strong>early</strong>.",
+      "chunks": [
+        "The sun",
+        "doesn't rise early."
+      ],
+      "distractors": [
+        "The sun doesn't rise late.",
+        "The sun doesn't set early."
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L54 一般现在时问答操练",
+      "en": "Mrs. Jones wants a biscuit.",
+      "zh": "琼斯夫人想要一块饼干。",
+      "marked": "<strong>Mrs</strong>. <strong>Jones</strong> <strong>wants</strong> <span class=\"weak\">a</span> <strong>biscuit</strong>.",
+      "chunks": [
+        "Mrs.",
+        "Jones wants a biscuit."
+      ],
+      "distractors": [
+        "Mrs. Jones wants some cake.",
+        "Mr. Jones wants a biscuit."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L54 一般现在时问答操练",
+      "en": "Does Mrs. Jones want a biscuit?",
+      "zh": "琼斯夫人想要一块饼干吗？",
+      "marked": "<span class=\"weak\">Does</span> <strong>Mrs</strong>. <strong>Jones</strong> <strong>want</strong> <span class=\"weak\">a</span> <strong>biscuit?</strong>",
+      "chunks": [
+        "Does Mrs.",
+        "Jones want a biscuit?"
+      ],
+      "distractors": [
+        "Does Mrs. Jones want some cake?",
+        "Does Mr. Jones want a biscuit?"
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L54 一般现在时问答操练",
+      "en": "She doesn't want a biscuit.",
+      "zh": "她不想要饼干。",
+      "marked": "<span class=\"weak\">She</span> <strong>doesn't</strong> <strong>want</strong> <span class=\"weak\">a</span> <strong>biscuit</strong>.",
+      "chunks": [
+        "She doesn't want",
+        "a biscuit."
+      ],
+      "distractors": [
+        "She doesn't want some cake.",
+        "He doesn't want a biscuit."
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L54 国籍问答操练",
+      "en": "Where does she come from?",
+      "zh": "她来自哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">does she</span> <strong>come</strong> <strong>from?</strong>",
+      "chunks": [
+        "Where does",
+        "she come from?"
+      ],
+      "distractors": [
+        "Where does he come from?",
+        "Where do you come from?"
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L54 国籍问答操练",
+      "en": "Is she Canadian?",
+      "zh": "她是加拿大人吗？",
+      "marked": "<span class=\"weak\">Is she</span> <strong>Canadian?</strong>",
+      "chunks": [
+        "Is",
+        "she Canadian?"
+      ],
+      "distractors": [
+        "Is she American?",
+        "Is he Canadian?"
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L54 国籍问答操练",
+      "en": "Yes.",
+      "zh": "是的。",
+      "marked": "<strong>Yes</strong>.",
+      "chunks": [
+        "Yes."
+      ],
+      "distractors": [
+        "No.",
+        "Yes, she does."
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L54 国籍问答操练",
+      "en": "She's Canadian.",
+      "zh": "她是加拿大人。",
+      "marked": "<strong>She's</strong> <strong>Canadian</strong>.",
+      "chunks": [
+        "She's",
+        "Canadian."
+      ],
+      "distractors": [
+        "She's American.",
+        "He's Canadian."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L54 国籍问答操练",
+      "en": "She comes from Canada.",
+      "zh": "她来自加拿大。",
+      "marked": "<span class=\"weak\">She</span> <strong>comes</strong> <strong>from</strong> <strong>Canada</strong>.",
+      "chunks": [
+        "She comes",
+        "from Canada."
+      ],
+      "distractors": [
+        "She comes from China.",
+        "He comes from Canada."
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L54 国籍问答操练",
+      "en": "Where does he come from?",
+      "zh": "他来自哪里？",
+      "marked": "<strong>Where</strong> <span class=\"weak\">does he</span> <strong>come</strong> <strong>from?</strong>",
+      "chunks": [
+        "Where does",
+        "he come from?"
+      ],
+      "distractors": [
+        "Where does she come from?",
+        "Where do they come from?"
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L54 国籍问答操练",
+      "en": "Is he Australian?",
+      "zh": "他是澳大利亚人吗？",
+      "marked": "<span class=\"weak\">Is he</span> <strong>Australian?</strong>",
+      "chunks": [
+        "Is",
+        "he Australian?"
+      ],
+      "distractors": [
+        "Is he Austrian?",
+        "Is she Australian?"
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L54 国籍问答操练",
+      "en": "Yes.",
+      "zh": "是的。",
+      "marked": "<strong>Yes</strong>.",
+      "chunks": [
+        "Yes."
+      ],
+      "distractors": [
+        "No.",
+        "Yes, he does."
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L54 国籍问答操练",
+      "en": "He's Australian.",
+      "zh": "他是澳大利亚人。",
+      "marked": "<strong>He's</strong> <strong>Australian</strong>.",
+      "chunks": [
+        "He's",
+        "Australian."
+      ],
+      "distractors": [
+        "He's Austrian.",
+        "She's Australian."
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L54 国籍问答操练",
+      "en": "He comes from Australia.",
+      "zh": "他来自澳大利亚。",
+      "marked": "<span class=\"weak\">He</span> <strong>comes</strong> <strong>from</strong> <strong>Australia</strong>.",
+      "chunks": [
+        "He comes",
+        "from Australia."
+      ],
+      "distractors": [
+        "He comes from Austria.",
+        "She comes from Australia."
+      ]
+    }
+  ],
+  "wordDict": {
+    "a": {
+      "base": "a",
+      "us": "/ə/",
+      "uk": "/ə/",
+      "pos": "art.",
+      "zh": "一个"
+    },
+    "always": {
+      "base": "always",
+      "us": "/ˈɔːlweɪz/",
+      "uk": "/ˈɔːlweɪz/",
+      "pos": "adv.",
+      "zh": "总是"
+    },
+    "and": {
+      "base": "and",
+      "us": "/ænd/",
+      "uk": "/ænd/",
+      "pos": "conj.",
+      "zh": "和，并且"
+    },
+    "are": {
+      "base": "be",
+      "us": "/ɑːr/",
+      "uk": "/ɑː/",
+      "pos": "v.",
+      "zh": "是（be 的复数）"
+    },
+    "australia": {
+      "base": "australia",
+      "us": "/ɔːˈstreɪliə/",
+      "uk": "/ɒˈstreɪliə/",
+      "pos": "n.",
+      "zh": "澳大利亚"
+    },
+    "australian": {
+      "base": "australian",
+      "us": "/ɔːˈstreɪliən/",
+      "uk": "/ɒˈstreɪliən/",
+      "pos": "adj./n.",
+      "zh": "澳大利亚的；澳大利亚人"
+    },
+    "autumn": {
+      "base": "autumn",
+      "us": "/ˈɔːtəm/",
+      "uk": "/ˈɔːtəm/",
+      "pos": "n.",
+      "zh": "秋天"
+    },
+    "best": {
+      "base": "best",
+      "us": "/best/",
+      "uk": "/best/",
+      "pos": "adv./adj.",
+      "zh": "最；最好的"
+    },
+    "biscuit": {
+      "base": "biscuit",
+      "us": "/ˈbɪskɪt/",
+      "uk": "/ˈbɪskɪt/",
+      "pos": "n.",
+      "zh": "饼干"
+    },
+    "but": {
+      "base": "but",
+      "us": "/bʌt/",
+      "uk": "/bʌt/",
+      "pos": "conj.",
+      "zh": "但是"
+    },
+    "canada": {
+      "base": "canada",
+      "us": "/ˈkænədə/",
+      "uk": "/ˈkænədə/",
+      "pos": "n.",
+      "zh": "加拿大"
+    },
+    "canadian": {
+      "base": "canadian",
+      "us": "/kəˈneɪdiən/",
+      "uk": "/kəˈneɪdiən/",
+      "pos": "adj./n.",
+      "zh": "加拿大的；加拿大人"
+    },
+    "certainly": {
+      "base": "certainly",
+      "us": "/ˈsɜːrtənli/",
+      "uk": "/ˈsɜːtənli/",
+      "pos": "adv.",
+      "zh": "当然，肯定"
+    },
+    "china": {
+      "base": "china",
+      "us": "/ˈtʃaɪnə/",
+      "uk": "/ˈtʃaɪnə/",
+      "pos": "n.",
+      "zh": "中国"
+    },
+    "chinese": {
+      "base": "chinese",
+      "us": "/ˌtʃaɪˈniːz/",
+      "uk": "/ˌtʃaɪˈniːz/",
+      "pos": "adj./n.",
+      "zh": "中国的；中国人；中文"
+    },
+    "climate": {
+      "base": "climate",
+      "us": "/ˈklaɪmət/",
+      "uk": "/ˈklaɪmət/",
+      "pos": "n.",
+      "zh": "气候"
+    },
+    "cold": {
+      "base": "cold",
+      "us": "/koʊld/",
+      "uk": "/kəʊld/",
+      "pos": "adj.",
+      "zh": "冷的"
+    },
+    "come": {
+      "base": "come",
+      "us": "/kʌm/",
+      "uk": "/kʌm/",
+      "pos": "v.",
+      "zh": "来；come in 进来"
+    },
+    "comes": {
+      "base": "come",
+      "us": "/kʌmz/",
+      "uk": "/kʌmz/",
+      "pos": "v.",
+      "zh": "来（第三人称单数）；comes from 来自"
+    },
+    "conversation": {
+      "base": "conversation",
+      "us": "/ˌkɑːnvərˈseɪʃən/",
+      "uk": "/ˌkɒnvəˈseɪʃən/",
+      "pos": "n.",
+      "zh": "谈话，交谈"
+    },
+    "country": {
+      "base": "country",
+      "us": "/ˈkʌntri/",
+      "uk": "/ˈkʌntri/",
+      "pos": "n.",
+      "zh": "国家；乡村"
+    },
+    "cream": {
+      "base": "cream",
+      "us": "/kriːm/",
+      "uk": "/kriːm/",
+      "pos": "n.",
+      "zh": "奶油；ice cream 冰淇淋"
+    },
+    "days": {
+      "base": "day",
+      "us": "/deɪz/",
+      "uk": "/deɪz/",
+      "pos": "n.",
+      "zh": "白天（复数）"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "助动词"
+    },
+    "does": {
+      "base": "do",
+      "us": "/dʌz/",
+      "uk": "/dʌz/",
+      "pos": "v.",
+      "zh": "助动词（第三人称单数）"
+    },
+    "doesn't": {
+      "base": "do",
+      "us": "/ˈdʌznt/",
+      "uk": "/ˈdʌznt/",
+      "pos": "v.",
+      "zh": "不（does not）"
+    },
+    "don't": {
+      "base": "do",
+      "us": "/doʊnt/",
+      "uk": "/dəʊnt/",
+      "pos": "v.",
+      "zh": "不要（do not）"
+    },
+    "early": {
+      "base": "early",
+      "us": "/ˈɜːrli/",
+      "uk": "/ˈɜːli/",
+      "pos": "adv./adj.",
+      "zh": "早；早的"
+    },
+    "east": {
+      "base": "east",
+      "us": "/iːst/",
+      "uk": "/iːst/",
+      "pos": "n.",
+      "zh": "东方，东部"
+    },
+    "england": {
+      "base": "england",
+      "us": "/ˈɪŋɡlənd/",
+      "uk": "/ˈɪŋɡlənd/",
+      "pos": "n.",
+      "zh": "英格兰"
+    },
+    "favourite": {
+      "base": "favourite",
+      "us": "/ˈfeɪvərɪt/",
+      "uk": "/ˈfeɪvərɪt/",
+      "pos": "adj.",
+      "zh": "最喜欢的（英式拼写）"
+    },
+    "from": {
+      "base": "from",
+      "us": "/frʌm/",
+      "uk": "/frɒm/",
+      "pos": "prep.",
+      "zh": "从，来自"
+    },
+    "good": {
+      "base": "good",
+      "us": "/ɡʊd/",
+      "uk": "/ɡʊd/",
+      "pos": "adj.",
+      "zh": "好的"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "he's": {
+      "base": "he",
+      "us": "/hiːz/",
+      "uk": "/hiːz/",
+      "pos": "pron.",
+      "zh": "他（he is）"
+    },
+    "i": {
+      "base": "i",
+      "us": "/aɪ/",
+      "uk": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我"
+    },
+    "i'm": {
+      "base": "i",
+      "us": "/aɪm/",
+      "uk": "/aɪm/",
+      "pos": "pron.",
+      "zh": "我（I am）"
+    },
+    "ice": {
+      "base": "ice",
+      "us": "/aɪs/",
+      "uk": "/aɪs/",
+      "pos": "n.",
+      "zh": "冰；ice cream 冰淇淋"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "adv./prep.",
+      "zh": "进来；在……里面"
+    },
+    "india": {
+      "base": "india",
+      "us": "/ˈɪndiə/",
+      "uk": "/ˈɪndiə/",
+      "pos": "n.",
+      "zh": "印度"
+    },
+    "indian": {
+      "base": "indian",
+      "us": "/ˈɪndiən/",
+      "uk": "/ˈɪndiən/",
+      "pos": "adj./n.",
+      "zh": "印度的；印度人"
+    },
+    "interesting": {
+      "base": "interesting",
+      "us": "/ˈɪntrəstɪŋ/",
+      "uk": "/ˈɪntrəstɪŋ/",
+      "pos": "adj.",
+      "zh": "有趣的，有意思的"
+    },
+    "is": {
+      "base": "be",
+      "us": "/ɪz/",
+      "uk": "/ɪz/",
+      "pos": "v.",
+      "zh": "是（第三人称单数）"
+    },
+    "it's": {
+      "base": "it",
+      "us": "/ɪts/",
+      "uk": "/ɪts/",
+      "pos": "pron.",
+      "zh": "它是（it is）"
+    },
+    "japan": {
+      "base": "japan",
+      "us": "/dʒəˈpæn/",
+      "uk": "/dʒəˈpæn/",
+      "pos": "n.",
+      "zh": "日本"
+    },
+    "japanese": {
+      "base": "japanese",
+      "us": "/ˌdʒæpəˈniːz/",
+      "uk": "/ˌdʒæpəˈniːz/",
+      "pos": "adj./n.",
+      "zh": "日本的；日本人；日语"
+    },
+    "jim": {
+      "base": "jim",
+      "us": "/dʒɪm/",
+      "uk": "/dʒɪm/",
+      "pos": "n.",
+      "zh": "吉姆（人名）"
+    },
+    "jones": {
+      "base": "jones",
+      "us": "/dʒoʊnz/",
+      "uk": "/dʒəʊnz/",
+      "pos": "n.",
+      "zh": "琼斯（姓氏）"
+    },
+    "korea": {
+      "base": "korea",
+      "us": "/kəˈriːə/",
+      "uk": "/kəˈriːə/",
+      "pos": "n.",
+      "zh": "韩国，朝鲜"
+    },
+    "korean": {
+      "base": "korean",
+      "us": "/kəˈriːən/",
+      "uk": "/kəˈriːən/",
+      "pos": "adj./n.",
+      "zh": "韩国的；韩国人；韩语"
+    },
+    "late": {
+      "base": "late",
+      "us": "/leɪt/",
+      "uk": "/leɪt/",
+      "pos": "adv./adj.",
+      "zh": "晚，迟；晚的"
+    },
+    "like": {
+      "base": "like",
+      "us": "/laɪk/",
+      "uk": "/laɪk/",
+      "pos": "prep./v.",
+      "zh": "像；What's ... like? ……怎么样；喜欢"
+    },
+    "likes": {
+      "base": "like",
+      "us": "/laɪks/",
+      "uk": "/laɪks/",
+      "pos": "v.",
+      "zh": "喜欢（第三人称单数）"
+    },
+    "long": {
+      "base": "long",
+      "us": "/lɔːŋ/",
+      "uk": "/lɒŋ/",
+      "pos": "adj.",
+      "zh": "长的"
+    },
+    "mild": {
+      "base": "mild",
+      "us": "/maɪld/",
+      "uk": "/maɪld/",
+      "pos": "adj.",
+      "zh": "温和的，温暖的"
+    },
+    "mrs": {
+      "base": "mrs",
+      "us": "/ˈmɪsɪz/",
+      "uk": "/ˈmɪsɪz/",
+      "pos": "n.",
+      "zh": "夫人，太太（用于已婚女性姓氏前）"
+    },
+    "night": {
+      "base": "night",
+      "us": "/naɪt/",
+      "uk": "/naɪt/",
+      "pos": "n.",
+      "zh": "夜晚"
+    },
+    "nights": {
+      "base": "night",
+      "us": "/naɪts/",
+      "uk": "/naɪts/",
+      "pos": "n.",
+      "zh": "夜晚（复数）"
+    },
+    "north": {
+      "base": "north",
+      "us": "/nɔːrθ/",
+      "uk": "/nɔːθ/",
+      "pos": "n.",
+      "zh": "北方，北部"
+    },
+    "not": {
+      "base": "not",
+      "us": "/nɑːt/",
+      "uk": "/nɒt/",
+      "pos": "adv.",
+      "zh": "不"
+    },
+    "of": {
+      "base": "of",
+      "us": "/əv/",
+      "uk": "/əv/",
+      "pos": "prep.",
+      "zh": "……的"
+    },
+    "often": {
+      "base": "often",
+      "us": "/ˈɔːfən/",
+      "uk": "/ˈɒfən/",
+      "pos": "adv.",
+      "zh": "常常"
+    },
+    "our": {
+      "base": "our",
+      "us": "/aʊər/",
+      "uk": "/aʊə/",
+      "pos": "pron.",
+      "zh": "我们的"
+    },
+    "pleasant": {
+      "base": "pleasant",
+      "us": "/ˈplezənt/",
+      "uk": "/ˈplezənt/",
+      "pos": "adj.",
+      "zh": "宜人的，令人愉快的"
+    },
+    "poland": {
+      "base": "poland",
+      "us": "/ˈpoʊlənd/",
+      "uk": "/ˈpəʊlənd/",
+      "pos": "n.",
+      "zh": "波兰"
+    },
+    "polish": {
+      "base": "polish",
+      "us": "/ˈpoʊlɪʃ/",
+      "uk": "/ˈpəʊlɪʃ/",
+      "pos": "adj./n.",
+      "zh": "波兰的；波兰人；波兰语"
+    },
+    "rise": {
+      "base": "rise",
+      "us": "/raɪz/",
+      "uk": "/raɪz/",
+      "pos": "v.",
+      "zh": "升起，上升"
+    },
+    "rises": {
+      "base": "rise",
+      "us": "/ˈraɪzɪz/",
+      "uk": "/ˈraɪzɪz/",
+      "pos": "v.",
+      "zh": "升起（第三人称单数）"
+    },
+    "season": {
+      "base": "season",
+      "us": "/ˈsiːzən/",
+      "uk": "/ˈsiːzən/",
+      "pos": "n.",
+      "zh": "季节"
+    },
+    "seasons": {
+      "base": "season",
+      "us": "/ˈsiːzənz/",
+      "uk": "/ˈsiːzənz/",
+      "pos": "n.",
+      "zh": "季节（复数）"
+    },
+    "set": {
+      "base": "set",
+      "us": "/set/",
+      "uk": "/set/",
+      "pos": "v.",
+      "zh": "落下；（太阳）落山"
+    },
+    "sets": {
+      "base": "set",
+      "us": "/sets/",
+      "uk": "/sets/",
+      "pos": "v.",
+      "zh": "落下（第三人称单数）"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "she's": {
+      "base": "she",
+      "us": "/ʃiːz/",
+      "uk": "/ʃiːz/",
+      "pos": "pron.",
+      "zh": "她（she is）"
+    },
+    "short": {
+      "base": "short",
+      "us": "/ʃɔːrt/",
+      "uk": "/ʃɔːt/",
+      "pos": "adj.",
+      "zh": "短的"
+    },
+    "sometimes": {
+      "base": "sometimes",
+      "us": "/ˈsʌmtaɪmz/",
+      "uk": "/ˈsʌmtaɪmz/",
+      "pos": "adv.",
+      "zh": "有时候"
+    },
+    "south": {
+      "base": "south",
+      "us": "/saʊθ/",
+      "uk": "/saʊθ/",
+      "pos": "n.",
+      "zh": "南方，南部"
+    },
+    "spring": {
+      "base": "spring",
+      "us": "/sprɪŋ/",
+      "uk": "/sprɪŋ/",
+      "pos": "n.",
+      "zh": "春天"
+    },
+    "subject": {
+      "base": "subject",
+      "us": "/ˈsʌbdʒɪkt/",
+      "uk": "/ˈsʌbdʒɪkt/",
+      "pos": "n.",
+      "zh": "话题，主题"
+    },
+    "summer": {
+      "base": "summer",
+      "us": "/ˈsʌmər/",
+      "uk": "/ˈsʌmə/",
+      "pos": "n.",
+      "zh": "夏天"
+    },
+    "sun": {
+      "base": "sun",
+      "us": "/sʌn/",
+      "uk": "/sʌn/",
+      "pos": "n.",
+      "zh": "太阳"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（特指双方已知的人或物）"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "they're": {
+      "base": "they",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们（they are）"
+    },
+    "very": {
+      "base": "very",
+      "us": "/ˈveri/",
+      "uk": "/ˈveri/",
+      "pos": "adv.",
+      "zh": "非常，很"
+    },
+    "want": {
+      "base": "want",
+      "us": "/wɑːnt/",
+      "uk": "/wɒnt/",
+      "pos": "v.",
+      "zh": "想要，想"
+    },
+    "wants": {
+      "base": "want",
+      "us": "/wɑːnts/",
+      "uk": "/wɒnts/",
+      "pos": "v.",
+      "zh": "想要（第三人称单数）"
+    },
+    "warm": {
+      "base": "warm",
+      "us": "/wɔːrm/",
+      "uk": "/wɔːm/",
+      "pos": "adj.",
+      "zh": "温暖的"
+    },
+    "we": {
+      "base": "we",
+      "us": "/wiː/",
+      "uk": "/wiː/",
+      "pos": "pron.",
+      "zh": "我们"
+    },
+    "we're": {
+      "base": "we",
+      "us": "/wɪr/",
+      "uk": "/wɪə/",
+      "pos": "pron.",
+      "zh": "我们（we are）"
+    },
+    "weather's": {
+      "base": "weather",
+      "us": "/ˈweðərz/",
+      "uk": "/ˈweðəz/",
+      "pos": "n.",
+      "zh": "天气是（weather is）"
+    },
+    "west": {
+      "base": "west",
+      "us": "/west/",
+      "uk": "/west/",
+      "pos": "n.",
+      "zh": "西方，西部"
+    },
+    "wet": {
+      "base": "wet",
+      "us": "/wet/",
+      "uk": "/wet/",
+      "pos": "adj.",
+      "zh": "潮湿的，多雨的"
+    },
+    "what's": {
+      "base": "what",
+      "us": "/wɑːts/",
+      "uk": "/wɒts/",
+      "pos": "pron.",
+      "zh": "什么是（what is）"
+    },
+    "where": {
+      "base": "where",
+      "us": "/wer/",
+      "uk": "/weə/",
+      "pos": "adv.",
+      "zh": "在哪里"
+    },
+    "which": {
+      "base": "which",
+      "us": "/wɪtʃ/",
+      "uk": "/wɪtʃ/",
+      "pos": "pron.",
+      "zh": "哪一个，哪些"
+    },
+    "windy": {
+      "base": "windy",
+      "us": "/ˈwɪndi/",
+      "uk": "/ˈwɪndi/",
+      "pos": "adj.",
+      "zh": "多风的"
+    },
+    "winter": {
+      "base": "winter",
+      "us": "/ˈwɪntər/",
+      "uk": "/ˈwɪntə/",
+      "pos": "n.",
+      "zh": "冬天"
+    },
+    "yes": {
+      "base": "yes",
+      "us": "/jes/",
+      "uk": "/jes/",
+      "pos": "adv.",
+      "zh": "是的"
+    },
+    "you": {
+      "base": "you",
+      "us": "/juː/",
+      "uk": "/juː/",
+      "pos": "pron.",
+      "zh": "你，你们"
+    },
+    "you're": {
+      "base": "you",
+      "us": "/jʊr/",
+      "uk": "/jɔː/",
+      "pos": "pron.",
+      "zh": "你（you are）"
+    },
+    "your": {
+      "base": "your",
+      "us": "/jʊr/",
+      "uk": "/jɔː/",
+      "pos": "det.",
+      "zh": "你的，你们的"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "第三人称单数",
+      "q": "The sun _____ early in summer.",
+      "options": [
+        "rise",
+        "rises",
+        "rising",
+        "is rise"
+      ],
+      "answer": 1,
+      "explain": "the sun 是第三人称单数，动词加 -s 用 rises。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "Does 问句",
+      "q": "Does Jim _____ from England?",
+      "options": [
+        "comes",
+        "come",
+        "coming",
+        "is come"
+      ],
+      "answer": 1,
+      "explain": "Does 后面动词变回原形 come。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "doesn't 否定",
+      "q": "He _____ like ice cream.",
+      "options": [
+        "don't",
+        "doesn't",
+        "isn't",
+        "not"
+      ],
+      "answer": 1,
+      "explain": "he 的否定用 doesn't 加动词原形 like。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "like 介词",
+      "q": "What's the climate _____ in your country?",
+      "options": [
+        "likes",
+        "like",
+        "liking",
+        "look"
+      ],
+      "answer": 1,
+      "explain": "What's ... like? 问怎么样，like 是介词。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "国籍",
+      "q": "We come from China. We're _____.",
+      "options": [
+        "Japanese",
+        "Korean",
+        "Chinese",
+        "Indian"
+      ],
+      "answer": 2,
+      "explain": "来自中国，国籍词是 Chinese。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "方位",
+      "q": "It's often wet in the _____ and sometimes warm in the South.",
+      "options": [
+        "North",
+        "East",
+        "West",
+        "South"
+      ],
+      "answer": 2,
+      "explain": "课文原句：西部潮湿，南部有时温暖。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "best",
+      "q": "Which seasons do you like _____?",
+      "options": [
+        "good",
+        "best",
+        "better",
+        "well"
+      ],
+      "answer": 1,
+      "explain": "问最喜欢用 like best。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "mild",
+      "q": "It's _____ (温和的), but it's not always pleasant.",
+      "answer": [
+        "mild"
+      ],
+      "explain": "温和的是 mild。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "sets",
+      "q": "The sun rises early and _____ (落下) late.",
+      "answer": [
+        "sets"
+      ],
+      "explain": "太阳落下用 set，第三人称单数 sets。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "favourite",
+      "q": "It's our _____ (最喜欢的) subject of conversation.",
+      "answer": [
+        "favourite",
+        "favorite"
+      ],
+      "explain": "最喜欢的是 favourite（英式拼写带 u）。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "conversation",
+      "q": "It's our favourite subject of _____ (谈话).",
+      "answer": [
+        "conversation"
+      ],
+      "explain": "谈话是 conversation。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "wants",
+      "q": "Mrs. Jones _____ (想要) a biscuit.",
+      "answer": [
+        "wants"
+      ],
+      "explain": "Mrs. Jones 是第三人称单数，用 wants。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "Does 问句",
+      "q": "改为一般疑问句：\nThe sun rises early.",
+      "answer": [
+        "Does the sun rise early?"
+      ],
+      "explain": "句首加 Does，rises 变回原形 rise。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "doesn't 否定",
+      "q": "改为否定句：\nHe likes ice cream.",
+      "answer": [
+        "He doesn't like ice cream.",
+        "He does not like ice cream."
+      ],
+      "explain": "he 的否定用 doesn't，likes 变回原形 like。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "国籍问答",
+      "q": "用国籍回答：\nShe comes from Canada. What nationality is she?",
+      "answer": [
+        "She's Canadian.",
+        "She is Canadian."
+      ],
+      "explain": "来自加拿大，国籍词是 Canadian。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "方位天气",
+      "q": "将方位与课文天气配对：",
+      "pairs": [
+        [
+          "the North",
+          "often cold"
+        ],
+        [
+          "the East",
+          "windy"
+        ],
+        [
+          "the West",
+          "often wet"
+        ],
+        [
+          "the South",
+          "sometimes warm"
+        ]
+      ],
+      "explain": "北部常冷、东部刮风、西部常潮湿、南部有时温暖。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "国名国籍",
+      "q": "将国名与国籍词配对：",
+      "pairs": [
+        [
+          "Australia",
+          "Australian"
+        ],
+        [
+          "China",
+          "Chinese"
+        ],
+        [
+          "Japan",
+          "Japanese"
+        ],
+        [
+          "Poland",
+          "Polish"
+        ]
+      ],
+      "explain": "Australia-Australian；China-Chinese；Japan-Japanese；Poland-Polish。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "课文词汇",
+      "q": "将单词与中文配对：",
+      "pairs": [
+        [
+          "mild",
+          "温和的"
+        ],
+        [
+          "season",
+          "季节"
+        ],
+        [
+          "interesting",
+          "有趣的"
+        ],
+        [
+          "subject",
+          "话题"
+        ]
+      ],
+      "explain": "mild 温和的；season 季节；interesting 有趣的；subject 话题。"
+    }
+  ]
+}
