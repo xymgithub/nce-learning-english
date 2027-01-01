@@ -1,0 +1,1945 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": 1,
+  "audioEngine": "edge",
+  "id": "nce1_l55_56",
+  "book": 1,
+  "lesson": "55-56",
+  "title": "NCE1 L55-56",
+  "subtitle": "一般现在时日常习惯、频度副词、时间短语",
+  "vocab": [
+    {
+      "word": "live",
+      "ipa": "/lɪv/",
+      "pos": "v.",
+      "zh": "住，生活",
+      "lessonTag": "L55",
+      "example": "The Sawyers live at 87 King Street."
+    },
+    {
+      "word": "stay",
+      "ipa": "/steɪ/",
+      "pos": "v.",
+      "zh": "待，停留",
+      "lessonTag": "L55",
+      "example": "Mrs. Sawyer stays at home every day."
+    },
+    {
+      "word": "home",
+      "ipa": "/həʊm/",
+      "pos": "n./adv.",
+      "zh": "家；在家，回家",
+      "lessonTag": "L55",
+      "example": "Mrs. Sawyer stays at home every day."
+    },
+    {
+      "word": "housework",
+      "ipa": "/ˈhaʊswɜːk/",
+      "pos": "n.",
+      "zh": "家务",
+      "lessonTag": "L55",
+      "example": "She does the housework."
+    },
+    {
+      "word": "lunch",
+      "ipa": "/lʌntʃ/",
+      "pos": "n.",
+      "zh": "午饭",
+      "lessonTag": "L55",
+      "example": "She always eats her lunch at noon."
+    },
+    {
+      "word": "afternoon",
+      "ipa": "/ˌɑːftəˈnuːn/",
+      "pos": "n.",
+      "zh": "下午",
+      "lessonTag": "L55",
+      "example": "In the afternoon, she usually sees her friends."
+    },
+    {
+      "word": "usually",
+      "ipa": "/ˈjuːʒuəli/",
+      "pos": "adv.",
+      "zh": "通常",
+      "lessonTag": "L55",
+      "example": "In the afternoon, she usually sees her friends."
+    },
+    {
+      "word": "together",
+      "ipa": "/təˈɡeðə/",
+      "pos": "adv.",
+      "zh": "一起",
+      "lessonTag": "L55",
+      "example": "They often drink tea together."
+    },
+    {
+      "word": "evening",
+      "ipa": "/ˈiːvnɪŋ/",
+      "pos": "n.",
+      "zh": "傍晚，晚上",
+      "lessonTag": "L55",
+      "example": "In the evening, the children come home from school."
+    },
+    {
+      "word": "arrive",
+      "ipa": "/əˈraɪv/",
+      "pos": "v.",
+      "zh": "到达",
+      "lessonTag": "L55",
+      "example": "They arrive home early."
+    },
+    {
+      "word": "night",
+      "ipa": "/naɪt/",
+      "pos": "n.",
+      "zh": "夜晚",
+      "lessonTag": "L55",
+      "example": "At night, the children always do their homework."
+    },
+    {
+      "word": "dust",
+      "ipa": "/dʌst/",
+      "pos": "v.",
+      "zh": "掸灰尘",
+      "lessonTag": "L56",
+      "example": "She often dusts the cupboard in the morning."
+    },
+    {
+      "word": "cupboard",
+      "ipa": "/ˈkʌbəd/",
+      "pos": "n.",
+      "zh": "碗橱，橱柜",
+      "lessonTag": "L56",
+      "example": "She often dusts the cupboard in the morning."
+    },
+    {
+      "word": "make the bed",
+      "ipa": "/meɪk ðə bed/",
+      "pos": "phr.",
+      "zh": "整理床铺",
+      "lessonTag": "L56",
+      "example": "She always makes the bed in the morning."
+    },
+    {
+      "word": "shave",
+      "ipa": "/ʃeɪv/",
+      "pos": "v.",
+      "zh": "刮胡子",
+      "lessonTag": "L56",
+      "example": "He always shaves in the morning."
+    },
+    {
+      "word": "listen to",
+      "ipa": "/ˈlɪsən tuː/",
+      "pos": "phr.",
+      "zh": "听……",
+      "lessonTag": "L56",
+      "example": "They sometimes listen to the stereo in the evening."
+    },
+    {
+      "word": "stereo",
+      "ipa": "/ˈsteriəʊ/",
+      "pos": "n.",
+      "zh": "立体声音响",
+      "lessonTag": "L56",
+      "example": "They sometimes listen to the stereo in the evening."
+    },
+    {
+      "word": "clean",
+      "ipa": "/kliːn/",
+      "pos": "v.",
+      "zh": "擦，清洗",
+      "lessonTag": "L56",
+      "example": "He always cleans the blackboard every day."
+    },
+    {
+      "word": "blackboard",
+      "ipa": "/ˈblækbɔːd/",
+      "pos": "n.",
+      "zh": "黑板",
+      "lessonTag": "L56",
+      "example": "He always cleans the blackboard every day."
+    },
+    {
+      "word": "wash",
+      "ipa": "/wɒʃ/",
+      "pos": "v.",
+      "zh": "洗",
+      "lessonTag": "L56",
+      "example": "She usually washes the dishes every day."
+    },
+    {
+      "word": "dishes",
+      "ipa": "/ˈdɪʃɪz/",
+      "pos": "n.",
+      "zh": "餐具，碗碟",
+      "lessonTag": "L56",
+      "example": "She usually washes the dishes every day."
+    },
+    {
+      "word": "type",
+      "ipa": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字",
+      "lessonTag": "L56",
+      "example": "They usually type some letters in the afternoon."
+    },
+    {
+      "word": "drink",
+      "ipa": "/drɪŋk/",
+      "pos": "v.",
+      "zh": "喝",
+      "lessonTag": "L56",
+      "example": "It usually drinks some milk every day."
+    },
+    {
+      "word": "watch",
+      "ipa": "/wɒtʃ/",
+      "pos": "v.",
+      "zh": "看，观看",
+      "lessonTag": "L56",
+      "example": "They sometimes watch television in the evening."
+    },
+    {
+      "word": "newspaper",
+      "ipa": "/ˈnjuːzpeɪpə/",
+      "pos": "n.",
+      "zh": "报纸",
+      "lessonTag": "L56",
+      "example": "He often reads his newspaper in the evening."
+    },
+    {
+      "word": "television",
+      "ipa": "/ˈtelɪvɪʒən/",
+      "pos": "n.",
+      "zh": "电视",
+      "lessonTag": "L55",
+      "example": "Mr. Sawyer usually reads his newspaper, but sometimes he and his wife watch television."
+    },
+    {
+      "word": "homework",
+      "ipa": "/ˈhəʊmwɜːk/",
+      "pos": "n.",
+      "zh": "家庭作业",
+      "lessonTag": "L55",
+      "example": "At night, the children always do their homework."
+    },
+    {
+      "word": "morning",
+      "ipa": "/ˈmɔːnɪŋ/",
+      "pos": "n.",
+      "zh": "早晨，上午",
+      "lessonTag": "L55",
+      "example": "In the morning, Mr. Sawyer goes to work and the children go to school."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "一般现在时表日常习惯与第三人称 -s/-es",
+      "formula": "Mrs. Sawyer stays at home every day.\nShe washes the dishes every day.\nThey wash the dishes every day.",
+      "note": "每天、通常发生的日常习惯用一般现在时。主语是第三人称单数（he/she/it、Mr. Sawyer）时动词加 -s，特殊拼写注意：go-goes、do-does、wash-washes、watch-watches；stay-stays 只加 -s（元音+y）。主语是 they/the children 时动词用原形：They wash / They arrive.",
+      "examples": [
+        "Mrs. Sawyer stays at home every day.",
+        "She usually washes the dishes every day.",
+        "They arrive home early."
+      ]
+    },
+    {
+      "title": "What do/does ... do? 问日常活动",
+      "formula": "What does she do in the morning?\nShe often dusts the cupboard in the morning.\nWhat do they do in the evening?",
+      "note": "问「某人在某时做什么」用 What do/does + 主语 + do + 时间短语。主语是 he/she/it 用 does，回答时动词加 -s；主语是 they/you 用 do，回答动词用原形。注意问句里的第二个 do 是实义动词「做」，不能省。",
+      "examples": [
+        "What does she do in the morning?",
+        "She often dusts the cupboard in the morning.",
+        "What do they do in the evening?"
+      ]
+    },
+    {
+      "title": "时间短语与频度副词位置",
+      "formula": "in the morning / in the afternoon / in the evening\nat noon / at night / every day\nalways / usually / often / sometimes + 动词",
+      "note": "上午、下午、傍晚用 in the morning/afternoon/evening；中午和夜里用 at noon、at night（不用 in）。频度副词 always（总是）、usually（通常）、often（经常）、sometimes（有时）一般放在实义动词前面：She always eats her lunch at noon. / They often drink tea together.",
+      "examples": [
+        "She always eats her lunch at noon.",
+        "In the afternoon, she usually sees her friends.",
+        "At night, the children always do their homework."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "group": "L55 课文原句",
+      "en": "The Sawyers live at 87 King Street.",
+      "zh": "索耶一家住在国王街87号。",
+      "marked": "<span class=\"weak\">The</span> <strong>Sawyers</strong> <strong>live</strong> <span class=\"weak\">at</span> <strong>87</strong> <strong>King</strong> <strong>Street</strong>.",
+      "chunks": [
+        "The Sawyers",
+        "live at",
+        "87 King Street."
+      ],
+      "distractors": [
+        "The Sawyers live at 78 King Street.",
+        "The Sawyers live in King Street."
+      ]
+    },
+    {
+      "id": "s2",
+      "group": "L55 课文原句",
+      "en": "In the morning, Mr. Sawyer goes to work and the children go to school.",
+      "zh": "早上，索耶先生去上班，孩子们去上学。",
+      "marked": "<span class=\"weak\">In the</span> <strong>morning</strong>, <strong>Mr</strong>. <strong>Sawyer</strong> <strong>goes</strong> <span class=\"weak\">to</span> <strong>work</strong> <span class=\"weak\">and the</span> <strong>children</strong> <strong>go</strong> <span class=\"weak\">to</span> <strong>school</strong>.",
+      "chunks": [
+        "In the morning, Mr.",
+        "Sawyer goes to work and",
+        "the children go to school."
+      ],
+      "distractors": [
+        "In the morning, Mr. Sawyer goes to school and the children go to work.",
+        "In the evening, Mr. Sawyer goes to work and the children go to school."
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "L55 课文原句",
+      "en": "Their father takes them to school every day.",
+      "zh": "他们的父亲每天送他们去学校。",
+      "marked": "<span class=\"weak\">Their</span> <strong>father</strong> <strong>takes</strong> <strong>them</strong> <span class=\"weak\">to</span> <strong>school</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "Their father",
+        "takes them to",
+        "school every day."
+      ],
+      "distractors": [
+        "Their father takes them to work every day.",
+        "Their mother takes them to school every day."
+      ]
+    },
+    {
+      "id": "s4",
+      "group": "L55 课文原句",
+      "en": "Mrs. Sawyer stays at home every day.",
+      "zh": "索耶夫人每天待在家里。",
+      "marked": "<strong>Mrs</strong>. <strong>Sawyer</strong> <strong>stays</strong> <span class=\"weak\">at</span> <strong>home</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "Mrs.",
+        "Sawyer stays at home every day."
+      ],
+      "distractors": [
+        "Mrs. Sawyer stays at school every day.",
+        "Mr. Sawyer stays at home every day."
+      ]
+    },
+    {
+      "id": "s5",
+      "group": "L55 课文原句",
+      "en": "She does the housework.",
+      "zh": "她做家务。",
+      "marked": "<span class=\"weak\">She does the</span> <strong>housework</strong>.",
+      "chunks": [
+        "She does",
+        "the housework."
+      ],
+      "distractors": [
+        "She does her homework.",
+        "He does the housework."
+      ]
+    },
+    {
+      "id": "s6",
+      "group": "L55 课文原句",
+      "en": "She always eats her lunch at noon.",
+      "zh": "她总是在中午吃午饭。",
+      "marked": "<span class=\"weak\">She</span> <strong>always</strong> <strong>eats</strong> <span class=\"weak\">her</span> <strong>lunch</strong> <span class=\"weak\">at</span> <strong>noon</strong>.",
+      "chunks": [
+        "She always",
+        "eats her",
+        "lunch at noon."
+      ],
+      "distractors": [
+        "She always eats her lunch in the evening.",
+        "She usually eats her lunch at noon."
+      ]
+    },
+    {
+      "id": "s7",
+      "group": "L55 课文原句",
+      "en": "In the afternoon, she usually sees her friends.",
+      "zh": "下午，她通常会见她的朋友们。",
+      "marked": "<span class=\"weak\">In the</span> <strong>afternoon</strong>, <span class=\"weak\">she</span> <strong>usually</strong> <strong>sees</strong> <span class=\"weak\">her</span> <strong>friends</strong>.",
+      "chunks": [
+        "In the afternoon,",
+        "she usually",
+        "sees her friends."
+      ],
+      "distractors": [
+        "In the afternoon, she usually sees her children.",
+        "In the morning, she usually sees her friends."
+      ]
+    },
+    {
+      "id": "s8",
+      "group": "L55 课文原句",
+      "en": "They often drink tea together.",
+      "zh": "她们经常一起喝茶。",
+      "marked": "<span class=\"weak\">They</span> <strong>often</strong> <strong>drink</strong> <strong>tea</strong> <strong>together</strong>.",
+      "chunks": [
+        "They often",
+        "drink tea together."
+      ],
+      "distractors": [
+        "They often drink coffee together.",
+        "They sometimes drink tea together."
+      ]
+    },
+    {
+      "id": "s9",
+      "group": "L55 课文原句",
+      "en": "In the evening, the children come home from school.",
+      "zh": "傍晚，孩子们放学回家。",
+      "marked": "<span class=\"weak\">In the</span> <strong>evening</strong>, <span class=\"weak\">the</span> <strong>children</strong> <strong>come</strong> <strong>home</strong> <strong>from</strong> <strong>school</strong>.",
+      "chunks": [
+        "In the evening,",
+        "the children come",
+        "home from school."
+      ],
+      "distractors": [
+        "In the evening, the children come home from work.",
+        "In the morning, the children come home from school."
+      ]
+    },
+    {
+      "id": "s10",
+      "group": "L55 课文原句",
+      "en": "They arrive home early.",
+      "zh": "他们到家很早。",
+      "marked": "<span class=\"weak\">They</span> <strong>arrive</strong> <strong>home</strong> <strong>early</strong>.",
+      "chunks": [
+        "They arrive",
+        "home early."
+      ],
+      "distractors": [
+        "They arrive home late.",
+        "He arrives home early."
+      ]
+    },
+    {
+      "id": "s11",
+      "group": "L55 课文原句",
+      "en": "Mr. Sawyer comes home from work.",
+      "zh": "索耶先生下班回家。",
+      "marked": "<strong>Mr</strong>. <strong>Sawyer</strong> <strong>comes</strong> <strong>home</strong> <strong>from</strong> <strong>work</strong>.",
+      "chunks": [
+        "Mr.",
+        "Sawyer comes home from work."
+      ],
+      "distractors": [
+        "Mr. Sawyer comes home from school.",
+        "Mrs. Sawyer comes home from work."
+      ]
+    },
+    {
+      "id": "s12",
+      "group": "L55 课文原句",
+      "en": "He arrives home late.",
+      "zh": "他到家很晚。",
+      "marked": "<span class=\"weak\">He</span> <strong>arrives</strong> <strong>home</strong> <strong>late</strong>.",
+      "chunks": [
+        "He arrives",
+        "home late."
+      ],
+      "distractors": [
+        "He arrives home early.",
+        "They arrive home late."
+      ]
+    },
+    {
+      "id": "s13",
+      "group": "L55 课文原句",
+      "en": "At night, the children always do their homework.",
+      "zh": "晚上，孩子们总是做家庭作业。",
+      "marked": "<span class=\"weak\">At</span> <strong>night</strong>, <span class=\"weak\">the</span> <strong>children</strong> <strong>always</strong> <span class=\"weak\">do their</span> <strong>homework</strong>.",
+      "chunks": [
+        "At night,",
+        "the children always",
+        "do their homework."
+      ],
+      "distractors": [
+        "At night, the children always do the housework.",
+        "In the morning, the children always do their homework."
+      ]
+    },
+    {
+      "id": "s14",
+      "group": "L55 课文原句",
+      "en": "Then they go to bed.",
+      "zh": "然后他们上床睡觉。",
+      "marked": "<strong>Then</strong> <span class=\"weak\">they</span> <strong>go</strong> <span class=\"weak\">to</span> <strong>bed</strong>.",
+      "chunks": [
+        "Then they",
+        "go to bed."
+      ],
+      "distractors": [
+        "Then they go to school.",
+        "Then he goes to bed."
+      ]
+    },
+    {
+      "id": "s15",
+      "group": "L55 课文原句",
+      "en": "Mr. Sawyer usually reads his newspaper, but sometimes he and his wife watch television.",
+      "zh": "索耶先生通常看报纸，但有时他和妻子一起看电视。",
+      "marked": "<strong>Mr</strong>. <strong>Sawyer</strong> <strong>usually</strong> <strong>reads</strong> <span class=\"weak\">his</span> <strong>newspaper</strong>, <span class=\"weak\">but</span> <strong>sometimes</strong> <span class=\"weak\">he and his</span> <strong>wife</strong> <strong>watch</strong> <strong>television</strong>.",
+      "chunks": [
+        "Mr.",
+        "Sawyer usually reads his newspaper,",
+        "but sometimes he and his wife watch television."
+      ],
+      "distractors": [
+        "Mr. Sawyer usually reads his newspaper, but sometimes he and his wife drink tea.",
+        "Mrs. Sawyer usually reads her newspaper, but sometimes she and her husband watch television."
+      ]
+    },
+    {
+      "id": "s16",
+      "group": "L56 日常活动问答操练",
+      "en": "What does she do in the morning?",
+      "zh": "她早上做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does she do in the</span> <strong>morning?</strong>",
+      "chunks": [
+        "What does",
+        "she do",
+        "in the morning?"
+      ],
+      "distractors": [
+        "What does he do in the morning?",
+        "What does she do in the evening?"
+      ]
+    },
+    {
+      "id": "s17",
+      "group": "L56 日常活动问答操练",
+      "en": "She always makes the bed in the morning.",
+      "zh": "她早上总是整理床铺。",
+      "marked": "<span class=\"weak\">She</span> <strong>always</strong> <strong>makes</strong> <span class=\"weak\">the</span> <strong>bed</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "She always makes",
+        "the bed",
+        "in the morning."
+      ],
+      "distractors": [
+        "She always dusts the cupboard in the morning.",
+        "She usually makes the bed in the morning."
+      ]
+    },
+    {
+      "id": "s18",
+      "group": "L56 日常活动问答操练",
+      "en": "What does she do in the morning?",
+      "zh": "她早上做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does she do in the</span> <strong>morning?</strong>",
+      "chunks": [
+        "What does",
+        "she do",
+        "in the morning?"
+      ],
+      "distractors": [
+        "What does she do in the afternoon?",
+        "What do they do in the morning?"
+      ]
+    },
+    {
+      "id": "s19",
+      "group": "L56 日常活动问答操练",
+      "en": "She often dusts the cupboard in the morning.",
+      "zh": "她早上经常给碗橱掸灰尘。",
+      "marked": "<span class=\"weak\">She</span> <strong>often</strong> <strong>dusts</strong> <span class=\"weak\">the</span> <strong>cupboard</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "She often dusts",
+        "the cupboard",
+        "in the morning."
+      ],
+      "distractors": [
+        "She often makes the bed in the morning.",
+        "She always dusts the cupboard in the morning."
+      ]
+    },
+    {
+      "id": "s20",
+      "group": "L56 日常活动问答操练",
+      "en": "What does he do every day?",
+      "zh": "他每天做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does he do</span> <strong>every</strong> <strong>day?</strong>",
+      "chunks": [
+        "What does he",
+        "do every day?"
+      ],
+      "distractors": [
+        "What does she do every day?",
+        "What does he do at noon?"
+      ]
+    },
+    {
+      "id": "s21",
+      "group": "L56 日常活动问答操练",
+      "en": "He always cleans the blackboard every day.",
+      "zh": "他每天总是擦黑板。",
+      "marked": "<span class=\"weak\">He</span> <strong>always</strong> <strong>cleans</strong> <span class=\"weak\">the</span> <strong>blackboard</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "He always",
+        "cleans the",
+        "blackboard every day."
+      ],
+      "distractors": [
+        "He always washes the dishes every day.",
+        "He usually cleans the blackboard every day."
+      ]
+    },
+    {
+      "id": "s22",
+      "group": "L56 日常活动问答操练",
+      "en": "What does she do every day?",
+      "zh": "她每天做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does she do</span> <strong>every</strong> <strong>day?</strong>",
+      "chunks": [
+        "What does she",
+        "do every day?"
+      ],
+      "distractors": [
+        "What does he do every day?",
+        "What do they do every day?"
+      ]
+    },
+    {
+      "id": "s23",
+      "group": "L56 日常活动问答操练",
+      "en": "She usually washes the dishes every day.",
+      "zh": "她每天通常洗碗碟。",
+      "marked": "<span class=\"weak\">She</span> <strong>usually</strong> <strong>washes</strong> <span class=\"weak\">the</span> <strong>dishes</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "She usually",
+        "washes the",
+        "dishes every day."
+      ],
+      "distractors": [
+        "She usually cleans the blackboard every day.",
+        "She always washes the dishes every day."
+      ]
+    },
+    {
+      "id": "s24",
+      "group": "L56 日常活动问答操练",
+      "en": "What do they do in the afternoon?",
+      "zh": "他们下午做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">do they do in the</span> <strong>afternoon?</strong>",
+      "chunks": [
+        "What do",
+        "they do",
+        "in the afternoon?"
+      ],
+      "distractors": [
+        "What do they do in the evening?",
+        "What does she do in the afternoon?"
+      ]
+    },
+    {
+      "id": "s25",
+      "group": "L56 日常活动问答操练",
+      "en": "They usually type some letters in the afternoon.",
+      "zh": "他们下午通常打一些信。",
+      "marked": "<span class=\"weak\">They</span> <strong>usually</strong> <strong>type</strong> <span class=\"weak\">some</span> <strong>letters</strong> <span class=\"weak\">in the</span> <strong>afternoon</strong>.",
+      "chunks": [
+        "They usually type",
+        "some letters",
+        "in the afternoon."
+      ],
+      "distractors": [
+        "They usually read some letters in the afternoon.",
+        "They always type some letters in the afternoon."
+      ]
+    },
+    {
+      "id": "s26",
+      "group": "L56 日常活动问答操练",
+      "en": "What does she do at noon?",
+      "zh": "她中午做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does she do at</span> <strong>noon?</strong>",
+      "chunks": [
+        "What does she",
+        "do at noon?"
+      ],
+      "distractors": [
+        "What does she do at night?",
+        "What does he do at noon?"
+      ]
+    },
+    {
+      "id": "s27",
+      "group": "L56 日常活动问答操练",
+      "en": "She always eats her lunch at noon.",
+      "zh": "她中午总是吃午饭。",
+      "marked": "<span class=\"weak\">She</span> <strong>always</strong> <strong>eats</strong> <span class=\"weak\">her</span> <strong>lunch</strong> <span class=\"weak\">at</span> <strong>noon</strong>.",
+      "chunks": [
+        "She always",
+        "eats her",
+        "lunch at noon."
+      ],
+      "distractors": [
+        "She always eats her lunch in the evening.",
+        "She usually eats her lunch at noon."
+      ]
+    },
+    {
+      "id": "s28",
+      "group": "L56 日常活动问答操练",
+      "en": "What do they do at night?",
+      "zh": "他们夜里做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">do they do at</span> <strong>night?</strong>",
+      "chunks": [
+        "What do they",
+        "do at night?"
+      ],
+      "distractors": [
+        "What do they do at noon?",
+        "What does she do at night?"
+      ]
+    },
+    {
+      "id": "s29",
+      "group": "L56 日常活动问答操练",
+      "en": "They always go to bed early at night.",
+      "zh": "他们夜里总是早早睡觉。",
+      "marked": "<span class=\"weak\">They</span> <strong>always</strong> <strong>go</strong> <span class=\"weak\">to</span> <strong>bed</strong> <strong>early</strong> <span class=\"weak\">at</span> <strong>night</strong>.",
+      "chunks": [
+        "They always",
+        "go to bed",
+        "early at night."
+      ],
+      "distractors": [
+        "They always go to bed late at night.",
+        "They usually go to bed early at night."
+      ]
+    },
+    {
+      "id": "s30",
+      "group": "L56 日常活动问答操练",
+      "en": "What does he do in the morning?",
+      "zh": "他早上做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does he do in the</span> <strong>morning?</strong>",
+      "chunks": [
+        "What does",
+        "he do",
+        "in the morning?"
+      ],
+      "distractors": [
+        "What does she do in the morning?",
+        "What does he do at night?"
+      ]
+    },
+    {
+      "id": "s31",
+      "group": "L56 日常活动问答操练",
+      "en": "He always shaves in the morning.",
+      "zh": "他早上总是刮胡子。",
+      "marked": "<span class=\"weak\">He</span> <strong>always</strong> <strong>shaves</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "He always shaves",
+        "in the morning."
+      ],
+      "distractors": [
+        "He always cleans the blackboard in the morning.",
+        "He usually shaves in the morning."
+      ]
+    },
+    {
+      "id": "s32",
+      "group": "L56 日常活动问答操练",
+      "en": "What does he do in the evening?",
+      "zh": "他晚上做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does he do in the</span> <strong>evening?</strong>",
+      "chunks": [
+        "What does",
+        "he do",
+        "in the evening?"
+      ],
+      "distractors": [
+        "What does he do in the morning?",
+        "What do they do in the evening?"
+      ]
+    },
+    {
+      "id": "s33",
+      "group": "L56 日常活动问答操练",
+      "en": "He often reads his newspaper in the evening.",
+      "zh": "他晚上经常看报纸。",
+      "marked": "<span class=\"weak\">He</span> <strong>often</strong> <strong>reads</strong> <span class=\"weak\">his</span> <strong>newspaper</strong> <span class=\"weak\">in the</span> <strong>evening</strong>.",
+      "chunks": [
+        "He often",
+        "reads his newspaper",
+        "in the evening."
+      ],
+      "distractors": [
+        "He often watches television in the evening.",
+        "He sometimes reads his newspaper in the evening."
+      ]
+    },
+    {
+      "id": "s34",
+      "group": "L56 日常活动问答操练",
+      "en": "What does it do every day?",
+      "zh": "它每天做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">does it do</span> <strong>every</strong> <strong>day?</strong>",
+      "chunks": [
+        "What does it",
+        "do every day?"
+      ],
+      "distractors": [
+        "What does he do every day?",
+        "What does it do at night?"
+      ]
+    },
+    {
+      "id": "s35",
+      "group": "L56 日常活动问答操练",
+      "en": "It usually drinks some milk every day.",
+      "zh": "它每天通常喝一些牛奶。",
+      "marked": "<span class=\"weak\">It</span> <strong>usually</strong> <strong>drinks</strong> <span class=\"weak\">some</span> <strong>milk</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "It usually",
+        "drinks some",
+        "milk every day."
+      ],
+      "distractors": [
+        "It usually drinks some water every day.",
+        "It always drinks some milk every day."
+      ]
+    },
+    {
+      "id": "s36",
+      "group": "L56 日常活动问答操练",
+      "en": "What do they do in the evening?",
+      "zh": "他们晚上做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">do they do in the</span> <strong>evening?</strong>",
+      "chunks": [
+        "What do",
+        "they do",
+        "in the evening?"
+      ],
+      "distractors": [
+        "What do they do in the afternoon?",
+        "What does she do in the evening?"
+      ]
+    },
+    {
+      "id": "s37",
+      "group": "L56 日常活动问答操练",
+      "en": "They sometimes watch television in the evening.",
+      "zh": "他们晚上有时看电视。",
+      "marked": "<span class=\"weak\">They</span> <strong>sometimes</strong> <strong>watch</strong> <strong>television</strong> <span class=\"weak\">in the</span> <strong>evening</strong>.",
+      "chunks": [
+        "They sometimes",
+        "watch television",
+        "in the evening."
+      ],
+      "distractors": [
+        "They sometimes listen to the stereo in the evening.",
+        "They often watch television in the evening."
+      ]
+    },
+    {
+      "id": "s38",
+      "group": "L56 日常活动问答操练",
+      "en": "What do they do in the evening?",
+      "zh": "他们晚上做什么？",
+      "marked": "<strong>What</strong> <span class=\"weak\">do they do in the</span> <strong>evening?</strong>",
+      "chunks": [
+        "What do",
+        "they do",
+        "in the evening?"
+      ],
+      "distractors": [
+        "What do they do in the morning?",
+        "What does he do in the evening?"
+      ]
+    },
+    {
+      "id": "s39",
+      "group": "L56 日常活动问答操练",
+      "en": "They sometimes listen to the stereo in the evening.",
+      "zh": "他们晚上有时听音响。",
+      "marked": "<span class=\"weak\">They</span> <strong>sometimes</strong> <strong>listen</strong> <span class=\"weak\">to the</span> <strong>stereo</strong> <span class=\"weak\">in the</span> <strong>evening</strong>.",
+      "chunks": [
+        "They sometimes listen",
+        "to the stereo",
+        "in the evening."
+      ],
+      "distractors": [
+        "They sometimes watch television in the evening.",
+        "They always listen to the stereo in the evening."
+      ]
+    },
+    {
+      "id": "s40",
+      "group": "L56 第三人称对比操练",
+      "en": "They wash the dishes every day.",
+      "zh": "他们每天洗碗碟。",
+      "marked": "<span class=\"weak\">They</span> <strong>wash</strong> <span class=\"weak\">the</span> <strong>dishes</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "They wash the",
+        "dishes every day."
+      ],
+      "distractors": [
+        "They wash the blackboard every day.",
+        "She washes the dishes every day."
+      ]
+    },
+    {
+      "id": "s41",
+      "group": "L56 第三人称对比操练",
+      "en": "She dusts the cupboard in the morning.",
+      "zh": "她早上给碗橱掸灰尘。",
+      "marked": "<span class=\"weak\">She</span> <strong>dusts</strong> <span class=\"weak\">the</span> <strong>cupboard</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "She dusts",
+        "the cupboard",
+        "in the morning."
+      ],
+      "distractors": [
+        "She dusts the blackboard in the morning.",
+        "They dust the cupboard in the morning."
+      ]
+    },
+    {
+      "id": "s42",
+      "group": "L56 第三人称对比操练",
+      "en": "They dust the cupboard in the morning.",
+      "zh": "他们早上给碗橱掸灰尘。",
+      "marked": "<span class=\"weak\">They</span> <strong>dust</strong> <span class=\"weak\">the</span> <strong>cupboard</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "They dust",
+        "the cupboard",
+        "in the morning."
+      ],
+      "distractors": [
+        "They dust the dishes in the morning.",
+        "She dusts the cupboard in the morning."
+      ]
+    },
+    {
+      "id": "s43",
+      "group": "L56 第三人称对比操练",
+      "en": "He cleans the blackboard every day.",
+      "zh": "他每天擦黑板。",
+      "marked": "<span class=\"weak\">He</span> <strong>cleans</strong> <span class=\"weak\">the</span> <strong>blackboard</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "He cleans the",
+        "blackboard every day."
+      ],
+      "distractors": [
+        "He cleans the dishes every day.",
+        "They clean the blackboard every day."
+      ]
+    },
+    {
+      "id": "s44",
+      "group": "L56 第三人称对比操练",
+      "en": "He shaves in the morning.",
+      "zh": "他早上刮胡子。",
+      "marked": "<span class=\"weak\">He</span> <strong>shaves</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "He shaves",
+        "in the morning."
+      ],
+      "distractors": [
+        "He shaves in the evening.",
+        "They shave in the morning."
+      ]
+    },
+    {
+      "id": "s45",
+      "group": "L56 第三人称对比操练",
+      "en": "She makes the bed in the morning.",
+      "zh": "她早上整理床铺。",
+      "marked": "<span class=\"weak\">She</span> <strong>makes</strong> <span class=\"weak\">the</span> <strong>bed</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "She makes",
+        "the bed",
+        "in the morning."
+      ],
+      "distractors": [
+        "She makes the tea in the morning.",
+        "They make the bed in the morning."
+      ]
+    },
+    {
+      "id": "s46",
+      "group": "L56 第三人称对比操练",
+      "en": "They make the bed in the morning.",
+      "zh": "他们早上整理床铺。",
+      "marked": "<span class=\"weak\">They</span> <strong>make</strong> <span class=\"weak\">the</span> <strong>bed</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "They make",
+        "the bed",
+        "in the morning."
+      ],
+      "distractors": [
+        "They make the dishes in the morning.",
+        "She makes the bed in the morning."
+      ]
+    },
+    {
+      "id": "s47",
+      "group": "L56 第三人称对比操练",
+      "en": "She washes the dishes every day.",
+      "zh": "她每天洗碗碟。",
+      "marked": "<span class=\"weak\">She</span> <strong>washes</strong> <span class=\"weak\">the</span> <strong>dishes</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "She washes the",
+        "dishes every day."
+      ],
+      "distractors": [
+        "She washes the cupboard every day.",
+        "They wash the dishes every day."
+      ]
+    },
+    {
+      "id": "s48",
+      "group": "L56 第三人称对比操练",
+      "en": "They clean the blackboard every day.",
+      "zh": "他们每天擦黑板。",
+      "marked": "<span class=\"weak\">They</span> <strong>clean</strong> <span class=\"weak\">the</span> <strong>blackboard</strong> <strong>every</strong> <strong>day</strong>.",
+      "chunks": [
+        "They clean the",
+        "blackboard every day."
+      ],
+      "distractors": [
+        "They clean the cupboard every day.",
+        "He cleans the blackboard every day."
+      ]
+    },
+    {
+      "id": "s49",
+      "group": "L56 第三人称对比操练",
+      "en": "They shave in the morning.",
+      "zh": "他们早上刮胡子。",
+      "marked": "<span class=\"weak\">They</span> <strong>shave</strong> <span class=\"weak\">in the</span> <strong>morning</strong>.",
+      "chunks": [
+        "They shave",
+        "in the morning."
+      ],
+      "distractors": [
+        "They shave at night.",
+        "He shaves in the morning."
+      ]
+    },
+    {
+      "id": "s50",
+      "group": "L56 第三人称对比操练",
+      "en": "He watches television in the evening.",
+      "zh": "他晚上看电视。",
+      "marked": "<span class=\"weak\">He</span> <strong>watches</strong> <strong>television</strong> <span class=\"weak\">in the</span> <strong>evening</strong>.",
+      "chunks": [
+        "He watches television",
+        "in the evening."
+      ],
+      "distractors": [
+        "He watches the stereo in the evening.",
+        "They watch television in the evening."
+      ]
+    },
+    {
+      "id": "s51",
+      "group": "L56 第三人称对比操练",
+      "en": "They watch television in the evening.",
+      "zh": "他们晚上看电视。",
+      "marked": "<span class=\"weak\">They</span> <strong>watch</strong> <strong>television</strong> <span class=\"weak\">in the</span> <strong>evening</strong>.",
+      "chunks": [
+        "They watch television",
+        "in the evening."
+      ],
+      "distractors": [
+        "They watch the newspaper in the evening.",
+        "He watches television in the evening."
+      ]
+    }
+  ],
+  "wordDict": {
+    "afternoon": {
+      "base": "afternoon",
+      "us": "/ˌæftərˈnuːn/",
+      "uk": "/ˌɑːftəˈnuːn/",
+      "pos": "n.",
+      "zh": "下午"
+    },
+    "always": {
+      "base": "always",
+      "us": "/ˈɔːlweɪz/",
+      "uk": "/ˈɔːlweɪz/",
+      "pos": "adv.",
+      "zh": "总是"
+    },
+    "and": {
+      "base": "and",
+      "us": "/ænd/",
+      "uk": "/ænd/",
+      "pos": "conj.",
+      "zh": "和，并且"
+    },
+    "arrive": {
+      "base": "arrive",
+      "us": "/əˈraɪv/",
+      "uk": "/əˈraɪv/",
+      "pos": "v.",
+      "zh": "到达"
+    },
+    "arrives": {
+      "base": "arrive",
+      "us": "/əˈraɪvz/",
+      "uk": "/əˈraɪvz/",
+      "pos": "v.",
+      "zh": "到达（第三人称单数）"
+    },
+    "at": {
+      "base": "at",
+      "us": "/æt/",
+      "uk": "/æt/",
+      "pos": "prep.",
+      "zh": "对着，在"
+    },
+    "bed": {
+      "base": "bed",
+      "us": "/bed/",
+      "uk": "/bed/",
+      "pos": "n.",
+      "zh": "床；go to bed 上床睡觉"
+    },
+    "blackboard": {
+      "base": "blackboard",
+      "us": "/ˈblækˌbɔːrd/",
+      "uk": "/ˈblækbɔːd/",
+      "pos": "n.",
+      "zh": "黑板"
+    },
+    "but": {
+      "base": "but",
+      "us": "/bʌt/",
+      "uk": "/bʌt/",
+      "pos": "conj.",
+      "zh": "但是"
+    },
+    "children": {
+      "base": "child",
+      "us": "/ˈtʃɪldrən/",
+      "uk": "/ˈtʃɪldrən/",
+      "pos": "n.",
+      "zh": "孩子们"
+    },
+    "clean": {
+      "base": "clean",
+      "us": "/kliːn/",
+      "uk": "/kliːn/",
+      "pos": "v.",
+      "zh": "擦，清洗"
+    },
+    "cleans": {
+      "base": "clean",
+      "us": "/kliːnz/",
+      "uk": "/kliːnz/",
+      "pos": "v.",
+      "zh": "擦（第三人称单数）"
+    },
+    "come": {
+      "base": "come",
+      "us": "/kʌm/",
+      "uk": "/kʌm/",
+      "pos": "v.",
+      "zh": "来；come in 进来"
+    },
+    "comes": {
+      "base": "come",
+      "us": "/kʌmz/",
+      "uk": "/kʌmz/",
+      "pos": "v.",
+      "zh": "来（第三人称单数）；comes from 来自"
+    },
+    "cupboard": {
+      "base": "cupboard",
+      "us": "/ˈkʌbərd/",
+      "uk": "/ˈkʌbəd/",
+      "pos": "n.",
+      "zh": "碗橱，橱柜"
+    },
+    "day": {
+      "base": "day",
+      "us": "/deɪ/",
+      "uk": "/deɪ/",
+      "pos": "n.",
+      "zh": "日子，天"
+    },
+    "dishes": {
+      "base": "dish",
+      "us": "/ˈdɪʃɪz/",
+      "uk": "/ˈdɪʃɪz/",
+      "pos": "n.",
+      "zh": "餐具，碗碟（复数）"
+    },
+    "do": {
+      "base": "do",
+      "us": "/duː/",
+      "uk": "/duː/",
+      "pos": "v.",
+      "zh": "做；助动词"
+    },
+    "does": {
+      "base": "do",
+      "us": "/dʌz/",
+      "uk": "/dʌz/",
+      "pos": "v.",
+      "zh": "做（第三人称单数）；助动词"
+    },
+    "drink": {
+      "base": "drink",
+      "us": "/drɪŋk/",
+      "uk": "/drɪŋk/",
+      "pos": "v.",
+      "zh": "喝"
+    },
+    "drinks": {
+      "base": "drink",
+      "us": "/drɪŋks/",
+      "uk": "/drɪŋks/",
+      "pos": "v.",
+      "zh": "喝（第三人称单数）"
+    },
+    "dust": {
+      "base": "dust",
+      "us": "/dʌst/",
+      "uk": "/dʌst/",
+      "pos": "v.",
+      "zh": "掸灰尘"
+    },
+    "dusts": {
+      "base": "dust",
+      "us": "/dʌsts/",
+      "uk": "/dʌsts/",
+      "pos": "v.",
+      "zh": "掸灰尘（第三人称单数）"
+    },
+    "early": {
+      "base": "early",
+      "us": "/ˈɜːrli/",
+      "uk": "/ˈɜːli/",
+      "pos": "adv./adj.",
+      "zh": "早；早的"
+    },
+    "eats": {
+      "base": "eat",
+      "us": "/iːts/",
+      "uk": "/iːts/",
+      "pos": "v.",
+      "zh": "吃（第三人称单数）"
+    },
+    "evening": {
+      "base": "evening",
+      "us": "/ˈiːvnɪŋ/",
+      "uk": "/ˈiːvnɪŋ/",
+      "pos": "n.",
+      "zh": "傍晚，晚上"
+    },
+    "every": {
+      "base": "every",
+      "us": "/ˈevri/",
+      "uk": "/ˈevri/",
+      "pos": "adj.",
+      "zh": "每，每一"
+    },
+    "father": {
+      "base": "father",
+      "us": "/ˈfɑːðər/",
+      "uk": "/ˈfɑːðə/",
+      "pos": "n.",
+      "zh": "父亲"
+    },
+    "friends": {
+      "base": "friend",
+      "us": "/frendz/",
+      "uk": "/frendz/",
+      "pos": "n.",
+      "zh": "朋友（复数）"
+    },
+    "from": {
+      "base": "from",
+      "us": "/frʌm/",
+      "uk": "/frɒm/",
+      "pos": "prep.",
+      "zh": "从，来自"
+    },
+    "go": {
+      "base": "go",
+      "us": "/ɡoʊ/",
+      "uk": "/ɡəʊ/",
+      "pos": "v.",
+      "zh": "去"
+    },
+    "goes": {
+      "base": "go",
+      "us": "/ɡoʊz/",
+      "uk": "/ɡəʊz/",
+      "pos": "v.",
+      "zh": "去（第三人称单数）"
+    },
+    "he": {
+      "base": "he",
+      "us": "/hiː/",
+      "uk": "/hiː/",
+      "pos": "pron.",
+      "zh": "他"
+    },
+    "her": {
+      "base": "her",
+      "us": "/hɜːr/",
+      "uk": "/hɜː/",
+      "pos": "pron.",
+      "zh": "她的"
+    },
+    "his": {
+      "base": "his",
+      "us": "/hɪz/",
+      "uk": "/hɪz/",
+      "pos": "pron.",
+      "zh": "他的"
+    },
+    "home": {
+      "base": "home",
+      "us": "/hoʊm/",
+      "uk": "/həʊm/",
+      "pos": "n./adv.",
+      "zh": "家；在家，回家"
+    },
+    "homework": {
+      "base": "homework",
+      "us": "/ˈhoʊmwɜːrk/",
+      "uk": "/ˈhəʊmwɜːk/",
+      "pos": "n.",
+      "zh": "家庭作业"
+    },
+    "housework": {
+      "base": "housework",
+      "us": "/ˈhaʊswɜːrk/",
+      "uk": "/ˈhaʊswɜːk/",
+      "pos": "n.",
+      "zh": "家务"
+    },
+    "in": {
+      "base": "in",
+      "us": "/ɪn/",
+      "uk": "/ɪn/",
+      "pos": "adv./prep.",
+      "zh": "进来；在……里面"
+    },
+    "it": {
+      "base": "it",
+      "us": "/ɪt/",
+      "uk": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它"
+    },
+    "king": {
+      "base": "king",
+      "us": "/kɪŋ/",
+      "uk": "/kɪŋ/",
+      "pos": "n.",
+      "zh": "国王；King Street 国王街"
+    },
+    "late": {
+      "base": "late",
+      "us": "/leɪt/",
+      "uk": "/leɪt/",
+      "pos": "adv./adj.",
+      "zh": "晚，迟；晚的"
+    },
+    "letters": {
+      "base": "letter",
+      "us": "/ˈletərz/",
+      "uk": "/ˈletəz/",
+      "pos": "n.",
+      "zh": "信（复数）"
+    },
+    "listen": {
+      "base": "listen",
+      "us": "/ˈlɪsən/",
+      "uk": "/ˈlɪsən/",
+      "pos": "v.",
+      "zh": "听；listen to 听……"
+    },
+    "live": {
+      "base": "live",
+      "us": "/lɪv/",
+      "uk": "/lɪv/",
+      "pos": "v.",
+      "zh": "住，生活"
+    },
+    "lunch": {
+      "base": "lunch",
+      "us": "/lʌntʃ/",
+      "uk": "/lʌntʃ/",
+      "pos": "n.",
+      "zh": "午饭"
+    },
+    "make": {
+      "base": "make",
+      "us": "/meɪk/",
+      "uk": "/meɪk/",
+      "pos": "v.",
+      "zh": "整理；make the bed 铺床"
+    },
+    "makes": {
+      "base": "make",
+      "us": "/meɪks/",
+      "uk": "/meɪks/",
+      "pos": "v.",
+      "zh": "做，整理（第三人称单数）"
+    },
+    "milk": {
+      "base": "milk",
+      "us": "/mɪlk/",
+      "uk": "/mɪlk/",
+      "pos": "n.",
+      "zh": "牛奶"
+    },
+    "morning": {
+      "base": "morning",
+      "us": "/ˈmɔːrnɪŋ/",
+      "uk": "/ˈmɔːnɪŋ/",
+      "pos": "n.",
+      "zh": "早晨，上午"
+    },
+    "mr": {
+      "base": "mr",
+      "us": "/ˈmɪstər/",
+      "uk": "/ˈmɪstə/",
+      "pos": "n.",
+      "zh": "先生"
+    },
+    "mrs": {
+      "base": "mrs",
+      "us": "/ˈmɪsɪz/",
+      "uk": "/ˈmɪsɪz/",
+      "pos": "n.",
+      "zh": "夫人，太太（用于已婚女性姓氏前）"
+    },
+    "newspaper": {
+      "base": "newspaper",
+      "us": "/ˈnuːzpeɪpər/",
+      "uk": "/ˈnjuːzpeɪpə/",
+      "pos": "n.",
+      "zh": "报纸"
+    },
+    "night": {
+      "base": "night",
+      "us": "/naɪt/",
+      "uk": "/naɪt/",
+      "pos": "n.",
+      "zh": "夜晚"
+    },
+    "noon": {
+      "base": "noon",
+      "us": "/nuːn/",
+      "uk": "/nuːn/",
+      "pos": "n.",
+      "zh": "中午，正午"
+    },
+    "often": {
+      "base": "often",
+      "us": "/ˈɔːfən/",
+      "uk": "/ˈɒfən/",
+      "pos": "adv.",
+      "zh": "常常"
+    },
+    "reads": {
+      "base": "read",
+      "us": "/riːdz/",
+      "uk": "/riːdz/",
+      "pos": "v.",
+      "zh": "读（第三人称单数）"
+    },
+    "sawyer": {
+      "base": "sawyer",
+      "us": "/ˈsɔːjər/",
+      "uk": "/ˈsɔːjə/",
+      "pos": "n.",
+      "zh": "索耶（姓氏）"
+    },
+    "sawyers": {
+      "base": "sawyer",
+      "us": "/ˈsɔːjərz/",
+      "uk": "/ˈsɔːjəz/",
+      "pos": "n.",
+      "zh": "索耶一家（姓氏复数）"
+    },
+    "school": {
+      "base": "school",
+      "us": "/skuːl/",
+      "uk": "/skuːl/",
+      "pos": "n.",
+      "zh": "学校"
+    },
+    "sees": {
+      "base": "see",
+      "us": "/siːz/",
+      "uk": "/siːz/",
+      "pos": "v.",
+      "zh": "见，看见（第三人称单数）"
+    },
+    "shave": {
+      "base": "shave",
+      "us": "/ʃeɪv/",
+      "uk": "/ʃeɪv/",
+      "pos": "v.",
+      "zh": "刮胡子"
+    },
+    "shaves": {
+      "base": "shave",
+      "us": "/ʃeɪvz/",
+      "uk": "/ʃeɪvz/",
+      "pos": "v.",
+      "zh": "刮胡子（第三人称单数）"
+    },
+    "she": {
+      "base": "she",
+      "us": "/ʃiː/",
+      "uk": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她"
+    },
+    "some": {
+      "base": "some",
+      "us": "/sʌm/",
+      "uk": "/sʌm/",
+      "pos": "det.",
+      "zh": "一些"
+    },
+    "sometimes": {
+      "base": "sometimes",
+      "us": "/ˈsʌmtaɪmz/",
+      "uk": "/ˈsʌmtaɪmz/",
+      "pos": "adv.",
+      "zh": "有时候"
+    },
+    "stay": {
+      "base": "stay",
+      "us": "/steɪ/",
+      "uk": "/steɪ/",
+      "pos": "v.",
+      "zh": "待，停留"
+    },
+    "stays": {
+      "base": "stay",
+      "us": "/steɪz/",
+      "uk": "/steɪz/",
+      "pos": "v.",
+      "zh": "待，停留（第三人称单数）"
+    },
+    "stereo": {
+      "base": "stereo",
+      "us": "/ˈsterioʊ/",
+      "uk": "/ˈsteriəʊ/",
+      "pos": "n.",
+      "zh": "立体声音响"
+    },
+    "street": {
+      "base": "street",
+      "us": "/striːt/",
+      "uk": "/striːt/",
+      "pos": "n.",
+      "zh": "街道"
+    },
+    "takes": {
+      "base": "take",
+      "us": "/teɪks/",
+      "uk": "/teɪks/",
+      "pos": "v.",
+      "zh": "带，送（第三人称单数）"
+    },
+    "tea": {
+      "base": "tea",
+      "us": "/tiː/",
+      "uk": "/tiː/",
+      "pos": "n.",
+      "zh": "茶"
+    },
+    "television": {
+      "base": "television",
+      "us": "/ˈtelɪvɪʒən/",
+      "uk": "/ˈtelɪvɪʒən/",
+      "pos": "n.",
+      "zh": "电视"
+    },
+    "the": {
+      "base": "the",
+      "us": "/ðə/",
+      "uk": "/ðə/",
+      "pos": "art.",
+      "zh": "这，那（特指双方已知的人或物）"
+    },
+    "their": {
+      "base": "their",
+      "us": "/ðer/",
+      "uk": "/ðeə/",
+      "pos": "pron.",
+      "zh": "他们的"
+    },
+    "them": {
+      "base": "them",
+      "us": "/ðem/",
+      "uk": "/ðem/",
+      "pos": "pron.",
+      "zh": "它们，他们"
+    },
+    "then": {
+      "base": "then",
+      "us": "/ðen/",
+      "uk": "/ðen/",
+      "pos": "adv.",
+      "zh": "然后"
+    },
+    "they": {
+      "base": "they",
+      "us": "/ðeɪ/",
+      "uk": "/ðeɪ/",
+      "pos": "pron.",
+      "zh": "他们"
+    },
+    "to": {
+      "base": "to",
+      "us": "/tə/",
+      "uk": "/tə/",
+      "pos": "prep.",
+      "zh": "向，到（going to / listen to）"
+    },
+    "together": {
+      "base": "together",
+      "us": "/təˈɡeðər/",
+      "uk": "/təˈɡeðə/",
+      "pos": "adv.",
+      "zh": "一起"
+    },
+    "type": {
+      "base": "type",
+      "us": "/taɪp/",
+      "uk": "/taɪp/",
+      "pos": "v.",
+      "zh": "打字"
+    },
+    "usually": {
+      "base": "usually",
+      "us": "/ˈjuːʒuəli/",
+      "uk": "/ˈjuːʒuəli/",
+      "pos": "adv.",
+      "zh": "通常"
+    },
+    "wash": {
+      "base": "wash",
+      "us": "/wɑːʃ/",
+      "uk": "/wɒʃ/",
+      "pos": "v.",
+      "zh": "洗"
+    },
+    "washes": {
+      "base": "wash",
+      "us": "/ˈwɑːʃɪz/",
+      "uk": "/ˈwɒʃɪz/",
+      "pos": "v.",
+      "zh": "洗（第三人称单数）"
+    },
+    "watch": {
+      "base": "watch",
+      "us": "/wɑːtʃ/",
+      "uk": "/wɒtʃ/",
+      "pos": "v.",
+      "zh": "看，观看"
+    },
+    "watches": {
+      "base": "watch",
+      "us": "/ˈwɑːtʃɪz/",
+      "uk": "/ˈwɒtʃɪz/",
+      "pos": "v.",
+      "zh": "看（第三人称单数）"
+    },
+    "what": {
+      "base": "what",
+      "us": "/wɑːt/",
+      "uk": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么"
+    },
+    "wife": {
+      "base": "wife",
+      "us": "/waɪf/",
+      "uk": "/waɪf/",
+      "pos": "n.",
+      "zh": "妻子"
+    },
+    "work": {
+      "base": "work",
+      "us": "/wɜːrk/",
+      "uk": "/wɜːk/",
+      "pos": "n./v.",
+      "zh": "工作"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "tag": "第三人称单数",
+      "q": "Mrs. Sawyer _____ at home every day.",
+      "options": [
+        "stay",
+        "stays",
+        "staying",
+        "is stay"
+      ],
+      "answer": 1,
+      "explain": "Mrs. Sawyer 是第三人称单数，stay 加 -s 用 stays。"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "tag": "-es 拼写",
+      "q": "She _____ the dishes every day.",
+      "options": [
+        "wash",
+        "washs",
+        "washes",
+        "washing"
+      ],
+      "answer": 2,
+      "explain": "wash 以 sh 结尾，第三人称单数加 -es 用 washes。"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "tag": "What does 问句",
+      "q": "What _____ she do in the morning?",
+      "options": [
+        "do",
+        "does",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "explain": "主语 she 用 does 提问日常活动。"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "tag": "时间短语",
+      "q": "She always eats her lunch _____ noon.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "answer": 2,
+      "explain": "中午用 at noon。"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "tag": "时间短语",
+      "q": "_____ the afternoon, she usually sees her friends.",
+      "options": [
+        "At",
+        "In",
+        "On",
+        "To"
+      ],
+      "answer": 1,
+      "explain": "下午用 in the afternoon。"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "tag": "频度副词位置",
+      "q": "They _____ drink tea together.",
+      "options": [
+        "often",
+        "are often",
+        "often are",
+        "drink often"
+      ],
+      "answer": 0,
+      "explain": "频度副词 often 放在实义动词 drink 前面。"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "tag": "课文细节",
+      "q": "The Sawyers live at _____ King Street.",
+      "options": [
+        "78",
+        "87",
+        "67",
+        "97"
+      ],
+      "answer": 1,
+      "explain": "课文原句：住在国王街87号。"
+    },
+    {
+      "id": "q8",
+      "type": "fill",
+      "tag": "housework",
+      "q": "She does the _____ (家务).",
+      "answer": [
+        "housework"
+      ],
+      "explain": "家务是 housework。"
+    },
+    {
+      "id": "q9",
+      "type": "fill",
+      "tag": "shaves",
+      "q": "He always _____ (刮胡子) in the morning.",
+      "answer": [
+        "shaves"
+      ],
+      "explain": "he 是第三人称单数，shave 加 -s 用 shaves。"
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "tag": "usually",
+      "q": "In the afternoon, she _____ (通常) sees her friends.",
+      "answer": [
+        "usually"
+      ],
+      "explain": "通常是 usually，放在动词 sees 前面。"
+    },
+    {
+      "id": "q11",
+      "type": "fill",
+      "tag": "arrives",
+      "q": "He _____ (到达) home late.",
+      "answer": [
+        "arrives"
+      ],
+      "explain": "he 是第三人称单数，arrive 加 -s 用 arrives。"
+    },
+    {
+      "id": "q12",
+      "type": "fill",
+      "tag": "cupboard",
+      "q": "She often dusts the _____ (碗橱) in the morning.",
+      "answer": [
+        "cupboard"
+      ],
+      "explain": "碗橱是 cupboard。"
+    },
+    {
+      "id": "q13",
+      "type": "transform",
+      "tag": "What does 问句",
+      "q": "对划线活动提问（她早上做什么）：\nShe often dusts the cupboard in the morning.",
+      "answer": [
+        "What does she do in the morning?"
+      ],
+      "explain": "问 she 的日常活动用 What does she do + 时间短语。"
+    },
+    {
+      "id": "q14",
+      "type": "transform",
+      "tag": "第三人称改写",
+      "q": "用 she 改写：\nThey wash the dishes every day.",
+      "answer": [
+        "She washes the dishes every day."
+      ],
+      "explain": "she 是第三人称单数，wash 变 washes。"
+    },
+    {
+      "id": "q15",
+      "type": "transform",
+      "tag": "What do 问句",
+      "q": "对划线活动提问（他们晚上做什么）：\nThey sometimes watch television in the evening.",
+      "answer": [
+        "What do they do in the evening?"
+      ],
+      "explain": "问 they 的日常活动用 What do they do + 时间短语。"
+    },
+    {
+      "id": "q16",
+      "type": "match",
+      "tag": "时间短语",
+      "q": "将时间与介词短语配对：",
+      "pairs": [
+        [
+          "上午",
+          "in the morning"
+        ],
+        [
+          "下午",
+          "in the afternoon"
+        ],
+        [
+          "中午",
+          "at noon"
+        ],
+        [
+          "夜里",
+          "at night"
+        ]
+      ],
+      "explain": "in the morning/afternoon；at noon/night。"
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "tag": "动宾搭配",
+      "q": "将动作与宾语连线：",
+      "pairs": [
+        [
+          "dust",
+          "the cupboard"
+        ],
+        [
+          "wash",
+          "the dishes"
+        ],
+        [
+          "clean",
+          "the blackboard"
+        ],
+        [
+          "make",
+          "the bed"
+        ]
+      ],
+      "explain": "dust the cupboard；wash the dishes；clean the blackboard；make the bed。"
+    },
+    {
+      "id": "q18",
+      "type": "match",
+      "tag": "频度副词",
+      "q": "将频度副词与中文配对：",
+      "pairs": [
+        [
+          "always",
+          "总是"
+        ],
+        [
+          "usually",
+          "通常"
+        ],
+        [
+          "often",
+          "经常"
+        ],
+        [
+          "sometimes",
+          "有时"
+        ]
+      ],
+      "explain": "always 总是；usually 通常；often 经常；sometimes 有时。"
+    }
+  ]
+}
